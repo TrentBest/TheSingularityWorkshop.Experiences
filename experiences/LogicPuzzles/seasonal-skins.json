@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "logic-puzzle-skin-catalog/1",
+  "defaultSelection": "nearest-upcoming-holiday",
+  "selectionPolicy": {
+    "calendar": "browser-local",
+    "activeSessionPinned": true,
+    "fallback": "evergreen"
+  },
+  "skins": [
+    {"id":"evergreen","name":"Evergreen","season":"all-year","holiday":null,"status":"prototype-artwork"},
+    {"id":"new-year","name":"New Year","season":"winter","holiday":"new-year","status":"prototype-artwork"},
+    {"id":"valentines-day","name":"Valentine's Day","season":"winter","holiday":"valentines-day","status":"prototype-artwork"},
+    {"id":"st-patricks-day","name":"St Patrick's Day","season":"spring","holiday":"st-patricks-day","status":"prototype-artwork"},
+    {"id":"spring","name":"Spring","season":"spring","holiday":"spring","status":"prototype-artwork"},
+    {"id":"summer","name":"Summer","season":"summer","holiday":"summer-solstice","status":"prototype-artwork"},
+    {"id":"halloween","name":"Halloween","season":"autumn","holiday":"halloween","status":"prototype-artwork"},
+    {"id":"thanksgiving","name":"Thanksgiving","season":"autumn","holiday":"us-thanksgiving","status":"prototype-artwork"},
+    {"id":"christmas","name":"Christmas","season":"winter","holiday":"christmas","status":"prototype-artwork"}
+  ],
+  "symbolIdentities": ["gingerbread","snowman","evergreen","candy-cane","present","mistletoe","santa","reindeer","snowflake"],
+  "notes": [
+    "The browser prototype uses emoji artwork as a temporary, dependency-free symbol pack.",
+    "Skin selection changes presentation mappings only; it must not change puzzle semantics.",
+    "Thanksgiving is resolved as the fourth Thursday in November; other listed dates use the browser-local calendar.",
+    "A selected skin is pinned for the active game."
+  ]
+}
