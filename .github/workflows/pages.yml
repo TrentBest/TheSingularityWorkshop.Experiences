@@ -90,7 +90,7 @@ jobs:
           done
       - name: Ensure Lenny cannot become the Observatory root
         run: |
-          ! grep -Eiq 'http-equiv=["'\''"]refresh|url=.*experiences/Lenny' docs/site/index.html
+          ! grep -Eiq 'http-equiv=.*refresh|experiences/Lenny' docs/site/index.html
 
   publish:
     name: Publish the Observatory to GitHub Pages
