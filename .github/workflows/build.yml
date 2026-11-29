@@ -22,6 +22,7 @@ jobs:
           - src/Elements/TheSingularityWorkshop.Experiences.Elements.csproj
           - src/Chemistry/TheSingularityWorkshop.Experiences.Chemistry.csproj
           - src/Games.Cards/TheSingularityWorkshop.Games.Cards.csproj
+          - src/Games.Dominoes/TheSingularityWorkshop.Games.Dominoes.csproj
           - src/Games.Slots/TheSingularityWorkshop.Games.Slots.csproj
           - src/Games.CasinoLedger/TheSingularityWorkshop.Games.CasinoLedger.csproj
           - src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
@@ -229,6 +230,19 @@ jobs:
         run: dotnet restore tests/Games.Cards.Tests/TheSingularityWorkshop.Games.Cards.Tests.csproj
       - name: Run card capability tests
         run: dotnet test tests/Games.Cards.Tests/TheSingularityWorkshop.Games.Cards.Tests.csproj --configuration Release --no-restore
+
+  # Domino draw-game rules remain independent of themes, scenery, and host presentation.
+  test-games-dominoes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore domino rules tests
+        run: dotnet restore tests/Games.Dominoes.Tests/TheSingularityWorkshop.Games.Dominoes.Tests.csproj
+      - name: Run domino rules tests
+        run: dotnet test tests/Games.Dominoes.Tests/TheSingularityWorkshop.Games.Dominoes.Tests.csproj --configuration Release --no-restore
 
   # Slot outcome evaluation and exact rational RTP analysis are tested independently of presentation and accounting.
   test-game-slots:
