@@ -36,8 +36,8 @@ The WebApp is the intended distribution and discovery surface; the Experiences r
 - [Logic Puzzles home and implementation status](LogicPuzzles/README.md)
 - [Seasonal skin catalogue](LogicPuzzles/seasonal-skins.json)
 - [Playable browser Sudoku](../site/sudoku/index.html)
-- [C# domain and semantic-group contract](../../src/LogicPuzzles/README.md)
-- [FSM_API integer-backed adapter](../../src/LogicPuzzles.FsmApi/README.md)
+- [C# domain and semantic-group contract](../src/LogicPuzzles/README.md)
+- [FSM_API integer-backed adapter](../src/LogicPuzzles.FsmApi/README.md)
 
 
 ### Domino Studio — discrete causality
