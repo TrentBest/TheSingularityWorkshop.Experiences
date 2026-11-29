@@ -23,17 +23,18 @@ public sealed class SudokuSemanticGroupFsmTests
             Assert.Null(driver.CurrentFrame);
 
             IntegerFsmApi.Interaction.Update(processingGroupId);
-            Assert.NotNull(driver.CurrentFrame);
-            Assert.Equal(0, driver.CurrentFrame!.SequenceIndex);
-            Assert.Equal(new SudokuSymbolId(1), driver.CurrentFrame.Symbol);
-            Assert.Contains(target, driver.CurrentFrame.Members);
+            var firstFrame = Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame);
+            Assert.Equal(0, firstFrame.SequenceIndex);
+            Assert.Equal(new SudokuSymbolId(1), firstFrame.Symbol);
+            Assert.Contains(target, firstFrame.Members);
 
             for (var i = 0; i < 9; i++)
                 IntegerFsmApi.Interaction.Update(processingGroupId);
 
-            Assert.Equal(9, driver.CurrentFrame!.SequenceIndex);
-            Assert.Equal(new SudokuSymbolId(1), driver.CurrentFrame.Symbol);
-            Assert.Equal(TimeSpan.FromMilliseconds(1500), driver.CurrentFrame.Duration);
+            var tenthFrame = Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame);
+            Assert.Equal(9, tenthFrame.SequenceIndex);
+            Assert.Equal(new SudokuSymbolId(1), tenthFrame.Symbol);
+            Assert.Equal(TimeSpan.FromMilliseconds(1500), tenthFrame.Duration);
             Assert.Equal(fsmId, driver.FsmId);
             Assert.Equal(processingGroupId, driver.ProcessingGroupId);
         }
