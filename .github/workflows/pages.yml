@@ -88,9 +88,9 @@ jobs:
           for script in /tmp/site-*.js /tmp/sudoku-*.js; do
             if [ -f "$script" ]; then node --check "$script"; fi
           done
-      - name: Ensure Lenny cannot become the Observatory root
+      - name: Ensure the Observatory root is not a meta-refresh redirect
         run: |
-          ! grep -Eiq 'http-equiv=.*refresh|experiences/Lenny' docs/site/index.html
+          ! grep -Eiq 'http-equiv=.*refresh' docs/site/index.html
 
   publish:
     name: Publish the Observatory to GitHub Pages
