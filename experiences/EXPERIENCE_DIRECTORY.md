@@ -42,11 +42,11 @@ The WebApp is the intended distribution and discovery surface; the Experiences r
 
 ### Domino Studio — discrete causality
 
-**Try:** author layered domino layouts, inspect per-cell occupancy masks and per-level orientations, and eventually trigger a chain with a first push.
+**Try:** [open the browser layout workbench](../site/domino-studio/index.html), place and rotate tiles, stack levels, inspect basic authoring checks, and export the layout contract. A physical first-push/toppling loop is a later milestone.
 
 **Why visit:** dominoes make cause and effect legible. A tiny change in spacing, orientation, or support can change the outcome of a much larger chain.
 
-**Current truth:** the layout-data and proposal contracts exist. Current validation checks authoring constraints; it does **not** establish collision-free 3D placement, stable support, or a successful toppling chain. The physics runtime must determine subsequent falls from actual contact and motion; do not script a predetermined fall sequence and call it simulation.
+**Current truth:** the browser authoring preview and layout-data/proposal contracts exist. Current validation checks authoring constraints; it does **not** establish collision-free 3D placement, stable support, or a successful toppling chain. The physics runtime must determine subsequent falls from actual contact and motion; do not script a predetermined fall sequence and call it simulation.
 
 - [Experience home](DominoStudio/README.md)
 - [Implementation and tests](../src/DominoStudio/)
