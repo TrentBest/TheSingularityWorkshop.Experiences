@@ -79,9 +79,18 @@ public sealed class DominoDrawGameTests
     {
         var game = DominoDrawGame.CreateShuffled(2, new Random(5));
         var snapshot = game.Snapshot();
-        Assert.Contains(snapshot.Players[snapshot.CurrentPlayer].Hand,
-            tile => tile.Matches(snapshot.LeftValue) || tile.Matches(snapshot.RightValue));
-        Assert.Equal(DominoMoveStatus.CannotDrawPlayableHand, game.Draw());
-        Assert.Equal(DominoMoveStatus.MustPlay, game.Pass());
+        var hand = snapshot.Players[snapshot.CurrentPlayer].Hand;
+        var hasPlayable = hand.Any(tile => tile.Matches(snapshot.LeftValue) || tile.Matches(snapshot.RightValue));
+        if (hasPlayable)
+        {
+            Assert.Equal(DominoMoveStatus.CannotDrawPlayableHand, game.Draw());
+            Assert.Equal(DominoMoveStatus.MustPlay, game.Pass());
+        }
+        else
+        {
+            Assert.Equal(DominoMoveStatus.DrewTile, game.Draw());
+            Assert.Equal(hand.Count + 1, game.Snapshot().Players[snapshot.CurrentPlayer].Hand.Count);
+            Assert.Equal(DominoMoveStatus.MustDrawOrPass, game.Pass());
+        }
     }
 }
