@@ -238,6 +238,7 @@ public sealed class SudokuGame
     public SudokuEntryResult Enter(SudokuCellId cell, SudokuSymbolId symbol)
     {
         if (!cell.IsInside) return SudokuEntryResult.RejectedOutOfBounds;
+        if (symbol.Value is < 1 or > 9) throw new ArgumentOutOfRangeException(nameof(symbol));
         var index = cell.Row * 9 + cell.Column;
         if (_isGiven[index]) return SudokuEntryResult.RejectedGivenCell;
         _values[index] = symbol.Value;
