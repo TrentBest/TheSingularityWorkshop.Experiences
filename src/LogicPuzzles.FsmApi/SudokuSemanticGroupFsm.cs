@@ -42,10 +42,12 @@ public sealed class SudokuSemanticGroupFsm : IDisposable
             .WithInitialState(0);
 
         for (var state = 0; state < StateCount; state++)
-            builder.State(state, onEnter: EnterNextSemanticGroup);
+            builder.State(state, onEnter: EnterNextSemanticGroup, onUpdate: AccumulateFrameElapsed);
 
         for (var state = 0; state < StateCount; state++)
-            builder.Transition(state, (state + 1) % StateCount, _ => true);
+            builder.Transition(state, (state + 1) % StateCount,
+                stateContext => ((SemanticGroupContext)stateContext).ElapsedInFrame >=
+                    ((SemanticGroupContext)stateContext).FrameDuration);
 
         _definition = builder.BuildDefinition();
         IntegerFsmApi.Create.RegisterDefinition(_definition);
@@ -73,6 +75,17 @@ public sealed class SudokuSemanticGroupFsm : IDisposable
     public bool IsDisposed => _disposed;
 
     /// <summary>
+    /// Supplies elapsed host time before the host ticks this adapter's FSM_API processing group.
+    /// Call once per host update; this method never advances the FSM or schedules a timer.
+    /// </summary>
+    public void AccumulateElapsed(TimeSpan elapsed)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (elapsed < TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(elapsed));
+        _context.PendingElapsed += elapsed;
+    }
+
+    /// <summary>
     /// Unregisters this adapter's definition if it is still the exact definition it registered.
     /// A replacement definition under the same ID is never removed by stale cleanup.
     /// </summary>
@@ -92,7 +105,15 @@ public sealed class SudokuSemanticGroupFsm : IDisposable
         var frame = SemanticGroupUpdateContract.At(
             context.Game.Snapshot(), sequenceIndex, context.FrameDuration);
         context.CurrentFrame = frame;
+        context.ElapsedInFrame = TimeSpan.Zero;
         context.NextSequenceIndex = checked(sequenceIndex + 1);
+    }
+
+    private static void AccumulateFrameElapsed(IStateContext stateContext)
+    {
+        var context = (SemanticGroupContext)stateContext;
+        context.ElapsedInFrame += context.PendingElapsed;
+        context.PendingElapsed = TimeSpan.Zero;
     }
 
     private sealed class SemanticGroupContext : IStateContext
@@ -106,6 +127,8 @@ public sealed class SudokuSemanticGroupFsm : IDisposable
         public SudokuGame Game { get; }
         public TimeSpan FrameDuration { get; }
         public long NextSequenceIndex { get; set; }
+        public TimeSpan PendingElapsed { get; set; }
+        public TimeSpan ElapsedInFrame { get; set; }
         public SemanticGroupFrame? CurrentFrame { get; set; }
         public bool IsValid { get; set; } = true;
         public string Name { get; set; } = "Sudoku semantic-group cycle";
