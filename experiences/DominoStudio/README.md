@@ -2,11 +2,11 @@
 
 # Domino Studio
 
-Status: first executable layout-data slice. Domino Studio is an Experience, not a Physics MicroBundle.
+Status: executable layout-data contracts plus a browser-based interactive authoring preview. Domino Studio is an Experience, not a Physics MicroBundle.
 
-The Experience converts an image-derived or hand-authored proposal into an editable grid, checks basic constraints, and later expands valid slots into explicit 3D body placements for the shared Physics runtime. Image interpretation, image processing, editing, and presentation stay here. Physics owns authoritative motion and contact outcomes.
+The browser preview lets a visitor place, rotate, and stack dominoes on a grid, inspect basic authoring constraints, and export the occupancy/orientation contract as JSON. The C# domain validates the same compact data shape. The next step is to convert a hand-authored or image-derived proposal into explicit 3D body placements for the shared Physics runtime. Image interpretation, image processing, editing, and presentation stay here. Physics owns authoritative motion and contact outcomes.
 
-## Grid encoding
+## Browser preview\n\nOpen the [Domino Studio authoring preview](../../docs/site/domino-studio/index.html). It is interactive layout authoring, not a toppling simulation. The page deliberately does not animate a pre-scripted chain or claim collision/support validation.\n\n## Grid encoding
 
 - The occupancy texture stores a bit mask per cell: bit 0 marks a base-level domino, bit 1 marks the first overpass, and so on. A cell can represent any combination of levels up to the configured 64-level mask limit.
 - The orientation texture is flattened as cellIndex × maximumLevels + level. Each set occupancy bit requires a corresponding nonzero orientation code; empty levels require zero.
