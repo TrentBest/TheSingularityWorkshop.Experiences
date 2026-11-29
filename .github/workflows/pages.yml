@@ -37,7 +37,7 @@ jobs:
   publish:
     name: Publish the Observatory to GitHub Pages
     needs: verify
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
