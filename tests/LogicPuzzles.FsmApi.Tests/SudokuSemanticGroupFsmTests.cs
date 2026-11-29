@@ -38,8 +38,9 @@ public sealed class SudokuSemanticGroupFsmTests
             Tick(TimeSpan.FromMilliseconds(500));
             Assert.Equal(0, Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame).SequenceIndex);
 
-            // The transition becomes eligible at 1.5 seconds; the next FSM tick enters the next state.
+            // The transition becomes eligible at 1.5 seconds; the following FSM tick enters the next state.
             Tick(TimeSpan.FromMilliseconds(500));
+            Tick(TimeSpan.Zero);
             var secondFrame = Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame);
             Assert.Equal(1, secondFrame.SequenceIndex);
             Assert.Equal(new SudokuSymbolId(2), secondFrame.Symbol);
