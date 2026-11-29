@@ -36,12 +36,12 @@
 </main>
 <footer class="shell footer">A working browser puzzle prototype · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/tree/development/experiences/LogicPuzzles">Logic Puzzles design and contracts</a></footer>
 <script>
-const puzzle=[
+const basePuzzle=[
 [0,0,0,2,6,0,7,0,1],[6,8,0,0,7,0,0,9,0],[1,9,0,0,0,4,5,0,0],
 [8,2,0,1,0,0,0,4,0],[0,0,4,6,0,2,9,0,0],[0,5,0,0,0,3,0,2,8],
 [0,0,9,3,0,0,0,7,4],[0,4,0,0,5,0,0,3,6],[7,0,3,0,1,8,0,0,0]
 ];
-const solution=[
+const baseSolution=[
 [4,3,5,2,6,9,7,8,1],[6,8,2,5,7,1,4,9,3],[1,9,7,8,3,4,5,6,2],
 [8,2,6,1,9,5,3,4,7],[3,7,4,6,8,2,9,1,5],[9,5,1,7,4,3,6,2,8],
 [5,1,9,3,2,6,8,7,4],[2,4,8,9,5,7,1,3,6],[7,6,3,4,1,8,2,5,9]
@@ -59,7 +59,9 @@ const skins={
 "christmas":{name:"Christmas",date:[11,25],symbols:["🍪","⛄","🎄","🍬","🎁","🌿","🎅","🦌","❄️"],accent:"#8de5bd"}
 };
 const board=document.getElementById("board"),skinSelect=document.getElementById("skin"),keypad=document.getElementById("keypad");
-let values=puzzle.map(r=>r.slice()),selected=-1,activeSymbol=1,paused=false,cycle=null,skin="evergreen";
+let puzzle,solution,values,selected=-1,activeSymbol=1,paused=false,cycle=null,skin="evergreen";
+function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makePuzzle(){const rowOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(r=>b*3+r));const colOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(c=>b*3+c));const digits=shuffle([1,2,3,4,5,6,7,8,9]);solution=rowOrder.map(r=>colOrder.map(c=>digits[baseSolution[r][c]-1]));puzzle=rowOrder.map(r=>colOrder.map(c=>basePuzzle[r][c]?digits[basePuzzle[r][c]-1]:0));values=puzzle.map(r=>r.slice())}
 function thanksgiving(year){const d=new Date(year,10,1);return new Date(year,10,1+((4-d.getDay()+7)%7)+21)}
 function holidayDate(id,year){const v=skins[id].date;if(v==="thanksgiving")return thanksgiving(year);return new Date(year,v[0],v[1])}
 function recommendSkin(){const now=new Date();const candidates=Object.keys(skins).filter(k=>k!=="evergreen").map(k=>({id:k,date:holidayDate(k,now.getFullYear())})).map(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate())?x:{id:x.id,date:holidayDate(x.id,now.getFullYear()+1)}).sort((a,b)=>a.date-b.date);return candidates[0]?.id||"evergreen"}
@@ -80,12 +82,12 @@ function stopCycle(){if(cycle){clearInterval(cycle);cycle=null}}
 skinSelect.addEventListener("change",()=>{skin=skinSelect.value;applySkin()});
 document.getElementById("check").addEventListener("click",check);
 document.getElementById("clear").addEventListener("click",()=>enter(0));
-document.getElementById("newGame").addEventListener("click",()=>{values=puzzle.map(r=>r.slice());selected=-1;render();say("A fresh board is ready. This prototype uses a fixed, known-unique puzzle.")});
+document.getElementById("newGame").addEventListener("click",()=>{makePuzzle();selected=-1;render();say("A new puzzle is ready. It is a Sudoku-preserving transformation of a known-unique template.")});
 document.getElementById("pause").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"Resume symbol cycle":"Pause symbol cycle";if(paused)stopCycle();else startCycle()});
 document.getElementById("step").addEventListener("click",nextGroup);
 document.addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="9")enter(Number(e.key));if(e.key==="Backspace"||e.key==="Delete")enter(0);if(e.key==="ArrowRight"&&selected>=0){selected=Math.min(80,selected+1);render()}if(e.key==="ArrowLeft"&&selected>=0){selected=Math.max(0,selected-1);render()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCycle();else startCycle()});
-initSkins();render();startCycle();
+makePuzzle();initSkins();render();startCycle();
 </script>
 </body>
 </html>
