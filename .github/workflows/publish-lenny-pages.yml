@@ -1,58 +1,45 @@
-name: Publish Lenny reading preview
+name: Build isolated Lenny reader preview (no Pages deployment)
 
 on:
   push:
     branches: [development]
+    paths:
+      - 'experiences/Lenny/**'
+      - '.github/workflows/publish-lenny-pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: lenny-reader-preview-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  preview:
+    name: Assemble isolated reader preview
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out development
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           ref: development
-
-      - name: Assemble static reading site
+      - name: Assemble preview under its own directory
         shell: bash
         run: |
-          mkdir -p _site/experiences/Lenny
-          cp experiences/Lenny/index.html _site/experiences/Lenny/index.html
-          cp experiences/Lenny/story.json _site/experiences/Lenny/story.json
-          cp -R experiences/Lenny/visuals _site/experiences/Lenny/visuals
-          cat > _site/index.html <<'EOF'
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <meta http-equiv="refresh" content="0; url=./experiences/Lenny/">
-            <title>Little Lenny and the Big Ocean Problem</title>
-          </head>
-          <body>
-            <p><a href="./experiences/Lenny/">Read Little Lenny and the Big Ocean Problem</a></p>
-          </body>
-          </html>
+          mkdir -p _preview/lenny
+          cp experiences/Lenny/index.html _preview/lenny/index.html
+          cp experiences/Lenny/story.json _preview/lenny/story.json
+          cp -R experiences/Lenny/visuals _preview/lenny/visuals
+          cat > _preview/README.txt <<'EOF'
+          Lenny reader preview artifact.
+          This workflow intentionally does not deploy to GitHub Pages.
+          The Experiences Observatory is built from docs/site by pages.yml.
           EOF
-          touch _site/.nojekyll
-
-      - name: Upload the static site
-        uses: actions/upload-pages-artifact@v5
+      - name: Upload isolated preview artifact
+        uses: actions/upload-artifact@v4
         with:
-          path: _site
-
-  deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development'
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
+          name: lenny-reader-preview
+          path: _preview
+          if-no-files-found: error
+          retention-days: 14
