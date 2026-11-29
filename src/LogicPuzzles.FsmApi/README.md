@@ -6,7 +6,7 @@ This project is the optional runtime adapter between the renderer-independent Lo
 
 - src/LogicPuzzles owns Sudoku rules, player state, uniqueness verification, board snapshots, and the pure semantic-group frame contract.
 - This adapter owns only the mapping from a semantic-group sequence to a nine-state integer-backed FSM_API definition.
-- The host owns the update loop and calls TheSingularityWorkshop.FSM_API.IntegerBacked.FsmApi.Interaction.Update(processingGroupId) once per processing-group tick.
+- Before each host tick, the host supplies measured elapsed time with SudokuSemanticGroupFsm.AccumulateElapsed(deltaTime), then calls TheSingularityWorkshop.FSM_API.IntegerBacked.FsmApi.Interaction.Update(processingGroupId) once for the processing group.
 - The renderer consumes SudokuSemanticGroupFsm.CurrentFrame and applies the shared border-breathing phase to every member cell.
 
 The adapter requires caller-reserved, process-wide FSM and processing-group IDs. It fails if the FSM ID is already registered. Disposal unregisters only the exact definition instance created by this adapter; stale disposal cannot remove a replacement definition.
