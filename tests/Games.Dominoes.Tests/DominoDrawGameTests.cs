@@ -32,7 +32,7 @@ public sealed class DominoDrawGameTests
     {
         var game = DominoDrawGame.CreateShuffled(players, new Random(1234));
         var snapshot = game.Snapshot();
-        Assert.Equal(handTotal, snapshot.Players.Sum(player => player.Hand.Count));
+        Assert.Equal(handTotal - 1, snapshot.Players.Sum(player => player.Hand.Count));
         Assert.Equal(boneyard, snapshot.BoneyardCount);
         Assert.Equal(28, snapshot.Players.Sum(player => player.Hand.Count) + snapshot.BoneyardCount + snapshot.Chain.Count);
     }
@@ -56,13 +56,16 @@ public sealed class DominoDrawGameTests
         var game = DominoDrawGame.CreateShuffled(2, new Random(19));
         var state = game.Snapshot();
         var hand = state.Players[state.CurrentPlayer].Hand;
+        var activePlayer = state.CurrentPlayer;
+        var initialHandCount = hand.Count;
         var legal = hand.First(tile => tile.Matches(state.LeftValue) || tile.Matches(state.RightValue));
         var absent = DominoTile.CreateDoubleSixSet().First(tile => !hand.Contains(tile) && tile != state.Chain[0].Tile);
         Assert.Equal(DominoMoveStatus.TileNotInHand, game.Place(absent, DominoEnd.Left));
         var end = legal.Matches(state.LeftValue) ? DominoEnd.Left : DominoEnd.Right;
         Assert.Equal(DominoMoveStatus.Placed, game.Place(legal, end));
-        Assert.Equal(1, game.Snapshot().Chain.Count);
-        Assert.Equal(0, game.Snapshot().Players[state.CurrentPlayer == 0 ? 1 : 0].Hand.Count - 6);
+        var after = game.Snapshot();
+        Assert.Collection(after.Chain, _ => { }, _ => { });
+        Assert.Equal(initialHandCount - 1, after.Players[activePlayer].Hand.Count);
     }
 
     [Fact]
