@@ -82,6 +82,9 @@ public sealed class SudokuSemanticGroupFsm : IDisposable
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (elapsed < TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(elapsed));
+        // The first processing-group tick establishes frame zero; time before that
+        // first entry is not part of any active semantic-group frame.
+        if (_context.CurrentFrame is null) return;
         _context.PendingElapsed += elapsed;
     }
 
