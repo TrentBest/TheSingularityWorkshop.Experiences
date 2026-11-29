@@ -1,0 +1,252 @@
+# Experience Composition Model
+
+**Status:** architectural proposal for the Experiences domain. This document names the concepts and boundaries; it does not claim that the runtime, embedding protocol, or continuation resolver is already implemented.
+
+## The central distinction
+
+An Experience is an independently identifiable interactive thing. It is not necessarily a world, a game, a scene, or a window.
+
+A tool is an Experience. An editor is an Experience. A laboratory is an Experience. A board game is an Experience. An RPG world is an Experience. Their differences are not captured by one simplistic hierarchy.
+
+The Workshop must distinguish four concerns:
+
+1. **Identity** — what this Experience is, who owns its semantics, and which version is running.
+2. **Behavior** — rules, state transitions, domain operations, and interaction contracts.
+3. **Manifestation** — how it is rendered and interacted with (browser, desktop, VR, tabletop surface, diegetic in-world object, etc.).
+4. **Context relationship** — whether it can be hosted inside another Experience, runs as its own environment, or connects to another Experience.
+
+A change of scenery must not require rewriting the behavior. A change of renderer must not create a different game. A sequel must not become a hidden mode inside its predecessor.
+
+## A useful vocabulary (provisional)
+
+The phrase **environment-independent Experience** describes an Experience whose interaction and rules do not require one particular world or setting. It can be hosted in many contexts.
+
+The phrase **environment-bound Experience** describes an Experience whose own world, setting, spatial logic, or persistent context is intrinsic to what it is. It may connect to other Experiences, but that does not make it an insertable activity.
+
+These are descriptive terms, not immutable types. An Experience can expose more than one hosting mode. The manifest should declare actual capabilities rather than infer them from a category label.
+
+A shorter creator-facing name for an environment-independent, insertable Experience could be **portable Experience**. Keep this as a candidate term until the product language is settled.
+
+## Three distinct relationships
+
+Do not collapse embedding, connection, and continuation into one generic "composition" feature.
+
+### 1. Embedding: run this Experience inside that context
+
+An embeddable Experience supplies a bounded interaction surface and contract. A host Experience supplies the surrounding context and decides where and how the activity appears.
+
+Examples:
+
+- A domino table appears in a tavern while the party waits for an NPC.
+- The same domino game appears on a spacecraft table overlooking a gas giant.
+- A dice roller appears in a tabletop RPG character sheet.
+- A chessboard appears in a museum exhibit.
+- A code editor appears inside a learning laboratory.
+- A scientific instrument appears as a workstation in a research station.
+
+The embedded Experience keeps its own identity, rules, state model, version, and tests. The host does not fork or absorb those semantics.
+
+The host may provide:
+- scenery and spatial placement;
+- lighting, soundscape, and diegetic framing;
+- theme tokens, textures, icons, and typography;
+- entry/exit affordances;
+- local narrative context and rewards;
+- host-specific input adapters.
+
+The embedded Experience provides:
+- its own interaction contract;
+- authoritative rules and state transitions;
+- semantic events and results;
+- accessibility and input requirements;
+- optional presentation assets and theme slots;
+- lifecycle and persistence requirements.
+
+A host may decorate or reskin an Experience only through supported theme/presentation contracts. It must not silently change the rules.
+
+### 2. Connection: let these Experiences interact
+
+Connected Experiences remain independently addressable. They exchange explicitly scoped events, references, or state through versioned contracts.
+
+Examples:
+- A laboratory sends a measured result to a design editor.
+- A character creator hands a character identity to an RPG.
+- A museum exhibit links to a deeper simulation.
+- A campaign world opens a separate tactical encounter Experience.
+
+Connection does not imply containment. Opening a connected Experience may navigate to it, launch another manifestation, or establish a session link.
+
+### 3. Continuation: move a journey across releases
+
+A continuation edge declares that one Experience can hand a user/session/story forward to another independently versioned Experience.
+
+Examples:
+- Experience 1 ends and offers its sequel.
+- The sequel imports a character, decisions, inventory, discoveries, or world-state snapshot under an explicit migration contract.
+- A later release can accept multiple prior outcomes or provide a deliberate new-game path.
+
+A sequel is not an embedded minigame. It remains its own Experience with its own identity, release cadence, and presentation. Continuity is provided by a versioned handoff, not by pretending the two experiences are one executable.
+
+Continuation must define:
+- source and destination Experience identities and compatible versions;
+- which state is exported and which state is authoritative;
+- schema/version migration;
+- consent and user choice (continue, branch, restart, or decline);
+- provenance of imported decisions;
+- deterministic handling of missing, stale, or incompatible handoff data.
+
+## A relationship graph, not a giant application
+
+The long-term Workshop model is a graph of independent Experiences and explicit relationships.
+
+```mermaid
+flowchart LR
+  subgraph HostA["Tavern / RPG Experience"]
+    T["Tavern context"]
+    D["Domino activity"]
+    R["Dice activity"]
+    T -->|hosts| D
+    T -->|hosts| R
+  end
+  subgraph HostB["Orbital Observatory Experience"]
+    O["Observatory context"]
+    D2["Domino activity instance"]
+    O -->|hosts| D2
+  end
+  A["Campaign: Chapter I"] -->|continuation handoff| B["Campaign: Chapter II"]
+  B -->|continuation handoff| C["Campaign: Chapter III"]
+  L["Laboratory Experience"] -->|connects result| E["Engineering Editor"]
+```
+
+This graph contains different relationship types. It is not a dependency graph and not a command to load every connected Experience at once.
+
+## Experience families are useful for discovery, not authority
+
+A creator-facing directory can describe common families:
+
+| Family | Examples | Typical relationship |
+|---|---|---|
+| Games and activities | Dominoes, dice, chess, cards, puzzles | Often portable / embeddable |
+| Tools and editors | BIM editor, world builder, code editor, Forge | Often portable, sometimes standalone |
+| Instruments and simulations | Physics lab, calculator, oscilloscope, chemistry experiment | Often embeddable or standalone |
+| Worlds and adventures | Tavern RPG, space exploration, city, campaign | Usually environment-bound; often connectable |
+| Learning and exhibits | Museum exhibit, guided lesson, interactive textbook | Can be portable, connected, or standalone |
+| Creative studios | Music studio, story studio, design workbench | Often portable, but may own a substantial workspace |
+
+These are discovery labels, not runtime types. A family must never determine hosting permissions by itself.
+
+## The host contract
+
+An embeddable Experience should eventually publish a host contract describing:
+
+- stable Experience identity and compatible versions;
+- supported hosting modes (standalone, embedded, or both);
+- minimum viewport/space and responsive behavior;
+- input capabilities (pointer, touch, keyboard, controller, gaze, etc.);
+- theme slots and customization boundaries;
+- lifecycle operations (create, enter, pause, resume, exit, dispose);
+- session/state ownership and persistence policy;
+- semantic events and result payloads;
+- required and optional capabilities;
+- security/trust assumptions and resource limits.
+
+The host negotiates capabilities. It does not assume a feature exists because the Experience category suggests it.
+
+## Reskinning without forking
+
+A theme is data plus asset references constrained by an Experience-defined theme contract.
+
+For a domino game, the rules engine should reason about tile identity and pip values—not whether the tile is carved bone, painted wood, holographic glass, or a skull.
+
+A theme may map:
+- tile face and back;
+- pip/value representation;
+- table/felt/material;
+- typography and score display;
+- sound and interaction feedback;
+- ambient lighting hooks where the host supports them.
+
+A theme must not alter legal moves, scoring, turn order, or win conditions unless the creator explicitly selects a different ruleset. Theme and ruleset are separate configuration identities.
+
+The same separation applies to dice: the rules consume a roll result and a declared die definition; the manifestation can show carved bone, metal, crystal, or luminous holograms.
+
+## Example: the domino family
+
+The Workshop should deliberately build two different domino Experiences, not blur them into one.
+
+### Domino Table
+
+The actual tile-matching game:
+- legal placement and matching;
+- draw/pass rules and game variants;
+- turn order, scoring, round/game completion;
+- player count and optional AI opponents;
+- deterministic rule tests and replayable actions;
+- themes (classic pips, skulls, runes, faction insignia);
+- host contract for embedding in taverns, ships, lounges, museums, or standalone play.
+
+Its rules engine must not depend on the Tavern, the gas giant, the renderer, or the theme. The host provides the scene; the game provides the table interaction.
+
+### Domino Toppling Studio
+
+The physics experiment:
+- upright dominoes with the short edge on the support surface and the long dimension vertical;
+- layout construction and inspection;
+- any domino may be selected as the initial trigger;
+- the first intervention is a physical tap/impulse at that domino;
+- subsequent movement and collisions are determined by Physics, not a scripted fall sequence;
+- reset restores the exact ready state;
+- alternative layouts expose spacing, orientation, gaps, choke points, and failure propagation;
+- run records capture initial state, trigger identity, impulse, solver/model versions, timestep, and contact observations.
+
+The experiment should make failure informative. If a chain stops, show where and why the physical model says it stopped (no contact, insufficient transfer, unstable support, collision geometry, or an explicitly unknown cause). Do not invent an explanation when the solver cannot provide one.
+
+A selected domino is an intervention point, not a special animation trigger. The same arrangement can be tested from many starting points to reveal different propagation paths.
+
+The two Domino Experiences may share domain vocabulary and visual assets, but they have different state machines, tests, and runtime dependencies. The tabletop game does not require Physics. The toppling experiment does.
+
+## Dice and other reusable activities
+
+Dice are a natural next family, but distinguish the reusable die/roll capability from particular games:
+
+- a die definition specifies faces, values, weights (if non-uniform), and identity;
+- a roll operation accepts an explicit random source or supplied outcome for deterministic testing;
+- a presentation chooses the physical or visual manifestation;
+- a game consumes results according to its own rules.
+
+A six-sided die, percentile dice, custom RPG dice, and a physics-simulated tumbling die can share a vocabulary without pretending they have identical behavior. A virtual result generator and a physical tumbling simulation are different implementations with different evidence requirements.
+
+Other candidates include cards, chess, checkers, mahjong, puzzles, clocks, musical instruments, measuring tools, editors, and scientific instruments.
+
+## Identity and manifest evolution
+
+The existing Experience manifest v1 establishes identity, version, immutable artifact references, and capability requirements. Do not silently overload those fields or make v1 readers guess at new semantics.
+
+The hosting, theme, and relationship contracts described here should be introduced as separately versioned contracts or a deliberate manifest schema revision. Until then, this document is the design target, not an executable schema.
+
+An Experience's public identity must remain stable across manifestations and themes. An embedded instance may have a distinct instance/session identity, but it must still point to the canonical Experience identity and immutable version.
+
+## Acceptance principles
+
+1. Independent Experiences remain independently identifiable, versionable, testable, and publishable.
+2. Embedding never requires copying the embedded Experience's rules into the host.
+3. The host controls context and scenery; the activity controls its semantics.
+4. Theme customization cannot silently alter rules.
+5. Connection does not imply embedding.
+6. Continuation is a versioned state handoff, not an implicit shared database.
+7. Runtime capability is proven by executable contracts and tests, not by manifest labels.
+8. Every unavailable or incompatible relationship fails explicitly and safely.
+9. A relationship graph never becomes permission for arbitrary code execution or unrestricted state sharing.
+10. Build a small working host/embedded activity pair before generalizing the entire runtime.
+
+## First demonstrators
+
+Build in this order:
+
+1. Finish Domino Table as a complete host-neutral game with a theme contract and one embedded host.
+2. Keep Domino Toppling Studio as a separate Physics-backed experiment; deliver arbitrary trigger, real propagation, reset, and multiple layouts.
+3. Introduce a dice definition/roll capability and embed a dice activity in the same host to prove that the host is not domino-specific.
+4. Demonstrate one environment-bound Experience handing a deliberate continuation package to a second independent Experience.
+5. Only then generalize the runtime relationship resolver and creator tooling around demonstrated contracts.
+
+The point is not to build one universal game framework. It is to prove that the Workshop can compose independent Experiences without erasing their identity.
