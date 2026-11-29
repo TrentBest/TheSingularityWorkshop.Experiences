@@ -9,7 +9,7 @@ Logic Puzzles is an Experience family in the Experiences Observatory. Its first 
 Open the [Seasonal Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
 
 The prototype includes:
-- A fixed, known-unique Sudoku puzzle with immutable givens.
+- Randomized Sudoku variants generated from a known-unique template using row/column band and symbol permutations; givens remain immutable.
 - Nine symbol identities mapped to seasonal emoji artwork.
 - A nearest-upcoming-holiday recommendation and manual skin override. The selected skin remains active for the current game.
 - Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
