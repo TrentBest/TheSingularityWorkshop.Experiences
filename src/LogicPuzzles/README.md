@@ -1,0 +1,27 @@
+# Logic Puzzles — C# domain
+
+This project is the renderer-independent domain behind the first browser Sudoku manifestation. It owns puzzle definition, deterministic variant generation, uniqueness verification, player entry, conflict detection, and semantic-group update projection.
+
+## Mathematical boundaries
+
+- A board maps the 81 cell coordinates (r,c), with 0 ≤ r,c < 9, to {0,1,…,9}; zero denotes empty.
+- A completed solution is a bijection over {1,…,9} in every row, column, and 3×3 region.
+- Givens are a partial function whose nonzero values agree with one verified complete solution.
+- Variant generation permutes bands, rows within bands, stacks, columns within stacks, and symbol identities. These transformations preserve the Sudoku constraint system and therefore preserve the template's unique solution count.
+- The solver uses a minimum-remaining-values choice and stops at a caller-supplied solution limit. Exactly one solution is the acceptance condition.
+
+## Semantic-group update contract
+
+For sequence index n ∈ N₀, the active symbol is s(n) = 1 + (n mod 9).
+
+For board state B, group membership is the row-major ordered set G(B,n) = {(r,c) | B(r,c)=s(n)}.
+
+With duration Δ = 1.5 seconds by default, frame n occupies the half-open interval [nΔ,(n+1)Δ). SemanticGroupUpdateContract.At is a pure projection of a board snapshot and sequence index into a frame containing the active symbol, exact member cells, sequence index, start offset, and duration. Next advances one discrete frame while preserving duration.
+
+There is no timer, scheduler, animation, or board mutation in this domain. The renderer owns interpolation of border intensity within a frame. Every member cell receives the same frame and therefore shares the same phase. Reduced-motion handling remains a renderer/accessibility concern; it must not alter discrete group membership or puzzle state.
+
+This is deliberately not the complete pose-to-pose gesture system. Future gesture work can define named poses and legal transitions as discrete states, with timing and interpolation kept separate.
+
+## Integration boundary
+
+This project currently has no FSM_API/FSM_Execution dependency. It exposes a deterministic update contract that can later be driven by the repository's established update/execution path without inventing a second scheduler. The browser prototype remains an independent presentation proof until a host adapter consumes this contract.
