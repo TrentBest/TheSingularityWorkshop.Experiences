@@ -139,7 +139,7 @@ public sealed class DominoDrawGame
         var hands = Enumerable.Range(0, playerCount).Select(_ => new List<DominoTile>()).ToArray();
         for (var round = 0; round < handSize; round++)
         for (var player = 0; player < playerCount; player++)
-            hands[player].Add(tiles[^1 - (round * playerCount + player)]);
+            hands[player].Add(tiles[tiles.Count - 1 - (round * playerCount + player)]);
         var dealt = handSize * playerCount;
         var boneyard = tiles.Take(tiles.Count - dealt).ToList();
 
