@@ -42,7 +42,6 @@ jobs:
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import re
 
           root = Path("docs/site")
           pages = [root / "index.html", root / "sudoku/index.html"]
