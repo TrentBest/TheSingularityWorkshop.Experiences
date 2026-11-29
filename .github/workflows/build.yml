@@ -34,6 +34,7 @@ jobs:
           - src/GitHubLearningStudio/TheSingularityWorkshop.Experiences.GitHubLearningStudio.csproj
           - src/GitHubLearningStudio.PullRequests/TheSingularityWorkshop.Experiences.GitHubLearningStudio.PullRequests.csproj
           - src/Minesweeper/TheSingularityWorkshop.Experiences.Minesweeper.csproj
+          - src/LogicPuzzles/TheSingularityWorkshop.Experiences.LogicPuzzles.csproj
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -188,6 +189,19 @@ jobs:
         with:
           name: experience-packages
           path: artifacts
+
+  # Sudoku constraints, uniqueness, player entry, and semantic-group projection stay renderer-independent.
+  test-logic-puzzles:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore Logic Puzzles domain tests
+        run: dotnet restore tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj
+      - name: Run Sudoku domain and semantic-group contract tests
+        run: dotnet test tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj --configuration Release --no-restore
 
   # Card rules stay host-neutral and are tested without GUI or MicroBundle dependencies.
   test-games-cards:
