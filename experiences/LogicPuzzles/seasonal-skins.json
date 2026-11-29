@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "logic-puzzle-skin-catalog/1",
+  "defaultSelection": "nearest-upcoming-holiday",
+  "selectionPolicy": {
+    "calendar": "configured-locale",
+    "activeSessionPinned": true,
+    "fallback": "evergreen"
+  },
+  "skins": [
+    {
+      "id": "evergreen",
+      "name": "Evergreen",
+      "season": "all-year",
+      "holiday": null,
+      "status": "catalog-entry"
+    },
+    {
+      "id": "new-year",
+      "name": "New Year",
+      "season": "winter",
+      "holiday": "new-year",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "valentines-day",
+      "name": "Valentine's Day",
+      "season": "winter",
+      "holiday": "valentines-day",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "st-patricks-day",
+      "name": "St Patrick's Day",
+      "season": "spring",
+      "holiday": "st-patricks-day",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "season": "spring",
+      "holiday": "spring-easter",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "summer",
+      "name": "Summer",
+      "season": "summer",
+      "holiday": "summer",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "halloween",
+      "name": "Halloween",
+      "season": "autumn",
+      "holiday": "halloween",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "thanksgiving",
+      "name": "Thanksgiving",
+      "season": "autumn",
+      "holiday": "thanksgiving",
+      "status": "catalog-entry"
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "season": "winter",
+      "holiday": "christmas",
+      "status": "catalog-entry"
+    }
+  ],
+  "symbolIdentities": [
+    "gingerbread",
+    "snowman",
+    "evergreen",
+    "candy-cane",
+    "present",
+    "mistletoe",
+    "santa",
+    "reindeer",
+    "snowflake"
+  ],
+  "notes": [
+    "Entries are catalogue definitions, not a claim that artwork or audio assets are implemented.",
+    "Skin selection changes presentation mappings only; it must not change puzzle semantics.",
+    "Holiday dates must be resolved by an explicit configurable calendar policy."
+  ]
+}
