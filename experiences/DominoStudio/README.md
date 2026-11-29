@@ -1,6 +1,6 @@
 # Domino Studio
 
-**Status:** interactive browser layout authoring exists. The tabletop domino game and Physics-backed toppling experiment are distinct planned deliverables; neither should be mistaken for the other.
+**Status:** interactive browser layout authoring exists; the first host-neutral double-six draw rules kernel and tests now exist. A playable browser table, embedding adapter, and Physics-backed toppling experiment remain separate implementation milestones.
 
 Dominoes gives the Workshop two valuable demonstrations of Experience composition:
 
@@ -11,7 +11,7 @@ These are separate Experiences with different state machines and dependencies. D
 
 ## Domino Table: reusable game
 
-The rules engine should own legal moves, matching, draw/pass behavior, turn order, scoring, variants, and completion. It should not know about tavern scenery, a gas giant, browser DOM, or skull artwork.
+The first rules kernel now lives in [`src/Games.Dominoes`](../../src/Games.Dominoes/README.md), with independent tests in `tests/Games.Dominoes.Tests`. It implements a double-six draw-game profile for two to four players: dealing, opening tile selection, legal matching, drawing, passing, round completion, and scoring. It does not know about tavern scenery, a gas giant, browser DOM, or skull artwork. A complete visitor-facing table and host embedding adapter are still outstanding.
 
 The presentation contract should expose theme slots for:
 - tile faces and backs;
