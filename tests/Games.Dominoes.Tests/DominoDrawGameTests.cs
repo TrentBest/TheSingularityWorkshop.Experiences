@@ -42,7 +42,12 @@ public sealed class DominoDrawGameTests
     {
         var first = DominoDrawGame.CreateShuffled(4, new Random(42)).Snapshot();
         var second = DominoDrawGame.CreateShuffled(4, new Random(42)).Snapshot();
-        Assert.Equal(first, second);
+        Assert.Equal(first.CurrentPlayer, second.CurrentPlayer);
+        Assert.Equal(first.LeftValue, second.LeftValue);
+        Assert.Equal(first.RightValue, second.RightValue);
+        Assert.Equal(first.BoneyardCount, second.BoneyardCount);
+        Assert.Equal(first.Chain, second.Chain);
+        Assert.Equal(first.Players.Select(player => player.Hand), second.Players.Select(player => player.Hand));
     }
 
     [Fact]
@@ -52,7 +57,8 @@ public sealed class DominoDrawGameTests
         var state = game.Snapshot();
         var hand = state.Players[state.CurrentPlayer].Hand;
         var legal = hand.First(tile => tile.Matches(state.LeftValue) || tile.Matches(state.RightValue));
-        Assert.Equal(DominoMoveStatus.TileNotInHand, game.Place(new DominoTile(0, 0), DominoEnd.Left));
+        var absent = DominoTile.CreateDoubleSixSet().First(tile => !hand.Contains(tile) && tile != state.Chain[0].Tile);
+        Assert.Equal(DominoMoveStatus.TileNotInHand, game.Place(absent, DominoEnd.Left));
         var end = legal.Matches(state.LeftValue) ? DominoEnd.Left : DominoEnd.Right;
         Assert.Equal(DominoMoveStatus.Placed, game.Place(legal, end));
         Assert.Equal(1, game.Snapshot().Chain.Count);
