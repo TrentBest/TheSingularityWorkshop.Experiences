@@ -1,0 +1,87 @@
+# Logic Puzzles
+
+**A living collection of puzzles that teaches players to see structure.**
+
+Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is a playable 9×9 Sudoku using nine stable semantic symbol identities, with seasonal symbol packs and synchronized group emphasis.
+
+## Try it
+
+Open the [Seasonal Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
+
+The prototype includes:
+- A fixed, known-unique Sudoku puzzle with immutable givens.
+- Nine symbol identities mapped to seasonal emoji artwork.
+- A nearest-upcoming-holiday recommendation and manual skin override. The selected skin remains active for the current game.
+- Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
+- A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
+- Pause, manual next-group, visibility suspension, and reduced-motion behavior.
+
+This is a browser prototype, not yet a C# MicroBundle or an FSM_API-backed processing implementation. The current browser cycle is a small presentation driver so the interaction can be proven now. The next integration step is to route each semantic group update through the established FSM_API/FSM_Execution path and keep rendering as a consumer of the resulting state.
+
+## Sudoku: nine living symbols
+
+Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation.
+
+| Identity | Initial Christmas symbol |
+|---|---|
+| gingerbread | Gingerbread person |
+| snowman | Snowman |
+| evergreen | Christmas tree |
+| candy-cane | Candy cane |
+| present | Wrapped present |
+| mistletoe | Mistletoe |
+| santa | Santa |
+| reindeer | Reindeer |
+| snowflake | Snowflake |
+
+Symbols remain distinguishable by shape and accessible text, not colour alone.
+
+## Group animation: teach the eye
+
+The first motion implementation uses the simplest useful cue: **the borders of every cell containing the active symbol breathe together**.
+
+- There are nine semantic groups, one per stable symbol identity.
+- Group membership is derived from the current visible cell values.
+- The cycle is deterministic; one group is emphasized for 1.5 seconds before advancing.
+- The effect is emphasis only. It does not reveal the solution or mutate values, candidates, score, or puzzle validity.
+- The player can pause the cycle or advance manually.
+- Reduced-motion settings replace the breathing animation with a static outline cue.
+
+This is deliberately a first gesture primitive, not the full gesture system. A future gesture model should describe a sequence of poses, the transition between poses, timing, and interpolation separately. The discrete pose/transition model should be deterministic and testable; the renderer should only visualize it.
+
+The same semantic grouping mechanism can later support rows, columns, regions, clue categories, relationships, and other meaningful equivalence classes. Do not create a competing scheduler: use the repository's established update/execution contracts when the C# integration is added.
+
+## Seasonal skins
+
+The catalogue is data, not separate puzzle implementations. Include evergreen/classic and holiday packs across the year: New Year, Valentine's Day, St Patrick's Day, spring/Easter where appropriate, summer, Halloween, Thanksgiving, and Christmas/winter.
+
+The default recommendation is the nearest upcoming holiday using the browser's local calendar. Players can override it. The selected skin is pinned to the active game; changing the calendar later does not silently reskin it.
+
+## Logic-grid mysteries and StoryBuilder
+
+Experiences owns puzzle dimensions, entities, constraints, solver, uniqueness check, player elimination state, validation, and playable manifestation.
+
+StoryBuilder owns characters, places, objects, events, relationships, chronology, provenance, and clue language. The integration is a versioned data handoff from StoryBuilder-authored facts and clues into an Experiences-owned logic-grid puzzle definition. Experiences must not copy StoryBuilder's story engine or take a runtime dependency on StoryBuilder.
+
+Coordination contract: [StoryBuilder issue #16](https://github.com/TrentBest/StoryBuilder/issues/16).
+
+## Experiences as a learning space
+
+Every puzzle should expose four paths at the appropriate depth:
+
+- **Play** — enter the complete ready-to-use experience.
+- **Compose** — inspect and reuse existing capabilities as larger, non-atomic MicroBundles.
+- **Build** — study the source and implement custom C# capabilities against the actual contracts.
+- **Understand** — read the theory, diagrams, tests, benchmarks, limitations, and maturity/evidence.
+
+## Domain boundaries
+
+- Sudoku and logic-grid rules/solvers: Experiences.
+- Story facts, chronology, clue authorship, provenance: StoryBuilder.
+- Experience identity, manifests, MicroBundle composition requirements: Experiences.
+- Composition/dependency closure: FSM_COS.
+- State-machine/update semantics: FSM_API and the established execution path.
+- Rendering and input adapters: host/GUI/Renderer contracts.
+- Browser/AnyApp/VR lifecycle: the respective host.
+
+Do not hard-code puzzle rules or story semantics into the Observatory page.
