@@ -15,7 +15,7 @@ The adapter requires caller-reserved, process-wide FSM and processing-group IDs.
 
 Nine FSM states form a closed cycle. Each state-entry callback increments a monotonic sequence index and projects the latest game snapshot through SemanticGroupUpdateContract.At. The state IDs are implementation details; the semantic symbol is selected by sequence index, so sequence numbers continue increasing across repeated nine-symbol cycles.
 
-The adapter does not call Update, create a timer, or schedule work. The host's existing FSM_API processing-group tick is the sole driver. FSM_Execution is not a dependency: its workflow runner owns higher-level ordered workflows, not FSM state transitions.
+The adapter does not call Update, create a timer, or schedule work. Its transition guard waits until accumulated host elapsed time reaches the frame duration; the target state's frame is projected on the following FSM tick. The host's existing FSM_API processing-group tick is the sole driver. FSM_Execution is not a dependency: its workflow runner owns higher-level ordered workflows, not FSM state transitions.
 
 ## Verification
 
