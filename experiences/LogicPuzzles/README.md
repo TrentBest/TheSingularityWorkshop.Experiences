@@ -16,7 +16,7 @@ The prototype includes:
 - A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
 - Pause, manual next-group, visibility suspension, and reduced-motion behavior.
 
-This is a browser prototype, not yet a C# MicroBundle or an FSM_API-backed processing implementation. The current browser cycle is a small presentation driver so the interaction can be proven now. The next integration step is to route each semantic group update through the established FSM_API/FSM_Execution path and keep rendering as a consumer of the resulting state.
+The browser is the first playable manifestation. A renderer-independent C# domain now lives in [src/LogicPuzzles](../../src/LogicPuzzles/README.md), with a deterministic variant generator, bounded solution counter, player-entry rules, conflict detection, and a pure semantic-group frame projector. The C# project is not yet a MicroBundle and does not yet consume FSM_API/FSM_Execution. The browser cycle remains a local presentation driver until a host adapter connects it to the established update/execution path.
 
 ## Sudoku: nine living symbols
 
