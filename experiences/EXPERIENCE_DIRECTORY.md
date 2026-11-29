@@ -31,12 +31,13 @@ The WebApp is the intended distribution and discovery surface; the Experiences r
 
 **Why visit:** a familiar puzzle makes semantic grouping visible. The first gesture is deliberately simple: one discrete symbol group is active at a time, and all of its visible instances receive the same emphasis.
 
-**Current truth:** a playable browser prototype is available at [Seasonal Sudoku](../site/sudoku/index.html). A renderer-independent C# domain now provides deterministic variants, uniqueness counting, entry/conflict rules, and a pure 1.5-second semantic-group frame contract; it is covered by a dedicated test project. Neither the browser driver nor the C# contract is yet wired to FSM_API; FSM_Execution is deliberately not treated as the FSM scheduler. No MicroBundle/host adapter is claimed.
+**Current truth:** a playable browser prototype is available at [Seasonal Sudoku](../site/sudoku/index.html). A renderer-independent C# domain now provides deterministic variants, uniqueness counting, entry/conflict rules, and a pure 1.5-second semantic-group frame contract; it is covered by a dedicated test project. The C# domain and optional FSM_API adapter are implemented with separate test projects; the adapter uses the integer-backed nine-state cycle and leaves processing-group ticks to the host. The browser still uses its local presentation driver and is not yet connected to the adapter. FSM_Execution is not used as an FSM scheduler. No MicroBundle is claimed.
 
 - [Logic Puzzles home and implementation status](LogicPuzzles/README.md)
 - [Seasonal skin catalogue](LogicPuzzles/seasonal-skins.json)
 - [Playable browser Sudoku](../site/sudoku/index.html)
 - [C# domain and semantic-group contract](../../src/LogicPuzzles/README.md)
+- [FSM_API integer-backed adapter](../../src/LogicPuzzles.FsmApi/README.md)
 
 
 ### Domino Studio — discrete causality
