@@ -22,19 +22,33 @@ public sealed class SudokuSemanticGroupFsmTests
         {
             Assert.Null(driver.CurrentFrame);
 
-            IntegerFsmApi.Interaction.Update(processingGroupId);
+            void Tick(TimeSpan elapsed)
+            {
+                driver.AccumulateElapsed(elapsed);
+                IntegerFsmApi.Interaction.Update(processingGroupId);
+            }
+
+            Tick(TimeSpan.FromMilliseconds(500));
             var firstFrame = Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame);
             Assert.Equal(0, firstFrame.SequenceIndex);
             Assert.Equal(new SudokuSymbolId(1), firstFrame.Symbol);
             Assert.Contains(target, firstFrame.Members);
 
-            for (var i = 0; i < 9; i++)
-                IntegerFsmApi.Interaction.Update(processingGroupId);
+            Tick(TimeSpan.FromMilliseconds(500));
+            Tick(TimeSpan.FromMilliseconds(500));
+            Assert.Equal(0, Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame).SequenceIndex);
 
-            var tenthFrame = Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame);
-            Assert.Equal(9, tenthFrame.SequenceIndex);
-            Assert.Equal(new SudokuSymbolId(1), tenthFrame.Symbol);
-            Assert.Equal(TimeSpan.FromMilliseconds(1500), tenthFrame.Duration);
+            // The transition becomes eligible at 1.5 seconds; the next FSM tick enters the next state.
+            Tick(TimeSpan.FromMilliseconds(500));
+            var secondFrame = Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame);
+            Assert.Equal(1, secondFrame.SequenceIndex);
+            Assert.Equal(new SudokuSymbolId(2), secondFrame.Symbol);
+            Assert.Equal(TimeSpan.FromMilliseconds(1500), secondFrame.Duration);
+
+            for (var i = 0; i < 20; i++)
+                IntegerFsmApi.Interaction.Update(processingGroupId);
+            Assert.Equal(1, Assert.IsType<SemanticGroupFrame>(driver.CurrentFrame).SequenceIndex);
+            Assert.Throws<ArgumentOutOfRangeException>(() => driver.AccumulateElapsed(TimeSpan.FromTicks(-1)));
             Assert.Equal(fsmId, driver.FsmId);
             Assert.Equal(processingGroupId, driver.ProcessingGroupId);
         }
