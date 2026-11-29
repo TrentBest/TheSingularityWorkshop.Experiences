@@ -35,6 +35,7 @@ jobs:
           - src/GitHubLearningStudio.PullRequests/TheSingularityWorkshop.Experiences.GitHubLearningStudio.PullRequests.csproj
           - src/Minesweeper/TheSingularityWorkshop.Experiences.Minesweeper.csproj
           - src/LogicPuzzles/TheSingularityWorkshop.Experiences.LogicPuzzles.csproj
+          - src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -202,6 +203,19 @@ jobs:
         run: dotnet restore tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj
       - name: Run Sudoku domain and semantic-group contract tests
         run: dotnet test tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj --configuration Release --no-restore
+
+  # The host-driven semantic-group state cycle is verified against the real FSM_API package.
+  test-logic-puzzles-fsm-api:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore FSM_API adapter tests
+        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj
+      - name: Run FSM_API semantic-group integration tests
+        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release --no-restore
 
   # Card rules stay host-neutral and are tested without GUI or MicroBundle dependencies.
   test-games-cards:
