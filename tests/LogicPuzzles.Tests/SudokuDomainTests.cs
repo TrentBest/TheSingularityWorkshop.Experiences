@@ -52,19 +52,67 @@ public sealed class SudokuDomainTests
     }
 
     [Fact]
-    public void EntryConflictIsReportedAndCanBeCleared()
+    public void EntryConflictIsReportedForRowsColumnsAndRegions()
     {
         var puzzle = SudokuPuzzleDefinition.CreateVariant(19);
         var game = new SudokuGame(puzzle);
         var givens = puzzle.Givens.ToArray();
-        var emptyIndex = Array.FindIndex(givens, value => value == 0);
-        var row = emptyIndex / 9;
-        var duplicate = Enumerable.Range(0, 9).Select(column => givens[row * 9 + column]).First(value => value != 0);
-        var cell = new SudokuCellId(row, emptyIndex % 9);
-        Assert.Equal(SudokuEntryResult.AcceptedWithConflict, game.Enter(cell, new SudokuSymbolId(duplicate)));
-        Assert.Contains(cell, game.Conflicts());
-        Assert.Equal(SudokuEntryResult.Accepted, game.Clear(cell));
-        Assert.Empty(game.Conflicts());
+        var emptyIndex = Enumerable.Range(0, 81).First(index =>
+        {
+            if (givens[index] != 0) return false;
+            var row = index / 9;
+            var column = index % 9;
+            var boxRow = row / 3 * 3;
+            var boxColumn = column / 3 * 3;
+            return Enumerable.Range(0, 9).Any(c => givens[row * 9 + c] != 0)
+                && Enumerable.Range(0, 9).Any(r => givens[r * 9 + column] != 0)
+                && Enumerable.Range(boxRow, 3).Any(r => Enumerable.Range(boxColumn, 3).Any(c => givens[r * 9 + c] != 0));
+        });
+        var rowIndex = emptyIndex / 9;
+        var columnIndex = emptyIndex % 9;
+        var cell = new SudokuCellId(rowIndex, columnIndex);
+        var duplicateValues = new[]
+        {
+            Enumerable.Range(0, 9).Select(c => givens[rowIndex * 9 + c]).First(value => value != 0),
+            Enumerable.Range(0, 9).Select(r => givens[r * 9 + columnIndex]).First(value => value != 0),
+            Enumerable.Range(rowIndex / 3 * 3, 3)
+                .SelectMany(r => Enumerable.Range(columnIndex / 3 * 3, 3).Select(c => givens[r * 9 + c]))
+                .First(value => value != 0)
+        };
+
+        foreach (var duplicate in duplicateValues)
+        {
+            Assert.Equal(SudokuEntryResult.AcceptedWithConflict, game.Enter(cell, new SudokuSymbolId(duplicate)));
+            Assert.Contains(cell, game.Conflicts());
+            Assert.Equal(SudokuEntryResult.Accepted, game.Clear(cell));
+            Assert.Empty(game.Conflicts());
+        }
+    }
+
+    [Fact]
+    public void CompletionRequiresAValidFilledGrid()
+    {
+        var puzzle = SudokuPuzzleDefinition.CreateVariant(29);
+        var game = new SudokuGame(puzzle);
+        Assert.False(game.IsComplete);
+        var givens = puzzle.Givens;
+        var solution = puzzle.Solution;
+        for (var index = 0; index < 81; index++)
+        {
+            if (givens[index] == 0)
+                Assert.Equal(SudokuEntryResult.Accepted, game.Enter(
+                    new SudokuCellId(index / 9, index % 9), new SudokuSymbolId(solution[index])));
+        }
+        Assert.True(game.IsComplete);
+        Assert.Equal(0, game.RemainingCount);
+    }
+
+    [Fact]
+    public void InvalidCoordinatesAndDefaultSymbolAreRejected()
+    {
+        var game = new SudokuGame(SudokuPuzzleDefinition.CreateVariant(31));
+        Assert.Equal(SudokuEntryResult.RejectedOutOfBounds, game.Enter(new SudokuCellId(-1, 0), new SudokuSymbolId(1)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => game.Enter(new SudokuCellId(0, 0), default));
     }
 
     [Fact]
