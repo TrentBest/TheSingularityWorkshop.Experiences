@@ -47,7 +47,7 @@ public sealed class DominoDrawGameTests
         Assert.Equal(first.RightValue, second.RightValue);
         Assert.Equal(first.BoneyardCount, second.BoneyardCount);
         Assert.Equal(first.Chain, second.Chain);
-        Assert.Equal(first.Players.Select(player => player.Hand), second.Players.Select(player => player.Hand));
+        Assert.Equal(first.Players.SelectMany(player => player.Hand), second.Players.SelectMany(player => player.Hand));
     }
 
     [Fact]
