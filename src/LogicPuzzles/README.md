@@ -24,4 +24,4 @@ This is deliberately not the complete pose-to-pose gesture system. Future gestur
 
 ## Integration boundary
 
-This project currently has no FSM_API/FSM_Execution dependency. It exposes a deterministic update contract that can later be driven by the repository's established update/execution path without inventing a second scheduler. The browser prototype remains an independent presentation proof until a host adapter consumes this contract.
+This project currently has no FSM_API or FSM_Execution dependency. FSM_API is the relevant primitive for discrete state transitions and processing-group ticks. FSM_Execution owns higher-level workflow definition and execution; it explicitly does not own FSM mechanics, so it should not be inserted into this per-frame symbol cycle unless a genuine workflow boundary emerges. A future thin adapter can register an integer-backed FSM with caller-assigned IDs and project each state entry into this frame contract. The host—not the adapter—must tick the established FSM_API processing group. This avoids a competing scheduler and keeps the browser prototype an independent presentation proof until a host adapter consumes the contract.
