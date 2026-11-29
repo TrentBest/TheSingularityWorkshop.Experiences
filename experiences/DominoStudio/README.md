@@ -1,29 +1,65 @@
-![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
-
 # Domino Studio
 
-Status: executable layout-data contracts plus a browser-based interactive authoring preview. Domino Studio is an Experience, not a Physics MicroBundle.
+**Status:** interactive browser layout authoring exists. The tabletop domino game and Physics-backed toppling experiment are distinct planned deliverables; neither should be mistaken for the other.
 
-The browser preview lets a visitor place, rotate, and stack dominoes on a grid, inspect basic authoring constraints, and export the occupancy/orientation contract as JSON. The C# domain validates the same compact data shape. The next step is to convert a hand-authored or image-derived proposal into explicit 3D body placements for the shared Physics runtime. Image interpretation, image processing, editing, and presentation stay here. Physics owns authoritative motion and contact outcomes.
+Dominoes gives the Workshop two valuable demonstrations of Experience composition:
 
-## Browser preview\n\nOpen the [Domino Studio authoring preview](../../docs/site/domino-studio/index.html). It is interactive layout authoring, not a toppling simulation. The page deliberately does not animate a pre-scripted chain or claim collision/support validation.\n\n## Grid encoding
+1. **Domino Table** — the familiar tile-matching game, with independent rules and a reskinnable presentation contract. It should run standalone or be embedded in a parent Experience (for example, a Tavern table while visitors wait for a story event).
+2. **Domino Toppling Studio** — a physics experiment in which dominoes stand upright on their short edges, with their long dimension vertical. A visitor can tap any domino to initiate a physical fall, inspect propagation and failure, reset to the ready state, and try another layout.
 
-- The occupancy texture stores a bit mask per cell: bit 0 marks a base-level domino, bit 1 marks the first overpass, and so on. A cell can represent any combination of levels up to the configured 64-level mask limit.
-- The orientation texture is flattened as cellIndex × maximumLevels + level. Each set occupancy bit requires a corresponding nonzero orientation code; empty levels require zero.
-- Code 1 maps to the first angle in the saved orientation table. A zero-radian orientation is distinct from an empty cell.
-- A per-level orientation field is necessary because stacked dominoes in one cell may have different rotations.
-- The current validator checks height and coarse spacing constraints. It does not prove 3D collision-free placement, support stability, or successful toppling.
+These are separate Experiences with different state machines and dependencies. Domino Table does not require Physics. Domino Toppling Studio consumes shared Physics; it is not itself a Physics MicroBundle.
 
-## Next
+## Domino Table: reusable game
 
-1. Save image digest, conversion version/parameters, confidence/ambiguity, units and coordinate frame.
-2. Expand slots to stable body IDs, 3D poses, dimensions, mass/inertia and contact material.
-3. Validate overlap/support with the shared Physics model.
-4. Apply only the first physical push; never script subsequent fall order.
-5. Record model versions, timestep, impulse and run diagnostics for replay.
-6. Keep Gestures untouched unless its owning LLM agrees to a defined integration contract.
+The rules engine should own legal moves, matching, draw/pass behavior, turn order, scoring, variants, and completion. It should not know about tavern scenery, a gas giant, browser DOM, or skull artwork.
 
----
+The presentation contract should expose theme slots for:
+- tile faces and backs;
+- pips/value symbols (classic pips, skulls, runes, faction marks);
+- table surface and frame;
+- score and turn indicators;
+- interaction feedback, sound, and animation.
 
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+Theme data must not silently change the rules. A host may provide scenery, lighting, placement, and diegetic framing. The game retains its identity, rule version, state, and event contract.
+
+The target is a single game that can be launched standalone or embedded as an activity in many parent Experiences—not a separate implementation for every setting.
+
+## Domino Toppling Studio: Physics experiment
+
+The intended physical arrangement is explicit: each domino rests on its short edge on the support surface, with its long dimension standing vertically.
+
+The interaction contract should include:
+- construct and inspect layouts;
+- select/tap **any** domino as the initial trigger;
+- apply one physical initial impulse at that selected body;
+- allow subsequent motion and contacts to emerge from the Physics model;
+- inspect which dominoes fell, which did not, and where propagation stopped;
+- reset the exact initial ready state;
+- load, save, compare, and create additional layouts;
+- replay a run only when its initial state and Physics model inputs match.
+
+A chain reaction must not be implemented as a scripted sequence of domino animations. A trigger starts the physical simulation; it does not dictate the result. If a run fails, diagnostics should distinguish a gap/no contact, insufficient transfer, support instability, geometry issue, or unknown cause. Only report causes the solver actually observes.
+
+The current browser page is an authoring preview: its grid and orientation data do not yet prove 3D placement, support stability, collision, or toppling. The next implementation must connect the layout to the shared Physics runtime rather than inventing a second physics engine in the page.
+
+## Current authoring preview
+
+Open the [Domino Studio layout authoring preview](../../docs/site/domino-studio/index.html). It supports placing, rotating, and stacking dominoes on a grid, inspecting basic authoring constraints, and exporting occupancy/orientation data as JSON. It is not yet the toppling experiment or the tabletop game.
+
+## Shared Physics boundary
+
+Domino Toppling Studio owns layout authoring, trigger selection, run controls, result visualization, and experiment records. Physics owns authoritative body state, integration, collision/contact evidence and response, stepping, and diagnostics.
+
+The current boundary and capability gaps are documented in [Marble Run and Domino Studio: Experience and MicroBundle Boundaries](../../docs/MARBLE_RUN_AND_DOMINO_MICROBUNDLE_BOUNDARY.md). In particular, existing contact observations and limited impulse components are not proof of a complete rigid-body toppling solver.
+
+## Delivery sequence
+
+1. Finish the Domino Table rules engine and tests, independently of theme and host.
+2. Define the theme and embedded-host contracts; prove the same game can be launched standalone and embedded without forking its rules.
+3. Expand Toppling Studio layouts into stable 3D body placements with correct short-edge support and vertical long dimension.
+4. Integrate only against executable shared Physics capabilities; do not claim missing solver features.
+5. Apply one impulse to any selected domino, record contacts/outcomes, and support exact reset/replay.
+6. Add multiple canonical layouts, including layouts designed to expose choke points and propagation failures.
+7. Measure and report solver limits separately from layout-storage limits.
+
+The goal is two finished, reusable Experiences that demonstrate different strengths of the Workshop: one portable game that can inhabit many worlds, and one scientific experiment whose behavior is determined by shared Physics.
