@@ -94,8 +94,8 @@ jobs:
 
   publish:
     name: Publish the Observatory to GitHub Pages
-    needs: verify-site
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development'
+    needs: [verify, verify-site]
+    if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -107,10 +107,10 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Upload the Observatory
+      - name: Upload the Experiences Observatory
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs/site
-      - name: Deploy
+      - name: Deploy the Experiences Observatory
         id: deployment
         uses: actions/deploy-pages@v4
