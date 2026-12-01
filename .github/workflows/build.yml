@@ -450,11 +450,11 @@ jobs:
 
       - name: Restore source graph
         working-directory: Experiences
-        run: dotnet restore "${{ matrix.project }}" -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet restore "${{ matrix.project }}" -p:WorkshopUseRepositorySources=true
 
       - name: Build source graph
         working-directory: Experiences
-        run: dotnet build "${{ matrix.project }}" --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet build "${{ matrix.project }}" --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
 
   source-integration-tests:
     runs-on: ubuntu-24.04
@@ -492,23 +492,23 @@ jobs:
 
       - name: Test Moniker.Motion.Wave against source graph
         working-directory: Experiences
-        run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
       - name: Test Drone Construction MicroBundles against source graph
         working-directory: Experiences
-        run: dotnet test tests/DroneConstruction.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet test tests/DroneConstruction.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
       - name: Test propeller-driven quadrotor physics against Workshop Physics source
         working-directory: Experiences
-        run: dotnet test tests/DroneConstruction.Physics.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet test tests/DroneConstruction.Physics.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
       - name: Test Castle Siege against source graph
         working-directory: Experiences
-        run: dotnet test tests/CastleSiege.Tests/TheSingularityWorkshop.Experiences.CastleSiege.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet test tests/CastleSiege.Tests/TheSingularityWorkshop.Experiences.CastleSiege.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
       - name: Test Capsule Clinic semantic GUI adapter against source graph
         working-directory: Experiences
-        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
 
   # Drone Construction contracts stay deterministic and independent of any renderer or Unity runtime.
@@ -623,7 +623,7 @@ jobs:
 
       - name: Run quadrotor population benchmark
         working-directory: Experiences
-        run: dotnet run --project benchmarks/DroneConstruction.Physics/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Benchmarks.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet run --project benchmarks/DroneConstruction.Physics/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Benchmarks.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
 
   # Validate the self-contained casino teaching demo without coupling it to runtime ledger code.
