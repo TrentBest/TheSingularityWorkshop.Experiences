@@ -36,7 +36,6 @@ jobs:
           - src/GitHubLearningStudio.PullRequests/TheSingularityWorkshop.Experiences.GitHubLearningStudio.PullRequests.csproj
           - src/Minesweeper/TheSingularityWorkshop.Experiences.Minesweeper.csproj
           - src/LogicPuzzles/TheSingularityWorkshop.Experiences.LogicPuzzles.csproj
-          - src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -55,6 +54,28 @@ jobs:
           assembly="$(basename "${project}" .csproj).dll"
           mkdir -p "./artifacts/assemblies/${{ matrix.project }}"
           cp "$(dirname "${project}")/bin/Release/net10.0/${assembly}" "./artifacts/assemblies/${{ matrix.project }}/${assembly}"
+
+
+  # The integer-backed adapter consumes the unpublished development API through an explicit source reference.
+  build-logic-puzzles-fsm-api:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check out pinned FSM_API development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          path: FSM_API
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore adapter against FSM_API source
+        run: dotnet restore src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj -p:WorkshopUseRepositorySources=true
+      - name: Build adapter against FSM_API source
+        run: dotnet build src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
+      - name: Pack adapter
+        run: dotnet pack src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-build --output ./artifacts -p:WorkshopUseRepositorySources=true
 
 
   drone-construction-showcase:
@@ -205,18 +226,24 @@ jobs:
       - name: Run Sudoku domain and semantic-group contract tests
         run: dotnet test tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj --configuration Release --no-restore
 
-  # The host-driven semantic-group state cycle is verified against the real FSM_API package.
+  # The host-driven semantic-group cycle is tested against the pinned FSM_API development source.
   test-logic-puzzles-fsm-api:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - name: Check out pinned FSM_API development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          path: FSM_API
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
       - name: Restore FSM_API adapter tests
-        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj
+        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj -p:WorkshopUseRepositorySources=true
       - name: Run FSM_API semantic-group integration tests
-        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release --no-restore
+        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
 
   # Card rules stay host-neutral and are tested without GUI or MicroBundle dependencies.
   test-games-cards:
