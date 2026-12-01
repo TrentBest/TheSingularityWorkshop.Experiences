@@ -38,6 +38,19 @@ Current limits are explicit:
 - The game is not yet packaged as an Experiences MicroBundle.
 - Chess is not yet implemented.
 
+## Dominoes: player and creator are separate roles
+
+Dominoes now has two independent Experience paths:
+
+- **Domino Table:** `src/Games.Dominoes` owns the double-six draw-game rules. It is independent of Hermit's strategy and of any tavern, Workshop, or other scenery.
+- **Domino Toppling Studio:** `src/DominoStudio` owns editable layout proposals. Hermit's first browser composer creates deterministic cascade, wave, spiral, branching, and overpass layouts and selects a diegetic setting (Workshop table, tavern, garden, or observatory).
+
+The browser composer is a procedural proposal generator, not a live LLM integration. The human can inspect and edit its result. The environment is currently a themed authoring stage, not a simulated 3D room.
+
+Physics remains authoritative for body state, contact, motion, and any actual toppling outcome. The initial impulse is the only authored push; subsequent falls must emerge from the solver. The current composer does not simulate a chain reaction or claim that a proposed layout is physically stable.
+
+The visitor entry point is the [Domino Studio composer](site/domino-studio/index.html), with implementation boundaries in [Domino Studio notes](../experiences/DominoStudio/README.md) and [the Physics boundary](MARBLE_RUN_AND_DOMINO_MICROBUNDLE_BOUNDARY.md).
+
 ## Next steps
 
 1. Verify the checkers engine and browser build in Hermit's Actions pipeline.
