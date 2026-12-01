@@ -46,7 +46,7 @@
 <script type="module">
 import { createHermitComposition, createHermitLayout, exportDominoGrid, getDominoEnvironment } from "./hermit-domino-planner.js";
 const W=12,H=8,MAX=3,cells=Array.from({length:W*H},()=>[null,null,null]);
-let selected=0;
+let selected=0,proposal=null,proposalEdited=false;
 const $=id=>document.getElementById(id),board=$("board"),orientation=$("orientation"),level=$("level");
 const at=(x,z)=>z*W+x,xy=i=>[i%W,Math.floor(i/W)];
 function count(){return cells.reduce((n,levels)=>n+levels.filter(Boolean).length,0)}
@@ -80,6 +80,7 @@ function validate(){
 }
 function compose(key,environmentKey){
  const composition=createHermitComposition(key,environmentKey,{width:W,depth:H,maximumLevels:MAX});
+ proposal=composition;proposalEdited=false;
  clear();
  for(const tile of composition.layout.tiles)put(at(tile.x,tile.z),tile.level,tile.angle);
  selected=at(composition.layout.tiles[0].x,composition.layout.tiles[0].z);
@@ -94,21 +95,21 @@ function applyEnvironment(key){
  $("environment-title").textContent=environment.title;
  $("environment-description").textContent=environment.description;
 }
-$("environment").addEventListener("change",event=>applyEnvironment(event.target.value));
+$("environment").addEventListener("change",event=>{applyEnvironment(event.target.value);proposalEdited=true});
 $("hermit-design").addEventListener("click",()=>compose($("layout-kind").value,$("environment").value));
-$("place").addEventListener("click",()=>{put(selected,Number(level.value),Number(orientation.value));draw();sync();validate()});
-$("rotate").addEventListener("click",()=>{const l=Number(level.value),tile=cells[selected][l];if(!tile)put(selected,l,Number(orientation.value));else tile.angle=(tile.angle+90)%180;orientation.value=String(cells[selected][l].angle);draw();sync();validate()});
-$("remove").addEventListener("click",()=>{cells[selected][Number(level.value)]=null;draw();sync();validate()});
+$("place").addEventListener("click",()=>{put(selected,Number(level.value),Number(orientation.value));proposalEdited=true;draw();sync();validate()});
+$("rotate").addEventListener("click",()=>{const l=Number(level.value),tile=cells[selected][l];if(!tile)put(selected,l,Number(orientation.value));else tile.angle=(tile.angle+90)%180;proposalEdited=true;orientation.value=String(cells[selected][l].angle);draw();sync();validate()});
+$("remove").addEventListener("click",()=>{cells[selected][Number(level.value)]=null;proposalEdited=true;draw();sync();validate()});
 level.addEventListener("change",sync);
 orientation.addEventListener("change",()=>{const tile=cells[selected][Number(level.value)];if(tile){tile.angle=Number(orientation.value);draw();sync()}});
-$("clear").addEventListener("click",()=>{clear();draw();sync();validate();$("hermit-note").textContent="A clean table. Choose a new pattern when you are ready."});
+$("clear").addEventListener("click",()=>{clear();proposalEdited=true;draw();sync();validate();$("hermit-note").textContent="A clean table. Choose a new pattern when you are ready."});
 $("example").addEventListener("click",()=>compose("cascade",$("environment").value));
 $("validate").addEventListener("click",validate);
 $("export").addEventListener("click",()=>{
  const layout={width:W,depth:H,maximumLevels:MAX,tiles:cells.flatMap((levels,i)=>levels.flatMap((tile,l)=>tile?[{x:i%W,z:Math.floor(i/W),level:l,angle:tile.angle}]:[]))};
- const data=exportDominoGrid(layout),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ const data={schema:"singularity.hermit-domino-composition.v1",creator:proposal?.creator??"visitor-authored",humanEdited:proposalEdited,sourceLayoutKey:proposal?.layout.key??null,environment:getDominoEnvironment($("environment").value),hermitNote:proposal?.note??null,layout:exportDominoGrid(layout),executionBoundary:"layout and environment proposal only; no rigid-body simulation or toppling result is claimed"},blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="hermit-domino-layout.json";a.click();URL.revokeObjectURL(url);
- $("validation").textContent="Layout JSON exported. It contains authoring data, not a physics-ready 3D scene.";
+ $("validation").textContent="Layout and environment exported together. This is an authoring proposal, not a physics-ready 3D scene.";
 });
 applyEnvironment("workshop");draw();sync();
 </script>
