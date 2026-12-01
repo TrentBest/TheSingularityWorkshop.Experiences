@@ -1,0 +1,50 @@
+# Hermit as a game participant
+
+**Status:** first playable integration pattern; the Hermit Checkers implementation is a local deterministic browser opponent, not yet a shared MicroBundle or cross-Experience runtime integration.
+
+## Product intent
+
+Hermit should be able to participate in games, not merely describe them. Checkers is the first rules-driven proof. Chess, dominoes, cards, puzzles, and games embedded in larger worlds should reuse the same separation of responsibilities.
+
+## Ownership
+
+- **Experience host:** owns identity, session lifecycle, presentation, player input, persistence, and any host-specific permissions.
+- **Game rules engine:** owns authoritative state, legal actions, turn order, scoring, and terminal outcomes.
+- **Hermit:** observes a versioned game state, considers the legal action set, selects a strategy, explains its choice, and requests an action through the host.
+- **Model adapter (optional):** may provide strategic proposals or explanations. Model output is never a source of legal moves or authority.
+
+The rules engine must remain independently testable and usable without Hermit. Hermit must remain replaceable by a human, another agent, or a scripted opponent without changing the rules engine.
+
+## Minimum game-agent contract
+
+A portable game adapter should expose:
+
+1. observe — immutable, versioned state and active player identity.
+2. getLegalActions — authoritative legal actions for that exact revision.
+3. chooseAction — Hermit's bounded strategy result, including an explanation and the observation revision.
+4. submitAction — host-validated submission; stale revisions and actions outside the legal set are rejected.
+5. verifyOutcome — authoritative post-action state and correlated completion evidence.
+
+The host rechecks the active player, session, revision, and legal-action identity immediately before submission. A proposal is not a move; an accepted request is not proof of a completed move. Hermit cannot mutate the engine's state directly.
+
+## First proof: checkers
+
+The Hermit repository now contains a local browser game and deterministic checkers rules/search modules. It implements mandatory captures, multi-jumps, kings, promotion, turn alternation, terminal detection, and a bounded alpha-beta opponent. The UI presents move history and a short strategic explanation.
+
+Current limits are explicit:
+- The opponent uses deterministic search and hand-authored evaluation, not a live LLM.
+- The board and engine run in the browser as a local fixture.
+- There is no networked multiplayer, persistent match record, or cross-device session.
+- The game is not yet packaged as an Experiences MicroBundle.
+- Chess is not yet implemented.
+
+## Next steps
+
+1. Verify the checkers engine and browser build in Hermit's Actions pipeline.
+2. Improve the evaluation function and add draw/repetition and move-limit rules.
+3. Extract a versioned game-agent contract shared by Hermit and Experiences.
+4. Package checkers as a portable Experience and host it in the Experiences Observatory.
+5. Add chess with a separately verified rules engine and legal-action generator.
+6. Add optional model-driven strategy only behind the same legal-action and host-policy gates.
+
+The first demonstration should be playable and honest about what is deterministic, model-driven, and host-authoritative.
