@@ -7,10 +7,12 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: experiences-pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -92,25 +94,24 @@ jobs:
         run: |
           ! grep -Eiq 'http-equiv=.*refresh' docs/site/index.html
 
-  publish:
-    name: Publish the Observatory to GitHub Pages
+  upload-site:
+    name: Prepare the Observatory Pages artifact
     needs: [verify, verify-site]
     if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Upload the Experiences Observatory
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: docs/site
-      - name: Deploy the Experiences Observatory
-        id: deployment
-        uses: actions/deploy-pages@v4
+
+  deploy:
+    name: Deploy through CiAi
+    needs: upload-site
+    if: github.ref == 'refs/heads/development'
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
