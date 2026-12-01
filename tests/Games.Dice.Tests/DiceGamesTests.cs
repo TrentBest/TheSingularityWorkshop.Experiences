@@ -32,6 +32,29 @@ public sealed class DiceGamesTests
     }
 
     [Fact]
+    public void Pig_StateDefensivelyCopiesScoresAndExposesReadOnlyCollection()
+    {
+        var sourceScores = new[] { 4, 7 };
+        var state = new PigGameState(sourceScores, 0, 2, 2, 20, false, null);
+
+        sourceScores[0] = 99;
+
+        Assert.Equal(4, state.Scores[0]);
+        Assert.Throws<NotSupportedException>(() => ((IList<int>)state.Scores)[0] = 12);
+    }
+
+    [Fact]
+    public void Pig_StateRejectsInvalidSnapshots()
+    {
+        Assert.Throws<ArgumentException>(() => new PigGameState([0], 0, 0, null, 100, false, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PigGameState([-1, 0], 0, 0, null, 100, false, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PigGameState([0, 0], 2, 0, null, 100, false, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PigGameState([0, 0], 0, 0, 7, 100, false, null));
+        Assert.Throws<ArgumentException>(() => new PigGameState([0, 0], 0, 0, null, 100, true, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PigGameState([0, 0], 0, 0, null, 100, true, 1));
+    }
+
+    [Fact]
     public void Pig_RollingOneBustsAndPassesTurnWithoutBanking()
     {
         var start = PigGame.Roll(PigGame.Start(2), new SequenceRandom(4)).State;
