@@ -1,6 +1,6 @@
 # Domino Studio
 
-**Status:** interactive browser layout authoring exists; the first host-neutral double-six draw rules kernel and tests now exist. A playable browser table, embedding adapter, and Physics-backed toppling experiment remain separate implementation milestones.
+**Status:** interactive browser layout authoring exists; a deterministic Hermit layout composer now creates several patterns and selects a diegetic environment. The first host-neutral double-six draw rules kernel and tests also exist. A playable browser table, embedding adapter, live model-driven composition, and Physics-backed toppling experiment remain separate implementation milestones.
 
 Dominoes gives the Workshop two valuable demonstrations of Experience composition:
 
