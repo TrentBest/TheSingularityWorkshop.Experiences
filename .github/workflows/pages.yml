@@ -32,11 +32,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore
-        run: dotnet restore TheSingularityWorkshop.Experiences.sln -p:WorkshopUseRepositorySources=true
+        run: dotnet restore TheSingularityWorkshop.Experiences.sln -p:WorkshopUseFsmApiRepositorySource=true
       - name: Build
-        run: dotnet build TheSingularityWorkshop.Experiences.sln --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
+        run: dotnet build TheSingularityWorkshop.Experiences.sln --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
       - name: Test
-        run: dotnet test TheSingularityWorkshop.Experiences.sln --configuration Release --no-build -p:WorkshopUseRepositorySources=true --logger "console;verbosity=normal"
+        run: dotnet test TheSingularityWorkshop.Experiences.sln --configuration Release --no-build -p:WorkshopUseFsmApiRepositorySource=true --logger "console;verbosity=normal"
 
   verify-site:
     name: Verify the visitor-facing site
