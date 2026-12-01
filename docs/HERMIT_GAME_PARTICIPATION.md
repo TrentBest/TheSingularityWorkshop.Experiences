@@ -51,11 +51,18 @@ Physics remains authoritative for body state, contact, motion, and any actual to
 
 The visitor entry point is the [Domino Studio composer](site/domino-studio/index.html), with implementation boundaries in [Domino Studio notes](../experiences/DominoStudio/README.md) and [the Physics boundary](MARBLE_RUN_AND_DOMINO_MICROBUNDLE_BOUNDARY.md).
 
-## Dice games: current integration state
+## Dice games: first reusable rules foundation
 
-The separate `DiceFSM` repository is currently a Unity XR project scaffold. Its development tree contains the XR template scene and assets, but no project-specific dice rules implementation was present in the inspected source tree. It is therefore a potential host, not yet a reusable dice-game capability.
+Experiences now contains `src/Games.Dice`, a host-neutral dice capability:
 
-The next dice milestone should establish a host-neutral dice model and independently tested rule profiles in Experiences, then let DiceFSM and browser-based hosts consume the same rules. Randomness must be injectable for deterministic tests; a host's visual roll animation must never decide or alter the authoritative result.
+- `Die` validates face count and rolls through an injected `Random` source.
+- `DiceCup` rolls any requested count and returns a read-only result.
+- `PigGame` provides immutable state transitions for roll, bust-on-one, hold/bank, turn advancement, and target-score completion.
+- Tests use a deterministic random source, so rule outcomes do not depend on animation timing or nondeterministic test runs.
+
+This is the first game profile, not a complete dice-game catalog or a finished visitor experience. Craps, Yahtzee, Ship/Captain/Crew, multiplayer session hosting, and dice presentation remain future work.
+
+The separate `DiceFSM` repository is currently a Unity XR project scaffold. It is a potential host, not yet wired to these shared rules. The next integration step is a DiceFSM adapter and a browser visitor table consuming the same `Games.Dice` assembly. A host's visual roll animation must never decide or alter the authoritative result.
 
 ## Next steps
 
