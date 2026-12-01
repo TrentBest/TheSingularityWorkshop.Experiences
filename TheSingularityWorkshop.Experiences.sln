@@ -88,6 +88,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Game
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Games.Dominoes.Tests", "tests\Games.Dominoes.Tests\TheSingularityWorkshop.Games.Dominoes.Tests.csproj", "{D0A11000-0000-4000-8000-000000000023}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Games.Dice", "src\Games.Dice\TheSingularityWorkshop.Games.Dice.csproj", "{D1CE0000-0000-4000-8000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Games.Dice.Tests", "tests\Games.Dice.Tests\TheSingularityWorkshop.Games.Dice.Tests.csproj", "{D1CE0000-0000-4000-8000-000000000002}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -266,5 +270,13 @@ Global
 		{E480A1C0-6A41-4C87-9E4D-202611020049}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E480A1C0-6A41-4C87-9E4D-202611020049}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E480A1C0-6A41-4C87-9E4D-202611020049}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D1CE0000-0000-4000-8000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1CE0000-0000-4000-8000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1CE0000-0000-4000-8000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1CE0000-0000-4000-8000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D1CE0000-0000-4000-8000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1CE0000-0000-4000-8000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1CE0000-0000-4000-8000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1CE0000-0000-4000-8000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
