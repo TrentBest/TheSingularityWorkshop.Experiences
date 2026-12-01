@@ -38,6 +38,10 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Install Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Validate site files, local links, and browser scripts
         shell: bash
         run: |
@@ -65,6 +69,8 @@ jobs:
                   if tag == "script":
                       self.in_script = True
                       self.current_script = []
+                      if attrs.get("src") and not attrs["src"].startswith(("https://", "http://")):
+                          self.links.append(attrs["src"])
               def handle_data(self, data):
                   if self.in_script:
                       self.current_script.append(data)
@@ -85,11 +91,13 @@ jobs:
               for index, script in enumerate(parser.scripts):
                   if script.strip():
                       Path(f"/tmp/{page.parent.name or 'site'}-{index}.js").write_text(script, encoding="utf-8")
-              print(f"Validated {page}: {len(parser.links)} links, {len(parser.scripts)} scripts")
+              print(f"Validated {page}: {len(parser.links)} local links/scripts, {len(parser.scripts)} scripts")
           PY
           for script in /tmp/site-*.js /tmp/sudoku-*.js /tmp/domino-studio-*.js; do
             if [ -f "$script" ]; then node --check "$script"; fi
           done
+          node --check docs/site/domino-studio/hermit-domino-planner.js
+          node --test docs/site/domino-studio/hermit-domino-planner.test.mjs
       - name: Ensure the Observatory root is not a meta-refresh redirect
         run: |
           ! grep -Eiq 'http-equiv=.*refresh' docs/site/index.html
