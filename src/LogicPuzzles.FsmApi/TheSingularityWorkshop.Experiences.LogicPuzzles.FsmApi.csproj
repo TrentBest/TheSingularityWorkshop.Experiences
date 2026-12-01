@@ -18,10 +18,10 @@
   <ItemGroup>
     <ProjectReference Include="..\LogicPuzzles\TheSingularityWorkshop.Experiences.LogicPuzzles.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(WorkshopUseRepositorySources)' == 'true'">
+  <ItemGroup Condition="'$(WorkshopUseFsmApiRepositorySource)' == 'true'">
     <ProjectReference Include="../../FSM_API/FSM_API.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(WorkshopUseRepositorySources)' != 'true'">
+  <ItemGroup Condition="'$(WorkshopUseFsmApiRepositorySource)' != 'true'">
     <PackageReference Include="TheSingularityWorkshop.FSM_API" Version="1.0.13" />
   </ItemGroup>
 </Project>
