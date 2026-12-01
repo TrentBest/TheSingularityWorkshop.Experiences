@@ -23,6 +23,7 @@ jobs:
           - src/Chemistry/TheSingularityWorkshop.Experiences.Chemistry.csproj
           - src/Games.Cards/TheSingularityWorkshop.Games.Cards.csproj
           - src/Games.Dominoes/TheSingularityWorkshop.Games.Dominoes.csproj
+          - src/Games.Dice/TheSingularityWorkshop.Games.Dice.csproj
           - src/Games.Slots/TheSingularityWorkshop.Games.Slots.csproj
           - src/Games.CasinoLedger/TheSingularityWorkshop.Games.CasinoLedger.csproj
           - src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
@@ -270,6 +271,19 @@ jobs:
         run: dotnet restore tests/Games.Dominoes.Tests/TheSingularityWorkshop.Games.Dominoes.Tests.csproj
       - name: Run domino rules tests
         run: dotnet test tests/Games.Dominoes.Tests/TheSingularityWorkshop.Games.Dominoes.Tests.csproj --configuration Release --no-restore
+
+  # Dice primitives and Pig rules use injected randomness and remain independent of host animation.
+  test-games-dice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore dice rules tests
+        run: dotnet restore tests/Games.Dice.Tests/TheSingularityWorkshop.Games.Dice.Tests.csproj
+      - name: Run dice rules tests
+        run: dotnet test tests/Games.Dice.Tests/TheSingularityWorkshop.Games.Dice.Tests.csproj --configuration Release --no-restore
 
   # Slot outcome evaluation and exact rational RTP analysis are tested independently of presentation and accounting.
   test-game-slots:
