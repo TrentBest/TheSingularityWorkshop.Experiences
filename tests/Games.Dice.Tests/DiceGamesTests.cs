@@ -10,6 +10,7 @@ public sealed class DiceGamesTests
     {
         Assert.Equal(4, new Die(6).Roll(new SequenceRandom(4)));
         Assert.Throws<ArgumentOutOfRangeException>(() => new Die(1));
+        Assert.Throws<InvalidOperationException>(() => default(Die).Roll(new SequenceRandom(1)));
     }
 
     [Fact]
