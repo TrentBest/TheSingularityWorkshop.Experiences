@@ -51,6 +51,12 @@ Physics remains authoritative for body state, contact, motion, and any actual to
 
 The visitor entry point is the [Domino Studio composer](site/domino-studio/index.html), with implementation boundaries in [Domino Studio notes](../experiences/DominoStudio/README.md) and [the Physics boundary](MARBLE_RUN_AND_DOMINO_MICROBUNDLE_BOUNDARY.md).
 
+## Dice games: current integration state
+
+The separate `DiceFSM` repository is currently a Unity XR project scaffold. Its development tree contains the XR template scene and assets, but no project-specific dice rules implementation was present in the inspected source tree. It is therefore a potential host, not yet a reusable dice-game capability.
+
+The next dice milestone should establish a host-neutral dice model and independently tested rule profiles in Experiences, then let DiceFSM and browser-based hosts consume the same rules. Randomness must be injectable for deterministic tests; a host's visual roll animation must never decide or alter the authoritative result.
+
 ## Next steps
 
 1. Verify the checkers engine and browser build in Hermit's Actions pipeline.
