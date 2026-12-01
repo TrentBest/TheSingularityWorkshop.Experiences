@@ -35,15 +35,50 @@ public static class DiceCup
     }
 }
 
-/// <summary>One player's immutable Pig game state.</summary>
-public sealed record PigGameState(
-    IReadOnlyList<int> Scores,
-    int CurrentPlayer,
-    int TurnTotal,
-    int? LastRoll,
-    int TargetScore,
-    bool IsComplete,
-    int? Winner);
+/// <summary>An immutable snapshot of one Pig game.</summary>
+public sealed record PigGameState
+{
+    /// <summary>Creates a validated state snapshot and defensively copies its scores.</summary>
+    public PigGameState(IReadOnlyList<int> scores, int currentPlayer, int turnTotal,
+        int? lastRoll, int targetScore, bool isComplete, int? winner)
+    {
+        ArgumentNullException.ThrowIfNull(scores);
+        if (scores.Count < 2) throw new ArgumentException("A Pig game requires at least two players.", nameof(scores));
+        if (scores.Any(score => score < 0)) throw new ArgumentOutOfRangeException(nameof(scores), "Scores cannot be negative.");
+        if (currentPlayer < 0 || currentPlayer >= scores.Count)
+            throw new ArgumentOutOfRangeException(nameof(currentPlayer));
+        if (turnTotal < 0) throw new ArgumentOutOfRangeException(nameof(turnTotal));
+        if (lastRoll is < 1 or > 6) throw new ArgumentOutOfRangeException(nameof(lastRoll));
+        if (targetScore < 1) throw new ArgumentOutOfRangeException(nameof(targetScore));
+        if (isComplete != winner.HasValue)
+            throw new ArgumentException("A completed game must have a winner, and an active game must not.", nameof(winner));
+        if (winner is int winnerIndex && (winnerIndex < 0 || winnerIndex >= scores.Count || winnerIndex != currentPlayer))
+            throw new ArgumentOutOfRangeException(nameof(winner), "The winner must be the active player in the terminal state.");
+
+        Scores = Array.AsReadOnly(scores.ToArray());
+        CurrentPlayer = currentPlayer;
+        TurnTotal = turnTotal;
+        LastRoll = lastRoll;
+        TargetScore = targetScore;
+        IsComplete = isComplete;
+        Winner = winner;
+    }
+
+    /// <summary>Gets a defensive, read-only copy of every player's banked score.</summary>
+    public IReadOnlyList<int> Scores { get; }
+    /// <summary>Gets the active player index.</summary>
+    public int CurrentPlayer { get; }
+    /// <summary>Gets the active player's unbanked turn total.</summary>
+    public int TurnTotal { get; }
+    /// <summary>Gets the last die result, if any.</summary>
+    public int? LastRoll { get; }
+    /// <summary>Gets the winning score threshold.</summary>
+    public int TargetScore { get; }
+    /// <summary>Gets whether the game has ended.</summary>
+    public bool IsComplete { get; }
+    /// <summary>Gets the winner's player index when the game is complete.</summary>
+    public int? Winner { get; }
+}
 
 /// <summary>The result of applying an action to a Pig game.</summary>
 public sealed record PigActionResult(PigGameState State, string Event);
@@ -56,7 +91,7 @@ public static class PigGame
     {
         if (playerCount < 2) throw new ArgumentOutOfRangeException(nameof(playerCount));
         if (targetScore < 1) throw new ArgumentOutOfRangeException(nameof(targetScore));
-        return new PigGameState(Array.AsReadOnly(new int[playerCount]), 0, 0, null, targetScore, false, null);
+        return new PigGameState(new int[playerCount], 0, 0, null, targetScore, false, null);
     }
 
     /// <summary>Rolls once. A one busts the turn; other faces add to the unbanked turn total.</summary>
@@ -103,12 +138,10 @@ public static class PigGame
 
     private static PigGameState Copy(PigGameState source, IReadOnlyList<int> scores, int player,
         int turnTotal, int? lastRoll, bool complete, int? winner) =>
-        new(Array.AsReadOnly(scores.ToArray()), player, turnTotal, lastRoll, source.TargetScore, complete, winner);
+        new(scores, player, turnTotal, lastRoll, source.TargetScore, complete, winner);
 
     private static void EnsureActive(PigGameState state)
     {
         if (state.IsComplete) throw new InvalidOperationException("The game is already complete.");
-        if (state.Scores.Count < 2 || state.CurrentPlayer < 0 || state.CurrentPlayer >= state.Scores.Count)
-            throw new ArgumentException("The supplied game state is invalid.", nameof(state));
     }
 }
