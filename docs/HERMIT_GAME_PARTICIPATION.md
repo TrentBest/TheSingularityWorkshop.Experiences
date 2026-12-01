@@ -62,7 +62,7 @@ Experiences now contains `src/Games.Dice`, a host-neutral dice capability:
 
 This is the first game profile, not a complete dice-game catalog or a finished visitor experience. Craps, Yahtzee, Ship/Captain/Crew, multiplayer session hosting, and dice presentation remain future work.
 
-The separate `DiceFSM` repository is currently a Unity XR project scaffold. It is a potential host, not yet wired to these shared rules. The next integration step is a DiceFSM adapter and a browser visitor table consuming the same `Games.Dice` assembly. A host's visual roll animation must never decide or alter the authoritative result.
+The former `DiceFSM` Unity project is abandoned and is not part of the target architecture. Do not extend it, add Unity dependencies, or build adapters for it. The native Experience path is the shared `Games.Dice` rules assembly with host-neutral session contracts and browser/native presentation built on the Singularity Workshop stack. A host's visual roll animation must never decide or alter the authoritative result.
 
 ## Next steps
 
@@ -71,6 +71,7 @@ The separate `DiceFSM` repository is currently a Unity XR project scaffold. It i
 3. Extract a versioned game-agent contract shared by Hermit and Experiences.
 4. Package checkers as a portable Experience and host it in the Experiences Observatory.
 5. Add chess with a separately verified rules engine and legal-action generator.
-6. Add optional model-driven strategy only behind the same legal-action and host-policy gates.
+6. Build the dice visitor experience directly on the native Workshop stack, sharing the same rules assembly across supported hosts.
+7. Add optional model-driven strategy only behind the same legal-action and host-policy gates.
 
 The first demonstration should be playable and honest about what is deterministic, model-driven, and host-authoritative.
