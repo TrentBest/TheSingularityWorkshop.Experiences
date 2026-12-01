@@ -71,12 +71,16 @@ public sealed class DiceGamesTests
         Assert.Throws<InvalidOperationException>(() => PigGame.Hold(PigGame.Start(2)));
     }
 
-    private sealed class SequenceRandom(params int[] values) : Random
+    private sealed class SequenceRandom : Random
     {
+        private readonly int[] _values;
         private int _index;
+
+        public SequenceRandom(params int[] values) => _values = values;
+
         public override int Next(int minValue, int maxValue)
         {
-            var value = values[_index++];
+            var value = _values[_index++];
             if (value < minValue || value >= maxValue)
                 throw new InvalidOperationException("Test value is outside the requested random range.");
             return value;
