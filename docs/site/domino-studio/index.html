@@ -2,21 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10172a">
-<title>Domino Studio · Experiences</title>
+<title>Domino Studio · Hermit Creates</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--line:#354762;--ink:#f1f5ff;--muted:#aab8d0;--accent:#f2c879;--accent-rgb:242,200,121}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3c2d27 0,transparent 36rem),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}.shell{width:min(1160px,calc(100% - 28px));margin:auto}a{color:var(--accent);text-decoration:none}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff20}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero{padding:34px 0 22px}.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.03;margin:8px 0}.hero p{max-width:760px;color:var(--muted);margin:10px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.panel{background:#111a2dcc;border:1px solid #ffffff20;border-radius:16px;padding:16px}.board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.board-head strong{font-size:14px}.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:8px;background:#0a1120;border:1px solid #ffffff22;border-radius:12px;touch-action:manipulation}.cell{position:relative;aspect-ratio:1;min-width:0;border:1px solid #ffffff14;border-radius:5px;background:#ffffff06;color:var(--ink);padding:0;cursor:pointer}.cell:hover{background:#ffffff12}.cell.selected{outline:2px solid var(--accent);outline-offset:1px;z-index:1}.tile{position:absolute;inset:12% 8%;border:1px solid #ffe0a0;border-radius:4px;background:linear-gradient(135deg,#e9bd70,#9a6535);box-shadow:inset 0 1px 2px #fff8,0 2px 4px #0008;display:grid;place-items:center;color:#2a1b12;font-size:clamp(8px,1vw,12px);font-weight:900}.tile.vertical{inset:7% 29%}.tile.level-1{filter:brightness(.82);transform:translateY(-3px)}.tile.level-2{filter:brightness(.68);transform:translateY(-6px)}.cell .count{position:absolute;right:2px;top:0;font-size:8px;color:#fff;text-shadow:0 1px 3px #000}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.tools{display:grid;gap:12px}.tools h2{font-size:15px;margin:0 0 4px}.tools p{font-size:12px;color:var(--muted);margin:0}.field{display:grid;gap:6px}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:9px 10px;border:1px solid #ffffff30;border-radius:8px;background:#1a2942;color:var(--ink);font:inherit}.buttons{display:flex;gap:7px;flex-wrap:wrap}.button{border:1px solid #ffffff30;background:#1a2942;color:var(--ink);padding:9px 11px;border-radius:8px;font:inherit;font-size:12px;cursor:pointer}.button.primary{border-color:#f2c87999;background:#f2c87920}.button:disabled{opacity:.4;cursor:not-allowed}.readout{padding:10px;border-left:2px solid var(--accent);background:#ffffff08;border-radius:5px;color:var(--muted);font-size:12px;min-height:50px}.status{display:inline-flex;padding:4px 8px;border:1px solid #f2c87977;border-radius:99px;color:var(--accent);font-size:10px;letter-spacing:.08em;text-transform:uppercase}.explain{padding:24px 0 44px;color:var(--muted);font-size:12px}.explain h2{color:var(--ink);font-size:18px}.footer{padding:20px 0 35px;border-top:1px solid #ffffff20;color:var(--muted);font-size:11px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .wide{grid-column:1/-1}}@media(max-width:520px){.tools{grid-template-columns:1fr}.tools .wide{grid-column:auto}.board{gap:2px;padding:4px}.cell{border-radius:3px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--line:#354762;--ink:#f1f5ff;--muted:#aab8d0;--accent:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3c2d27 0,transparent 36rem),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}.shell{width:min(1240px,calc(100% - 28px));margin:auto}a{color:var(--accent);text-decoration:none}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff20}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero{padding:32px 0 20px}.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.03;margin:8px 0}.hero p{max-width:780px;color:var(--muted);margin:10px 0}.status{display:inline-flex;padding:4px 8px;border:1px solid #f2c87977;border-radius:99px;color:var(--accent);font-size:10px;letter-spacing:.08em;text-transform:uppercase}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.panel{background:#111a2dcc;border:1px solid #ffffff20;border-radius:16px;padding:16px}.studio-stage{--stage-glow:#b97b3c;position:relative;overflow:hidden;border:1px solid #ffffff25;border-radius:16px;padding:16px;background:radial-gradient(ellipse at 50% 12%,#725038 0,transparent 55%),linear-gradient(145deg,#283b43,#121c2c);transition:background .3s}.studio-stage[data-environment=tavern]{--stage-glow:#cb8552;background:radial-gradient(ellipse at 15% 10%,#bd8054 0,transparent 25%),radial-gradient(ellipse at 85% 10%,#bd8054 0,transparent 25%),linear-gradient(145deg,#4a302a,#1a1d2b)}.studio-stage[data-environment=garden]{--stage-glow:#8dbd85;background:radial-gradient(ellipse at 15% 10%,#7eae75 0,transparent 30%),radial-gradient(ellipse at 85% 10%,#7eae75 0,transparent 30%),linear-gradient(145deg,#274b3b,#142a2c)}.studio-stage[data-environment=observatory]{--stage-glow:#8da9ef;background:radial-gradient(ellipse at 50% 0,#364d83 0,transparent 55%),linear-gradient(145deg,#131c3a,#080e1d)}.stage-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:12px}.stage-head strong{display:block;font-size:16px}.stage-head p{margin:2px 0 0;color:#d0d9e8;font-size:12px}.stage-lights{display:flex;gap:7px;align-items:center;color:var(--stage-glow);font-size:11px;white-space:nowrap}.stage-lights span{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:9px;background:#09101dcc;border:1px solid #ffffff35;border-radius:12px;touch-action:manipulation;box-shadow:0 14px 35px #0007}.cell{position:relative;aspect-ratio:1;min-width:0;border:1px solid #ffffff14;border-radius:5px;background:#ffffff08;color:var(--ink);padding:0;cursor:pointer}.cell:hover{background:#ffffff18}.cell.selected{outline:2px solid var(--accent);outline-offset:1px;z-index:1}.tile{position:absolute;inset:12% 8%;border:1px solid #ffe0a0;border-radius:4px;background:linear-gradient(135deg,#f0cb86,#9a6535);box-shadow:inset 0 1px 2px #fff8,0 2px 4px #0008;display:grid;place-items:center;color:#2a1b12;font-size:clamp(7px,.9vw,11px);font-weight:900;transform-origin:center}.tile.vertical{inset:7% 29%}.tile.level-1{filter:brightness(.82);translate:0 -3px}.tile.level-2{filter:brightness(.68);translate:0 -6px}.count{position:absolute;right:2px;top:0;font-size:8px;color:#fff;text-shadow:0 1px 3px #000}.legend{display:flex;gap:12px;flex-wrap:wrap;color:#c2cde0;font-size:11px;margin-top:10px}.tools{display:grid;gap:12px}.tools h2{font-size:15px;margin:0 0 4px}.tools p{font-size:12px;color:var(--muted);margin:0}.field{display:grid;gap:6px}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:9px 10px;border:1px solid #ffffff30;border-radius:8px;background:#1a2942;color:var(--ink);font:inherit}.buttons{display:flex;gap:7px;flex-wrap:wrap}.button{border:1px solid #ffffff30;background:#1a2942;color:var(--ink);padding:9px 11px;border-radius:8px;font:inherit;font-size:12px;cursor:pointer}.button.primary{border-color:#f2c87999;background:#f2c87920}.button:disabled{opacity:.4;cursor:not-allowed}.readout{padding:10px;border-left:2px solid var(--accent);background:#ffffff08;border-radius:5px;color:var(--muted);font-size:12px;min-height:54px}.hermit{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start}.hermit-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #f2c87988;border-radius:50%;background:#3d2c2a;font-size:23px}.hermit strong{display:block;color:var(--accent);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.hermit p{margin:3px 0 0;color:#e0e5ef;font-size:12px}.explain{padding:24px 0 44px;color:var(--muted);font-size:12px}.explain h2{color:var(--ink);font-size:18px}.footer{padding:20px 0 35px;border-top:1px solid #ffffff20;color:var(--muted);font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .wide{grid-column:1/-1}}@media(max-width:520px){.tools{grid-template-columns:1fr}.tools .wide{grid-column:auto}.board{gap:2px;padding:4px}.cell{border-radius:3px}.stage-head{display:block}.stage-lights{margin-top:8px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="shell top"><a href="../index.html">✳ EXPERIENCES HUB</a><span class="eyebrow">Play & puzzle / Domino Studio</span></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">Interactive layout authoring</div><h1>Set the chain in motion.<br><span style="color:var(--accent)">One tile at a time.</span></h1><p>Build a domino arrangement on a grid. Place tiles, rotate them, stack levels, and inspect the layout data. This is the authoring workbench—the physical toppling simulation is a separate capability and is not faked here.</p><span class="status">Playable authoring preview · Not a physics simulation</span></section>
+<section class="hero"><div class="eyebrow">Hermit · Design bench</div><h1>Let's build something<br><span style="color:var(--accent)">that wants to fall.</span></h1><p>Hermit can compose a starting layout and choose a place to build it. You can inspect the arrangement, change individual tiles, stack levels, and export the proposal. Then we can hand the layout to the shared Physics capability when its required rigid-body and contact features are ready.</p><span class="status">Procedural layout authoring · Physics not yet connected</span></section>
 <div class="layout">
-<section class="panel"><div class="board-head"><strong>Layout grid · 12 × 8</strong><span id="count">0 dominoes</span></div><div id="board" class="board" role="grid" aria-label="Domino layout grid"></div><div class="legend"><span>▰ Horizontal tile</span><span>▮ Vertical tile</span><span>Raised shading = upper level</span></div><div class="buttons" style="margin-top:14px"><button class="button" id="clear">Clear layout</button><button class="button" id="example">Load simple chain</button><button class="button primary" id="export">Export layout JSON</button></div></section>
+<section class="panel">
+<div class="field" style="margin-bottom:14px"><label for="environment">Build environment</label><select id="environment"><option value="workshop">The Workshop Table</option><option value="tavern">The Tavern Table</option><option value="garden">The Garden Courtyard</option><option value="observatory">The Observatory Deck</option></select></div>
+<div class="studio-stage" id="studio-stage" data-environment="workshop">
+<div class="stage-head"><div><strong id="environment-title">The Workshop Table</strong><p id="environment-description">A warm timber workbench with measuring marks, tools, and room to experiment.</p></div><div class="stage-lights"><span></span><span>SCENE READY</span></div></div>
+<div class="board-head"><strong>Domino layout · 12 × 8</strong><span id="count">0 dominoes</span></div>
+<div id="board" class="board" role="grid" aria-label="Domino layout grid"></div>
+<div class="legend"><span>▰ Horizontal tile</span><span>▮ Vertical tile</span><span>Raised shading = upper level</span></div>
+</div>
+<div class="buttons" style="margin-top:14px"><button class="button" id="clear">Clear layout</button><button class="button" id="example">Load simple chain</button><button class="button primary" id="export">Export layout JSON</button></div>
+</section>
 <aside class="panel tools">
+<div class="wide"><h2>Hermit's design bench</h2><p>Choose a pattern and an environment. Hermit will compose the layout proposal.</p></div>
+<div class="field"><label for="layout-kind">Layout idea</label><select id="layout-kind"><option value="cascade">The Cascade</option><option value="wave">The Wave</option><option value="spiral">The Spiral</option><option value="branching">The Branching Tree</option><option value="bridge">The Overpass</option></select></div>
+<div class="buttons wide"><button class="button primary" id="hermit-design">Let Hermit design</button></div>
+<div class="hermit wide"><div class="hermit-mark" aria-hidden="true">🦀</div><div><strong>Hermit says</strong><p id="hermit-note" aria-live="polite">I have a few ideas. Pick a pattern and I will arrange the first dominoes.</p></div></div>
 <div><h2>Selected cell</h2><p id="selection">Choose a cell on the grid.</p></div>
 <div class="field"><label for="orientation">Tile orientation</label><select id="orientation"><option value="0">0° · horizontal</option><option value="45">45°</option><option value="90">90° · vertical</option><option value="135">135°</option></select></div>
 <div class="buttons"><button class="button primary" id="place">Add domino</button><button class="button" id="rotate">Rotate 90°</button><button class="button" id="remove">Remove top level</button></div>
@@ -28,27 +40,76 @@
 <div class="buttons wide"><button class="button" id="validate">Validate layout</button></div>
 </aside>
 </div>
-<section class="explain"><h2>What this workbench knows—and what it doesn't</h2><p>The layout model stores occupancy separately from orientation. Each cell can contain multiple vertical levels, and each occupied level has its own angle. Exported JSON includes dimensions, orientation lookup, occupancy masks, and per-level orientation codes.</p><p>The current checks are authoring checks. They do not prove 3D collision-free placement, stable support, contact response, or a successful chain reaction. A future physics-backed version will apply one initial push and let subsequent falls emerge from actual motion and contact.</p><p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/experiences/DominoStudio/README.md">Domino Studio implementation notes ↗</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/MARBLE_RUN_AND_DOMINO_MICROBUNDLE_BOUNDARY.md">Physics boundary and milestones ↗</a></p></section>
+<section class="explain"><h2>What Hermit creates—and what still needs Physics</h2><p>Hermit's first layout composer is deterministic and procedural. It creates a versioned proposal with a layout pattern, an environment selection, an explanation, and the same occupancy/orientation representation used by Domino Studio. It does not use a live language model yet.</p><p>The environment is currently a themed authoring stage, not a simulated physical room. The grid checks are authoring checks only: they do not prove 3D collision-free placement, stable support, contact response, or a successful chain reaction. The intended physical experiment still starts with one user-selected domino receiving one initial impulse; every later fall must emerge from shared Physics.</p><p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/experiences/DominoStudio/README.md">Domino Studio implementation notes ↗</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/MARBLE_RUN_AND_DOMINO_MICROBUNDLE_BOUNDARY.md">Physics boundary and milestones ↗</a></p></section>
 </main>
 <footer class="shell footer">Domino Studio · The Singularity Workshop Experiences</footer>
-<script>
-const W=12,H=8,MAX=3,angles=[0,Math.PI/4,Math.PI/2,3*Math.PI/4],cells=Array.from({length:W*H},()=>[null,null,null]);
+<script type="module">
+import { createHermitComposition, createHermitLayout, exportDominoGrid, getDominoEnvironment } from "./hermit-domino-planner.js";
+const W=12,H=8,MAX=3,cells=Array.from({length:W*H},()=>[null,null,null]);
 let selected=0;
-const board=document.getElementById('board'),orientation=document.getElementById('orientation'),level=document.getElementById('level');
-const at=(x,y)=>y*W+x,xy=i=>[i%W,Math.floor(i/W)];
+const $=id=>document.getElementById(id),board=$("board"),orientation=$("orientation"),level=$("level");
+const at=(x,z)=>z*W+x,xy=i=>[i%W,Math.floor(i/W)];
 function count(){return cells.reduce((n,levels)=>n+levels.filter(Boolean).length,0)}
-function draw(){board.replaceChildren();cells.forEach((levels,i)=>{const b=document.createElement('button');b.type='button';b.className='cell'+(i===selected?' selected':'');b.setAttribute('role','gridcell');b.setAttribute('aria-label','Column '+(i%W+1)+', row '+(Math.floor(i/W)+1)+', '+levels.filter(Boolean).length+' levels');levels.forEach((tile,l)=>{if(!tile)return;const t=document.createElement('span');t.className='tile'+(tile.angle===90||tile.angle===270?' vertical':'')+(l?' level-'+l:'');t.textContent=tile.angle+'°';t.style.transform='translateY('+(-3*l)+'px) rotate('+tile.angle+'deg)';b.append(t)});if(levels.filter(Boolean).length>1){const badge=document.createElement('span');badge.className='count';badge.textContent=levels.filter(Boolean).length;b.append(badge)}b.addEventListener('click',()=>{selected=i;sync();draw()});board.append(b)});document.getElementById('count').textContent=count()+' dominoes'}
-function sync(){const [x,y]=xy(selected),l=Number(level.value),tile=cells[selected][l];document.getElementById('selection').textContent='Column '+(x+1)+', row '+(y+1)+' · level '+l+(tile?' · '+tile.angle+'°':' · empty');if(tile)orientation.value=String(tile.angle);document.getElementById('place').textContent=tile?'Replace domino':'Add domino'}
-function put(i,l,angle){cells[i][l]={angle};}
-function validate(){const max=Number(document.getElementById('maxHeight').value),height=Number(document.getElementById('tileHeight').value),spacing=Number(document.getElementById('spacing').value),issues=[];if(!(max>0&&height>0&&spacing>=0&&Number.isFinite(max+height+spacing)))issues.push('Enter finite positive height values and nonnegative spacing.');cells.forEach((levels,i)=>{const highest=levels.reduce((m,t,l)=>t?l+1:m,0);if(highest*height>max)issues.push('Cell '+(i%W+1)+','+(Math.floor(i/W)+1)+' exceeds maximum build height.');});const cellSize=.05;if(spacing>cellSize)issues.push('Declared spacing exceeds the 0.05 m grid-cell dimension.');if(spacing<.02)issues.push('Spacing is below the 0.02 m minimum domino footprint; overlap needs 3D validation.');const box=document.getElementById('validation');box.textContent=issues.length?issues.join(' '):'No issues found by the basic authoring checks. This is not proof of 3D clearance, support stability, or toppling behavior.';return issues}
-document.getElementById('place').addEventListener('click',()=>{put(selected,Number(level.value),Number(orientation.value));draw();sync();validate()});
-document.getElementById('rotate').addEventListener('click',()=>{const l=Number(level.value),tile=cells[selected][l];if(!tile){put(selected,l,Number(orientation.value));}else tile.angle=(tile.angle+90)%180;orientation.value=String(cells[selected][l].angle);draw();sync();validate()});
-document.getElementById('remove').addEventListener('click',()=>{cells[selected][Number(level.value)]=null;draw();sync();validate()});
-level.addEventListener('change',sync);orientation.addEventListener('change',()=>{const tile=cells[selected][Number(level.value)];if(tile){tile.angle=Number(orientation.value);draw();sync()}});
-document.getElementById('clear').addEventListener('click',()=>{cells.forEach(a=>a.fill(null));draw();sync();validate()});
-document.getElementById('example').addEventListener('click',()=>{cells.forEach(a=>a.fill(null));for(let x=1;x<10;x++)put(at(x,3),0,x%2?0:90);selected=at(1,3);level.value='0';draw();sync();validate()});
-document.getElementById('validate').addEventListener('click',validate);
-document.getElementById('export').addEventListener('click',()=>{const masks=[],orientations=[];cells.forEach(levels=>{let mask=0;levels.forEach((tile,l)=>{if(tile){mask|=(1<<l);orientations.push(angles.indexOf(tile.angle)+1)}else orientations.push(0)});masks.push(mask)});const data={schema:'singularity.domino-layout.v1',width:W,depth:H,maximumLevels:MAX,orientationRadians:angles,occupancyMasks:masks,orientations,interpretation:'hand-authored top-down grid',coordinateFrameId:'domino-studio-grid-v1',units:'meters',validationScope:'authoring constraints only; no 3D collision or physics proof'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='domino-layout.json';a.click();URL.revokeObjectURL(url);document.getElementById('validation').textContent='Layout JSON exported. It contains the grid data contract, not a physics-ready 3D scene.'});
-draw();sync();
+function draw(){
+ board.replaceChildren();
+ cells.forEach((levels,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="cell"+(i===selected?" selected":"");b.setAttribute("role","gridcell");
+  b.setAttribute("aria-label","Column "+(i%W+1)+", row "+(Math.floor(i/W)+1)+", "+levels.filter(Boolean).length+" levels");
+  levels.forEach((tile,l)=>{if(!tile)return;const t=document.createElement("span");t.className="tile"+([90,270].includes(tile.angle)?" vertical":"")+(l?" level-"+l:"");t.textContent=tile.angle+"°";t.style.transform="rotate("+tile.angle+"deg)";b.append(t)});
+  if(levels.filter(Boolean).length>1){const badge=document.createElement("span");badge.className="count";badge.textContent=levels.filter(Boolean).length;b.append(badge)}
+  b.addEventListener("click",()=>{selected=i;sync();draw()});board.append(b);
+ });
+ $("count").textContent=count()+" dominoes";
+}
+function sync(){
+ const [x,z]=xy(selected),l=Number(level.value),tile=cells[selected][l];
+ $("selection").textContent="Column "+(x+1)+", row "+(z+1)+" · level "+l+(tile?" · "+tile.angle+"°":" · empty");
+ if(tile)orientation.value=String(tile.angle);
+ $("place").textContent=tile?"Replace domino":"Add domino";
+}
+function put(i,l,angle){cells[i][l]={angle}}
+function clear(){cells.forEach(a=>a.fill(null))}
+function validate(){
+ const max=Number($("maxHeight").value),height=Number($("tileHeight").value),spacing=Number($("spacing").value),issues=[];
+ if(!(max>0&&height>0&&spacing>=0&&Number.isFinite(max+height+spacing)))issues.push("Enter finite positive height values and nonnegative spacing.");
+ cells.forEach((levels,i)=>{const highest=levels.reduce((m,t,l)=>t?l+1:m,0);if(highest*height>max)issues.push("Cell "+(i%W+1)+","+(Math.floor(i/W)+1)+" exceeds maximum build height.")});
+ if(spacing>0.05)issues.push("Declared spacing exceeds the 0.05 m grid-cell dimension.");
+ if(spacing<0.02)issues.push("Spacing is below the 0.02 m minimum domino footprint; overlap needs 3D validation.");
+ $("validation").textContent=issues.length?issues.join(" "):"No issues found by the basic authoring checks. This is not proof of 3D clearance, support stability, or toppling behavior.";
+ return issues;
+}
+function compose(key,environmentKey){
+ const composition=createHermitComposition(key,environmentKey,{width:W,depth:H,maximumLevels:MAX});
+ clear();
+ for(const tile of composition.layout.tiles)put(at(tile.x,tile.z),tile.level,tile.angle);
+ selected=at(composition.layout.tiles[0].x,composition.layout.tiles[0].z);
+ $("environment").value=environmentKey;
+ applyEnvironment(environmentKey);
+ level.value="0";sync();draw();validate();
+ $("hermit-note").textContent=composition.note+" I have placed "+composition.layout.tiles.length+" dominoes. This is a proposed arrangement, not a prediction of how it will fall.";
+}
+function applyEnvironment(key){
+ const environment=getDominoEnvironment(key);
+ $("studio-stage").dataset.environment=key;
+ $("environment-title").textContent=environment.title;
+ $("environment-description").textContent=environment.description;
+}
+$("environment").addEventListener("change",event=>applyEnvironment(event.target.value));
+$("hermit-design").addEventListener("click",()=>compose($("layout-kind").value,$("environment").value));
+$("place").addEventListener("click",()=>{put(selected,Number(level.value),Number(orientation.value));draw();sync();validate()});
+$("rotate").addEventListener("click",()=>{const l=Number(level.value),tile=cells[selected][l];if(!tile)put(selected,l,Number(orientation.value));else tile.angle=(tile.angle+90)%180;orientation.value=String(cells[selected][l].angle);draw();sync();validate()});
+$("remove").addEventListener("click",()=>{cells[selected][Number(level.value)]=null;draw();sync();validate()});
+level.addEventListener("change",sync);
+orientation.addEventListener("change",()=>{const tile=cells[selected][Number(level.value)];if(tile){tile.angle=Number(orientation.value);draw();sync()}});
+$("clear").addEventListener("click",()=>{clear();draw();sync();validate();$("hermit-note").textContent="A clean table. Choose a new pattern when you are ready."});
+$("example").addEventListener("click",()=>compose("cascade",$("environment").value));
+$("validate").addEventListener("click",validate);
+$("export").addEventListener("click",()=>{
+ const layout={width:W,depth:H,maximumLevels:MAX,tiles:cells.flatMap((levels,i)=>levels.flatMap((tile,l)=>tile?[{x:i%W,z:Math.floor(i/W),level:l,angle:tile.angle}]:[]))};
+ const data=exportDominoGrid(layout),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="hermit-domino-layout.json";a.click();URL.revokeObjectURL(url);
+ $("validation").textContent="Layout JSON exported. It contains authoring data, not a physics-ready 3D scene.";
+});
+applyEnvironment("workshop");draw();sync();
 </script>
 </body></html>
