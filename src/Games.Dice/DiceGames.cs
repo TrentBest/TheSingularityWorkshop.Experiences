@@ -17,6 +17,7 @@ public readonly record struct Die
     public int Roll(Random random)
     {
         ArgumentNullException.ThrowIfNull(random);
+        if (Sides < 2) throw new InvalidOperationException("The default die is uninitialized; construct a die with at least two sides.");
         return random.Next(1, Sides + 1);
     }
 }
