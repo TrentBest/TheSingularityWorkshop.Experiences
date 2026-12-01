@@ -71,11 +71,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore adapter against FSM_API source
-        run: dotnet restore src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj -p:WorkshopUseRepositorySources=true
+        run: dotnet restore src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj -p:WorkshopUseFsmApiRepositorySource=true
       - name: Build adapter against FSM_API source
-        run: dotnet build src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
+        run: dotnet build src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
       - name: Pack adapter
-        run: dotnet pack src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-build --output ./artifacts -p:WorkshopUseRepositorySources=true
+        run: dotnet pack src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-build --output ./artifacts -p:WorkshopUseFsmApiRepositorySource=true
 
 
   drone-construction-showcase:
@@ -241,9 +241,9 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore FSM_API adapter tests
-        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj -p:WorkshopUseRepositorySources=true
+        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj -p:WorkshopUseFsmApiRepositorySource=true
       - name: Run FSM_API semantic-group integration tests
-        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
   # Card rules stay host-neutral and are tested without GUI or MicroBundle dependencies.
   test-games-cards:
@@ -450,11 +450,11 @@ jobs:
 
       - name: Restore source graph
         working-directory: Experiences
-        run: dotnet restore "${{ matrix.project }}" -p:WorkshopUseRepositorySources=true
+        run: dotnet restore "${{ matrix.project }}" -p:WorkshopUseFsmApiRepositorySource=true
 
       - name: Build source graph
         working-directory: Experiences
-        run: dotnet build "${{ matrix.project }}" --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
+        run: dotnet build "${{ matrix.project }}" --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
 
   source-integration-tests:
     runs-on: ubuntu-24.04
@@ -492,23 +492,23 @@ jobs:
 
       - name: Test Moniker.Motion.Wave against source graph
         working-directory: Experiences
-        run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
       - name: Test Drone Construction MicroBundles against source graph
         working-directory: Experiences
-        run: dotnet test tests/DroneConstruction.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/DroneConstruction.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
       - name: Test propeller-driven quadrotor physics against Workshop Physics source
         working-directory: Experiences
-        run: dotnet test tests/DroneConstruction.Physics.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/DroneConstruction.Physics.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
       - name: Test Castle Siege against source graph
         working-directory: Experiences
-        run: dotnet test tests/CastleSiege.Tests/TheSingularityWorkshop.Experiences.CastleSiege.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/CastleSiege.Tests/TheSingularityWorkshop.Experiences.CastleSiege.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
       - name: Test Capsule Clinic semantic GUI adapter against source graph
         working-directory: Experiences
-        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
 
   # Drone Construction contracts stay deterministic and independent of any renderer or Unity runtime.
@@ -623,7 +623,7 @@ jobs:
 
       - name: Run quadrotor population benchmark
         working-directory: Experiences
-        run: dotnet run --project benchmarks/DroneConstruction.Physics/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Benchmarks.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet run --project benchmarks/DroneConstruction.Physics/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Benchmarks.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
 
 
   # Validate the self-contained casino teaching demo without coupling it to runtime ledger code.
