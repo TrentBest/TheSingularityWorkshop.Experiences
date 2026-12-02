@@ -1,6 +1,7 @@
 using TheSingularityWorkshop.FSM_API;
 using TheSingularityWorkshop.FSM_API.IntegerBacked;
 using IntegerFsmApi = TheSingularityWorkshop.FSM_API.IntegerBacked.FsmApi;
+using IntegerFsmDefinition = TheSingularityWorkshop.FSM_API.IntegerBacked.FSM;
 
 namespace TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi;
 
@@ -18,7 +19,7 @@ public sealed class SudokuSemanticGroupFsm : IDisposable
     private const int StateCount = 9;
     private readonly int _fsmId;
     private readonly int _processingGroupId;
-    private readonly FSM _definition;
+    private readonly IntegerFsmDefinition _definition;
     private readonly SemanticGroupContext _context;
     private bool _disposed;
 
