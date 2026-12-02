@@ -85,7 +85,7 @@ This first slice should not wait for a complete room-acoustics solver. Conversel
 - AnyApp is the desktop counterpart and should consume the same versioned Experience/data contracts.
 - Gestures may supply performer choreography but does not own ensemble semantics, score content, or acoustic calculations.
 
-**Next design gate:** check the existing Experiences bundle-ID inventory, then build the smallest real source/content provider against the current MicroBundleDomain contract. Keep this proposal in design status until concrete implementations, tests, immutable artifact identities, and a browser/desktop integration path exist.
+**Next design gate:** use the portable ontology + exact-version (+ digest where available/required) contract for authored references; do not allocate repository-private storage handles or platform-local runtime slots in Experiences. Then build the smallest real source/content provider against the current MicroBundleDomain contract. Keep this proposal in design status until concrete implementations, tests, immutable artifact identities, and a browser/desktop integration path exist.
 
 ---
 
