@@ -66,6 +66,38 @@ An authored instrument definition should identify:
 
 The authored definition describes what the instrument is and how it is controlled. A provider implements the model. The host schedules and presents it. A saved project should not become inseparable from one audio device, operating system, or manifestation.
 
+## The useful hierarchy: SFX as model-driven instruments
+
+A sound effect can be authored as an instrument with an event-specific excitation and control mapping. The effect is not necessarily a prerecorded clip selected by an event name.
+
+A useful abstraction is:
+
+\[
+\text{event} \rightarrow \text{excitation} \rightarrow
+\text{instrument model} \rightarrow \text{emitted signal}
+\rightarrow \text{acoustic environment} \rightarrow \text{listener}
+\]
+
+For a general stateful model, let \(u(t)\) be its excitation/control input, \(z(t)\) its internal state, and \(\theta\) its authored parameters:
+
+\[
+\dot z(t) = f(z(t), u(t), \theta), \qquad
+y(t) = g(z(t), u(t), \theta)
+\]
+
+The output \(y(t)\) is a signal, not yet a room response or speaker output. A linear time-invariant model is a useful special case: its output can be represented as the convolution of an input excitation with an impulse response. Nonlinear, time-varying, stochastic, or stateful models require their own execution and validation rules.
+
+Examples:
+
+- **Door slam:** contact impulse excites door-panel modes; latch and frame contacts add secondary transients; panel material, dimensions, damping, and closure speed alter the result.
+- **Footstep:** shoe/surface contact produces an excitation; the shoe, floor material, and supporting structure contribute different resonances and transients.
+- **Glass break:** a fracture event generates a distribution of fragment impacts; each impact excites resonant modes, with size and material affecting the spectrum and decay.
+- **Cannon impact:** collision mechanics provide impulse and contact location; target material and geometry shape the source vibration; the environment carries the emitted sound.
+- **Wind:** a stochastic turbulent-flow model drives resonant or filtered structures; gust envelopes and geometry alter the sound over time.
+- **Imaginary creature:** a user-authored vocal-tract or resonator network is driven by a controllable excitation, without pretending the creature exists in nature.
+
+A single event can excite several coupled instruments, and one instrument can serve many events. An authored SFX preset is therefore best treated as a reusable model graph plus event/excitation mapping, parameter values, and provenance. A sample may still be the best source for some sounds; the system should allow recorded, synthesized, physical, and hybrid paths without pretending they are equivalent.
+
 ## Example: a mathematical bell
 
 A first useful model can be a bank of damped modes. Each mode has a frequency, amplitude, phase, and decay rate. The emitted signal is the sum of those modes:
