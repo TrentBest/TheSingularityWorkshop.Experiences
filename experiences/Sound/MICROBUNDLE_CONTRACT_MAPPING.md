@@ -12,7 +12,7 @@ This document maps the Sound Experience proposal to existing Workshop contracts 
 | Provider identity | MicroBundleProvider in the descriptor | Declare a stable provider key; do not overload the Experience manifest's semantic capability names. |
 | Dependency and configuration | MicroBundleDependencyRequest; configuration bytes are opaque to the domain contract | Declare required capabilities and pass sound-specific configuration through a separately versioned payload contract. |
 | Authoring/tooling fields | MicroBundleDefinition, MicroBundleField, MicroBundleFieldBuilder | Expose stable parameter IDs for editor-visible settings. Do not treat labels or nesting paths as durable IDs. |
-| Artifact identity and delivery | MicroBundleRepository Core artifact contract | Identify a built artifact by numeric bundle ID, explicit version, and SHA-256 content identity; repository stores and verifies bytes. |
+| Portable artifact revision and delivery | MicroBundleDomain portable identity + MicroBundleRepository Core | Identify exact content by canonical ontology string + exact version + SHA-256; repository stores and verifies bytes. Repository-private numeric handles never appear in Experience manifests. |
 | Experience identity and composition intent | Experience-owned manifest | Name the experience, pin artifact identities, and declare semantic capabilities. This is not a MicroBundle descriptor or runtime assembly. |
 | Runtime composition | FSM_COS / composition host | Resolve dependencies, load bundles, arbitrate, and build the runtime. A sound MicroBundle must not implement a second composition loop. |
 
@@ -24,13 +24,17 @@ Reference contracts:
 - [Experience publication boundary](../../docs/PUBLICATION.md)
 - [Castle Siege manifest contract example](../CastleSiege/manifest/MANIFEST.md)
 
-## Keep the three identities separate
+## Keep portable, storage, and runtime identities separate
 
-1. **Semantic identity** describes what a Sound Experience ingredient means (for example, sound.instrument.cello or sound.ensemble.chamber).
-2. **MicroBundle identity** is the concrete executable bundle ID and version declared by its MicroBundleDescriptor.
-3. **Artifact identity** is the immutable delivery address: bundle ID + version + SHA-256 of the built bytes.
+The normative boundary is [MicroBundleDomain's identity model](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/docs/IDENTITY_MODEL.md):
 
-These identities are related, but are not interchangeable. Do not put a semantic string where a numeric bundle ID is required, use a DLL hash as a parameter ID, or treat an Experience manifest as a bundle descriptor.
+1. **Portable capability identity** is the canonical ontology string (for example, a stable sound instrument/model capability name).
+2. **Immutable artifact revision** is canonical ontology + exact version + SHA-256. This is what an Experience manifest pins.
+3. **Repository storage address** is a repository-private numeric handle or blob locator. It is an implementation detail and never belongs in an authored Experience manifest.
+4. **Platform runtime slot** is a platform/FSM_COS-local numeric index used for fast lookup after portable resolution. It is not portable and is not the repository storage handle.
+5. **Domain runtime object ID** remains a numeric compatibility contract on MicroBundleDescriptor/IMicroBundle. The materialization boundary must explicitly reconcile it with the platform slot; it must not be inferred from the repository handle.
+
+These identities are related, but are not interchangeable. Do not serialize a repository handle or platform slot into an Experience manifest, use a DLL hash as a parameter ID, or treat an Experience manifest as a MicroBundle descriptor. Do not assign numeric IDs merely to name mathematical instruments or SFX presets.
 
 ## First vertical slice: chamber performance
 
@@ -86,7 +90,7 @@ These are proposed semantic keys only, **not assigned numeric MicroBundle IDs**:
 - sound.production.mix
 - sound.output.playback
 
-Before selecting numeric bundle IDs, inspect the current Experiences bundle-ID inventory and reserve IDs consistently with existing artifacts. Do not invent IDs from these semantic names.
+Do not allocate repository storage handles or platform runtime slots in Experiences. The repository and platform allocate those within their own namespaces. Author portable ontology + exact version (+ SHA-256 where available/required), and let the repository/FSM_COS resolve local numeric identities through their explicit contracts. The legacy Domain numeric runtime ID remains a compatibility concern at materialization, not an authoring-time ID to invent.
 
 ## Configuration and evolution rules
 
@@ -102,7 +106,7 @@ Before selecting numeric bundle IDs, inspect the current Experiences bundle-ID i
 
 The first executable implementation is ready only when all of the following exist:
 
-- The actual numeric MicroBundle IDs have been checked against the current bundle inventory.
+- The authored Experience uses canonical portable ontology strings and exact artifact revisions; it contains no repository-private storage handles or platform-local runtime slots.
 - Concrete IMicroBundle implementations compile against the current MicroBundleDomain package.
 - The manifest pins explicit artifact versions and SHA-256 values for publishable builds.
 - Contract fixtures prove the same authored definition can be read by browser and desktop consumers without host-specific fields.
