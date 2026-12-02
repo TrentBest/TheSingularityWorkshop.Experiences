@@ -50,6 +50,8 @@ The first slice should exercise composition without prematurely committing to a 
 Do not assume every semantic noun needs a separate executable bundle. Start with only the capability boundaries required by the slice:
 
 1. **Sound source provider** — owns the declared source interface and reports whether it supplies authored media, procedural output, or live input. It must not claim device playback merely because it exposes a source.
+2. **Instrument model provider** — executes a declared model family (for example, modal resonator, oscillator network, waveguide, nonlinear system, or stochastic generator) behind a versioned signal contract. A provider is an implementation, not the authored instrument identity.
+3. **SFX model graph / preset** — composes model providers, excitation mappings, parameter values, and provenance into a reusable effect. It may remain authored configuration rather than a separate executable bundle until independent behavior/versioning justifies one.
 2. **Sound phrase/content provider** — supplies versioned score/phrase data and timing metadata; it need not synthesize audio.
 3. **Ensemble composition provider** — validates role membership and links the selected phrase/source into a performance plan; it must not become a host scheduler or audio callback.
 4. **Optional output adapter** — host-specific and only added when a real browser/desktop output path is implemented and tested. Do not make the neutral Experience contract depend on Web Audio, WASAPI, WPF, or a particular device.
@@ -60,6 +62,15 @@ An instrument, band, orchestra, or choir can be represented as authored semantic
 
 These are proposed semantic keys only, **not assigned numeric MicroBundle IDs**:
 
+- sound.instrument.model
+- sound.instrument.physical
+- sound.instrument.mathematical
+- sound.instrument.measured
+- sound.instrument.hybrid
+- sound.sfx.model-graph
+- sound.excitation.impact
+- sound.excitation.friction
+- sound.excitation.stochastic
 - sound.source.authored-media
 - sound.source.procedural
 - sound.source.live-input
