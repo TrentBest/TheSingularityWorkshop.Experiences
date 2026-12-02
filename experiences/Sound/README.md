@@ -8,7 +8,11 @@
 
 An Experience defines *what* is being experienced. A MicroBundle is a reusable, versioned capability/content unit that can be composed into an Experience. This document is an authored design contract, not a MicroBundleDomain descriptor, executable provider, audio engine, or Physics result.
 
-**Contract mapping:** [Map the design to the existing MicroBundleDomain and repository contracts](MICROBUNDLE_CONTRACT_MAPPING.md). This is still a design document; no executable sound bundle is claimed.
+**Design references:**
+- [Contract mapping](MICROBUNDLE_CONTRACT_MAPPING.md) — map the design to existing MicroBundleDomain and repository contracts.
+- [Mathematical Instruments](MATHEMATICAL_INSTRUMENTS.md) — model-first instrument semantics, physical/measured/artistic/hybrid source models, and the first proposed audible proof.
+
+These are design documents; no executable sound bundle or synthesis engine is claimed.
 
 ## Composition examples
 
