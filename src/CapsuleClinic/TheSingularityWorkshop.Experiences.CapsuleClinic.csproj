@@ -7,7 +7,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <WorkshopUseFsmApiRepositorySource Condition="'$(WorkshopUseFsmApiRepositorySource)' == ''">false</WorkshopUseFsmApiRepositorySource>
-    <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../../</WorkshopSourceRoot>
+    <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../</WorkshopSourceRoot>
     <PackageId>TheSingularityWorkshop.Experiences.CapsuleClinic</PackageId>
     <Version>0.1.0-alpha.1</Version>
     <Authors>The Singularity Workshop</Authors>
