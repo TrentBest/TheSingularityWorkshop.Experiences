@@ -72,6 +72,8 @@ public sealed class PaintingDocument
         ArgumentException.ThrowIfNullOrWhiteSpace(json);
         var data = JsonSerializer.Deserialize<PaintingDocumentData>(json, JsonOptions)
             ?? throw new JsonException("The painting document was empty.");
+        if (data.Canvas is null || data.Strokes is null)
+            throw new JsonException("A painting document must contain a canvas and a stroke list.");
         if (data.SchemaVersion != CurrentSchemaVersion)
             throw new InvalidOperationException($"Unsupported painting document schema version: {data.SchemaVersion}.");
         var document = new PaintingDocument(data.Canvas);
@@ -80,5 +82,5 @@ public sealed class PaintingDocument
         return document;
     }
 
-    private sealed record PaintingDocumentData(int SchemaVersion, PaintingCanvas Canvas, IReadOnlyList<PaintingStroke> Strokes);
+    public sealed record PaintingDocumentData(int SchemaVersion, PaintingCanvas Canvas, IReadOnlyList<PaintingStroke> Strokes);
 }
