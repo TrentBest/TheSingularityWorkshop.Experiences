@@ -37,7 +37,7 @@ public sealed class PaintingRasterizerTests
         var image = PaintingRasterizer.Rasterize(canvas, [capture.Complete()]);
 
         for (var x = 3; x < 61; x++)
-            Assert.True(image.PixelAt(x, 4).Alpha > 0, $"Expected continuous paint at x={x}.");
+            Assert.True(image.PixelAt(x, 3).Alpha > 0, $"Expected continuous paint at x={x}.");
     }
 
     [Fact]
