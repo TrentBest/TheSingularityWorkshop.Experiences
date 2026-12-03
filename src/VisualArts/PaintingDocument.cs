@@ -68,16 +68,14 @@ public sealed class PaintingDocument
         return true;
     }
 
-    /// <summary>Serializes authored canvas and ordered semantic strokes, excluding host/GPU state.</summary>
-    /// <summary>Serializes the authored document to deterministic compact JSON.</summary>
+    /// <summary>Serializes authored canvas and ordered semantic strokes to deterministic compact JSON, excluding host/GPU state.</summary>
     public string ToCanonicalJson()
     {
         var data = new PaintingDocumentData(CurrentSchemaVersion, Canvas, _strokes.ToArray());
         return JsonSerializer.Serialize(data, JsonOptions);
     }
 
-    /// <summary>Parses a document and rejects unsupported schemas or invalid stroke ownership.</summary>
-    /// <summary>Parses and validates a serialized painting document.</summary>
+    /// <summary>Parses a serialized painting document, rejecting unsupported schemas and invalid stroke ownership.</summary>
     /// <param name="json">Serialized document JSON.</param>
     /// <returns>The validated editable document.</returns>
     public static PaintingDocument Parse(string json)
