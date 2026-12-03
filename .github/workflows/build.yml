@@ -29,6 +29,7 @@ jobs:
           - src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
           - src/CastleSiege/TheSingularityWorkshop.Experiences.CastleSiege.csproj
           - src/DominoStudio/TheSingularityWorkshop.Experiences.DominoStudio.csproj
+          - src/VisualArts/TheSingularityWorkshop.Experiences.VisualArts.csproj
           - src/MarbleRun/TheSingularityWorkshop.Experiences.MarbleRun.csproj
           - src/DroneConstruction/TheSingularityWorkshop.Experiences.DroneConstruction.csproj
           - src/DroneConstruction.MicroBundles/TheSingularityWorkshop.Experiences.DroneConstruction.MicroBundles.csproj
@@ -193,6 +194,7 @@ jobs:
           dotnet restore src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
           dotnet restore src/CastleSiege/TheSingularityWorkshop.Experiences.CastleSiege.csproj
           dotnet restore src/DominoStudio/TheSingularityWorkshop.Experiences.DominoStudio.csproj
+          dotnet restore src/VisualArts/TheSingularityWorkshop.Experiences.VisualArts.csproj
           dotnet restore src/MarbleRun/TheSingularityWorkshop.Experiences.MarbleRun.csproj
           dotnet restore src/DroneConstruction/TheSingularityWorkshop.Experiences.DroneConstruction.csproj
           dotnet restore src/DroneConstruction.MicroBundles/TheSingularityWorkshop.Experiences.DroneConstruction.MicroBundles.csproj
@@ -206,6 +208,7 @@ jobs:
           dotnet pack src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj --configuration Release --output ./artifacts
           dotnet pack src/CastleSiege/TheSingularityWorkshop.Experiences.CastleSiege.csproj --configuration Release --output ./artifacts
           dotnet pack src/DominoStudio/TheSingularityWorkshop.Experiences.DominoStudio.csproj --configuration Release --output ./artifacts
+          dotnet pack src/VisualArts/TheSingularityWorkshop.Experiences.VisualArts.csproj --configuration Release --output ./artifacts
           dotnet pack src/MarbleRun/TheSingularityWorkshop.Experiences.MarbleRun.csproj --configuration Release --output ./artifacts
           dotnet pack src/DroneConstruction/TheSingularityWorkshop.Experiences.DroneConstruction.csproj --configuration Release --output ./artifacts
           dotnet pack src/DroneConstruction.MicroBundles/TheSingularityWorkshop.Experiences.DroneConstruction.MicroBundles.csproj --configuration Release --output ./artifacts
@@ -391,6 +394,19 @@ jobs:
         run: dotnet restore tests/DominoStudio.Tests/TheSingularityWorkshop.Experiences.DominoStudio.Tests.csproj
       - name: Run layout and scene contract tests
         run: dotnet test tests/DominoStudio.Tests/TheSingularityWorkshop.Experiences.DominoStudio.Tests.csproj --configuration Release --no-restore
+
+  # Painting semantics are host-independent; MyVR and renderer adapters are validated separately.
+  test-visual-arts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore painting semantic tests
+        run: dotnet restore tests/VisualArts.Tests/TheSingularityWorkshop.Experiences.VisualArts.Tests.csproj
+      - name: Run painting semantic tests
+        run: dotnet test tests/VisualArts.Tests/TheSingularityWorkshop.Experiences.VisualArts.Tests.csproj --configuration Release --no-restore
 
   test-marble-run:
     runs-on: ubuntu-24.04
