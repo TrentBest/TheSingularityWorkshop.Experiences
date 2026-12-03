@@ -84,6 +84,7 @@ public sealed record PaintingBrush
 public readonly record struct PaintingSample
 {
     /// <summary>Creates a validated normalized sample with an explicit canonical sequence.</summary>
+    [System.Text.Json.Serialization.JsonConstructor]
     public PaintingSample(long sequence, double x, double y, double pressure)
     {
         if (sequence < 0) throw new ArgumentOutOfRangeException(nameof(sequence));
