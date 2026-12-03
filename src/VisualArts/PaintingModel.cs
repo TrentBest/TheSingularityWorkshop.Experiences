@@ -70,8 +70,7 @@ public sealed record PaintingBrush
     /// <summary>Gets the deterministic pressure fallback.</summary>
     public double DefaultPressure { get; }
 
-    /// <summary>Uses observed pressure when supplied; otherwise applies the declared deterministic fallback.</summary>
-    /// <summary>Resolves a pressure observation or the declared fallback.</summary>
+    /// <summary>Resolves observed pressure or the declared deterministic fallback.</summary>
     public double ResolvePressure(double? observedPressure)
     {
         var pressure = observedPressure ?? DefaultPressure;
