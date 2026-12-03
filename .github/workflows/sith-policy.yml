@@ -42,8 +42,8 @@ jobs:
           branches=()
           branch_count="unknown"
 
-          if gh api --paginate "repos/$GH_REPO/branches?per_page=100" --jq '.[].name' > "$branch_file"; then
-            mapfile -t branches < <(sort -u "$branch_file")
+          if git ls-remote --heads origin > "$branch_file"; then
+            mapfile -t branches < <(awk '{ sub("refs/heads/", "", $2); print $2 }' "$branch_file" | sort -u)
             branch_count="${#branches[@]}"
             if [[ "$branch_count" -eq 2 &&
                   "${branches[0]}" == "development" &&
