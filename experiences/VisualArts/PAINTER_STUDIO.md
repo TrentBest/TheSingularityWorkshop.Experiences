@@ -1,6 +1,6 @@
 # Painter's Studio — Portable Experience Contract
 
-**Status:** portable semantic model and document history implemented on `development`; raster presentation, renderer integration, and Quest hardware validation remain outstanding.
+**Status:** portable semantic model, document history, and CPU reference rasterizer implemented on `development`; non-VR authoring surface, Renderer/Visualize integration, and Quest hardware validation remain outstanding.
 
 **Tracking:** [Experiences #75](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/75) · [MyVR #41](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/41)
 
