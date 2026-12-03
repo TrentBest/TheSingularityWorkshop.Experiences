@@ -48,6 +48,33 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.GUI
           ref: development
           path: VisualizeSource/integrations/GuiSvg/GuiSource
+
+      # These source checkouts complete the dependency graph expected by Visualize,
+      # its nested Renderer source, and Capsule Clinic's explicit source-root binding.
+      - name: Checkout FSM_API source beside Visualize
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          path: FSM_API
+      - name: Checkout FSM_API source for the Renderer and Capsule Clinic source root
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          path: VisualizeSource/FSM_API
+      - name: Checkout MicroBundleDomain source for Visualize and Renderer
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: VisualizeSource/TheSingularityWorkshop.MicroBundleDomain
+      - name: Checkout ProtocolAi source for Renderer
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: VisualizeSource/TheSingularityWorkshop.ProtocolAi
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
