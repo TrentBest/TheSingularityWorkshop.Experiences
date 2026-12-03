@@ -5,6 +5,7 @@ namespace TheSingularityWorkshop.Experiences.VisualArts;
 /// <summary>A stable authored 2D canvas, independent of its host presentation transform.</summary>
 public sealed record PaintingCanvas
 {
+    /// <summary>Creates a validated canvas definition.</summary>
     public PaintingCanvas(string canvasId, int width, int height)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(canvasId);
@@ -28,6 +29,7 @@ public sealed record PaintingCanvas
 /// <summary>A deterministic brush parameter snapshot. Color channels are sRGB bytes.</summary>
 public sealed record PaintingBrush
 {
+    /// <summary>Creates a validated brush parameter snapshot.</summary>
     public PaintingBrush(string toolId, double radiusPixels, byte red, byte green, byte blue, byte alpha,
         double opacity, double defaultPressure)
     {
@@ -82,6 +84,7 @@ public sealed record PaintingBrush
 /// <summary>One authored sample in normalized canvas coordinates; sequence is canonical ordering.</summary>
 public readonly record struct PaintingSample
 {
+    /// <summary>Creates a validated normalized sample with an explicit canonical sequence.</summary>
     public PaintingSample(long sequence, double x, double y, double pressure)
     {
         if (sequence < 0) throw new ArgumentOutOfRangeException(nameof(sequence));
@@ -108,6 +111,7 @@ public readonly record struct PaintingSample
 /// <summary>A completed editable stroke, retaining its original samples and brush settings.</summary>
 public sealed record PaintingStroke
 {
+    /// <summary>Creates an immutable completed stroke and validates its sample ordering.</summary>
     public PaintingStroke(string strokeId, string canvasId, PaintingBrush brush, IReadOnlyList<PaintingSample> samples)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(strokeId);
@@ -133,6 +137,7 @@ public sealed record PaintingStroke
 
     /// <summary>Gets the stable authored stroke identity.</summary>
     public string StrokeId { get; }
+    /// <summary>Gets the identity of the canvas receiving this stroke.</summary>
     public string CanvasId { get; }
     /// <summary>Gets the immutable brush parameter snapshot.</summary>
     public PaintingBrush Brush { get; }
