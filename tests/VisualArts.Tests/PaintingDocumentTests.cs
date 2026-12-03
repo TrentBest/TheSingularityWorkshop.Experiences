@@ -72,7 +72,7 @@ public sealed class PaintingDocumentTests
         document.AddStroke(Stroke("stroke.3"));
 
         Assert.False(document.CanRedo);
-        Assert.Equal(["stroke.1", "stroke.3"], document.Strokes.Select(stroke => stroke.StrokeId));
+        Assert.Equal(new[] { "stroke.1", "stroke.3" }, document.Strokes.Select(stroke => stroke.StrokeId));
     }
 
     [Fact]
