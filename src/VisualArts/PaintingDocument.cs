@@ -6,6 +6,7 @@ namespace TheSingularityWorkshop.Experiences.VisualArts;
 /// <summary>Editable painting state. Semantic strokes are authoritative; raster output is a derived cache.</summary>
 public sealed class PaintingDocument
 {
+    /// <summary>Gets the current serialized painting document schema version.</summary>
     public const int CurrentSchemaVersion = 1;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -20,16 +21,22 @@ public sealed class PaintingDocument
     private readonly List<PaintingStroke> _strokes = [];
     private readonly Stack<PaintingStroke> _redo = [];
 
+    /// <summary>Creates an empty editable document for one authored canvas.</summary>
     public PaintingDocument(PaintingCanvas canvas)
     {
         Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
     }
 
+    /// <summary>Gets the stable canvas definition.</summary>
     public PaintingCanvas Canvas { get; }
+    /// <summary>Gets the current ordered editable strokes.</summary>
     public IReadOnlyList<PaintingStroke> Strokes => _strokes.AsReadOnly();
+    /// <summary>Gets whether an authored stroke can be undone.</summary>
     public bool CanUndo => _strokes.Count > 0;
+    /// <summary>Gets whether an undone stroke can be restored.</summary>
     public bool CanRedo => _redo.Count > 0;
 
+    /// <summary>Adds a completed stroke and clears the redo branch.</summary>
     public void AddStroke(PaintingStroke stroke)
     {
         ArgumentNullException.ThrowIfNull(stroke);
@@ -43,6 +50,7 @@ public sealed class PaintingDocument
         _redo.Clear();
     }
 
+    /// <summary>Undoes the latest stroke; returns false when the document is empty.</summary>
     public bool Undo()
     {
         if (_strokes.Count == 0) return false;
@@ -52,6 +60,7 @@ public sealed class PaintingDocument
         return true;
     }
 
+    /// <summary>Restores the latest undone stroke; returns false when no redo is available.</summary>
     public bool Redo()
     {
         if (_redo.Count == 0) return false;
@@ -60,6 +69,7 @@ public sealed class PaintingDocument
     }
 
     /// <summary>Serializes authored canvas and ordered semantic strokes, excluding host/GPU state.</summary>
+    /// <summary>Serializes the authored document to deterministic compact JSON.</summary>
     public string ToCanonicalJson()
     {
         var data = new PaintingDocumentData(CurrentSchemaVersion, Canvas, _strokes.ToArray());
@@ -67,6 +77,9 @@ public sealed class PaintingDocument
     }
 
     /// <summary>Parses a document and rejects unsupported schemas or invalid stroke ownership.</summary>
+    /// <summary>Parses and validates a serialized painting document.</summary>
+    /// <param name="json">Serialized document JSON.</param>
+    /// <returns>The validated editable document.</returns>
     public static PaintingDocument Parse(string json)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(json);
@@ -82,5 +95,18 @@ public sealed class PaintingDocument
         return document;
     }
 
-    public sealed record PaintingDocumentData(int SchemaVersion, PaintingCanvas Canvas, IReadOnlyList<PaintingStroke> Strokes);
+    private sealed class PaintingDocumentData
+    {
+        [JsonConstructor]
+        public PaintingDocumentData(int schemaVersion, PaintingCanvas canvas, IReadOnlyList<PaintingStroke> strokes)
+        {
+            SchemaVersion = schemaVersion;
+            Canvas = canvas;
+            Strokes = strokes;
+        }
+
+        public int SchemaVersion { get; }
+        public PaintingCanvas Canvas { get; }
+        public IReadOnlyList<PaintingStroke> Strokes { get; }
+    }
 }
