@@ -17,8 +17,11 @@ public sealed record PaintingCanvas
         Height = height;
     }
 
+    /// <summary>Gets the stable authored canvas identity.</summary>
     public string CanvasId { get; }
+    /// <summary>Gets the canvas width in pixels.</summary>
     public int Width { get; }
+    /// <summary>Gets the canvas height in pixels.</summary>
     public int Height { get; }
 }
 
@@ -48,16 +51,25 @@ public sealed record PaintingBrush
         DefaultPressure = defaultPressure;
     }
 
+    /// <summary>Gets the stable brush tool identity.</summary>
     public string ToolId { get; }
+    /// <summary>Gets the brush radius in canvas pixels.</summary>
     public double RadiusPixels { get; }
+    /// <summary>Gets the sRGB red channel.</summary>
     public byte Red { get; }
+    /// <summary>Gets the sRGB green channel.</summary>
     public byte Green { get; }
+    /// <summary>Gets the sRGB blue channel.</summary>
     public byte Blue { get; }
+    /// <summary>Gets the brush alpha channel.</summary>
     public byte Alpha { get; }
+    /// <summary>Gets the brush opacity multiplier.</summary>
     public double Opacity { get; }
+    /// <summary>Gets the deterministic pressure fallback.</summary>
     public double DefaultPressure { get; }
 
     /// <summary>Uses observed pressure when supplied; otherwise applies the declared deterministic fallback.</summary>
+    /// <summary>Resolves a pressure observation or the declared fallback.</summary>
     public double ResolvePressure(double? observedPressure)
     {
         var pressure = observedPressure ?? DefaultPressure;
@@ -83,9 +95,13 @@ public readonly record struct PaintingSample
         Pressure = pressure;
     }
 
+    /// <summary>Gets the zero-based canonical sample order.</summary>
     public long Sequence { get; }
+    /// <summary>Gets the normalized horizontal canvas coordinate.</summary>
     public double X { get; }
+    /// <summary>Gets the normalized vertical canvas coordinate.</summary>
     public double Y { get; }
+    /// <summary>Gets the normalized pressure-like value.</summary>
     public double Pressure { get; }
 }
 
@@ -115,9 +131,12 @@ public sealed record PaintingStroke
         Samples = new ReadOnlyCollection<PaintingSample>(copy);
     }
 
+    /// <summary>Gets the stable authored stroke identity.</summary>
     public string StrokeId { get; }
     public string CanvasId { get; }
+    /// <summary>Gets the immutable brush parameter snapshot.</summary>
     public PaintingBrush Brush { get; }
+    /// <summary>Gets the immutable, ordered sample sequence.</summary>
     public IReadOnlyList<PaintingSample> Samples { get; }
 }
 
@@ -130,6 +149,7 @@ public sealed class PaintingStrokeBuilder
     private readonly List<PaintingSample> _samples = [];
     private bool _finished;
 
+    /// <summary>Begins a local stroke capture with a stable identity and brush snapshot.</summary>
     public PaintingStrokeBuilder(string strokeId, string canvasId, PaintingBrush brush)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(strokeId);
@@ -140,12 +160,14 @@ public sealed class PaintingStrokeBuilder
         _brush = brush;
     }
 
+    /// <summary>Adds a normalized sample and assigns its canonical sequence index.</summary>
     public void AddSample(double normalizedX, double normalizedY, double? observedPressure = null)
     {
         EnsureActive();
         _samples.Add(new PaintingSample(_samples.Count, normalizedX, normalizedY, _brush.ResolvePressure(observedPressure)));
     }
 
+    /// <summary>Completes capture and returns the immutable semantic stroke.</summary>
     public PaintingStroke Complete()
     {
         EnsureActive();
