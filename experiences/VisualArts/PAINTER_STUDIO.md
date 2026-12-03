@@ -152,8 +152,8 @@ These should be introduced only with explicit contracts, tests and evidence. The
 ## 11. Evidence ledger
 
 At the time this document was authored:
-- **Implemented in source:** validated canvas and brush identities/parameters; normalized ordered stroke samples; local stroke capture with explicit completion/cancellation; deterministic pressure fallback; semantic stroke history with undo/redo; canonical JSON save/reopen.
-- **Not yet implemented:** rasterization/brush kernel, non-VR editor surface, MyVR input adapter, renderer integration, image import/layers/masks/filters, 3D painting, clay sculpting or stone carving.
+- **Implemented in source:** validated canvas and brush identities/parameters; normalized ordered stroke samples; local stroke capture with explicit completion/cancellation; deterministic pressure fallback; semantic stroke history with undo/redo; canonical JSON save/reopen; CPU reference rasterizer using circular brush stamps, linear sample interpolation and source-over RGBA8 sRGB compositing.
+- **Not yet implemented:** non-VR authoring surface, MyVR input adapter, Renderer/Visualize integration, image import/layers/masks/filters, 3D painting, clay sculpting or stone carving. The first rasterizer is an artistic approximation, not a physical pigment or bristle simulation.
 - **Not yet verified:** CI for the initial implementation is pending; physical Quest 2 tracking, pressure/force sensing, haptics, frame performance and perceptual fidelity remain unverified.
 
 Update this ledger only when code, tests and exact commit evidence support the change.
