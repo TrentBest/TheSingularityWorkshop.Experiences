@@ -13,10 +13,14 @@ public sealed class PaintingRasterImage
         _pixels = (byte[])pixels.Clone();
     }
 
+    /// <summary>Gets the raster width in pixels.</summary>
     public int Width { get; }
+    /// <summary>Gets the raster height in pixels.</summary>
     public int Height { get; }
+    /// <summary>Returns a defensive copy of the RGBA8 sRGB pixel buffer.</summary>
     public byte[] CopyPixels() => (byte[])_pixels.Clone();
 
+    /// <summary>Gets one RGBA8 pixel by integer raster coordinate.</summary>
     public (byte Red, byte Green, byte Blue, byte Alpha) PixelAt(int x, int y)
     {
         if ((uint)x >= (uint)Width) throw new ArgumentOutOfRangeException(nameof(x));
@@ -34,6 +38,10 @@ public sealed class PaintingRasterImage
 /// </remarks>
 public static class PaintingRasterizer
 {
+    /// <summary>Rasterizes ordered semantic strokes using the documented CPU reference brush kernel.</summary>
+    /// <param name="canvas">The authored canvas definition.</param>
+    /// <param name="strokes">Ordered strokes targeting that canvas.</param>
+    /// <returns>A new immutable RGBA8 sRGB presentation image.</returns>
     public static PaintingRasterImage Rasterize(PaintingCanvas canvas, IEnumerable<PaintingStroke> strokes)
     {
         ArgumentNullException.ThrowIfNull(canvas);
