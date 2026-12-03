@@ -1,6 +1,6 @@
 # Painter's Studio — Portable Experience Contract
 
-**Status:** initial design contract on an isolated feature branch. This document does not claim an executable painter, renderer integration, or Quest hardware validation.
+**Status:** portable semantic model and document history implemented on `development`; raster presentation, renderer integration, and Quest hardware validation remain outstanding.
 
 **Tracking:** [Experiences #75](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/75) · [MyVR #41](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/41)
 
@@ -152,8 +152,8 @@ These should be introduced only with explicit contracts, tests and evidence. The
 ## 11. Evidence ledger
 
 At the time this document was authored:
-- **Designed here:** portable canvas/stroke semantics and the first painter milestone.
-- **Not claimed implemented:** executable painter, rasterization engine, save/reopen path, non-VR editor, MyVR adapter or renderer integration.
-- **Not claimed verified:** physical Quest 2 tracking, pressure/force sensing, haptics, frame performance or visual fidelity.
+- **Implemented in source:** validated canvas and brush identities/parameters; normalized ordered stroke samples; local stroke capture with explicit completion/cancellation; deterministic pressure fallback; semantic stroke history with undo/redo; canonical JSON save/reopen.
+- **Not yet implemented:** rasterization/brush kernel, non-VR editor surface, MyVR input adapter, renderer integration, image import/layers/masks/filters, 3D painting, clay sculpting or stone carving.
+- **Not yet verified:** CI for the initial implementation is pending; physical Quest 2 tracking, pressure/force sensing, haptics, frame performance and perceptual fidelity remain unverified.
 
 Update this ledger only when code, tests and exact commit evidence support the change.
