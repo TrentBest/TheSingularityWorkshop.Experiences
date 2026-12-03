@@ -11,6 +11,7 @@
     "development",
     "feature/blackjack-rules-kernel",
     "feature/ciai-v1-provenance-producer",
+    "feature/diegetic-painter-studio",
     "feature/epersteins-island",
     "feature/experience-microbundle-identity-map",
     "feature/experience-repository-binding-plan",
@@ -20,9 +21,9 @@
     "master",
     "work/experience-repository-binding"
   ],
-  "branch_count": 13,
+  "branch_count": 14,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-01T22:35:29Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/46761314049",
-  "triggering_commit": "319a41d47bb58f4a4a8b107a15b41def7eccd9f7"
+  "evaluated_at": "2026-12-03T03:58:34Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47030244994",
+  "triggering_commit": "d90355268186531e922a64abc8b355f6e1ea1be8"
 }
