@@ -4,6 +4,12 @@ on:
   push:
     branches: [development]
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the verified Observatory artifact through CiAi
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -116,7 +122,7 @@ jobs:
   upload-site:
     name: Prepare the Observatory Pages artifact
     needs: [verify, verify-site]
-    if: github.ref == 'refs/heads/development'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy
     runs-on: ubuntu-24.04
     steps:
       - name: Check out source
@@ -129,7 +135,7 @@ jobs:
   deploy:
     name: Deploy through CiAi
     needs: upload-site
-    if: github.ref == 'refs/heads/development'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy
     permissions:
       pages: write
       id-token: write
