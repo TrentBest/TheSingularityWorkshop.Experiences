@@ -3,7 +3,7 @@ using Xunit;
 
 namespace TheSingularityWorkshop.Experiences.CapsuleClinic.Tests;
 
-public sealed class CapsuleClinicLocalSessionTests
+public sealed class CapsuleClinicPresentationRevisionTests
 {
     [Fact]
     public void InitialPresentationSnapshotHasNonZeroRevisionAndStableSnapshot()
@@ -15,7 +15,7 @@ public sealed class CapsuleClinicLocalSessionTests
 
         Assert.Equal(1L, first.SourceRevision);
         Assert.Equal(first.SourceRevision, second.SourceRevision);
-        AssertSnapshotsEquivalent(first.Snapshot, second.Snapshot);
+        AssertRevisionSnapshotsEquivalent(first.Snapshot, second.Snapshot);
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public sealed class CapsuleClinicLocalSessionTests
         Assert.True(result.Decision.Accepted);
         Assert.Equal(before.SourceRevision + 1, result.SourceRevision);
         Assert.Equal(result.SourceRevision, after.SourceRevision);
-        AssertSnapshotsEquivalent(result.Snapshot, after.Snapshot);
+        AssertRevisionSnapshotsEquivalent(result.Snapshot, after.Snapshot);
     }
 
     [Fact]
@@ -45,10 +45,10 @@ public sealed class CapsuleClinicLocalSessionTests
         Assert.False(result.Decision.Accepted);
         Assert.Equal(before.SourceRevision, result.SourceRevision);
         Assert.Equal(before.SourceRevision, after.SourceRevision);
-        AssertSnapshotsEquivalent(before.Snapshot, result.Snapshot);
+        AssertRevisionSnapshotsEquivalent(before.Snapshot, result.Snapshot);
     }
 
-    private static void AssertSnapshotsEquivalent(CapsuleArenaSnapshot expected, CapsuleArenaSnapshot actual)
+    private static void AssertRevisionSnapshotsEquivalent(CapsuleArenaSnapshot expected, CapsuleArenaSnapshot actual)
     {
         Assert.Equal(expected.LocalPlayerId, actual.LocalPlayerId);
         Assert.Equal(expected.BoardWidth, actual.BoardWidth);
