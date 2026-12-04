@@ -27,7 +27,13 @@ GitHub reports **14 branches**: the two canonical branches plus 12 additional br
 
 All nine associated PRs above are open drafts. They are not candidates for automatic closure or deletion. The two repository-binding PRs (#66 and #67) are separate branches and should be reviewed as a stack/overlap before either is retired. PR #54 is the portable contract foundation; #66/#67 are repository-local implementation layers.
 
-The latest push-triggered workflow lookup for each open PR head returned only Sith Policy runs. Those runs failed (one was cancelled) because the live repository inventory violates the two-branch rule. That result is **not** evidence that the feature-specific code or tests pass or fail. Exact-head feature validation remains required before any integration decision.
+CI evidence has since been refined for the repository-binding stack:
+
+- PR #67 (`feature/experience-repository-binding-plan`, head `71c8b12719b1155a0ef5c96738d0b13350139ce2`) has a successful build workflow run. Its `source-integration-tests` job passed, including **Test verified Experience artifact bindings against filesystem repository**, plus the Moniker.Motion.Wave and other source-integration tests. This is positive exact-head evidence for that PR revision, not merge authorization.
+- PR #66 (`work/experience-repository-binding`, head `54c4eb55fed31eb7e7a8d339f2e954f50b7642a9`) has a failed build workflow run. Its source-integration build failed because the MicroBundleRepository namespace/types were not available to that PR revision's integration project. The other listed build/test jobs passed. This is a concrete blocker for #66 at that revision, not a general failure of the feature.
+- For the other open PR heads, the workflow lookups inspected during this audit did not establish current feature-specific validation; Sith Policy failures/cancellation reflect the branch-count violation and do not validate feature code.
+
+PR #66 and #67 are competing implementations of the same repository-local binding slice and should not both be integrated as independent public APIs. The current evidence favors continuing review on #67, stacked on #54, while preserving the portable identity → repository-local address → platform/FSM_COS slot boundary. #67 still needs review of its public surface and exact dependency-head compatibility. No PR is approved or merged by this audit.
 
 Three branches have no matching open PR in the current open-PR search:
 - `feature/diegetic-painter-studio`: one unique documentation change.
