@@ -26,6 +26,32 @@ public static class CapsuleClinicPipelineSvgRenderer
         return RenderCoreAsync(presentation.Frame, presentation.ResourceCatalog, presentation.CommandCount, cancellationToken);
     }
 
+    /// <summary>
+    /// Produces one SVG document through a revision-checked coarse-to-detailed handoff.
+    /// Observer revision 1 denotes the browser's fixed, complete four-pane arena viewport.
+    /// </summary>
+    public static Task<string> RenderWithHandoffAsync(
+        CapsuleClinicPresentationSnapshot presentationSnapshot,
+        long observerRevision,
+        CancellationToken cancellationToken = default)
+    {
+        var startedAt = DateTimeOffset.UtcNow;
+        var handoff = new CapsuleClinicRepresentationHandoff(
+            presentationSnapshot, observerRevision, startedAt);
+
+        // Frame preparation is synchronous in this CPU/SVG integration. The current coarse
+        // frame remains selected until the bucket accepts the detailed frame and the handoff
+        // validates the exact source and fixed-view revisions.
+        if (handoff.CompleteDetailedPreparation(DateTimeOffset.UtcNow, coversObserverView: true))
+            handoff.TryCommit(presentationSnapshot.SourceRevision, observerRevision);
+
+        return RenderCoreAsync(
+            handoff.CurrentFrame,
+            handoff.CurrentResourceCatalog,
+            handoff.CurrentCommandCount,
+            cancellationToken);
+    }
+
     /// <summary>Produces one SVG document from the coarse semantic representation of a session snapshot.</summary>
     public static Task<string> RenderCoarseAsync(
         CapsuleClinicPresentationSnapshot presentationSnapshot,
