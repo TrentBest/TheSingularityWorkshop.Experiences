@@ -66,4 +66,33 @@ public sealed class CapsuleClinicLocalSessionTests
             Assert.Equal(expectedPane.Player?.LastAcceptedSequence, actualPane.Player?.LastAcceptedSequence);
         }
     }
+    [Fact]
+    public void AcceptedBlockedMovementStillAdvancesSourceRevision()
+    {
+        using var session = new CapsuleClinicLocalSession("blocked-revision-room", "alice", 101, "bot", 202);
+        var presentation = session.CapturePresentationSnapshot();
+        var local = Assert.IsType<PuzzlePlayerView>(presentation.Snapshot.Panes[0].Player);
+        var active = Assert.IsType<ActiveCapsule>(local.Active);
+
+        while (active.PivotX > 0)
+        {
+            var move = session.SubmitIntent(CapsuleClinicIntents.MoveLeft);
+            Assert.True(move.Decision.Accepted);
+            presentation = session.CapturePresentationSnapshot();
+            local = Assert.IsType<PuzzlePlayerView>(presentation.Snapshot.Panes[0].Player);
+            active = Assert.IsType<ActiveCapsule>(local.Active);
+        }
+
+        var atBoundary = presentation;
+        var blocked = session.SubmitIntent(CapsuleClinicIntents.MoveLeft);
+        var afterBlocked = session.CapturePresentationSnapshot();
+
+        Assert.True(blocked.Decision.Accepted);
+        Assert.Equal(atBoundary.SourceRevision + 1, blocked.SourceRevision);
+        Assert.Equal(blocked.SourceRevision, afterBlocked.SourceRevision);
+        Assert.Equal(
+            Assert.IsType<ActiveCapsule>(atBoundary.Snapshot.Panes[0].Player!.Active).PivotX,
+            Assert.IsType<ActiveCapsule>(blocked.Snapshot.Panes[0].Player!.Active).PivotX);
+    }
+
 }
