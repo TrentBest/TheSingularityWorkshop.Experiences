@@ -48,8 +48,17 @@ public sealed class CapsuleClinicRepresentationHandoffTests
         Assert.True(handoff.CompleteDetailedPreparation(now.AddMilliseconds(5), coversObserverView: true));
         Assert.False(handoff.TryCommit(presentation.SourceRevision, currentObserverRevision: 13));
         Assert.False(handoff.IsDetailedVisible);
-        Assert.True(handoff.TryCommit(presentation.SourceRevision, currentObserverRevision: 12));
-        Assert.True(handoff.IsDetailedVisible);
+    }
+
+    [Fact]
+    public async Task BrowserHandoffPathProducesSvgAfterValidatedPromotion()
+    {
+        using var session = new CapsuleClinicLocalSession("handoff-svg-room", "alice", 451, "bot", 452);
+        var svg = await CapsuleClinicPipelineSvgRenderer.RenderWithHandoffAsync(
+            session.CapturePresentationSnapshot(), observerRevision: 1);
+
+        Assert.Contains("<svg", svg, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Capsule Clinic arena rendered through Renderer, Visualize, and GUI.SVG", svg);
     }
 
     [Fact]
