@@ -68,8 +68,9 @@ public sealed class CapsuleClinicRepresentationHandoff
         var nearHorizon = new EventHorizon("Near", maximumDistance: 10, updatesPerSecond: 60);
         _geometryBucket = new EventHorizonBucket("Geometry", nearHorizon, updatesPerSecond: 60);
         _geometryBucket.SetSourceRevision(SourceRevision);
-        if (!_geometryBucket.TryBeginRefresh(startedAt, out _refreshTicket))
+        if (!_geometryBucket.TryBeginRefresh(startedAt, out var refreshTicket))
             throw new InvalidOperationException("The initial detailed geometry refresh should be due.");
+        _refreshTicket = refreshTicket;
     }
 
     /// <summary>Authoritative source revision captured with both representations.</summary>
