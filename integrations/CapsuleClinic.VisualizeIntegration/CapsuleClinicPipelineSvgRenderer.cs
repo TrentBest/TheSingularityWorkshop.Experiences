@@ -42,7 +42,9 @@ public static class CapsuleClinicPipelineSvgRenderer
         // Frame preparation is synchronous in this CPU/SVG integration. The current coarse
         // frame remains selected until the bucket accepts the detailed frame and the handoff
         // validates the exact source and fixed-view revisions.
-        if (handoff.CompleteDetailedPreparation(DateTimeOffset.UtcNow, coversObserverView: true))
+        if (handoff.CompleteDetailedPreparation(
+            DateTimeOffset.UtcNow,
+            coversObserverView: handoff.FixedArenaViewportCoverageEstablished))
             handoff.TryCommit(presentationSnapshot.SourceRevision, observerRevision);
 
         return RenderCoreAsync(
