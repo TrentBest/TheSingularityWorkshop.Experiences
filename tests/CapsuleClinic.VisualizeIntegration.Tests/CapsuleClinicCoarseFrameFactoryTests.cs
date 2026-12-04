@@ -29,6 +29,16 @@ public sealed class CapsuleClinicCoarseFrameFactoryTests
     }
 
     [Fact]
+    public async Task CoarseFrameRendersThroughRendererVisualizeAndGuiSvg()
+    {
+        using var session = new CapsuleClinicLocalSession("coarse-svg-room", "alice", 101, "bot", 202);
+        var svg = await CapsuleClinicPipelineSvgRenderer.RenderCoarseAsync(session.CapturePresentationSnapshot());
+
+        Assert.Contains("<svg", svg, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Capsule Clinic arena rendered through Renderer, Visualize, and GUI.SVG", svg);
+    }
+
+    [Fact]
     public void CoarseFrameRejectsMissingPresentationSnapshot()
     {
         Assert.Throws<ArgumentNullException>(() => CapsuleClinicCoarseFrameFactory.Create(null!));
