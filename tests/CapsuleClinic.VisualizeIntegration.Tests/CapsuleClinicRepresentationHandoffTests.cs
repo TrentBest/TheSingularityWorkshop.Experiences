@@ -74,10 +74,10 @@ public sealed class CapsuleClinicRepresentationHandoffTests
         var handoff = new CapsuleClinicRepresentationHandoff(presentation, observerRevision: 4, now);
 
         // A second invalidation supersedes the ticket issued by construction.
-        // The consumer keeps the coarse frame visible because the candidate cannot be accepted.
-        // Invalidation is represented by an observer revision change at the handoff boundary;
-        // the ticket test is covered by the Renderer bucket contract itself.
-        Assert.False(handoff.TryCommit(presentation.SourceRevision, currentObserverRevision: 5));
+        handoff.InvalidatePendingGeometry(BucketDirtyReason.ObserverChanged);
+        Assert.False(handoff.CompleteDetailedPreparation(now.AddMilliseconds(5), coversObserverView: true));
+        Assert.False(handoff.TryCommit(presentation.SourceRevision, currentObserverRevision: 4));
         Assert.False(handoff.IsDetailedVisible);
+        Assert.Equal(1, handoff.GeometryMetrics.RejectedRefreshes);
     }
 }
