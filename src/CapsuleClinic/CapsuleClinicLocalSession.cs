@@ -151,7 +151,8 @@ public sealed class CapsuleClinicLocalSession : IDisposable
         var decision = _room.ApplyCommand(_localPlayerId, command);
         if (decision.Accepted)
         {
-            _nextSequence++;
+            if (_nextSequence < ulong.MaxValue)
+                _nextSequence++;
             _sourceRevision++;
         }
 
