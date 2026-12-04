@@ -64,7 +64,7 @@ public sealed class CapsuleClinicRepresentationHandoffTests
     }
 
     [Fact]
-    public void StaleSourceRevisionCannotPromotePreparedDetailedFrame()
+    public void LiveAuthoritativeMutationDuringPreparationPreventsStalePromotion()
     {
         using var session = new CapsuleClinicLocalSession("handoff-source-room", "alice", 501, "bot", 502);
         var presentation = session.CapturePresentationSnapshot();
@@ -72,8 +72,14 @@ public sealed class CapsuleClinicRepresentationHandoffTests
         var handoff = new CapsuleClinicRepresentationHandoff(presentation, observerRevision: 3, now);
 
         Assert.True(handoff.CompleteDetailedPreparation(now.AddMilliseconds(5), coversObserverView: true));
-        Assert.False(handoff.TryCommit(presentation.SourceRevision + 1, currentObserverRevision: 3));
+        var mutation = session.SubmitIntent(CapsuleClinicIntents.MoveLeft);
+        Assert.True(mutation.Decision.Accepted);
+        var liveSourceRevision = session.CapturePresentationSnapshot().SourceRevision;
+
+        Assert.True(liveSourceRevision > presentation.SourceRevision);
+        Assert.False(handoff.TryCommit(liveSourceRevision, currentObserverRevision: 3));
         Assert.False(handoff.IsDetailedVisible);
+        Assert.NotEmpty(handoff.CurrentFrame.Commands);
     }
 
     [Fact]
