@@ -49,7 +49,11 @@ app.MapGet("/api/arena.svg", async (CancellationToken cancellationToken) =>
     lock (sessionGate)
         presentation = session.CapturePresentationSnapshot();
 
-    var svg = await CapsuleClinicPipelineSvgRenderer.RenderAsync(presentation, cancellationToken);
+    // The browser currently exposes one fixed four-pane arena viewport. Revision 1 identifies
+    // that view contract; a future resizable/movable observer must advance this revision.
+    const long observerRevision = 1;
+    var svg = await CapsuleClinicPipelineSvgRenderer.RenderWithHandoffAsync(
+        presentation, observerRevision, cancellationToken);
     return Results.Text(svg, "image/svg+xml");
 });
 
