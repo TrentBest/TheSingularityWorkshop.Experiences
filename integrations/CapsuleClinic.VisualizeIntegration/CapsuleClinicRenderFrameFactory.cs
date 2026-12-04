@@ -19,12 +19,12 @@ public static class CapsuleClinicRenderFrameFactory
     public static CapsuleClinicRenderFrame Create(CapsuleClinicPresentationSnapshot presentationSnapshot)
     {
         ArgumentNullException.ThrowIfNull(presentationSnapshot);
-        if (presentationSnapshot.SourceRevision == 0)
+        if (presentationSnapshot.SourceRevision <= 0)
             throw new ArgumentOutOfRangeException(nameof(presentationSnapshot), "Source revisions must be non-zero.");
         return CreateCore(presentationSnapshot.Snapshot, presentationSnapshot.SourceRevision);
     }
 
-    private static CapsuleClinicRenderFrame CreateCore(CapsuleArenaSnapshot snapshot, ulong? sourceRevision)
+    private static CapsuleClinicRenderFrame CreateCore(CapsuleArenaSnapshot snapshot, long? sourceRevision)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         var emptyGeometryId = new RenderResourceId(1);
