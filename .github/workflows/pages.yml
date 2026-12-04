@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Check out pinned FSM_API development source
+      - name: Check out FSM_API development source
         uses: actions/checkout@v4
         with:
           repository: TrentBest/FSM_API
