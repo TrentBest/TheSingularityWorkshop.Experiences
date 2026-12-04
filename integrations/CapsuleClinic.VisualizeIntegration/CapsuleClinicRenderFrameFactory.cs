@@ -196,7 +196,7 @@ public sealed record CapsuleClinicRenderFrame(
     int BoardHeight,
     int OccupiedCells,
     int ActiveSegments,
-    ulong? SourceRevision = null)
+    long? SourceRevision = null)
 {
     /// <summary>Number of board-cell presentation commands before active capsule segments.</summary>
     public int BaseCellCommands => PaneCount * BoardWidth * BoardHeight;
