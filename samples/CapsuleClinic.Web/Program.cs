@@ -21,11 +21,13 @@ app.MapGet("/api/state", () =>
 {
     lock (sessionGate)
     {
-        var snapshot = session.CaptureSnapshot();
+        var presentation = session.CapturePresentationSnapshot();
+        var snapshot = presentation.Snapshot;
         var local = snapshot.Panes.Single(pane => pane.Pane == ArenaPane.LocalUpperLeft).Player;
         var active = local?.Active;
         return Results.Ok(new
         {
+            presentation.SourceRevision,
             snapshot.LocalPlayerId,
             snapshot.BoardWidth,
             snapshot.BoardHeight,
@@ -43,11 +45,11 @@ app.MapGet("/api/state", () =>
 
 app.MapGet("/api/arena.svg", async (CancellationToken cancellationToken) =>
 {
-    CapsuleArenaSnapshot snapshot;
+    CapsuleClinicPresentationSnapshot presentation;
     lock (sessionGate)
-        snapshot = session.CaptureSnapshot();
+        presentation = session.CapturePresentationSnapshot();
 
-    var svg = await CapsuleClinicPipelineSvgRenderer.RenderAsync(snapshot, cancellationToken);
+    var svg = await CapsuleClinicPipelineSvgRenderer.RenderAsync(presentation, cancellationToken);
     return Results.Text(svg, "image/svg+xml");
 });
 
@@ -82,6 +84,7 @@ IResult Submit(string intentId)
             accepted = result.Decision.Accepted,
             rejection = result.Decision.Rejection.ToString(),
             sequence = result.Decision.Sequence,
+            result.SourceRevision,
             lastAcceptedSequence = local?.LastAcceptedSequence ?? 0,
             gameOver = local?.GameOver ?? false
         });
