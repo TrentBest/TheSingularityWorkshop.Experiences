@@ -46,7 +46,7 @@ public sealed record CapsuleClinicSessionResult(
     CapsuleArenaSnapshot Snapshot)
 {
     /// <summary>The source revision captured with <see cref="Snapshot"/>.</summary>
-    public ulong SourceRevision { get; init; }
+    public long SourceRevision { get; init; }
 }
 
 /// <summary>
@@ -54,7 +54,7 @@ public sealed record CapsuleClinicSessionResult(
 /// </summary>
 /// <remarks>The revision identifies the source state, not a render request or a player's command sequence.</remarks>
 public sealed record CapsuleClinicPresentationSnapshot(
-    ulong SourceRevision,
+    long SourceRevision,
     CapsuleArenaSnapshot Snapshot);
 
 /// <summary>
@@ -70,7 +70,7 @@ public sealed class CapsuleClinicLocalSession : IDisposable
     private readonly AuthoritativePuzzleRoom _room;
     private readonly string _localPlayerId;
     private ulong _nextSequence = 1;
-    private ulong _sourceRevision = 1;
+    private long _sourceRevision = 1;
     private bool _disposed;
 
     /// <summary>Creates and starts a seeded two-player local session.</summary>
@@ -139,7 +139,7 @@ public sealed class CapsuleClinicLocalSession : IDisposable
         }
 
         // Refuse mutation before authority is invoked rather than allowing the revision to wrap.
-        if (_sourceRevision == ulong.MaxValue)
+        if (_sourceRevision == long.MaxValue)
             throw new InvalidOperationException("The Capsule Clinic source revision is exhausted; refusing further mutations.");
 
         var command = new GameCommandEnvelope(
