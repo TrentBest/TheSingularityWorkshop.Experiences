@@ -29,6 +29,7 @@ public sealed class CapsuleClinicRepresentationHandoffTests
         // The first candidate did not cover the view; it cannot be promoted. A new handoff
         // is prepared and completed with coverage explicitly established for the fixed viewport.
         var coveredHandoff = new CapsuleClinicRepresentationHandoff(presentation, observerRevision: 7, now);
+        Assert.True(coveredHandoff.FixedArenaViewportCoverageEstablished);
         Assert.True(coveredHandoff.CompleteDetailedPreparation(now.AddMilliseconds(5), coversObserverView: true));
         Assert.True(coveredHandoff.TryCommit(presentation.SourceRevision, 7));
         Assert.True(coveredHandoff.IsDetailedVisible);
