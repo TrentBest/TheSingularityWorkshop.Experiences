@@ -113,8 +113,8 @@ public sealed class CapsuleClinicRepresentationHandoff
         if (!_handoff.UpdatePending(
             _detailedRepresentationId,
             isReady: true,
-            coversObserverView,
-            ObserverRevision))
+            coversObserverView: coversObserverView,
+            observerRevision: ObserverRevision))
         {
             return false;
         }
