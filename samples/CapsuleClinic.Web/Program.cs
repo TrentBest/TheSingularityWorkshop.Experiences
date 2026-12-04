@@ -52,8 +52,19 @@ app.MapGet("/api/arena.svg", async (CancellationToken cancellationToken) =>
     // The browser currently exposes one fixed four-pane arena viewport. Revision 1 identifies
     // that view contract; a future resizable/movable observer must advance this revision.
     const long observerRevision = 1;
-    var svg = await CapsuleClinicPipelineSvgRenderer.RenderWithHandoffAsync(
-        presentation, observerRevision, cancellationToken);
+    var startedAt = DateTimeOffset.UtcNow;
+    var handoff = new CapsuleClinicRepresentationHandoff(
+        presentation, observerRevision, startedAt);
+
+    // Prepare outside the session lock. Before promotion, reacquire the lock and compare against
+    // the live authoritative revision so an intervening accepted command cannot publish stale detail.
+    handoff.CompleteDetailedPreparation(
+        DateTimeOffset.UtcNow,
+        coversObserverView: handoff.FixedArenaViewportCoverageEstablished);
+    lock (sessionGate)
+        handoff.TryCommit(session.CapturePresentationSnapshot().SourceRevision, observerRevision);
+
+    var svg = await CapsuleClinicPipelineSvgRenderer.RenderHandoffAsync(handoff, cancellationToken);
     return Results.Text(svg, "image/svg+xml");
 });
 
