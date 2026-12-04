@@ -16,6 +16,7 @@ public sealed class CapsuleClinicRepresentationHandoffTests
         var handoff = new CapsuleClinicRepresentationHandoff(presentation, observerRevision: 7, now);
 
         Assert.False(handoff.IsDetailedVisible);
+        Assert.NotEmpty(handoff.CurrentFrame.Commands);
         Assert.All(handoff.CurrentFrame.Commands, command =>
             Assert.Equal(RendererRepresentation.Semantic, command.Representation));
         Assert.NotNull(handoff.Snapshot.Pending);
