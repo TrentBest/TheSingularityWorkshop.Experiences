@@ -63,11 +63,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Check out pinned FSM_API development source
+      - name: Check out FSM_API development source
         uses: actions/checkout@v7
         with:
           repository: TrentBest/FSM_API
-          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          ref: development
           path: FSM_API
       - uses: actions/setup-dotnet@v6
         with:
@@ -235,11 +235,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Check out pinned FSM_API development source
+      - name: Check out FSM_API development source
         uses: actions/checkout@v7
         with:
           repository: TrentBest/FSM_API
-          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          ref: development
           path: FSM_API
       - uses: actions/setup-dotnet@v6
         with:
