@@ -19,7 +19,14 @@ The `CapsuleClinicLocalSession` owns the monotonic source revision. It starts at
 
 The current browser slice exposes accepted intents as its only mutation boundary. If simulation ticks or round replacement are later exposed, those authoritative mutation paths must advance this same revision contract. Per-player accepted-command sequences are not global source revisions.
 
-The coarse factory currently prepares a separate frame; it does not yet schedule or commit a live observer-driven handoff. The browser route remains on the detailed interactive representation until the Renderer handoff is wired to a real observer/view revision and validated coverage result. No GPU, pixel-equivalence, or performance claim is made.
+The browser's `/api/arena.svg` endpoint now uses `CapsuleClinicRepresentationHandoff`:
+- The coarse semantic frame is the initially visible representation.
+- The detailed interactive frame is staged separately with the same source revision and a fixed browser-view revision.
+- An independent Renderer geometry bucket issues a refresh ticket. A superseded ticket is rejected without replacing the coarse frame.
+- The detailed candidate can commit only after the bucket accepts its output, the candidate is ready, the caller confirms complete four-pane viewport coverage, and source/observer revisions still match.
+- If preparation, coverage, or revision validation fails, the coarse frame remains selected.
+
+The browser currently has one fixed four-pane arena viewport, identified by observer revision 1. If viewport geometry or observer movement becomes configurable, the host must own and advance this revision and establish coverage for that new view before allowing promotion. This is a synchronous CPU/SVG handoff proof, not an animated fade, GPU proof, pixel-equivalence proof, or performance claim.
 
 It does **not** own the session, advance rules, accept player intents, or make gameplay decisions. Those remain in the Experiences domain and browser host.
 
