@@ -104,13 +104,16 @@ jobs:
           done
           test "$ready" = "true"
           grep -q '"localPlayerId":"player"' /tmp/capsule-clinic-state.json
+          grep -q '"sourceRevision":1' /tmp/capsule-clinic-state.json
           svg_content_type=$(curl --silent --show-error --fail --output /tmp/capsule-clinic-arena.svg --write-out "%{content_type}" http://127.0.0.1:5088/api/arena.svg)
           case "$svg_content_type" in image/svg+xml*) ;; *) echo "Expected image/svg+xml, got: $svg_content_type" >&2; exit 1 ;; esac
           grep -q '<svg' /tmp/capsule-clinic-arena.svg
           grep -q 'Capsule Clinic arena rendered through Renderer, Visualize, and GUI.SVG' /tmp/capsule-clinic-arena.svg
           curl --silent --show-error --fail -H 'content-type: application/json' -d '{"key":"ArrowLeft"}' http://127.0.0.1:5088/api/key > /tmp/capsule-clinic-command.json
           grep -q '"accepted":true' /tmp/capsule-clinic-command.json
+          grep -q '"sourceRevision":2' /tmp/capsule-clinic-command.json
           curl --silent --show-error --fail http://127.0.0.1:5088/api/state > /tmp/capsule-clinic-state-after.json
           grep -q '"lastAcceptedSequence":1' /tmp/capsule-clinic-state-after.json
+          grep -q '"sourceRevision":2' /tmp/capsule-clinic-state-after.json
           status=$(curl --silent --show-error -H 'content-type: application/json' -d '{"key":"NotAKey"}' http://127.0.0.1:5088/api/key --output /dev/null --write-out "%{http_code}")
           test "$status" = "400"
