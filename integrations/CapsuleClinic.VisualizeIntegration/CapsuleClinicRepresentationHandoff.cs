@@ -40,6 +40,19 @@ public sealed class CapsuleClinicRepresentationHandoff
         ObserverRevision = observerRevision;
         _coarse = CapsuleClinicCoarseFrameFactory.Create(presentationSnapshot);
         _detailed = CapsuleClinicRenderFrameFactory.Create(presentationSnapshot);
+        var panes = presentationSnapshot.Snapshot.Panes.Select(pane => pane.Pane).ToHashSet();
+        FixedArenaViewportCoverageEstablished =
+            panes.SetEquals(new[]
+            {
+                ArenaPane.LocalUpperLeft,
+                ArenaPane.ComparisonUpperRight,
+                ArenaPane.ComparisonLowerLeft,
+                ArenaPane.ComparisonLowerRight
+            }) &&
+            _detailed.BaseCellCommands == _detailed.PaneCount * _detailed.BoardWidth * _detailed.BoardHeight &&
+            _coarse.SourceCellCount == _detailed.BaseCellCommands &&
+            _coarse.CommandCount > 0 &&
+            _detailed.CommandCount >= _detailed.BaseCellCommands;
 
         var current = new HorizonRepresentation(
             $"coarse:{SourceRevision}:{ObserverRevision}",
@@ -79,6 +92,12 @@ public sealed class CapsuleClinicRepresentationHandoff
     /// <summary>Observer/view revision for the fixed four-pane arena viewport.</summary>
     public long ObserverRevision { get; }
 
+    /// <summary>
+    /// Whether both generated frames structurally include all four expected panes and the complete
+    /// board-cell domain for the fixed browser viewport.
+    /// </summary>
+    public bool FixedArenaViewportCoverageEstablished { get; }
+
     /// <summary>Atomic current/pending selection state from Renderer.</summary>
     public HorizonHandoffSnapshot Snapshot => _handoff.Snapshot;
 
@@ -113,7 +132,7 @@ public sealed class CapsuleClinicRepresentationHandoff
         if (!_handoff.UpdatePending(
             _detailedRepresentationId,
             isReady: true,
-            coversObserverView: coversObserverView,
+            coversObserverView: coversObserverView && FixedArenaViewportCoverageEstablished,
             observerRevision: ObserverRevision))
         {
             return false;
