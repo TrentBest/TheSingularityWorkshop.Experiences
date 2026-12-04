@@ -11,12 +11,11 @@ public static class CapsuleClinicPipelineSvgRenderer
     /// <summary>Produces one SVG document from the supplied authoritative snapshot.</summary>
     public static Task<string> RenderAsync(
         CapsuleArenaSnapshot snapshot,
-        CancellationToken cancellationToken = default) =>
-        RenderCoreAsync(
-            CapsuleClinicRenderFrameFactory.Create(snapshot).Frame,
-            CapsuleClinicRenderFrameFactory.Create(snapshot).ResourceCatalog,
-            CapsuleClinicRenderFrameFactory.Create(snapshot).CommandCount,
-            cancellationToken);
+        CancellationToken cancellationToken = default)
+    {
+        var presentation = CapsuleClinicRenderFrameFactory.Create(snapshot);
+        return RenderCoreAsync(presentation.Frame, presentation.ResourceCatalog, presentation.CommandCount, cancellationToken);
+    }
 
     /// <summary>Produces one SVG document from a session-issued revision and its exact snapshot.</summary>
     public static Task<string> RenderAsync(
