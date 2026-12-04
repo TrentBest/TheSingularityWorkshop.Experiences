@@ -13,7 +13,7 @@ public sealed class CapsuleClinicLocalSessionTests
         var first = session.CapturePresentationSnapshot();
         var second = session.CapturePresentationSnapshot();
 
-        Assert.Equal(1UL, first.SourceRevision);
+        Assert.Equal(1L, first.SourceRevision);
         Assert.Equal(first.SourceRevision, second.SourceRevision);
         AssertSnapshotsEquivalent(first.Snapshot, second.Snapshot);
     }
