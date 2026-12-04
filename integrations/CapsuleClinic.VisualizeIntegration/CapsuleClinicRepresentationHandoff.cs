@@ -93,7 +93,8 @@ public sealed class CapsuleClinicRepresentationHandoff
     public RenderFrame CurrentFrame => IsDetailedVisible ? _detailed.Frame : _coarse.Frame;
 
     /// <summary>The matching resource catalog for the currently selected frame.</summary>
-    public VisualizerResourceCatalog CurrentResourceCatalog => _detailed.ResourceCatalog;
+    public VisualizerResourceCatalog CurrentResourceCatalog =>
+        IsDetailedVisible ? _detailed.ResourceCatalog : _coarse.ResourceCatalog;
 
     /// <summary>Number of draw commands in the currently selected frame.</summary>
     public int CurrentCommandCount => CurrentFrame.Commands.Count;
