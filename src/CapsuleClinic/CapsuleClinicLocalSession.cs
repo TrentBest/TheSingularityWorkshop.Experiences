@@ -1,5 +1,6 @@
 namespace TheSingularityWorkshop.Experiences.CapsuleClinic;
 
+
 /// <summary>Stable semantic intent identifiers exposed by the Capsule Clinic keyboard-first host.</summary>
 /// <remarks>
 /// These identifiers describe player intent, not direct board mutations. A host may bind keyboard,
@@ -42,6 +43,18 @@ public static class CapsuleClinicIntents
 public sealed record CapsuleClinicSessionResult(
     bool IntentRecognized,
     GameCommandDecision Decision,
+    CapsuleArenaSnapshot Snapshot)
+{
+    /// <summary>The source revision captured with <see cref="Snapshot"/>.</summary>
+    public ulong SourceRevision { get; init; }
+}
+
+/// <summary>
+/// An immutable presentation input whose revision is issued by the authoritative session.
+/// </summary>
+/// <remarks>The revision identifies the source state, not a render request or a player's command sequence.</remarks>
+public sealed record CapsuleClinicPresentationSnapshot(
+    ulong SourceRevision,
     CapsuleArenaSnapshot Snapshot);
 
 /// <summary>
@@ -57,6 +70,7 @@ public sealed class CapsuleClinicLocalSession : IDisposable
     private readonly AuthoritativePuzzleRoom _room;
     private readonly string _localPlayerId;
     private ulong _nextSequence = 1;
+    private ulong _sourceRevision = 1;
     private bool _disposed;
 
     /// <summary>Creates and starts a seeded two-player local session.</summary>
@@ -97,6 +111,13 @@ public sealed class CapsuleClinicLocalSession : IDisposable
         return CapsuleArenaSnapshot.Capture(_room, _localPlayerId);
     }
 
+    /// <summary>Captures the authoritative snapshot and its matching source revision.</summary>
+    public CapsuleClinicPresentationSnapshot CapturePresentationSnapshot()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        return new CapsuleClinicPresentationSnapshot(_sourceRevision, CaptureSnapshot());
+    }
+
     /// <summary>Submits one stable semantic intent through authoritative validation.</summary>
     public CapsuleClinicSessionResult SubmitIntent(string intentId)
     {
@@ -110,8 +131,16 @@ public sealed class CapsuleClinicLocalSession : IDisposable
                 CommandRejection.InvalidAction,
                 _nextSequence,
                 default);
-            return new CapsuleClinicSessionResult(false, rejected, CaptureSnapshot());
+            var unchanged = CapturePresentationSnapshot();
+            return new CapsuleClinicSessionResult(false, rejected, unchanged.Snapshot)
+            {
+                SourceRevision = unchanged.SourceRevision
+            };
         }
+
+        // Refuse mutation before authority is invoked rather than allowing the revision to wrap.
+        if (_sourceRevision == ulong.MaxValue)
+            throw new InvalidOperationException("The Capsule Clinic source revision is exhausted; refusing further mutations.");
 
         var command = new GameCommandEnvelope(
             _room.ProtocolVersion,
@@ -120,10 +149,17 @@ public sealed class CapsuleClinicLocalSession : IDisposable
             _nextSequence,
             action);
         var decision = _room.ApplyCommand(_localPlayerId, command);
-        if (decision.Accepted && _nextSequence < ulong.MaxValue)
+        if (decision.Accepted)
+        {
             _nextSequence++;
+            _sourceRevision++;
+        }
 
-        return new CapsuleClinicSessionResult(true, decision, CaptureSnapshot());
+        var presentation = CapturePresentationSnapshot();
+        return new CapsuleClinicSessionResult(true, decision, presentation.Snapshot)
+        {
+            SourceRevision = presentation.SourceRevision
+        };
     }
 
     /// <summary>Releases the in-process authoritative room and its FSM_API game instances.</summary>
