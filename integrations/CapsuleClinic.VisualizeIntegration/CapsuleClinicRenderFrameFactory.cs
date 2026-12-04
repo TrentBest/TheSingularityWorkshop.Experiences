@@ -11,10 +11,20 @@ public static class CapsuleClinicRenderFrameFactory
 {
     private const float CellSize = 0.035f;
 
-    /// <summary>Maps the supplied immutable snapshot into ordered draw commands and presentation resources.</summary>
-    /// <param name="snapshot">The authoritative snapshot to represent.</param>
-    /// <returns>A frame, matching resource catalog, and evidence counts.</returns>
-    public static CapsuleClinicRenderFrame Create(CapsuleArenaSnapshot snapshot)
+    /// <summary>Maps the supplied immutable snapshot into ordered draw commands and a Visualize resource catalog.</summary>
+    public static CapsuleClinicRenderFrame Create(CapsuleArenaSnapshot snapshot) =>
+        CreateCore(snapshot, sourceRevision: null);
+
+    /// <summary>Maps a session-issued revision and its exact immutable snapshot into a Renderer frame.</summary>
+    public static CapsuleClinicRenderFrame Create(CapsuleClinicPresentationSnapshot presentationSnapshot)
+    {
+        ArgumentNullException.ThrowIfNull(presentationSnapshot);
+        if (presentationSnapshot.SourceRevision == 0)
+            throw new ArgumentOutOfRangeException(nameof(presentationSnapshot), "Source revisions must be non-zero.");
+        return CreateCore(presentationSnapshot.Snapshot, presentationSnapshot.SourceRevision);
+    }
+
+    private static CapsuleClinicRenderFrame CreateCore(CapsuleArenaSnapshot snapshot, ulong? sourceRevision)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         var emptyGeometryId = new RenderResourceId(1);
@@ -145,7 +155,7 @@ public static class CapsuleClinicRenderFrameFactory
             new RenderView(Vector3.Zero, Matrix4x4.Identity, Matrix4x4.Identity),
             commands);
         return new CapsuleClinicRenderFrame(frame, catalog, snapshot.Panes.Count,
-            snapshot.BoardWidth, snapshot.BoardHeight, occupiedCells, activeSegments);
+            snapshot.BoardWidth, snapshot.BoardHeight, occupiedCells, activeSegments, sourceRevision);
     }
 
     private static void SetPolygon(VisualizerResourceCatalog catalog, RenderResourceId id, int sides)
@@ -185,7 +195,8 @@ public sealed record CapsuleClinicRenderFrame(
     int BoardWidth,
     int BoardHeight,
     int OccupiedCells,
-    int ActiveSegments)
+    int ActiveSegments,
+    ulong? SourceRevision = null)
 {
     /// <summary>Number of board-cell presentation commands before active capsule segments.</summary>
     public int BaseCellCommands => PaneCount * BoardWidth * BoardHeight;
