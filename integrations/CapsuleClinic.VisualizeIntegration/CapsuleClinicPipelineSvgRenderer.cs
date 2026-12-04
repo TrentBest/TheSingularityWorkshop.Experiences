@@ -9,14 +9,21 @@ namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 public static class CapsuleClinicPipelineSvgRenderer
 {
     /// <summary>Produces one SVG document from the supplied authoritative snapshot.</summary>
-    /// <param name="snapshot">Snapshot captured from the authoritative Capsule Clinic session.</param>
-    /// <param name="cancellationToken">Cancellation requested by the HTTP request or host.</param>
-    /// <returns>The complete SVG document.</returns>
-    public static async Task<string> RenderAsync(
+    public static Task<string> RenderAsync(
         CapsuleArenaSnapshot snapshot,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) =>
+        RenderCoreAsync(CapsuleClinicRenderFrameFactory.Create(snapshot), cancellationToken);
+
+    /// <summary>Produces one SVG document from a session-issued revision and its exact snapshot.</summary>
+    public static Task<string> RenderAsync(
+        CapsuleClinicPresentationSnapshot presentationSnapshot,
+        CancellationToken cancellationToken = default) =>
+        RenderCoreAsync(CapsuleClinicRenderFrameFactory.Create(presentationSnapshot), cancellationToken);
+
+    private static async Task<string> RenderCoreAsync(
+        CapsuleClinicRenderFrame presentation,
+        CancellationToken cancellationToken)
     {
-        var presentation = CapsuleClinicRenderFrameFactory.Create(snapshot);
         var adaptedFrame = new RendererFrameAdapter().Adapt(presentation.Frame);
         string? svg = null;
         await using var visualizer = new Visualizer(
