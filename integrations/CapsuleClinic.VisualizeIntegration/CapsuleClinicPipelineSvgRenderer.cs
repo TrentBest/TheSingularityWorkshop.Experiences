@@ -47,6 +47,15 @@ public static class CapsuleClinicPipelineSvgRenderer
             coversObserverView: handoff.FixedArenaViewportCoverageEstablished))
             handoff.TryCommit(presentationSnapshot.SourceRevision, observerRevision);
 
+        return RenderHandoffAsync(handoff, cancellationToken);
+    }
+
+    /// <summary>Renders the representation currently selected by a completed or pending handoff.</summary>
+    public static Task<string> RenderHandoffAsync(
+        CapsuleClinicRepresentationHandoff handoff,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(handoff);
         return RenderCoreAsync(
             handoff.CurrentFrame,
             handoff.CurrentResourceCatalog,
