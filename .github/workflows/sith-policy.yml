@@ -42,9 +42,9 @@ jobs:
           branches=()
           branch_count="unknown"
 
-          # Enumerate the authoritative remote branch inventory through the GitHub API.
-          # Checkout refs are not a reliable inventory when the runner has a partial refspec.
-          if gh api --paginate "repos/$GH_REPO/branches?per_page=100" --jq '.[].name' > "$branch_file" &&
+          # Fetch every remote head explicitly; checkout's default refspec can be narrower.
+          if git fetch --prune --no-tags origin '+refs/heads/*:refs/remotes/origin/*' &&
+             git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin > "$branch_file" &&
              grep -q . "$branch_file"; then
             mapfile -t branches < <(grep -vx 'HEAD' "$branch_file" | sort -u)
             branch_count="${#branches[@]}"
