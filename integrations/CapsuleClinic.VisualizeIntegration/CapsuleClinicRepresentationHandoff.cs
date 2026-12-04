@@ -122,6 +122,10 @@ public sealed class CapsuleClinicRepresentationHandoff
         return true;
     }
 
+    /// <summary>Invalidates the pending geometry refresh without disturbing the visible coarse frame.</summary>
+    public void InvalidatePendingGeometry(BucketDirtyReason reason) =>
+        _geometryBucket.MarkDirty(reason);
+
     /// <summary>
     /// Commits detailed output only if the source and observer revisions still match the prepared frame.
     /// </summary>
