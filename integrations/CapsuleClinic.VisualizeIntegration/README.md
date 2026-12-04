@@ -24,6 +24,7 @@ The browser's `/api/arena.svg` endpoint now uses `CapsuleClinicRepresentationHan
 - The detailed interactive frame is staged separately with the same source revision and a fixed browser-view revision.
 - An independent Renderer geometry bucket issues a refresh ticket. A superseded ticket is rejected without replacing the coarse frame.
 - The detailed candidate can commit only after the bucket accepts its output, the candidate is ready, the caller confirms complete four-pane viewport coverage, and source/observer revisions still match.
+- The browser host prepares outside the session lock, then reacquires the lock and compares the candidate against the live session source revision immediately before commit. An accepted intent during preparation therefore prevents stale promotion.
 - If preparation, coverage, or revision validation fails, the coarse frame remains selected.
 
 The browser currently has one fixed four-pane arena viewport, identified by observer revision 1. If viewport geometry or observer movement becomes configurable, the host must own and advance this revision and establish coverage for that new view before allowing promotion. This is a synchronous CPU/SVG handoff proof, not an animated fade, GPU proof, pixel-equivalence proof, or performance claim.
