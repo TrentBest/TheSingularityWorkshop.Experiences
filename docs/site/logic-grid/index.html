@@ -44,11 +44,11 @@ function renderMatrix(id,key,labels){
   const row=document.createElement("tr"),heading=document.createElement("th");heading.scope="row";heading.textContent=guest;row.append(heading);
   labels.forEach((label,c)=>{
    const td=document.createElement("td"),button=document.createElement("button"),state=states[key][r][c];
-   button.type="button";button.className="cell";button.dataset.state=state===1?"yes":state===-1?"no":"blank";
+   button.type="button";button.className="cell";button.dataset.row=r;button.dataset.col=c;button.dataset.state=state===1?"yes":state===-1?"no":"blank";
    button.textContent=state===1?"✓":state===-1?"×":"·";
    button.setAttribute("aria-label",guest+" with "+label+": "+(state===1?"confirmed":state===-1?"ruled out":"unmarked"));
    button.setAttribute("aria-pressed",String(state===1));
-   button.addEventListener("click",()=>{states[key][r][c]=state===0?1:state===1?-1:0;renderMatrix(id,key,labels);setStatus("Mark updated. Keep using the clues to narrow the possibilities.")});
+   button.addEventListener("click",()=>{states[key][r][c]=state===0?1:state===1?-1:0;renderMatrix(id,key,labels);body.querySelector('button[data-row="'+r+'"][data-col="'+c+'"]')?.focus();setStatus("Mark updated. Keep using the clues to narrow the possibilities.")});
    td.append(button);row.append(td);
   });body.append(row);
  });
