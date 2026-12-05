@@ -57,9 +57,11 @@
     "Bundle references are versioned roots; FSM_COS resolves dependencies.",
     "The current WebPage host has not yet been migrated to load this artifact at runtime.",
     "New executable behavior must arrive as a trusted, versioned MicroBundle artifact; JSON is declarative data, not executable code.",
-    "The string key is stable for source control; a numeric Experience ID must be reserved before this can be published through the current MicroBundleRepository ExperienceArtifactAddress contract."
+    "Published Experience identity remains unresolved under Experiences issue 74: define the complete immutable package byte boundary and external ontology, exact version, and SHA-256 identity before assigning or publishing an Experience ID.",
+    "Do not conflate Experience-level logical identity with repository-local numeric retrieval addresses or FSM_COS runtime slots.",
+    "The Workshop publisher-authority and destination relationship is tracked separately under Experiences issue 77."
   ],
   "experienceKey": "workshop-showcase",
   "experienceId": null,
-  "identityStatus": "pending-numeric-reservation"
+  "identityStatus": "pending-publication-identity-contract"
 }
