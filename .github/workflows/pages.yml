@@ -62,10 +62,13 @@ jobs:
           from pathlib import Path
 
           root = Path("docs/site")
-          pages = [root / "index.html", root / "lenny/index.html", root / "sudoku/index.html", root / "domino-studio/index.html"]
-          for page in pages:
+          required_pages = [root / "index.html", root / "lenny/index.html", root / "sudoku/index.html", root / "domino-studio/index.html"]
+          for page in required_pages:
               if not page.is_file():
                   raise SystemExit(f"Missing required visitor page: {page}")
+          pages = sorted(root.rglob("*.html"))
+          if not pages:
+              raise SystemExit(f"No visitor HTML pages found under {root}")
 
           class PageParser(HTMLParser):
               def __init__(self):
@@ -107,10 +110,11 @@ jobs:
               for index, script in enumerate(parser.scripts):
                   if script.strip():
                       extension = "mjs" if parser.script_types[index] == "module" else "js"
-                      Path(f"/tmp/{page.parent.name or 'site'}-{index}.{extension}").write_text(script, encoding="utf-8")
+                      page_key = str(page.relative_to(root)).replace("/", "-").replace(".", "-")
+                      Path(f"/tmp/experiences-site-{page_key}-{index}.{extension}").write_text(script, encoding="utf-8")
               print(f"Validated {page}: {len(parser.links)} local links/scripts, {len(parser.scripts)} scripts")
           PY
-          for script in /tmp/site-*.js /tmp/site-*.mjs /tmp/sudoku-*.js /tmp/sudoku-*.mjs /tmp/domino-studio-*.js /tmp/domino-studio-*.mjs; do
+          for script in /tmp/experiences-site-*.js /tmp/experiences-site-*.mjs; do
             if [ -f "$script" ]; then node --check "$script"; fi
           done
           node --check docs/site/domino-studio/hermit-domino-planner.js
@@ -147,7 +151,11 @@ jobs:
               html = html.replace("</head>", style + chr(10) + "</head>", 1)
               html = html.replace("</body>", mark + chr(10) + "</body>", 1)
               page.write_text(html, encoding="utf-8")
-          print(f"Jazz Hands verified on {len(pages)} published HTML page(s).")
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              if html.count('id="singularity-jazz-hands"') != 1 or html.count('id="singularity-jazz-hands-style"') != 1:
+                  raise SystemExit(f"Jazz Hands stamp is missing or duplicated: {page}")
+          print(f"Jazz Hands verified exactly once on all {len(pages)} published HTML page(s).")
           PY
 
       - name: Upload the Experiences Observatory
