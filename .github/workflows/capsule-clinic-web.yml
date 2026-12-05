@@ -79,17 +79,17 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore Capsule Clinic tests
-        run: dotnet restore tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj
+        run: dotnet restore tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj -p:WorkshopUseFsmApiRepositorySource=true
       - name: Run Capsule Clinic tests
-        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release --no-restore
+        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
       - name: Restore Capsule Clinic presentation integration tests
-        run: dotnet restore tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj
+        run: dotnet restore tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj -p:WorkshopUseFsmApiRepositorySource=true
       - name: Run Capsule Clinic presentation integration tests
-        run: dotnet test tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj --configuration Release --no-restore -m:1
+        run: dotnet test tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj --configuration Release --no-restore -m:1 -p:WorkshopUseFsmApiRepositorySource=true
       - name: Restore browser host and presentation pipeline
-        run: dotnet restore samples/CapsuleClinic.Web/CapsuleClinic.Web.csproj
+        run: dotnet restore samples/CapsuleClinic.Web/CapsuleClinic.Web.csproj -p:WorkshopUseFsmApiRepositorySource=true
       - name: Build browser host and presentation pipeline
-        run: dotnet build samples/CapsuleClinic.Web/CapsuleClinic.Web.csproj --configuration Release --no-restore
+        run: dotnet build samples/CapsuleClinic.Web/CapsuleClinic.Web.csproj --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
       - name: Smoke-test browser authority and Renderer to GUI.SVG endpoint
         shell: bash
         run: |
