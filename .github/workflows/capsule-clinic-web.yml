@@ -55,13 +55,13 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: TrentBest/FSM_API
-          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          ref: development
           path: FSM_API
       - name: Checkout FSM_API source for the Renderer and Capsule Clinic source root
         uses: actions/checkout@v7
         with:
           repository: TrentBest/FSM_API
-          ref: 7fd35ec00ad43762dc780f688f4c64a5f64fff31
+          ref: development
           path: VisualizeSource/FSM_API
       - name: Checkout MicroBundleDomain source for Visualize and Renderer
         uses: actions/checkout@v7
@@ -85,7 +85,7 @@ jobs:
       - name: Restore Capsule Clinic presentation integration tests
         run: dotnet restore tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj
       - name: Run Capsule Clinic presentation integration tests
-        run: dotnet test tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj --configuration Release --no-restore
+        run: dotnet test tests/CapsuleClinic.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests.csproj --configuration Release --no-restore -m:1
       - name: Restore browser host and presentation pipeline
         run: dotnet restore samples/CapsuleClinic.Web/CapsuleClinic.Web.csproj
       - name: Build browser host and presentation pipeline
