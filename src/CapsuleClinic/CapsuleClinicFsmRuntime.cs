@@ -22,7 +22,7 @@ internal static class CapsuleClinicFsmRuntime
         lock (RegistryGate)
         {
 #if WORKSHOP_USE_FSM_API_REPOSITORY_SOURCE
-            if (WorkshopFsmApi.Interact.Exists(definitionName, ProcessingGroup))
+            if (WorkshopFsmApi.Interaction.Exists(definitionName, ProcessingGroup))
                 return;
 
             WorkshopFsmApi.Create.CreateProcessingGroup(ProcessingGroup);
@@ -53,7 +53,7 @@ internal static class CapsuleClinicFsmRuntime
         lock (RegistryGate)
         {
 #if WORKSHOP_USE_FSM_API_REPOSITORY_SOURCE
-            WorkshopFsmApi.Interact.DestroyInstance(handle);
+            WorkshopFsmApi.Interaction.DestroyInstance(handle);
 #else
             FsmRuntime.Interaction.DestroyInstance(handle);
 #endif
