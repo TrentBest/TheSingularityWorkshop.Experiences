@@ -1,7 +1,7 @@
 #if WORKSHOP_USE_FSM_API_REPOSITORY_SOURCE
 using WorkshopFsmApi = TheSingularityWorkshop.FSM_API.FsmApi;
 #else
-using FsmRuntime = TheSingularityWorkshop.FSM_API.FsmApi;
+using FsmRuntime = TheSingularityWorkshop.FSM_API.FSM_API;
 #endif
 using TheSingularityWorkshop.FSM_API;
 
