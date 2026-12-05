@@ -1,5 +1,5 @@
 #if WORKSHOP_USE_FSM_API_REPOSITORY_SOURCE
-using WorkshopFsmApi = TheSingularityWorkshop.FSM_API.FsmApi;
+using WorkshopFsmApi = FSM_API.FsmApi;
 #else
 using FsmRuntime = TheSingularityWorkshop.FSM_API.FSM_API;
 #endif
@@ -22,7 +22,7 @@ internal static class CapsuleClinicFsmRuntime
         lock (RegistryGate)
         {
 #if WORKSHOP_USE_FSM_API_REPOSITORY_SOURCE
-            if (WorkshopFsmApi.Interaction.Exists(definitionName, ProcessingGroup))
+            if (WorkshopFsmApi.Interact.Exists(definitionName, ProcessingGroup))
                 return;
 
             WorkshopFsmApi.Create.CreateProcessingGroup(ProcessingGroup);
@@ -53,7 +53,7 @@ internal static class CapsuleClinicFsmRuntime
         lock (RegistryGate)
         {
 #if WORKSHOP_USE_FSM_API_REPOSITORY_SOURCE
-            WorkshopFsmApi.Interaction.DestroyInstance(handle);
+            WorkshopFsmApi.Interact.DestroyInstance(handle);
 #else
             FsmRuntime.Interaction.DestroyInstance(handle);
 #endif
