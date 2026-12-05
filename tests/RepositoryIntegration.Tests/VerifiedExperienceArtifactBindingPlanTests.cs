@@ -91,6 +91,51 @@ public sealed class VerifiedExperienceArtifactBindingPlanTests
     }
 
     [Fact]
+    public async Task LateUnresolvedArtifactReturnsNoPartialBindingsAfterEarlierArtifactWasVerified()
+    {
+        var root = NewRepositoryRoot();
+        try
+        {
+            var repository = new FileSystemMicroBundleRepository(root);
+            var first = await repository.PutAsync(
+                "workshop/first/verified", "1.0.0", Encoding.UTF8.GetBytes("verified first artifact"));
+            var firstIdentity = ToArtifactIdentity(first);
+            var secondIdentity = new ArtifactIdentity(
+                "workshop/second/missing", "1.0.0", new string('b', 64));
+            var identityMap = MicroBundleIdentityMap.Create(
+            [
+                new(firstIdentity, first.Address.BundleId),
+                new(secondIdentity, 73002)
+            ]);
+            var sourcePlan = ExperienceArtifactBindingPlan.Create(
+                new ExperienceResolution(
+                    true,
+                    [],
+                    [
+                        new ArtifactDescriptor(firstIdentity, []),
+                        new ArtifactDescriptor(secondIdentity, [])
+                    ],
+                    []),
+                identityMap);
+
+            Assert.True(sourcePlan.Success);
+
+            var result = await VerifiedExperienceArtifactBindingPlan.CreateAsync(
+                sourcePlan, repository);
+
+            Assert.False(result.Success);
+            Assert.Empty(result.OrderedBindings);
+            Assert.Contains(result.Issues, issue =>
+                issue.Code == "repository-binding.unresolved-artifact");
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task MissingArtifactBytesFailClosedEvenWhenIdentityWasPreviouslyPersisted()
     {
         var root = NewRepositoryRoot();
