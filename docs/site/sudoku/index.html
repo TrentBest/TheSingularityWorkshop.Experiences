@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10172a">
-<title>Seasonal Sudoku · Experiences Observatory</title>
+<title>Holiday Sudoku · Experiences Observatory</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--line:#354762;--ink:#f1f5ff;--muted:#aab8d0;--accent:#8de5bd;--accent-rgb:141,229,189;--cell:#111a2d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#263954 0,transparent 38rem),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}.shell{width:min(1050px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff20}.top a{color:var(--accent);text-decoration:none}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero{padding:32px 0 20px}.hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:8px 0}.layout{display:grid;grid-template-columns:minmax(300px,1fr) 290px;gap:20px;align-items:start}.board-wrap,.side{background:#111a2dcc;border:1px solid #ffffff20;border-radius:18px;padding:16px}.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;border:2px solid #9db1cc;border-radius:5px;overflow:hidden;background:var(--cell)}.cell{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;background:transparent;border:0;border-right:1px solid #354762;border-bottom:1px solid #354762;color:var(--ink);font-size:clamp(18px,3.4vw,32px);cursor:pointer;padding:0;transition:background .18s,border-color .18s}.cell:nth-child(3n){border-right:2px solid #9db1cc}.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #9db1cc}.cell:nth-child(9n){border-right:0}.cell.given{color:#d5e1f7;font-weight:800}.cell.selected{background:#68e2f226;box-shadow:inset 0 0 0 2px var(--accent)}.cell.peer{background:#ffffff0a}.cell.conflict{color:#ff9aab;background:#ff52651a}.cell.symbol-active{animation:border-breathe 1.5s ease-in-out both;z-index:1}.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;z-index:2}@keyframes border-breathe{0%,100%{box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)}50%{box-shadow:inset 0 0 0 3px rgba(var(--accent-rgb),.95),0 0 12px rgba(var(--accent-rgb),.28)}}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.button,select{border:1px solid #ffffff30;background:#1a2942;color:var(--ink);padding:9px 12px;border-radius:9px;font:inherit;font-size:13px}.button{cursor:pointer}.button.primary{border-color:rgba(var(--accent-rgb),.65);background:rgba(var(--accent-rgb),.13)}.button:disabled{opacity:.4;cursor:not-allowed}.side h2{font-size:16px;margin:0 0 8px}.side p,.hint{font-size:12px;color:var(--muted)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.key{font-size:22px;min-height:52px}.key small{display:block;font-size:9px;color:var(--muted)}.status{min-height:48px;padding:10px;border-radius:9px;background:#ffffff08;border-left:2px solid var(--accent);font-size:12px;color:var(--muted);margin-top:12px}.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:11px}.progress{height:4px;background:#ffffff18;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.footer{padding:25px 0 45px;color:var(--muted);font-size:11px}.footer a{color:var(--accent)}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.board-wrap{padding:8px}.cell{font-size:clamp(16px,5.5vw,30px)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cell.symbol-active{box-shadow:inset 0 0 0 3px var(--accent)}}
@@ -13,7 +13,7 @@
 <body>
 <header class="shell top"><a href="../index.html">✳ EXPERIENCES OBSERVATORY</a><span class="eyebrow">Logic Puzzles / Sudoku</span></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Seasonal Sudoku</h1><p>Nine symbols. Nine rows. Nine columns. Nine 3×3 regions. Find the missing relationships—and watch each symbol's family breathe together around the board.</p></section>
+<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Holiday Sudoku</h1><p>Nine symbols. Nine rows. Nine columns. Nine 3×3 regions. Find the missing relationships—and watch each symbol's family breathe together around the board. Start with the nearest upcoming holiday or choose an evergreen palette.</p></section>
 <div class="layout">
 <section class="board-wrap" aria-label="Sudoku game">
 <div class="legend"><span id="seasonLabel">Recommended seasonal skin</span><span id="selectionLabel">Select a cell, then choose a symbol</span></div>
@@ -35,7 +35,9 @@
 </div>
 </main>
 <footer class="shell footer">A working browser puzzle prototype · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/tree/development/experiences/LogicPuzzles">Logic Puzzles design and contracts</a></footer>
-<script>
+<script type="module">
+import { formatHolidayDate, nextHolidayDate, recommendSkin } from "./seasonal-calendar.mjs";
+
 const basePuzzle=[
 [0,0,0,2,6,0,7,0,1],[6,8,0,0,7,0,0,9,0],[1,9,0,0,0,4,5,0,0],
 [8,2,0,1,0,0,0,4,0],[0,0,4,6,0,2,9,0,0],[0,5,0,0,0,3,0,2,8],
@@ -62,11 +64,29 @@ const board=document.getElementById("board"),skinSelect=document.getElementById(
 let puzzle,solution,values,selected=-1,activeSymbol=1,paused=false,cycle=null,skin="evergreen";
 function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makePuzzle(){const rowOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(r=>b*3+r));const colOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(c=>b*3+c));const digits=shuffle([1,2,3,4,5,6,7,8,9]);solution=rowOrder.map(r=>colOrder.map(c=>digits[baseSolution[r][c]-1]));puzzle=rowOrder.map(r=>colOrder.map(c=>basePuzzle[r][c]?digits[basePuzzle[r][c]-1]:0));values=puzzle.map(r=>r.slice())}
-function thanksgiving(year){const d=new Date(year,10,1);return new Date(year,10,1+((4-d.getDay()+7)%7)+21)}
-function holidayDate(id,year){const v=skins[id].date;if(v==="thanksgiving")return thanksgiving(year);return new Date(year,v[0],v[1])}
-function recommendSkin(){const now=new Date();const candidates=Object.keys(skins).filter(k=>k!=="evergreen").map(k=>({id:k,date:holidayDate(k,now.getFullYear())})).map(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate())?x:{id:x.id,date:holidayDate(x.id,now.getFullYear()+1)}).sort((a,b)=>a.date-b.date);return candidates[0]?.id||"evergreen"}
-function initSkins(){Object.entries(skins).forEach(([id,s])=>{const o=document.createElement("option");o.value=id;o.textContent=s.name+(id===recommendSkin()?" · recommended":"");skinSelect.append(o)});skin=recommendSkin();skinSelect.value=skin;applySkin()}
-function applySkin(){const s=skins[skin];document.documentElement.style.setProperty("--accent",s.accent);const rgb=hexToRgb(s.accent);document.documentElement.style.setProperty("--accent-rgb",rgb.join(","));document.getElementById("seasonLabel").textContent=s.name+" skin";document.getElementById("skinDescription").textContent="This skin changes only the symbol artwork. The selected skin remains active for this game.";render();renderKeys()}
+function initSkins(){
+  const recommended=recommendSkin(skins);
+  Object.entries(skins).forEach(([id,s])=>{
+    const o=document.createElement("option");
+    o.value=id;
+    const date=nextHolidayDate(id,skins);
+    o.textContent=id==="evergreen"?"Evergreen · year-round":s.name+" · "+formatHolidayDate(date)+(id===recommended?" · recommended":"");
+    skinSelect.append(o);
+  });
+  skin=recommended;
+  skinSelect.value=skin;
+  applySkin();
+}
+function applySkin(){
+  const s=skins[skin],date=nextHolidayDate(skin,skins);
+  document.documentElement.style.setProperty("--accent",s.accent);
+  const rgb=hexToRgb(s.accent);
+  document.documentElement.style.setProperty("--accent-rgb",rgb.join(","));
+  document.getElementById("seasonLabel").textContent=s.name+(date?" · "+formatHolidayDate(date):" · year-round");
+  document.getElementById("skinDescription").textContent=(date?"Next "+s.name+" date: "+formatHolidayDate(date)+". ":"")+"The skin changes symbol artwork only; your chosen skin stays with this game.";
+  render();
+  renderKeys();
+}
 function hexToRgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function render(){board.replaceChildren();for(let i=0;i<81;i++){const r=Math.floor(i/9),c=i%9,v=values[r][c],b=document.createElement("button");b.type="button";b.className="cell"+(puzzle[r][c]?" given":"");b.dataset.index=i;b.dataset.value=v;b.setAttribute("role","gridcell");b.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1)+", "+(v?skins[skin].symbols[v-1]:"empty")+(puzzle[r][c]?", given":""));b.textContent=v?skins[skin].symbols[v-1]:"";if(i===selected)b.classList.add("selected");if(selected>=0){const sr=Math.floor(selected/9),sc=selected%9;if(r===sr||c===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(c/3)===Math.floor(sc/3)))b.classList.add("peer")}if(v&&hasConflict(r,c,v))b.classList.add("conflict");b.addEventListener("click",()=>{selected=i;render();document.getElementById("selectionLabel").textContent="Row "+(r+1)+", column "+(c+1)});board.append(b)}updateProgress();applyActiveGroup()}
 function hasConflict(r,c,v){for(let i=0;i<9;i++){if(i!==c&&values[r][i]===v)return true;if(i!==r&&values[i][c]===v)return true}const br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;for(let y=br;y<br+3;y++)for(let x=bc;x<bc+3;x++)if((y!==r||x!==c)&&values[y][x]===v)return true;return false}
