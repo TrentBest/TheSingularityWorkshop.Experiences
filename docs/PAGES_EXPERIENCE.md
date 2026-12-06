@@ -2,8 +2,10 @@
 
 **Owner:** TheSingularityWorkshop.Experiences
 **Narrative coordination:** [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [shared cinematic contract discussion #26](https://github.com/TrentBest/StoryBuilder/issues/26)
-**Implementation:** `docs/site/index.html`
-**Current source checkpoint:** `0de13b7d49459a98b66f9cf1b201775dcc9d0b4e`
+**Root implementation:** `docs/site/index.html`
+**Root source checkpoint:** `0de13b7d49459a98b66f9cf1b201775dcc9d0b4e`
+**Holiday Sudoku exhibit:** `docs/site/sudoku/index.html` at `f1f855e26fe2a7220db75b79c3113fb8dfbf1b2f`
+**Seasonal calendar module/tests:** `docs/site/sudoku/seasonal-calendar.mjs` / `seasonal-calendar.test.mjs`
 **Readiness:** source implemented; exact-head workflow verification, artifact inspection, deployment, and public-route observation remain separate gates
 
 ## Repository role
