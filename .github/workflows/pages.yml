@@ -91,7 +91,24 @@ jobs:
                   raise SystemExit(f"Experiences Observatory arrival is missing required behavior: {marker}")
           if observatory.count('{eyebrow:"') != 5:
               raise SystemExit("Experiences Observatory must define exactly five opening beats.")
-          print("Validated the five-beat Observatory arrival, skip/replay, keyboard, and reduced-motion contract.")
+          sudoku = (root / "sudoku/index.html").read_text(encoding="utf-8")
+          required_sudoku_markers = [
+              'id="holiday-overture"',
+              'id="holiday-constellation"',
+              'id="begin-holiday"',
+              'id="skip-holiday"',
+              'id="replay-holiday-overture"',
+              'skins.christmas.symbols.forEach',
+              'holidayOverture.hidden',
+              'event.key==="Escape"',
+              'event.key==="Tab"',
+              'prefers-reduced-motion: reduce',
+              'seasonal-calendar.mjs',
+          ]
+          for marker in required_sudoku_markers:
+              if marker not in sudoku:
+                  raise SystemExit(f"Holiday Sudoku overture is missing required behavior: {marker}")
+          print("Validated the five-beat Observatory arrival and Holiday Sudoku exhibit overture contracts.")
 
           class PageParser(HTMLParser):
               def __init__(self):
