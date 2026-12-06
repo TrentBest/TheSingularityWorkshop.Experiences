@@ -38,10 +38,8 @@ public sealed class BlackjackWagerBook
 {
     private readonly object _gate = new();
     private readonly Dictionary<string, BlackjackWagerRecord> _wagers = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, string> _placementTransactionOwners = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, string> _settlementOwners = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (string WagerId, string Operation)> _transactionOwners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (string WagerId, decimal Amount, DateTimeOffset OccurredAt)> _stakeIncreases = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, string> _stakeTransactionOwners = new(StringComparer.Ordinal);
 
     /// <summary>
     /// Registers a wager and performs its one ledger-placement callback while holding the lifecycle lock.
@@ -71,11 +69,12 @@ public sealed class BlackjackWagerBook
                 return false;
             }
 
-            if (_placementTransactionOwners.TryGetValue(placementTransactionId, out var owner) && owner != wagerId)
-                throw new InvalidOperationException("Placement transaction ID is already assigned to another wager.");
+            if (_transactionOwners.TryGetValue(placementTransactionId, out var owner))
+                throw new InvalidOperationException(
+                    $"Ledger transaction ID is already assigned to wager '{owner.WagerId}' for operation '{owner.Operation}'.");
 
             var newlyPosted = postWager();
-            _placementTransactionOwners.Add(placementTransactionId, wagerId);
+            _transactionOwners.Add(placementTransactionId, (wagerId, "placement"));
             _wagers.Add(wagerId, new BlackjackWagerRecord(wagerId, amount, BlackjackWagerStatus.Open));
             return newlyPosted;
         }
@@ -119,15 +118,16 @@ public sealed class BlackjackWagerBook
                 throw new InvalidOperationException("Additional-stake transaction ID was already used with different content.");
             }
 
-            if (_stakeTransactionOwners.TryGetValue(transactionId, out var owner) && owner != wagerId)
-                throw new InvalidOperationException("Additional-stake transaction ID is already assigned to another wager.");
+            if (_transactionOwners.TryGetValue(transactionId, out var owner))
+                throw new InvalidOperationException(
+                    $"Ledger transaction ID is already assigned to wager '{owner.WagerId}' for operation '{owner.Operation}'.");
             if (existing.Status != BlackjackWagerStatus.Open)
                 throw new InvalidOperationException("A settled wager cannot receive additional stake.");
 
             var newTotal = checked(existing.Amount + amount);
             var newlyPosted = postAdditionalStake();
             _stakeIncreases.Add(transactionId, (wagerId, amount, occurredAt));
-            _stakeTransactionOwners.Add(transactionId, wagerId);
+            _transactionOwners.Add(transactionId, (wagerId, "additional-stake"));
             _wagers[wagerId] = existing with { Amount = newTotal };
             return newlyPosted;
         }
@@ -186,11 +186,12 @@ public sealed class BlackjackWagerBook
                 throw new InvalidOperationException("This logical wager already has a different accepted settlement.");
             }
 
-            if (_settlementOwners.TryGetValue(settlementTransactionId, out var owner) && owner != wagerId)
-                throw new InvalidOperationException("Settlement transaction ID is already assigned to another wager.");
+            if (_transactionOwners.TryGetValue(settlementTransactionId, out var owner))
+                throw new InvalidOperationException(
+                    $"Ledger transaction ID is already assigned to wager '{owner.WagerId}' for operation '{owner.Operation}'.");
 
             var newlyPosted = postSettlement();
-            _settlementOwners.Add(settlementTransactionId, wagerId);
+            _transactionOwners.Add(settlementTransactionId, (wagerId, "settlement"));
             _wagers[wagerId] = existing with
             {
                 Status = BlackjackWagerStatus.Settled,
