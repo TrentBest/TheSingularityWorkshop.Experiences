@@ -249,14 +249,14 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:5078/ -o ./Experiences/warlords-web.html; then
+            if curl --fail --silent http://127.0.0.1:5078/ -o ./warlords-web.html; then
               break
             fi
             sleep 1
           done
-          grep -q 'WARLORDS' ./Experiences/warlords-web.html
-          grep -q 'Frostmarch' ./Experiences/warlords-web.html
-          grep -q 'LEGAL MARCHES' ./Experiences/warlords-web.html
+          grep -q 'WARLORDS' ./warlords-web.html
+          grep -q 'Frostmarch' ./warlords-web.html
+          grep -q 'LEGAL MARCHES' ./warlords-web.html
       - name: Upload Warlords browser host logs
         if: failure()
         uses: actions/upload-artifact@v4
