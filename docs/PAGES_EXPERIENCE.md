@@ -39,7 +39,7 @@ The hero now includes a live workflow proof console for the latest development B
 
 The catalogue distinguishes playable browser entries from previews, design notes, and project documentation. Those labels describe the current visitor entry point, not package release readiness. A page build does not establish that an external destination is live, that a domain runtime is connected, or that a manifest has been admitted.
 
-Holiday Sudoku's nearest-holiday recommendation and next-date labels are driven by the isolated `docs/site/sudoku/seasonal-calendar.mjs` module. `seasonal-calendar.test.mjs` covers upcoming-date rollover, the browser-local calendar, Thanksgiving, Evergreen, and unknown skin identities. The skin changes symbol artwork only; Sudoku rules and values are unchanged.
+Holiday Sudoku's nearest-holiday recommendation and next-date labels are driven by the isolated `docs/site/sudoku/seasonal-calendar.mjs` module. The exhibit overture derives its nine symbols from the same skin data, so the scene does not create a second symbol registry. `seasonal-calendar.test.mjs` covers upcoming-date rollover, the browser-local calendar, Thanksgiving, Evergreen, and unknown skin identities. The skin changes symbol artwork only; Sudoku rules and values are unchanged.
 
 Source implementation, exact-revision build/test verification, Pages artifact assembly/inspection, authorized deployment, public-route observation, and independent runtime exercise are separate states. The Pages workflow validates on development pushes and pull requests; artifact upload and deployment require a manual dispatch with `deploy=true` through CiAi. No deployment is implied by this source change.
 
