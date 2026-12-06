@@ -3,14 +3,14 @@
 **Owner:** TheSingularityWorkshop.Experiences
 **Narrative coordination:** [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [shared cinematic contract discussion #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 **Implementation:** `docs/site/index.html`
-**Current source checkpoint:** `3ca1a01b21aa1ff33f838ad45774b6e8fa7473c9`
+**Current source checkpoint:** `0de13b7d49459a98b66f9cf1b201775dcc9d0b4e`
 **Readiness:** source implemented; exact-head workflow verification, artifact inspection, deployment, and public-route observation remain separate gates
 
 ## Repository role
 
 Experiences owns reusable Experience definitions, authored content, runnable domain implementations, portable manifest/identity semantics, and their technical evidence. It does not own StoryBuilder's shared narrative canon, host presentation, repository artifact storage, FSM_COS composition, or parent-namespace publication authority.
 
-The visitor-facing root is an **Experiences Observatory**: a discovery instrument for entering authored games, puzzles, laboratories, learning journeys, and worlds. It is a catalogue and handoff surface, not a claim that every listed project is executable or production-ready.
+The visitor-facing root is an **Experiences Observatory**: a discovery instrument for entering authored games, puzzles, laboratories, learning journeys, and worlds. It is a catalogue and handoff surface, not a claim that every listed project is executable or production-ready. Its first featured playable door is **Holiday Sudoku**, presented with the nine stable seasonal symbol identities as a visual invitation. This is an exhibit-level preview, not a second root cinematic; the five-beat Observatory arrival remains the repository-wide opening.
 
 ## Opening sequence
 
@@ -39,7 +39,9 @@ The hero now includes a live workflow proof console for the latest development B
 
 The catalogue distinguishes playable browser entries from previews, design notes, and project documentation. Those labels describe the current visitor entry point, not package release readiness. A page build does not establish that an external destination is live, that a domain runtime is connected, or that a manifest has been admitted.
 
-Source implementation, exact-revision build/test verification, Pages artifact assembly/inspection, authorized deployment, public-route observation, and independent runtime exercise are separate states. The Pages workflow validates on development pushes; artifact upload and deployment require a manual dispatch with `deploy=true` through CiAi. No deployment is implied by this source change.
+Holiday Sudoku's nearest-holiday recommendation and next-date labels are driven by the isolated `docs/site/sudoku/seasonal-calendar.mjs` module. `seasonal-calendar.test.mjs` covers upcoming-date rollover, the browser-local calendar, Thanksgiving, Evergreen, and unknown skin identities. The skin changes symbol artwork only; Sudoku rules and values are unchanged.
+
+Source implementation, exact-revision build/test verification, Pages artifact assembly/inspection, authorized deployment, public-route observation, and independent runtime exercise are separate states. The Pages workflow validates on development pushes and pull requests; artifact upload and deployment require a manual dispatch with `deploy=true` through CiAi. No deployment is implied by this source change.
 
 ## StoryBuilder boundary
 
