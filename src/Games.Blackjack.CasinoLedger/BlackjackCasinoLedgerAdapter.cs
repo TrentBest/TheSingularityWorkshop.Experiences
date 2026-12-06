@@ -31,7 +31,7 @@ public sealed class BlackjackCasinoLedgerAdapter
     {
         ArgumentNullException.ThrowIfNull(ledger);
         ArgumentNullException.ThrowIfNull(wagerBook);
-        return wagerBook.RegisterOnce(wagerId, amount, () =>
+        return wagerBook.RegisterOnce(wagerId, placementTransactionId, amount, () =>
             CasinoLedgerOperations.PlaceWager(ledger, placementTransactionId, occurredAt,
                 playerChipAccount, tableEscrowAccount, amount, chipCurrency));
     }
