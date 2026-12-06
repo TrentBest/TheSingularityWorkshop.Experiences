@@ -228,6 +228,39 @@ public sealed class SudokuGame
         _isGiven = _values.Select(value => value != 0).ToArray();
     }
     public SudokuBoardSnapshot Snapshot() => new(_values);
+    /// <summary>
+    /// Returns the legal symbols for an empty cell from the current board state.
+    /// Candidate membership is derived; it is not persisted as player pencil-mark state.
+    /// </summary>
+    public IReadOnlyList<SudokuSymbolId> CandidatesAt(SudokuCellId cell)
+    {
+        ValidateCell(cell);
+        var index = cell.Row * 9 + cell.Column;
+        if (_values[index] != 0) return Array.Empty<SudokuSymbolId>();
+
+        var used = new bool[10];
+        for (var i = 0; i < 9; i++)
+        {
+            var rowValue = _values[cell.Row * 9 + i];
+            var columnValue = _values[i * 9 + cell.Column];
+            if (rowValue != 0) used[rowValue] = true;
+            if (columnValue != 0) used[columnValue] = true;
+        }
+
+        var firstRow = cell.Row / 3 * 3;
+        var firstColumn = cell.Column / 3 * 3;
+        for (var row = firstRow; row < firstRow + 3; row++)
+        for (var column = firstColumn; column < firstColumn + 3; column++)
+        {
+            var value = _values[row * 9 + column];
+            if (value != 0) used[value] = true;
+        }
+
+        return Enumerable.Range(1, 9)
+            .Where(value => !used[value])
+            .Select(value => new SudokuSymbolId(value))
+            .ToArray();
+    }
     public int RemainingCount => _values.Count(value => value == 0);
     public bool IsComplete => RemainingCount == 0 && SudokuPuzzleDefinition.IsSolvedGrid(_values);
     public int SolutionAt(SudokuCellId cell)
