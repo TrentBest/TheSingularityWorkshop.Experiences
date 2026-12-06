@@ -43,7 +43,7 @@ public sealed class BlackjackWagerBookTests
     {
         var book = new BlackjackWagerBook();
         book.RegisterOnce("round-1:hand-0", "place-round-1-hand-0", 10m, () => true);
-        Assert.Throws<ArgumentException>(() => book.RegisterOnce("round-1:hand-0", 20m, () => true));
+        Assert.Throws<ArgumentException>(() => book.RegisterOnce("round-1:hand-0", "place-round-1-hand-0", 20m, () => true));
     }
 
     [Fact]
