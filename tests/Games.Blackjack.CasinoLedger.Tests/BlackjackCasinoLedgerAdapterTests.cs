@@ -48,6 +48,24 @@ public sealed class BlackjackCasinoLedgerAdapterTests
     }
 
     [Fact]
+    public void Reusing_a_placement_transaction_for_another_hand_does_not_fund_the_second_wager()
+    {
+        var (ledger, book, adapter) = CreateSystem();
+        Assert.True(adapter.PlaceWager(ledger, book, "round-8:hand-0", "shared-place", Now,
+            "player", "table-escrow", 10m));
+
+        Assert.Throws<InvalidOperationException>(() =>
+            adapter.PlaceWager(ledger, book, "round-8:hand-1", "shared-place", Now,
+                "player", "table-escrow", 10m));
+
+        Assert.Equal(90m, ledger.GetBalance("player", "CHIP"));
+        Assert.Equal(10m, ledger.GetBalance("table-escrow", "CHIP"));
+        Assert.NotNull(book.Get("round-8:hand-0"));
+        Assert.Null(book.Get("round-8:hand-1"));
+        Assert.True(ledger.Reconcile().IsBalanced);
+    }
+
+    [Fact]
     public void Different_transaction_id_cannot_settle_same_logical_wager_twice()
     {
         var (ledger, book, adapter) = CreateSystem();
