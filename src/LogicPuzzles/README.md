@@ -1,12 +1,13 @@
 # Logic Puzzles — C# domain
 
-This project is the renderer-independent domain behind the first browser Sudoku manifestation. It owns puzzle definition, deterministic variant generation, uniqueness verification, player entry, conflict detection, and semantic-group update projection.
+This project is the renderer-independent domain behind the first browser Sudoku manifestation. It owns puzzle definition, deterministic variant generation, uniqueness verification, player entry, derived candidate calculation, conflict detection, and semantic-group update projection.
 
 ## Mathematical boundaries
 
 - A board maps the 81 cell coordinates (r,c), with 0 ≤ r,c < 9, to {0,1,…,9}; zero denotes empty.
 - A completed solution is a bijection over {1,…,9} in every row, column, and 3×3 region.
 - Givens are a partial function whose nonzero values agree with one verified complete solution.
+- For an empty cell, the legal candidate set is the complement of values already present in its row, column, and 3×3 region. `SudokuGame.CandidatesAt` derives this set from the current board; it is not persisted pencil-mark state.
 - Variant generation permutes bands, rows within bands, stacks, columns within stacks, and symbol identities. These transformations preserve the Sudoku constraint system and therefore preserve the template's unique solution count.
 - The solver uses a minimum-remaining-values choice and stops at a caller-supplied solution limit. Exactly one solution is the acceptance condition.
 
