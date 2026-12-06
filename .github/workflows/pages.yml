@@ -142,6 +142,8 @@ jobs:
           done
           node --check docs/site/domino-studio/hermit-domino-planner.js
           node --test docs/site/domino-studio/hermit-domino-planner.test.mjs
+          node --check docs/site/sudoku/seasonal-calendar.mjs
+          node --test docs/site/sudoku/seasonal-calendar.test.mjs
       - name: Ensure the Observatory root is not a meta-refresh redirect
         run: |
           ! grep -Eiq 'http-equiv=.*refresh' docs/site/index.html
