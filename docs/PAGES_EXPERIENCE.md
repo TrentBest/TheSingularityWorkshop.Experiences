@@ -48,7 +48,7 @@ This implementation follows the shared five-beat visitor grammar while keeping a
 ## Next evidence gates
 
 1. Run the Pages workflow against the exact source checkpoint and inspect the uploaded artifact.
-2. Replace the latest-run workflow badges with exact-source evidence only if the build pipeline can produce a trustworthy, current artifact manifest; do not hardcode green states.
 2. Verify Skip, Replay, keyboard navigation, focus containment, reduced-motion behavior, and narrow-screen layout in a browser.
-3. Have StoryBuilder review the opening and destination handoff against the shared contract.
-4. Only after owner authorization, use the existing explicit deployment gate; then observe the public route and test the actual visitor behavior.
+3. Replace the latest-run workflow badges with exact-source evidence only if the build pipeline can produce a trustworthy, current artifact manifest; do not hardcode green states.
+4. Have StoryBuilder review the opening and destination handoff against the shared contract.
+5. Only after owner authorization, use the existing explicit deployment gate; then observe the public route and test the actual visitor behavior.
