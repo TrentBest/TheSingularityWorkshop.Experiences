@@ -8,12 +8,28 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--line:#354762;--ink:#f1f5ff;--muted:#aab8d0;--accent:#8de5bd;--accent-rgb:141,229,189;--cell:#111a2d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#263954 0,transparent 38rem),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}.shell{width:min(1050px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff20}.top a{color:var(--accent);text-decoration:none}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero{padding:32px 0 20px}.hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:8px 0}.layout{display:grid;grid-template-columns:minmax(300px,1fr) 290px;gap:20px;align-items:start}.board-wrap,.side{background:#111a2dcc;border:1px solid #ffffff20;border-radius:18px;padding:16px}.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;border:2px solid #9db1cc;border-radius:5px;overflow:hidden;background:var(--cell)}.cell{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;background:transparent;border:0;border-right:1px solid #354762;border-bottom:1px solid #354762;color:var(--ink);font-size:clamp(18px,3.4vw,32px);cursor:pointer;padding:0;transition:background .18s,border-color .18s}.cell:nth-child(3n){border-right:2px solid #9db1cc}.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #9db1cc}.cell:nth-child(9n){border-right:0}.cell.given{color:#d5e1f7;font-weight:800}.cell.selected{background:#68e2f226;box-shadow:inset 0 0 0 2px var(--accent)}.cell.peer{background:#ffffff0a}.cell.conflict{color:#ff9aab;background:#ff52651a}.cell.symbol-active{animation:border-breathe 1.5s ease-in-out both;z-index:1}.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;z-index:2}@keyframes border-breathe{0%,100%{box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)}50%{box-shadow:inset 0 0 0 3px rgba(var(--accent-rgb),.95),0 0 12px rgba(var(--accent-rgb),.28)}}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.button,select{border:1px solid #ffffff30;background:#1a2942;color:var(--ink);padding:9px 12px;border-radius:9px;font:inherit;font-size:13px}.button{cursor:pointer}.button.primary{border-color:rgba(var(--accent-rgb),.65);background:rgba(var(--accent-rgb),.13)}.button:disabled{opacity:.4;cursor:not-allowed}.side h2{font-size:16px;margin:0 0 8px}.side p,.hint{font-size:12px;color:var(--muted)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.key{font-size:22px;min-height:52px}.key small{display:block;font-size:9px;color:var(--muted)}.status{min-height:48px;padding:10px;border-radius:9px;background:#ffffff08;border-left:2px solid var(--accent);font-size:12px;color:var(--muted);margin-top:12px}.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:11px}.progress{height:4px;background:#ffffff18;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.footer{padding:25px 0 45px;color:var(--muted);font-size:11px}.footer a{color:var(--accent)}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.board-wrap{padding:8px}.cell{font-size:clamp(16px,5.5vw,30px)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cell.symbol-active{box-shadow:inset 0 0 0 3px var(--accent)}}
+
+.holiday-overture[hidden]{display:none!important}.holiday-overture{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:clamp(18px,4vw,40px);background:radial-gradient(ellipse at 50% 38%,#28445c 0,#111a2d 48%,#070b14 100%);color:var(--ink)}.holiday-overture-inner{width:min(850px,100%);padding:clamp(20px,4vw,40px);border:1px solid #8de5bd66;border-radius:22px;background:linear-gradient(145deg,#14233aee,#0b1220f5);box-shadow:0 30px 100px #0009;text-align:center}.holiday-overture h2{font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.06em;margin:14px 0}.holiday-overture-copy{max-width:600px;margin:0 auto;color:var(--muted)}.holiday-constellation{display:grid;grid-template-columns:repeat(3,clamp(58px,9vw,86px));gap:9px;justify-content:center;margin:26px auto}.holiday-constellation span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #8de5bd66;border-radius:14px;background:linear-gradient(145deg,#1d3650,#101827);font-size:clamp(28px,5vw,42px);animation:holiday-symbol-arrive .75s both;animation-delay:calc(var(--i)*.1s)}.holiday-constellation span:nth-child(3n+2){border-color:#f6cf8277}.holiday-constellation span:nth-child(3n){border-color:#ff9fc577}@keyframes holiday-symbol-arrive{from{opacity:0;transform:translateY(20px) rotateX(30deg) scale(.8)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}.holiday-overture-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.holiday-overture-actions button{padding:11px 16px;border:1px solid rgba(var(--accent-rgb),.75);border-radius:10px;background:rgba(var(--accent-rgb),.14);color:var(--ink);font:700 13px system-ui;cursor:pointer}.holiday-overture-actions button.secondary{border-color:#ffffff40;background:#ffffff0a;color:var(--muted)}.holiday-overture-actions button:focus-visible,.holiday-replay:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.holiday-overture-note{margin:14px 0 0;color:var(--muted);font-size:10px}.holiday-overture-open{overflow:hidden}.holiday-replay{margin-left:8px}
+@media(max-width:560px){.holiday-overture-inner{padding:20px 14px}.holiday-constellation{gap:6px}.holiday-constellation span{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){.holiday-constellation span{animation:none!important}}
 </style>
 </head>
 <body>
+
+<div id="holiday-overture" class="holiday-overture" role="dialog" aria-modal="true" aria-labelledby="holiday-overture-title" aria-describedby="holiday-overture-copy" hidden>
+  <div class="holiday-overture-inner">
+    <div class="eyebrow">Experiences Observatory · Logic Puzzles</div>
+    <h2 id="holiday-overture-title">Nine symbols. One living pattern.</h2>
+    <p id="holiday-overture-copy" class="holiday-overture-copy">The winter constellation is made from the same nine stable identities that appear in the puzzle. Find each family on the board, then watch its members breathe together.</p>
+    <div id="holiday-constellation" class="holiday-constellation" role="img" aria-label="The nine Christmas symbol identities used by Holiday Sudoku"></div>
+    <p class="holiday-overture-note">This is a silent exhibit overture. It changes no puzzle rules and reveals no solution.</p>
+    <div class="holiday-overture-actions"><button type="button" id="begin-holiday">Enter Holiday Sudoku</button><button type="button" class="secondary" id="skip-holiday">Skip to the board</button></div>
+  </div>
+</div>
+
 <header class="shell top"><a href="../index.html">✳ EXPERIENCES OBSERVATORY</a><span class="eyebrow">Logic Puzzles / Sudoku</span></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Holiday Sudoku</h1><p>Nine symbols. Nine rows. Nine columns. Nine 3×3 regions. Find the missing relationships—and watch each symbol's family breathe together around the board. Start with the nearest upcoming holiday or choose an evergreen palette.</p></section>
+<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Holiday Sudoku</h1><p>Nine symbols. Nine rows. Nine columns. Nine 3×3 regions. Find the missing relationships—and watch each symbol's family breathe together around the board. Start with the nearest upcoming holiday or choose an evergreen palette.</p><button class="button holiday-replay" id="replay-holiday-overture" type="button">Replay the winter overture</button></section>
 <div class="layout">
 <section class="board-wrap" aria-label="Sudoku game">
 <div class="legend"><span id="seasonLabel">Recommended seasonal skin</span><span id="selectionLabel">Select a cell, then choose a symbol</span></div>
@@ -61,6 +77,40 @@ const skins={
 "christmas":{name:"Christmas",date:[11,25],symbols:["🍪","⛄","🎄","🍬","🎁","🌿","🎅","🦌","❄️"],accent:"#8de5bd"}
 };
 const board=document.getElementById("board"),skinSelect=document.getElementById("skin"),keypad=document.getElementById("keypad");
+const holidayOverture=document.getElementById("holiday-overture");
+const holidayReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+const holidayReplay=document.getElementById("replay-holiday-overture");
+skins.christmas.symbols.forEach((symbol,index)=>{
+  const cell=document.createElement("span");
+  cell.textContent=symbol;
+  cell.style.setProperty("--i",index);
+  cell.setAttribute("aria-hidden","true");
+  document.getElementById("holiday-constellation").append(cell);
+});
+function closeHolidayOverture(){
+  holidayOverture.hidden=true;
+  document.body.classList.remove("holiday-overture-open");
+  holidayReplay.focus();
+}
+function openHolidayOverture(){
+  holidayOverture.hidden=false;
+  document.body.classList.add("holiday-overture-open");
+  document.getElementById("begin-holiday").focus();
+}
+document.getElementById("begin-holiday").addEventListener("click",closeHolidayOverture);
+document.getElementById("skip-holiday").addEventListener("click",closeHolidayOverture);
+holidayReplay.addEventListener("click",openHolidayOverture);
+document.addEventListener("keydown",event=>{
+  if(holidayOverture.hidden)return;
+  if(event.key==="Escape"){event.preventDefault();closeHolidayOverture();return;}
+  if(event.key==="Tab"){
+    const focusable=Array.from(holidayOverture.querySelectorAll("button:not([disabled])"));
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+});
+if(!holidayReducedMotion.matches)openHolidayOverture();
 let puzzle,solution,values,selected=-1,activeSymbol=1,paused=false,cycle=null,skin="evergreen";
 function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makePuzzle(){const rowOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(r=>b*3+r));const colOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(c=>b*3+c));const digits=shuffle([1,2,3,4,5,6,7,8,9]);solution=rowOrder.map(r=>colOrder.map(c=>digits[baseSolution[r][c]-1]));puzzle=rowOrder.map(r=>colOrder.map(c=>basePuzzle[r][c]?digits[basePuzzle[r][c]-1]:0));values=puzzle.map(r=>r.slice())}
@@ -106,7 +156,7 @@ document.getElementById("reset").addEventListener("click",()=>{values=puzzle.map
 document.getElementById("newGame").addEventListener("click",()=>{makePuzzle();selected=-1;render();say("A new puzzle is ready. It is a Sudoku-preserving transformation of a known-unique template.")});
 document.getElementById("pause").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"Resume symbol cycle":"Pause symbol cycle";if(paused)stopCycle();else startCycle()});
 document.getElementById("step").addEventListener("click",nextGroup);
-document.addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="9")enter(Number(e.key));if(e.key==="Backspace"||e.key==="Delete")enter(0);if(e.key==="ArrowRight"&&selected>=0){selected=Math.min(80,selected+1);render()}if(e.key==="ArrowLeft"&&selected>=0){selected=Math.max(0,selected-1);render()}});
+document.addEventListener("keydown",e=>{if(!holidayOverture.hidden)return;if(e.key>="1"&&e.key<="9")enter(Number(e.key));if(e.key==="Backspace"||e.key==="Delete")enter(0);if(e.key==="ArrowRight"&&selected>=0){selected=Math.min(80,selected+1);render()}if(e.key==="ArrowLeft"&&selected>=0){selected=Math.max(0,selected-1);render()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCycle();else startCycle()});
 makePuzzle();initSkins();render();startCycle();
 </script>
