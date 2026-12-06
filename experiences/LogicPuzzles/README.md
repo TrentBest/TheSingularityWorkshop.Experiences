@@ -2,16 +2,17 @@
 
 **A living collection of puzzles that teaches players to see structure.**
 
-Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is a playable 9×9 Sudoku using nine stable semantic symbol identities, with seasonal symbol packs and synchronized group emphasis.
+Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**: a playable 9×9 board using nine stable semantic symbol identities, seasonal symbol packs, and synchronized group emphasis.
 
 ## Try it
 
-Open the [Seasonal Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
+Open the [Holiday Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
 
 The prototype includes:
 - Randomized Sudoku variants generated from a known-unique template using row/column band and symbol permutations; givens remain immutable.
 - Nine symbol identities mapped to seasonal emoji artwork.
-- A nearest-upcoming-holiday recommendation and manual skin override. The selected skin remains active for the current game.
+- A nearest-upcoming-holiday recommendation, the next local-calendar date displayed for each holiday skin, and a manual skin override. The selected skin remains active for the current game.
+- A tested calendar module at `docs/site/sudoku/seasonal-calendar.mjs`; its Node tests cover upcoming-date rollover, local-calendar selection, Thanksgiving, Evergreen, and unknown skin identities.
 - Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
 - A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
 - Pause, manual next-group, visibility suspension, and reduced-motion behavior.
@@ -55,7 +56,7 @@ The same semantic grouping mechanism can later support rows, columns, regions, c
 
 The catalogue is data, not separate puzzle implementations. Include evergreen/classic and holiday packs across the year: New Year, Valentine's Day, St Patrick's Day, spring/Easter where appropriate, summer, Halloween, Thanksgiving, and Christmas/winter.
 
-The default recommendation is the nearest upcoming holiday using the browser's local calendar. Players can override it. The selected skin is pinned to the active game; changing the calendar later does not silently reskin it.
+The default recommendation is the nearest upcoming holiday using the browser's local calendar. The selector displays the next occurrence date for each holiday skin; Evergreen is explicitly year-round. Players can override the recommendation. The selected skin is pinned to the active game; changing the calendar later does not silently reskin it. The calendar calculations are presentation policy isolated from Sudoku rules and covered by `seasonal-calendar.test.mjs`.
 
 ## Logic-grid mysteries and StoryBuilder
 
