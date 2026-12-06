@@ -1,5 +1,6 @@
 using TheSingularityWorkshop.Games.Blackjack;
 using TheSingularityWorkshop.Games.CasinoLedger;
+using CasinoLedgerType = TheSingularityWorkshop.Games.CasinoLedger.CasinoLedger;
 
 namespace TheSingularityWorkshop.Games.Blackjack.CasinoLedger;
 
@@ -18,7 +19,7 @@ public sealed class BlackjackCasinoLedgerAdapter
     /// </summary>
     /// <returns>True when a new ledger posting was created; false for an already registered wager or exact ledger replay.</returns>
     public bool PlaceWager(
-        CasinoLedger ledger,
+        CasinoLedgerType ledger,
         BlackjackWagerBook wagerBook,
         string wagerId,
         string placementTransactionId,
@@ -40,7 +41,7 @@ public sealed class BlackjackCasinoLedgerAdapter
     /// </summary>
     /// <returns>True when a new ledger posting was created; false for an exact replay.</returns>
     public bool AddStake(
-        CasinoLedger ledger,
+        CasinoLedgerType ledger,
         BlackjackWagerBook wagerBook,
         string wagerId,
         string transactionId,
@@ -65,7 +66,7 @@ public sealed class BlackjackCasinoLedgerAdapter
     /// existing wager for that stable hand ID.
     /// </remarks>
     public bool ApplyCommitment(
-        CasinoLedger ledger,
+        CasinoLedgerType ledger,
         BlackjackWagerBook wagerBook,
         string roundId,
         BlackjackWagerCommitment commitment,
@@ -99,7 +100,7 @@ public sealed class BlackjackCasinoLedgerAdapter
     /// </summary>
     /// <returns>True when a new ledger posting was created; false for an exact replay.</returns>
     public bool SettleWager(
-        CasinoLedger ledger,
+        CasinoLedgerType ledger,
         BlackjackWagerBook wagerBook,
         string wagerId,
         string settlementTransactionId,
