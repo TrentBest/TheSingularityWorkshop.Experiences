@@ -1,0 +1,50 @@
+# Experiences Pages — Observatory visitor experience
+
+**Owner:** TheSingularityWorkshop.Experiences
+**Narrative coordination:** [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [shared cinematic contract discussion #26](https://github.com/TrentBest/StoryBuilder/issues/26)
+**Implementation:** `docs/site/index.html`
+**Current source checkpoint:** `5ca0ad67523f6b2b909bd26fa7c9f4b67e927287`
+**Readiness:** source implemented; exact-head workflow verification, artifact inspection, deployment, and public-route observation remain separate gates
+
+## Repository role
+
+Experiences owns reusable Experience definitions, authored content, runnable domain implementations, portable manifest/identity semantics, and their technical evidence. It does not own StoryBuilder's shared narrative canon, host presentation, repository artifact storage, FSM_COS composition, or parent-namespace publication authority.
+
+The visitor-facing root is an **Experiences Observatory**: a discovery instrument for entering authored games, puzzles, laboratories, learning journeys, and worlds. It is a catalogue and handoff surface, not a claim that every listed project is executable or production-ready.
+
+## Opening sequence
+
+The root entrance now presents a silent five-beat arrival before handing the visitor into the existing searchable catalogue:
+
+1. **Threshold / Arrival** — identify the Experiences Observatory and establish that it is a collection of projects at different maturity levels.
+2. **Purpose** — explain that an Experience is not the browser window or host used to present it.
+3. **Composition** — introduce the distinction between authored Experience identity, manifests, immutable repository artifacts, FSM_COS composition, and host presentation. The page explicitly says the full authoring-to-host path is still in progress.
+4. **Proof** — explain the maturity labels and direct visitors to source, tests, and limitations rather than treating a catalogue entry as evidence.
+5. **Handoff** — invite visitors to choose a door and keep following the evidence.
+
+The sequence advances automatically over approximately 21 seconds when motion is allowed, with manual Back/Continue controls, **Skip / Explore now**, and a Replay control in the catalogue. Arrow keys navigate beats; Escape skips. Keyboard focus stays within the arrival dialog and returns to Replay on exit.
+
+## Accessibility and media
+
+- Silent by default. No audio asset, narration, or autoplay media is claimed.
+- Reduced-motion preference disables automatic beat progression and decorative orbital animation; manual controls remain available.
+- The sequence is keyboard-operable and includes visible progress, captions-as-text, skip, replay, and a narrow-screen layout.
+- The orbital emblem is authored CSS illustration. It is not Renderer output, Visualize scene execution, live telemetry, or a physical simulation.
+- The existing catalogue remains available without JavaScript; the cinematic is progressively enabled by its browser script.
+
+## Evidence and maturity semantics
+
+The catalogue distinguishes playable browser entries from previews, design notes, and project documentation. Those labels describe the current visitor entry point, not package release readiness. A page build does not establish that an external destination is live, that a domain runtime is connected, or that a manifest has been admitted.
+
+Source implementation, exact-revision build/test verification, Pages artifact assembly/inspection, authorized deployment, public-route observation, and independent runtime exercise are separate states. The Pages workflow validates on development pushes; artifact upload and deployment require a manual dispatch with `deploy=true` through CiAi. No deployment is implied by this source change.
+
+## StoryBuilder boundary
+
+This implementation follows the shared five-beat visitor grammar while keeping all Experiences-specific claims and catalogue entries in this repository. StoryBuilder owns shared narrative continuity and destination coordination; Experiences owns this scene, its controls, its catalogue content, and technical proof. No destination ID or local declaration schema has been invented. StoryBuilder's shared declaration and roster decisions remain StoryBuilder-owned.
+
+## Next evidence gates
+
+1. Run the Pages workflow against the exact source checkpoint and inspect the uploaded artifact.
+2. Verify Skip, Replay, keyboard navigation, focus containment, reduced-motion behavior, and narrow-screen layout in a browser.
+3. Have StoryBuilder review the opening and destination handoff against the shared contract.
+4. Only after owner authorization, use the existing explicit deployment gate; then observe the public route and test the actual visitor behavior.
