@@ -8,9 +8,11 @@ Logic Puzzles is an Experience family in the Experiences Observatory. Its first 
 
 Open the [Holiday Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
 
+The Holiday Sudoku page has its own silent exhibit overture: the nine Christmas symbol identities assemble into a 3×3 constellation before the player enters the board. Enter, Skip, Escape, and Replay are available; visitors who prefer reduced motion go directly to the puzzle. This is a game-specific introduction beneath the repository-wide Observatory arrival, not a competing root scene.
+
 The prototype includes:
 - Randomized Sudoku variants generated from a known-unique template using row/column band and symbol permutations; givens remain immutable.
-- Nine symbol identities mapped to seasonal emoji artwork.
+- Nine symbol identities mapped to seasonal emoji artwork, with the same Christmas identity set driving the exhibit overture.
 - A nearest-upcoming-holiday recommendation, the next local-calendar date displayed for each holiday skin, and a manual skin override. The selected skin remains active for the current game.
 - A tested calendar module at `docs/site/sudoku/seasonal-calendar.mjs`; its Node tests cover upcoming-date rollover, local-calendar selection, Thanksgiving, Evergreen, and unknown skin identities.
 - Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
