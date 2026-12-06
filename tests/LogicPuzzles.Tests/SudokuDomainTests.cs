@@ -38,6 +38,46 @@ public sealed class SudokuDomainTests
     }
 
     [Fact]
+    public void CandidatesExcludeValuesInRowColumnAndRegionAndIncludeTheSolution()
+    {
+        var puzzle = SudokuPuzzleDefinition.CreateVariant(37);
+        var game = new SudokuGame(puzzle);
+        var givens = puzzle.Givens;
+        var emptyIndex = Enumerable.Range(0, 81).First(index => givens[index] == 0);
+        var cell = new SudokuCellId(emptyIndex / 9, emptyIndex % 9);
+
+        var candidates = game.CandidatesAt(cell).Select(candidate => candidate.Value).ToArray();
+
+        Assert.Contains(puzzle.Solution[emptyIndex], candidates);
+        Assert.Equal(candidates.Order(), candidates);
+        Assert.All(candidates, candidate =>
+        {
+            Assert.DoesNotContain(Enumerable.Range(0, 9).Select(column => givens[cell.Row * 9 + column]), value => value == candidate);
+            Assert.DoesNotContain(Enumerable.Range(0, 9).Select(row => givens[row * 9 + cell.Column]), value => value == candidate);
+            var firstRow = cell.Row / 3 * 3;
+            var firstColumn = cell.Column / 3 * 3;
+            Assert.DoesNotContain(
+                Enumerable.Range(firstRow, 3).SelectMany(row => Enumerable.Range(firstColumn, 3).Select(column => givens[row * 9 + column])),
+                value => value == candidate);
+        });
+    }
+
+    [Fact]
+    public void CandidatesAreRecomputedFromCurrentBoardAndEmptyForFilledCells()
+    {
+        var puzzle = SudokuPuzzleDefinition.CreateVariant(41);
+        var game = new SudokuGame(puzzle);
+        var givens = puzzle.Givens;
+        var emptyIndex = Array.FindIndex(givens.ToArray(), value => value == 0);
+        var cell = new SudokuCellId(emptyIndex / 9, emptyIndex % 9);
+        var solution = puzzle.Solution[emptyIndex];
+
+        Assert.Contains(new SudokuSymbolId(solution), game.CandidatesAt(cell));
+        Assert.Equal(SudokuEntryResult.Accepted, game.Enter(cell, new SudokuSymbolId(solution)));
+        Assert.Empty(game.CandidatesAt(cell));
+    }
+
+    [Fact]
     public void GameProtectsGivensAndAcceptsCorrectPlayerEntry()
     {
         var puzzle = SudokuPuzzleDefinition.CreateVariant(11);
