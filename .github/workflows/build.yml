@@ -225,28 +225,38 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: Experiences
+      - name: Checkout current GUI development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.GUI
+          ref: development
+          path: TheSingularityWorkshop.GUI
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - name: Restore and build GUI.Blazor Warlords host
+      - name: Restore and build Warlords against current GUI source
+        working-directory: Experiences
         run: |
           dotnet restore samples/WarlordsWebApp/WarlordsWebApp.csproj
           dotnet build samples/WarlordsWebApp/WarlordsWebApp.csproj --configuration Release --no-restore
       - name: Smoke-test the loopback browser board
         shell: bash
         run: |
-          ASPNETCORE_URLS=http://127.0.0.1:5078 dotnet run --project samples/WarlordsWebApp/WarlordsWebApp.csproj --configuration Release --no-build > ./warlords-web.log 2>&1 &
+          cd Experiences
+          ASPNETCORE_URLS=http://127.0.0.1:5078 dotnet run --project samples/WarlordsWebApp/WarlordsWebApp.csproj --configuration Release --no-build > ../warlords-web.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:5078/ -o ./warlords-web.html; then
+            if curl --fail --silent http://127.0.0.1:5078/ -o ./Experiences/warlords-web.html; then
               break
             fi
             sleep 1
           done
-          grep -q 'WARLORDS' ./warlords-web.html
-          grep -q 'Frostmarch' ./warlords-web.html
-          grep -q 'LEGAL MARCHES' ./warlords-web.html
+          grep -q 'WARLORDS' ./Experiences/warlords-web.html
+          grep -q 'Frostmarch' ./Experiences/warlords-web.html
+          grep -q 'LEGAL MARCHES' ./Experiences/warlords-web.html
       - name: Upload Warlords browser host logs
         if: failure()
         uses: actions/upload-artifact@v4
