@@ -14,7 +14,7 @@ Both puzzle pages run directly inside the Experiences Pages artifact. They are n
 
 The board is ordinary 9×9 Sudoku expressed through nine stable semantic symbol identities. Every row, column, and 3×3 region contains each identity exactly once.
 
-The browser manifestation currently provides:
+The Observatory home opens with an Experiences-specific winter overture: nine Christmas symbol identities assemble into a 3×3 constellation before the visitor enters Holiday Sudoku. The scene has explicit enter/skip controls, Escape-to-skip, a replay control, no autoplay audio, and an instant-entry path when reduced motion is preferred. It is a short invitation, not a separate story runtime or a gate that hides the playable board. The browser manifestation currently provides:
 - a playable board with fixed givens, cell selection, symbol entry, erase, reset, and new puzzle;
 - Sudoku-preserving row/column/symbol transformations of a known-unique template;
 - row, column, and region conflict feedback, progress, and completion checks;
@@ -37,7 +37,7 @@ The C# adapter creates no timer or scheduler; the host supplies elapsed time and
 
 [Seasonal skin catalogue](seasonal-skins.json) defines Evergreen, New Year, Valentine's Day, St Patrick's Day, Spring, Summer, Halloween, Thanksgiving, and Christmas. Dates are evaluated using the browser-local calendar; Thanksgiving uses the fourth Thursday in November. Each pack maps the same nine symbol identities to a different presentation.
 
-The current emoji artwork is a dependency-free prototype, not a claim of final commissioned artwork or audio. The next-occurrence date is shown to the player. The selected skin is not silently changed while a game is active.
+The current emoji artwork is a dependency-free prototype, not a claim of final commissioned artwork or audio. The opening scene uses the same nine identities as the Christmas skin, so the visual overture and puzzle are one coherent experience rather than unrelated branding. The next-occurrence date is shown to the player. The selected skin is not silently changed while a game is active.
 
 ## Logic-grid mysteries and StoryBuilder
 
@@ -59,7 +59,9 @@ The future handoff must be a versioned, renderer-independent data export with st
 
 ## Evidence and maturity
 
-The current development baseline `d72d204ce61f3cab8e298a648800b01891e35ecd` passed .NET restore/build/test and visitor-facing Pages validation in workflow run [47557480911](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47557480911). That run's Pages upload/deployment jobs were skipped. The Holiday Sudoku prominence/date-display follow-through is under review in [draft PR #78](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/pull/78). Its PR-head Pages verification passed at `ec5528f0e5206d3211a5bac31007f5fd953508d4`; the separate broad build matrix remains queued.
+The current PR candidate is [draft PR #78](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/pull/78), head `fb2e4cd43e711fdc07380e24bb10c44fb8a7b92e`. The PR Pages workflow [47626744270](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47626744270) passed visitor-facing site validation and .NET restore/build/test. The full repository build matrix [47626744075](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47626744075) also passed, including Sudoku domain tests, FSM_API semantic-group integration tests, and adapter build/pack against FSM_API development. PR checks verify; Pages artifact preparation and deployment remain gated and were not performed by these PR runs.
+
+Publication evidence belongs to CiAi/WebPage's Publication Observatory. Experiences links to that authoritative evidence rather than maintaining a competing deployment database. StoryBuilder coordination for narrative canon, the future story-to-puzzle handoff, and shared visitor navigation is tracked in [StoryBuilder issue #16](https://github.com/TrentBest/StoryBuilder/issues/16) and [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21).
 
 ### Known gaps
 
