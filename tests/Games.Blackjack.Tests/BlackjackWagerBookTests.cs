@@ -47,6 +47,26 @@ public sealed class BlackjackWagerBookTests
     }
 
     [Fact]
+    public void One_ledger_transaction_id_cannot_be_reused_across_placement_stake_or_settlement()
+    {
+        var book = new BlackjackWagerBook();
+        var callbackCount = 0;
+        Assert.True(book.RegisterOnce("round-9:hand-0", "shared-ledger-id", 10m,
+            () => { callbackCount++; return true; }));
+
+        Assert.Throws<InvalidOperationException>(() =>
+            book.IncreaseStakeOnce("round-9:hand-0", "shared-ledger-id", 10m, SettledAt,
+                () => { callbackCount++; return true; }));
+        Assert.Throws<InvalidOperationException>(() =>
+            book.SettleOnce("round-9:hand-0", "shared-ledger-id", 20m, SettledAt,
+                () => { callbackCount++; return true; }));
+
+        Assert.Equal(1, callbackCount);
+        Assert.Equal(10m, book.Get("round-9:hand-0")!.Amount);
+        Assert.Equal(BlackjackWagerStatus.Open, book.Get("round-9:hand-0")!.Status);
+    }
+
+    [Fact]
     public void SettleOnce_posts_only_once_even_when_retried_with_a_different_call()
     {
         var book = new BlackjackWagerBook();
