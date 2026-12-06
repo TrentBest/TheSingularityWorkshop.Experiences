@@ -9,7 +9,7 @@ A deterministic, host-neutral Blackjack rules and single-round coordination capa
 - Legal-action calculation for hit, stand, double down, and split eligibility.
 - A caller-deck-driven round coordinator with alternating initial deal, dealer hole-card concealment, player turns, multiple split hands, split-ace one-card completion, dealer progression, stable hand IDs, incremental initial/split/double wager commitments, and immutable result records.
 - Gross virtual return calculation, including returned stake, kept separate from actual ledger posting.
-- An in-memory, thread-safe logical wager book with stable wager IDs, idempotent initial/additional stake placement, one accepted settlement per wager, and protection against reusing a settlement transaction ID across wagers.
+- An in-memory, thread-safe logical wager book with stable wager IDs, same-process ownership checks for initial/additional-stake/settlement transaction IDs, idempotent placement, one accepted settlement per wager, and protection against assigning one placement or settlement transaction to multiple logical wagers.
 
 ## Deterministic round example
 
