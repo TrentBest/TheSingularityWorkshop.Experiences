@@ -1,87 +1,75 @@
 # Logic Puzzles
 
-**A living collection of puzzles that teaches players to see structure.**
+**A playable puzzle wing of the Experiences Observatory.** Holiday Sudoku is the first visitor encounter; the family grows toward story-driven logic-grid mysteries and other constraint-based Experiences.
 
-Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is a playable 9×9 Sudoku using nine stable semantic symbol identities, with seasonal symbol packs and synchronized group emphasis.
+## Enter and play
 
-## Try it
+- **Observatory:** [Experiences home](../../docs/site/index.html)
+- **Holiday Sudoku:** [Play the 9×9 symbol puzzle](../../docs/site/sudoku/index.html)
+- **The Winter Gathering:** [Play the logic-grid mystery](../../docs/site/logic-grid/index.html)
 
-Open the [Seasonal Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
+Both puzzle pages run directly inside the Experiences Pages artifact. They are not links out to another game host. Browser play is the first manifestation; puzzle semantics remain owned by Experiences rather than the browser page.
 
-The prototype includes:
-- Randomized Sudoku variants generated from a known-unique template using row/column band and symbol permutations; givens remain immutable.
-- Nine symbol identities mapped to seasonal emoji artwork.
-- A nearest-upcoming-holiday recommendation and manual skin override. The selected skin remains active for the current game.
-- Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
-- A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
-- Pause, manual next-group, visibility suspension, and reduced-motion behavior.
+## Holiday Sudoku
 
-The browser is the first playable manifestation. A renderer-independent C# domain now lives in [src/LogicPuzzles](../../src/LogicPuzzles/README.md), with a deterministic variant generator, bounded solution counter, player-entry rules, conflict detection, and a pure semantic-group frame projector. The core C# domain remains independent of runtime packages. An optional adapter now drives its semantic-group frame contract through FSM_API's integer-backed nine-state cycle; the host supplies measured elapsed time and owns processing-group ticks, while the adapter creates no timer or scheduler. FSM_Execution remains outside this per-frame state-machine path because it owns higher-level workflows, not FSM primitives. The browser cycle still uses its local presentation driver and is not yet connected to the C# adapter. The projects are not yet MicroBundles.
+The board is ordinary 9×9 Sudoku expressed through nine stable semantic symbol identities. Every row, column, and 3×3 region contains each identity exactly once.
 
-## Sudoku: nine living symbols
+The Observatory home opens with an Experiences-specific winter overture: nine Christmas symbol identities assemble into a 3×3 constellation before the visitor enters Holiday Sudoku. The scene has explicit enter/skip controls, Escape-to-skip, a replay control, no autoplay audio, and an instant-entry path when reduced motion is preferred. It is a short invitation, not a separate story runtime or a gate that hides the playable board. The browser manifestation currently provides:
+- a playable board with fixed givens, cell selection, symbol entry, erase, reset, and new puzzle;
+- Sudoku-preserving row/column/symbol transformations of a known-unique template;
+- row, column, and region conflict feedback, progress, and completion checks;
+- keyboard entry and reduced-motion handling;
+- seasonal symbol mappings, with the nearest upcoming holiday selected from the visitor's browser-local calendar and Evergreen available as an override;
+- a synchronized visual emphasis cycle in which every visible cell belonging to the active symbol identity is highlighted together.
 
-Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation.
+The seasonal choice changes presentation only, not puzzle rules. A manual skin choice remains with the active game. The selector displays the next occurrence date for each holiday skin.
 
-| Identity | Initial Christmas symbol |
-|---|---|
-| gingerbread | Gingerbread person |
-| snowman | Snowman |
-| evergreen | Christmas tree |
-| candy-cane | Candy cane |
-| present | Wrapped present |
-| mistletoe | Mistletoe |
-| santa | Santa |
-| reindeer | Reindeer |
-| snowflake | Snowflake |
+### Domain and update contracts
 
-Symbols remain distinguishable by shape and accessible text, not colour alone.
+- `src/LogicPuzzles/SudokuDomain.cs` owns the host-independent puzzle definition, validated solution, deterministic variant generation, bounded solution counting/uniqueness check, player game state, entry validation, conflict detection, and completion.
+- `src/LogicPuzzles.FsmApi/SudokuSemanticGroupFsm.cs` adapts semantic symbol-group progression to the existing integer-backed FSM_API processing-group update path.
+- `tests/LogicPuzzles.Tests/SudokuDomainTests.cs` covers deterministic variants, uniqueness, givens, conflicts, and completion.
+- `tests/LogicPuzzles.FsmApi.Tests/SudokuSemanticGroupFsmTests.cs` covers processing-group advancement and lifecycle cleanup.
 
-## Group animation: teach the eye
+The C# adapter creates no timer or scheduler; the host supplies elapsed time and owns processing-group ticks. The browser currently realizes the visual cycle in its own presentation loop. The C# FSM_API adapter is separately implemented and tested; an end-to-end browser-to-.NET FSM_API execution bridge is **not** claimed.
 
-The first motion implementation uses the simplest useful cue: **the borders of every cell containing the active symbol breathe together**.
+## Seasonal catalogue
 
-- There are nine semantic groups, one per stable symbol identity.
-- Group membership is derived from the current visible cell values.
-- The cycle is deterministic; one group is emphasized for 1.5 seconds before advancing.
-- The effect is emphasis only. It does not reveal the solution or mutate values, candidates, score, or puzzle validity.
-- The player can pause the cycle or advance manually.
-- Reduced-motion settings replace the breathing animation with a static outline cue.
+[Seasonal skin catalogue](seasonal-skins.json) defines Evergreen, New Year, Valentine's Day, St Patrick's Day, Spring, Summer, Halloween, Thanksgiving, and Christmas. Dates are evaluated using the browser-local calendar; Thanksgiving uses the fourth Thursday in November. Each pack maps the same nine symbol identities to a different presentation.
 
-This is deliberately a first gesture primitive, not the full gesture system. A future gesture model should describe a sequence of poses, the transition between poses, timing, and interpolation separately. The discrete pose/transition model should be deterministic and testable; the renderer should only visualize it.
-
-The same semantic grouping mechanism can later support rows, columns, regions, clue categories, relationships, and other meaningful equivalence classes. Do not create a competing scheduler: use the repository's established update/execution contracts when the C# integration is added.
-
-## Seasonal skins
-
-The catalogue is data, not separate puzzle implementations. Include evergreen/classic and holiday packs across the year: New Year, Valentine's Day, St Patrick's Day, spring/Easter where appropriate, summer, Halloween, Thanksgiving, and Christmas/winter.
-
-The default recommendation is the nearest upcoming holiday using the browser's local calendar. Players can override it. The selected skin is pinned to the active game; changing the calendar later does not silently reskin it.
+The current emoji artwork is a dependency-free prototype, not a claim of final commissioned artwork or audio. The opening scene uses the same nine identities as the Christmas skin, so the visual overture and puzzle are one coherent experience rather than unrelated branding. The next-occurrence date is shown to the player. The selected skin is not silently changed while a game is active.
 
 ## Logic-grid mysteries and StoryBuilder
 
-Experiences owns puzzle dimensions, entities, constraints, solver, uniqueness check, player elimination state, validation, and playable manifestation.
+[The Winter Gathering](../../docs/site/logic-grid/index.html) is a small browser-playable deduction prototype with six clues and two candidate matrices (guest × drink and guest × room). Its intended arrangement was checked by enumerating the small assignment space; the clue set has one satisfying arrangement. It is not yet a general-purpose logic-grid solver or a StoryBuilder-authored export.
 
-StoryBuilder owns characters, places, objects, events, relationships, chronology, provenance, and clue language. The integration is a versioned data handoff from StoryBuilder-authored facts and clues into an Experiences-owned logic-grid puzzle definition. Experiences must not copy StoryBuilder's story engine or take a runtime dependency on StoryBuilder.
+Ownership is explicit:
+- **StoryBuilder** owns narrative canon and authorship: characters, places, objects, events, relationships, chronology, clue wording, observer knowledge, and provenance.
+- **Experiences** owns puzzle dimensions, constraint compilation, solving, uniqueness verification, player elimination state, Experience identity, and manifestation.
+- The handoff is coordinated in [StoryBuilder issue #16](https://github.com/TrentBest/StoryBuilder/issues/16) and [Experiences issue #71](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/71).
 
-Coordination contract: [StoryBuilder issue #16](https://github.com/TrentBest/StoryBuilder/issues/16).
+The future handoff must be a versioned, renderer-independent data export with stable source record IDs/revisions, authored clue text, machine-readable constraint intent, canon/observer status, provenance, deterministic serialization, and diagnostics for unsupported, ambiguous, or contradictory clues. Experiences must not copy StoryBuilder's story engine or take a StoryBuilder runtime dependency.
 
-## Experiences as a learning space
+## Learning paths
 
-Every puzzle should expose four paths at the appropriate depth:
+- **Play:** use the browser manifestations above.
+- **Compose:** inspect the Experience/MicroBundle boundary and shared composition contracts.
+- **Build:** study the C# domain and FSM_API adapter alongside their tests.
+- **Understand:** inspect the catalogue, ownership boundaries, evidence, and known limitations.
 
-- **Play** — enter the complete ready-to-use experience.
-- **Compose** — inspect and reuse existing capabilities as larger, non-atomic MicroBundles.
-- **Build** — study the source and implement custom C# capabilities against the actual contracts.
-- **Understand** — read the theory, diagrams, tests, benchmarks, limitations, and maturity/evidence.
+## Evidence and maturity
 
-## Domain boundaries
+The current PR candidate is [draft PR #78](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/pull/78), head `fb2e4cd43e711fdc07380e24bb10c44fb8a7b92e`. The PR Pages workflow [47626744270](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47626744270) passed visitor-facing site validation and .NET restore/build/test. The full repository build matrix [47626744075](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47626744075) also passed, including Sudoku domain tests, FSM_API semantic-group integration tests, and adapter build/pack against FSM_API development. PR checks verify; Pages artifact preparation and deployment remain gated and were not performed by these PR runs.
 
-- Sudoku and logic-grid rules/solvers: Experiences.
-- Story facts, chronology, clue authorship, provenance: StoryBuilder.
-- Experience identity, manifests, MicroBundle composition requirements: Experiences.
-- Composition/dependency closure: FSM_COS.
-- State-machine/update semantics: FSM_API and the established execution path.
-- Rendering and input adapters: host/GUI/Renderer contracts.
-- Browser/AnyApp/VR lifecycle: the respective host.
+Publication evidence belongs to CiAi/WebPage's Publication Observatory. Experiences links to that authoritative evidence rather than maintaining a competing deployment database. StoryBuilder coordination for narrative canon, the future story-to-puzzle handoff, and shared visitor navigation is tracked in [StoryBuilder issue #16](https://github.com/TrentBest/StoryBuilder/issues/16) and [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21).
 
-Do not hard-code puzzle rules or story semantics into the Observatory page.
+### Known gaps
+
+- Player-facing candidate-pencil/elimination UI, hint policy, and explicit difficulty metadata are not yet complete.
+- The browser animation loop is not yet driven end-to-end by the C# FSM_API adapter.
+- The seasonal calendar is browser-local and intentionally small; locale-specific holiday policy and Easter-date handling can be expanded.
+- The Winter Gathering is a small hand-authored browser prototype, not a general constraint authoring/export pipeline.
+- The StoryBuilder story-to-puzzle export and provenance diagnostics are not yet implemented.
+- Browser, AnyApp, and future VR consumption of one shared serialized puzzle definition remains a wider integration goal.
+
+Keep these maturity distinctions visible. A playable prototype is not the same as a complete domain capability, verified integration, or published Pages deployment.
