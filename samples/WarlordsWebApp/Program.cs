@@ -1,3 +1,4 @@
+using WarlordsWebApp;
 using WarlordsWebApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
