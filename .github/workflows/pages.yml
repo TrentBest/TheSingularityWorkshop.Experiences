@@ -70,6 +70,28 @@ jobs:
           if not pages:
               raise SystemExit(f"No visitor HTML pages found under {root}")
 
+          observatory = (root / "index.html").read_text(encoding="utf-8")
+          required_arrival_markers = [
+              'id="experiences-arrival"',
+              'aria-modal="true"',
+              'id="arrival-skip"',
+              'id="arrival-next"',
+              'id="arrival-previous"',
+              'id="replay-arrival"',
+              'aria-live="polite"',
+              "prefers-reduced-motion:reduce",
+              'event.key==="ArrowRight"',
+              'event.key==="ArrowLeft"',
+              'event.key==="Escape"',
+              'event.key==="Tab"',
+          ]
+          for marker in required_arrival_markers:
+              if marker not in observatory:
+                  raise SystemExit(f"Experiences Observatory arrival is missing required behavior: {marker}")
+          if observatory.count('{eyebrow:"') != 5:
+              raise SystemExit("Experiences Observatory must define exactly five opening beats.")
+          print("Validated the five-beat Observatory arrival, skip/replay, keyboard, and reduced-motion contract.")
+
           class PageParser(HTMLParser):
               def __init__(self):
                   super().__init__()
