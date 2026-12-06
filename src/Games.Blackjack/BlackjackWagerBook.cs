@@ -38,6 +38,7 @@ public sealed class BlackjackWagerBook
 {
     private readonly object _gate = new();
     private readonly Dictionary<string, BlackjackWagerRecord> _wagers = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> _placementTransactionOwners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _settlementOwners = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (string WagerId, decimal Amount, DateTimeOffset OccurredAt)> _stakeIncreases = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _stakeTransactionOwners = new(StringComparer.Ordinal);
@@ -47,13 +48,16 @@ public sealed class BlackjackWagerBook
     /// Repeating the same wager ID and amount does not invoke the callback again.
     /// </summary>
     /// <param name="wagerId">Stable logical wager identity.</param>
+    /// <param name="placementTransactionId">Unique ledger transaction ID for the initial escrow posting.</param>
     /// <param name="amount">Positive virtual wager amount.</param>
     /// <param name="postWager">Callback that posts the balanced escrow movement; false means an identical transaction already exists.</param>
     /// <returns>True when the callback newly posted the wager; false when the wager identity was already registered or the ledger transaction was an exact replay.</returns>
-    public bool RegisterOnce(string wagerId, decimal amount, Func<bool> postWager)
+    public bool RegisterOnce(string wagerId, string placementTransactionId, decimal amount, Func<bool> postWager)
     {
         if (string.IsNullOrWhiteSpace(wagerId))
             throw new ArgumentException("Wager ID cannot be blank.", nameof(wagerId));
+        if (string.IsNullOrWhiteSpace(placementTransactionId))
+            throw new ArgumentException("Placement transaction ID cannot be blank.", nameof(placementTransactionId));
         if (amount <= 0m)
             throw new ArgumentOutOfRangeException(nameof(amount), "Wager amount must be positive.");
         ArgumentNullException.ThrowIfNull(postWager);
@@ -67,7 +71,11 @@ public sealed class BlackjackWagerBook
                 return false;
             }
 
+            if (_placementTransactionOwners.TryGetValue(placementTransactionId, out var owner) && owner != wagerId)
+                throw new InvalidOperationException("Placement transaction ID is already assigned to another wager.");
+
             var newlyPosted = postWager();
+            _placementTransactionOwners.Add(placementTransactionId, wagerId);
             _wagers.Add(wagerId, new BlackjackWagerRecord(wagerId, amount, BlackjackWagerStatus.Open));
             return newlyPosted;
         }
