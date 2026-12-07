@@ -132,8 +132,8 @@ public sealed class ExperienceManifestTests
             new("workshop.input.pointer", new(new(1, 0, 0)))
         ]);
         var json = manifest.ToCanonicalJson()
-            .Replace(",\\"maximumExclusive\\":null", string.Empty, StringComparison.Ordinal)
-            .Replace(",\\"rationale\\":null", string.Empty, StringComparison.Ordinal);
+            .Replace(",\"maximumExclusive\":null", string.Empty, StringComparison.Ordinal)
+            .Replace(",\"rationale\":null", string.Empty, StringComparison.Ordinal);
 
         var parsed = ExperienceManifest.Parse(json);
 
