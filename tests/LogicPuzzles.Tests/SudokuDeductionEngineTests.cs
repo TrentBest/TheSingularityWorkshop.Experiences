@@ -10,7 +10,7 @@ public sealed class SudokuDeductionEngineTests
     {
         var values = new int[81];
         for (var column = 1; column < 9; column++) values[column] = column;
-        for (var row = 1; row < 9; row++) values[row * 9] = row + 1;
+        for (var row = 1; row < 8; row++) values[row * 9] = row + 1;
 
         var board = new SudokuBoardSnapshot(values);
         var deduction = SudokuDeductionEngine.FindNextDeduction(board);
