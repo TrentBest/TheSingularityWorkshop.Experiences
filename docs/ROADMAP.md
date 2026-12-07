@@ -56,11 +56,16 @@ Castle Siege is being authored as a preforge construct under [`experiences/Castl
 
 ## Phase 2 — Immutable Experience manifests
 
-- [ ] Extend Experience bundle requests with artifact version and content hash.
-- [ ] Define canonical serialized representation.
-- [ ] Define creator-owned compute/capability requirements.
-- [ ] Validate identity and requirements during parsing.
-- [ ] Remove the need for host-compiled MicroBundle discovery.
+The host-neutral manifest v1 and pure metadata resolver are implemented in `src/Contracts`. The checked-in JSON Schema and example are the wire-contract references. Canonical JSON is deterministic within this implementation; it is not a cross-language signing standard. Resolution verifies declared metadata and dependency closure, not downloaded bytes or executable behavior.
+
+- [x] Define immutable artifact identity using bundle ID, artifact version, and SHA-256.
+- [x] Define deterministic canonical serialized representation for manifest v1.
+- [x] Define creator-declared semantic capability requirements and contract-version ranges.
+- [x] Validate Experience identity, artifact roots, and semantic requirements during strict parsing.
+- [x] Resolve declared capability providers and dependency-first immutable artifact metadata closure; fail on missing/ambiguous providers, missing artifacts, or dependency cycles.
+- [ ] Remove the need for host-compiled MicroBundle discovery through repository-backed artifact resolution and verified materialization.
+- [ ] Verify downloaded artifact bytes against the declared SHA-256 before any executable materialization.
+
 
 ## Phase 3 — Capability-driven repository-backed composition
 
