@@ -37,10 +37,11 @@ public static class SudokuDeductionEngine
     public static SudokuDeduction? FindNextDeduction(SudokuBoardSnapshot board)
     {
         ArgumentNullException.ThrowIfNull(board);
+        var values = board.CopyValues();
         var candidates = new SudokuSymbolId[81][];
         for (var index = 0; index < 81; index++)
         {
-            if (board.Values[index] != 0)
+            if (values[index] != 0)
             {
                 candidates[index] = Array.Empty<SudokuSymbolId>();
                 continue;
