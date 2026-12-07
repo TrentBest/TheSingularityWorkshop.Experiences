@@ -24,18 +24,17 @@ The roadmap is ordered around a working path rather than repository completeness
 - [ ] Execute the first Azure publication against the Workshop storage account.
 - [ ] Publish the Moniker Experience artifact and bootstrap identity alongside its MicroBundle.
 
-## Story Forge — temporal authoring foundation
+## Story Forge — StoryBuilder-owned capability
 
-- [x] Establish a renderer-independent Story Forge project.
-- [x] Define named story-time coordinates, timeline markers, and half-open ranges.
-- [x] Separate story-time coverage from publication order.
-- [x] Define immutable published-edition snapshots with content hashes.
-- [x] Document temporal queries, diegetic timeline presentation, character tooling, and scene observation.
-- [x] Add unit tests for temporal invariants and edition snapshots.
-- [x] Implement query contracts for entity state and events at time t, including provenance, proposal filtering, and conflict reporting.
-- [ ] Build a manifest-driven diegetic timeline manifestation.
-- [ ] Add character/event authoring and the evidence/string board.
-- [ ] Add explainable viewpoint scoring and temporal playback.
+Story Forge's implementation and tests have moved to [StoryBuilder](https://github.com/TrentBest/StoryBuilder). Experiences retains only a migration pointer at `src/StoryForge/README.md`; it must not maintain a second story-domain engine or treat historical Story Forge milestones as active Experiences work.
+
+- [x] Establish the ownership boundary: StoryBuilder owns story records, temporal semantics, provenance, publication coverage, and temporal queries.
+- [x] Move the implementation and tests to StoryBuilder.
+- [x] Retain a migration pointer in Experiences and remove the former local implementation/tests.
+- [ ] Continue Story Forge implementation and validation in [StoryBuilder's development branch](https://github.com/TrentBest/StoryBuilder/tree/development/src/StoryBuilder.StoryForge).
+- [ ] Keep Experiences integration limited to stable Experience/MicroBundle contracts; do not add a StoryBuilder dependency.
+
+See the [Story Forge ownership and migration record](https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md) and [Story Forge vision](https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_FORGE_VISION.md).
 
 ## Castle Siege — first physics-backed game Experience
 
