@@ -125,6 +125,33 @@ public sealed class ExperienceManifestTests
     }
 
     [Fact]
+    public void ParserAcceptsOmittedOptionalRequirementMembers()
+    {
+        var manifest = Manifest(requirements:
+        [
+            new("workshop.input.pointer", new(new(1, 0, 0)))
+        ]);
+        var json = manifest.ToCanonicalJson()
+            .Replace(",\\"maximumExclusive\\":null", string.Empty, StringComparison.Ordinal)
+            .Replace(",\\"rationale\\":null", string.Empty, StringComparison.Ordinal);
+
+        var parsed = ExperienceManifest.Parse(json);
+
+        Assert.Null(parsed.Requirements.Single().ContractVersions.MaximumExclusive);
+        Assert.Null(parsed.Requirements.Single().Rationale);
+    }
+
+    [Fact]
+    public void MaximumUnsignedExperienceIdIsValid()
+    {
+        var manifest = Manifest() with { ExperienceId = ulong.MaxValue };
+
+        manifest.Validate();
+
+        Assert.Equal(ulong.MaxValue, ExperienceManifest.Parse(manifest.ToCanonicalJson()).ExperienceId);
+    }
+
+    [Fact]
     public void ParserRejectsUnknownProperties()
     {
         var json = Manifest().ToCanonicalJson();
