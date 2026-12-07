@@ -3,7 +3,7 @@
 **Owner:** TheSingularityWorkshop.Experiences
 **Narrative coordination:** [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [shared cinematic contract discussion #26](https://github.com/TrentBest/StoryBuilder/issues/26)
 **Root implementation:** `docs/site/index.html`
-**Root source checkpoint:** `0de13b7d49459a98b66f9cf1b201775dcc9d0b4e`
+**Root source checkpoint:** `5242a9124125bb132dd3ecd28015a8581f104ae6`
 **Holiday Sudoku exhibit:** `docs/site/sudoku/index.html` at `f1f855e26fe2a7220db75b79c3113fb8dfbf1b2f`
 **Seasonal calendar module/tests:** `docs/site/sudoku/seasonal-calendar.mjs` / `seasonal-calendar.test.mjs`
 **Readiness:** source implemented; exact-head workflow verification, artifact inspection, deployment, and public-route observation remain separate gates
@@ -18,7 +18,9 @@ The wider player-facing direction is a shared **first-person FPS Holodeck**: the
 
 ## Opening sequence
 
-The root entrance now presents a silent five-beat arrival before handing the visitor into the existing searchable catalogue:
+The root entrance presents a silent five-beat arrival, then hands the visitor into a fixed-stage Observatory instrument deck. The root has three navigable views—Welcome, Explore, and How it works—rather than a conventional long landing page. Explore uses live search, category filters, and a six-destination page turner so the catalogue remains navigable without page scrolling.
+
+The opening sequence is:
 
 1. **Threshold / Arrival** — identify the Experiences Observatory and establish that it is a collection of projects at different maturity levels.
 2. **Purpose** — explain that an Experience is not the browser window or host used to present it.
@@ -34,7 +36,9 @@ The sequence advances automatically over approximately 21 seconds when motion is
 - Reduced-motion preference disables automatic beat progression and decorative orbital animation; manual controls remain available.
 - The sequence is keyboard-operable and includes visible progress, captions-as-text, skip, replay, and a narrow-screen layout.
 - The orbital emblem is authored CSS illustration. It is not Renderer output, Visualize scene execution, live telemetry, or a physical simulation.
-- The catalogue remains a conventional responsive, vertically scrolling directory. The cinematic is an immersive threshold, not yet a complete fixed-stage/no-scroll observatory or first-person Holodeck runtime.
+- The post-arrival root is a fixed-stage, no-page-scroll Observatory. Visitors switch between Welcome, Explore, and How it works; the catalogue is paged in bounded six-card groups and adapts its grid to narrow viewports.
+- The interaction mode is a domain-specific observatory/instrument deck, not FPS or point-and-click RPG. It does not claim first-person locomotion or a live 3D environment.
+- The fixed-stage root is still a discovery instrument, not the FPS Holodeck runtime or an artifact-backed live destination browser.
 - The existing catalogue remains available without JavaScript; the cinematic is progressively enabled by its browser script.
 
 ## Evidence and maturity semantics
@@ -56,5 +60,5 @@ This implementation follows the shared five-beat visitor grammar while keeping a
 1. Run the Pages workflow against the exact source checkpoint and inspect the uploaded artifact.
 2. Verify Skip, Replay, keyboard navigation, focus containment, reduced-motion behavior, and narrow-screen layout in a browser.
 3. Replace the latest-run workflow badges with exact-source evidence only if the build pipeline can produce a trustworthy, current artifact manifest; do not hardcode green states.
-4. Coordinate the Holodeck destination vocabulary and shared-world handoff with StoryBuilder #21/#26; keep narrative canon in StoryBuilder and Experience maturity/evidence here.
+4. Coordinate the Observatory's destination declaration and shared-world handoff with StoryBuilder #21/#26; keep narrative canon in StoryBuilder and Experience maturity/evidence here.
 5. Only after owner authorization, use the existing explicit deployment gate; then observe the public route and test the actual visitor behavior.
