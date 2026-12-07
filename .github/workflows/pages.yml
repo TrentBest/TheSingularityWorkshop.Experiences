@@ -89,6 +89,20 @@ jobs:
           for marker in required_arrival_markers:
               if marker not in observatory:
                   raise SystemExit(f"Experiences Observatory arrival is missing required behavior: {marker}")
+
+          required_observatory_markers = [
+              'id="welcome-view"',
+              'id="explore"',
+              'id="about"',
+              'id="catalogue-previous"',
+              'id="catalogue-next"',
+              "html,body{height:100%;overflow:hidden}",
+              "const cataloguePageSize=6",
+              "function showView(view)",
+          ]
+          for marker in required_observatory_markers:
+              if marker not in observatory:
+                  raise SystemExit(f"Experiences Observatory fixed-stage explorer is missing required behavior: {marker}")
           if observatory.count('{eyebrow:"') != 5:
               raise SystemExit("Experiences Observatory must define exactly five opening beats.")
           sudoku = (root / "sudoku/index.html").read_text(encoding="utf-8")
