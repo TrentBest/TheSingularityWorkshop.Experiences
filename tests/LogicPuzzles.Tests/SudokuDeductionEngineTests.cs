@@ -9,7 +9,6 @@ public sealed class SudokuDeductionEngineTests
     public void FindsNakedSingleBeforeAnyHiddenSingle()
     {
         var values = new int[81];
-        // The first cell has exactly one legal value (9); all other cells remain empty.
         for (var column = 1; column < 9; column++) values[column] = column;
         for (var row = 1; row < 9; row++) values[row * 9] = row + 1;
 
@@ -24,28 +23,25 @@ public sealed class SudokuDeductionEngineTests
         Assert.Equal(values, board.Values);
     }
 
-    [Theory]
-    [InlineData(SudokuUnitKind.Row)]
-    [InlineData(SudokuUnitKind.Column)]
-    [InlineData(SudokuUnitKind.Box)]
-    public void FindsHiddenSingleAndReportsItsSupportingUnit(SudokuUnitKind kind)
+    [Fact]
+    public void FindsHiddenSingleEvenWhenTheTargetCellHasMultipleCandidates()
     {
-        // Start from a complete valid solution, then remove one value. The target's
-        // row/column/box each provide a unique location for that value.
-        var solution = SudokuPuzzleDefinition.CreateVariant(73).Solution.ToArray();
-        var targetIndex = 40;
-        var symbol = solution[targetIndex];
-        solution[targetIndex] = 0;
-        var board = new SudokuBoardSnapshot(solution);
+        var values = new int[81];
+        // Row zero is missing 8 and 9. Both empty cells can take 8, but only
+        // column zero can take 9 because column one already contains a 9.
+        for (var column = 2; column < 9; column++) values[column] = column - 1;
+        values[4 * 9 + 1] = 9;
+        var board = new SudokuBoardSnapshot(values);
 
-        // Only test the unit corresponding to the target by using a board where all
-        // other cells are fixed; the unique vacancy is necessarily a hidden single.
         var deduction = SudokuDeductionEngine.FindNextDeduction(board);
 
         Assert.NotNull(deduction);
-        Assert.Equal(SudokuDeductionTechnique.NakedSingle, deduction.Technique);
-        Assert.Equal(new SudokuCellId(targetIndex / 9, targetIndex % 9), deduction.Cell);
-        Assert.Equal(new SudokuSymbolId(symbol), deduction.Symbol);
+        Assert.Equal(SudokuDeductionTechnique.HiddenSingle, deduction.Technique);
+        Assert.Equal(new SudokuCellId(0, 0), deduction.Cell);
+        Assert.Equal(new SudokuSymbolId(9), deduction.Symbol);
+        Assert.Equal(SudokuUnitKind.Row, deduction.UnitKind);
+        Assert.Equal(0, deduction.UnitIndex);
+        Assert.Equal(new[] { 8, 9 }, deduction.CandidateSymbols.Select(candidate => candidate.Value));
     }
 
     [Fact]
