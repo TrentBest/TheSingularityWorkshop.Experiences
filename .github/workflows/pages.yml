@@ -180,9 +180,9 @@ jobs:
           ! grep -Eiq 'http-equiv=.*refresh' docs/site/index.html
 
   upload-site:
-    name: Prepare the Observatory Pages artifact
+    name: Assemble and upload the verified Observatory artifact
     needs: [verify, verify-site]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy
+    if: needs.verify.result == 'success' && needs.verify-site.result == 'success'
     runs-on: ubuntu-24.04
     steps:
       - name: Check out source
