@@ -3,6 +3,7 @@ namespace TheSingularityWorkshop.Experiences.LogicPuzzles;
 /// <summary>The deterministic unit family used to explain a hidden-single deduction.</summary>
 public enum SudokuUnitKind
 {
+    None,
     Row,
     Column,
     Box
