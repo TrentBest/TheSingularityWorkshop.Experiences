@@ -14,6 +14,24 @@ The repository has a real, host-neutral contract and deterministic resolver for 
 
 This is a meaningful executable foundation, not the complete Experience domain. The general embedding/connection/continuation relationships, instance/session identity, host lifecycle, persistence, repository-backed byte materialization, and host/FSM_COS activation path remain unimplemented or separately owned. A manifest or successful metadata resolution alone does not prove that an Experience is enterable.
 
+## Portable artifact to host composition handoff (planned)
+
+The authored Experience manifest is already shaped for the portable identity boundary:
+
+- `ExperienceManifest.Artifacts` contains root artifact identities as canonical ontology string + exact version + SHA-256. The historical `ArtifactIdentity.BundleId` property is the ontology string; it is never a numeric handle.
+- The Experiences metadata resolver can expand those roots through its catalog's portable `ArtifactDescriptor.Dependencies` into a deterministic dependency-first closure. This is metadata resolution, not byte retrieval or runtime composition.
+- The host may project each root to Domain's `PortableMicroBundleReference(ontology, version, sha256)`. Request configuration remains separate from artifact identity.
+
+The neighboring development-source integration has a separate, host-owned path:
+
+1. MicroBundleRepository's `RestPortableMicroBundleCatalog.PreloadClosureAsync` accepts digest-pinned portable roots, resolves and verifies repository artifacts, materializes `IPortableMicroBundle` instances, follows their portable dependency declarations, assigns platform-local slots, and returns a `PlatformMicroBundleDomainBindingSet`. This is a source-integration path; it currently requires SHA-256 pins on roots and transitive dependencies.
+2. The binding set records the explicit relationship between each platform-local slot and the materialized Domain numeric ID. Repository storage handles remain inside Repository.
+3. FSM_COS's current `RuntimeManifest` still carries numeric Domain roots. Its repository-source `Execute` overload accepts the explicit binding set and validates portable dependency projection before activation. It does not yet accept an `ExperienceManifest` directly.
+4. A host integration must resolve each Experience root ontology through the returned binding set, build the legacy-compatible numeric root manifest from the corresponding Domain IDs and exact versions, and pass the same binding set to FSM_COS. It must also compare the Experiences metadata closure with the materialized Domain portable closure by exact ontology/version/digest before activation; missing or extra dependencies fail closed.
+
+This handoff is **not implemented in the Experiences library**. Experiences remains host-neutral and does not take a runtime dependency on FSM_COS. The host owns orchestration and activation; Repository owns byte retrieval/integrity and private storage; FSM_COS owns platform-local slots, dependency composition, and the explicit Domain-ID binding. The numeric RuntimeManifest remains a compatibility surface, not the authored portable manifest. No successful Experience manifest parse, repository binding, or metadata closure alone proves composition or playability.
+
+
 
 ## The central distinction
 
