@@ -1,6 +1,19 @@
 # Experience Composition Model
 
-**Status:** architectural proposal for the Experiences domain. This document names the concepts and boundaries; it does not claim that the runtime, embedding protocol, or continuation resolver is already implemented.
+**Status:** architecture model with an implemented identity/resolution subset. The relationship model below is a design target; it does not claim that the host runtime, embedding protocol, connection protocol, or continuation resolver is already implemented.
+
+## Executable subset today
+
+The repository has a real, host-neutral contract and deterministic resolver for the first part of this model:
+
+- `src/Contracts/ExperienceManifest.cs` implements manifest schema v1, stable non-zero Experience identity, authored version/title, immutable artifact roots (bundle ID, version, SHA-256), semantic requirements, strict JSON parsing, validation, and deterministic compact serialization.
+- `docs/contracts/experience-manifest.schema.json` and `docs/contracts/experience-manifest.example.json` describe and demonstrate that v1 wire contract.
+- `src/Contracts/SemanticRequirements.cs` implements semantic contract-version ranges, provider matching, explicit ambiguity failure, immutable artifact dependency-closure traversal, and structured contract diagnostics.
+- `src/Contracts/ExperienceManifestResolver.cs` combines manifest validation, provider selection, and dependency-first artifact closure resolution. It is deliberately pure: it performs no repository I/O, byte/hash verification, executable loading, host selection, or runtime activation.
+- `tests/Contracts.Tests/ExperienceManifestTests.cs` and `ExperienceManifestResolverTests.cs` exercise identity validation, canonical serialization, strict parsing, provider selection, missing/ambiguous capability failures, and deterministic artifact closure behavior.
+
+This is a meaningful executable foundation, not the complete Experience domain. The general embedding/connection/continuation relationships, instance/session identity, host lifecycle, persistence, repository-backed byte materialization, and host/FSM_COS activation path remain unimplemented or separately owned. A manifest or successful metadata resolution alone does not prove that an Experience is enterable.
+
 
 ## The central distinction
 
