@@ -96,3 +96,19 @@ Every puzzle should expose four paths at the appropriate depth:
 - Browser/AnyApp/VR lifecycle: the respective host.
 
 Do not hard-code puzzle rules or story semantics into the Observatory page.
+
+## WebPage host integration
+
+The Experiences Observatory is also consumed by the WebPage Workshop host. During a WebPage Pages build, WebPage checks out this repository's `development` branch and stages the complete `docs/site` tree under:
+
+```text
+TheSingularityWorkshop/wwwroot/experiences/observatory/
+```
+
+The WebPage-hosted Sudoku route is `/experiences/observatory/sudoku/`. Visitors can enter it from the Workshop navigation, the manifest-backed Singularity Laboratory gallery, or the Ecosystem launchpad. The Observatory home and its other relative destinations are staged alongside Sudoku.
+
+This is a **build-time static-site integration**, not a runtime package dependency and not a browser-to-C# execution bridge. WebPage records the exact Experiences source SHA in its Pages `build.json` and adds a source-revision link to the hosted Sudoku footer. The WebPage staging step also applies the shared Workshop Jazz Hands mark and a return link to the Workshop root.
+
+The Experiences repository remains the owner of the puzzle rules, C# domain, FSM_API adapter, and browser source. WebPage owns only the host artifact, navigation, and visitor handoff. The separate Experiences Pages deployment is not required for the WebPage-hosted route; WebPage publication still requires its own explicit authorization.
+
+See the WebPage [Holiday Sudoku host integration contract](https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md) for the consumer-side build and verification details.
