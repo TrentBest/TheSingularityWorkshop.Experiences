@@ -24,9 +24,10 @@ The browser is the first playable manifestation. A renderer-independent C# domai
 The C# domain now distinguishes three concepts:
 - **Legal candidates** are recomputed from the current board's row, column, and region; filled cells have none.
 - **Pencil marks** are player-authored annotations stored independently by `SudokuPencilMarks`. They are distinct per cell and are not automatically removed when the board changes; the session/host owns their lifecycle.
-- **Solver eliminations and hints** are not implemented yet. They must be represented as explainable deductions, not conflated with player notes or legal-candidate calculation.
+- **Solver deductions** now have an initial C# capability: `SudokuDeductionEngine.FindNextDeduction` returns the next naked single, or (if none exists) the first hidden single in deterministic row/column/box and symbol order. Results include the technique, target cell, symbol, pre-placement candidate set, and supporting unit for hidden singles. The engine is non-mutating; `null` means no supported single was found, not that the puzzle is unsolvable. It is not yet a complete solver, does not apply steps, and does not keep an elimination/history ledger.
+- **Player hints and solver history** remain unimplemented. Future hint policy must be derived from explainable solver steps, not conflated with player notes or legal-candidate calculation.
 
-Persistent notes are currently a C# domain capability only; the browser has not yet been wired to this model. Hint policy, elimination history, difficulty metadata, and solver explanations remain future work.
+Persistent notes are currently a C# domain capability only; the browser has not yet been wired to this model. Hint policy, elimination history, difficulty metadata, and multi-step solver explanations remain future work.
 
 ## Sudoku: nine living symbols
 
