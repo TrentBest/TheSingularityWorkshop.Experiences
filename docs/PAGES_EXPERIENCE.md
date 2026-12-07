@@ -14,6 +14,8 @@ Experiences owns reusable Experience definitions, authored content, runnable dom
 
 The visitor-facing root is an **Experiences Observatory**: a discovery instrument for entering authored games, puzzles, laboratories, learning journeys, and worlds. It is a catalogue and handoff surface, not a claim that every listed project is executable or production-ready. Its first featured playable door is **Holiday Sudoku**, presented with the nine stable seasonal symbol identities as a visual invitation. This is an exhibit-level preview, not a second root cinematic; the five-beat Observatory arrival remains the repository-wide opening.
 
+The wider player-facing direction is a shared **first-person FPS Holodeck**: the player sees and inhabits a visible construct, discovers available Experience destinations as in-world doors, inspects their readiness, enters one, and can return to choose another. Experiences owns the canonical destination identity, authored content, capability requirements, and evidence; the host/runtime owns the first-person controller, spatial construct, door interaction, composition orchestration, and transitions. See the [FPS Holodeck Experience destination contract](HOLODECK_EXPERIENCE_CONTRACT.md) and [issue #79](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/79).
+
 ## Opening sequence
 
 The root entrance now presents a silent five-beat arrival before handing the visitor into the existing searchable catalogue:
@@ -32,7 +34,7 @@ The sequence advances automatically over approximately 21 seconds when motion is
 - Reduced-motion preference disables automatic beat progression and decorative orbital animation; manual controls remain available.
 - The sequence is keyboard-operable and includes visible progress, captions-as-text, skip, replay, and a narrow-screen layout.
 - The orbital emblem is authored CSS illustration. It is not Renderer output, Visualize scene execution, live telemetry, or a physical simulation.
-- The catalogue remains a conventional responsive, vertically scrolling directory. The cinematic is an immersive threshold, not yet a complete fixed-stage/no-scroll observatory.
+- The catalogue remains a conventional responsive, vertically scrolling directory. The cinematic is an immersive threshold, not yet a complete fixed-stage/no-scroll observatory or first-person Holodeck runtime.
 - The existing catalogue remains available without JavaScript; the cinematic is progressively enabled by its browser script.
 
 ## Evidence and maturity semantics
@@ -47,12 +49,12 @@ Source implementation, exact-revision build/test verification, Pages artifact as
 
 ## StoryBuilder boundary
 
-This implementation follows the shared five-beat visitor grammar while keeping all Experiences-specific claims and catalogue entries in this repository. StoryBuilder owns shared narrative continuity and destination coordination; Experiences owns this scene, its controls, its catalogue content, and technical proof. No destination ID or local declaration schema has been invented. StoryBuilder's shared declaration and roster decisions remain StoryBuilder-owned.
+This implementation follows the shared five-beat visitor grammar while keeping all Experiences-specific claims and catalogue entries in this repository. StoryBuilder owns shared narrative continuity and destination coordination; Experiences owns this scene, its controls, its catalogue content, and technical proof. No destination ID or local declaration schema has been invented. The future host-neutral destination/relationship contract is tracked in [issue #79](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/79); it must reuse manifest v1 identity and must not duplicate StoryBuilder's shared declaration and roster decisions.
 
 ## Next evidence gates
 
 1. Run the Pages workflow against the exact source checkpoint and inspect the uploaded artifact.
 2. Verify Skip, Replay, keyboard navigation, focus containment, reduced-motion behavior, and narrow-screen layout in a browser.
 3. Replace the latest-run workflow badges with exact-source evidence only if the build pipeline can produce a trustworthy, current artifact manifest; do not hardcode green states.
-4. Have StoryBuilder review the opening and destination handoff against the shared contract.
+4. Coordinate the Holodeck destination vocabulary and shared-world handoff with StoryBuilder #21/#26; keep narrative canon in StoryBuilder and Experience maturity/evidence here.
 5. Only after owner authorization, use the existing explicit deployment gate; then observe the public route and test the actual visitor behavior.
