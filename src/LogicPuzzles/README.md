@@ -8,6 +8,8 @@ This project is the renderer-independent domain behind the first browser Sudoku 
 - A completed solution is a bijection over {1,…,9} in every row, column, and 3×3 region.
 - Givens are a partial function whose nonzero values agree with one verified complete solution.
 - For an empty cell, the legal candidate set is the complement of values already present in its row, column, and 3×3 region. `SudokuGame.CandidatesAt` derives this set from the current board; it is not persisted pencil-mark state.
+- `SudokuPencilMarks` stores player-authored annotations independently of legal candidates. Marks are distinct per cell, returned in ascending symbol order, and are never silently rewritten when the board changes. The session/host decides when to clear marks after an entry, erase, or reset.
+- A pencil mark is not a solver deduction and is not proof that a symbol remains legal. The renderer should present player annotations separately from derived candidates and future solver eliminations.
 - Variant generation permutes bands, rows within bands, stacks, columns within stacks, and symbol identities. These transformations preserve the Sudoku constraint system and therefore preserve the template's unique solution count.
 - The solver uses a minimum-remaining-values choice and stops at a caller-supplied solution limit. Exactly one solution is the acceptance condition.
 
