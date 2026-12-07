@@ -17,35 +17,14 @@ public readonly record struct ContractVersion(int Major, int Minor, int Patch) :
 /// <summary>A half-open semantic contract version interval: minimum inclusive, maximum exclusive.</summary>
 public sealed record ContractVersionRange(ContractVersion MinimumInclusive, ContractVersion? MaximumExclusive = null)
 {
+    /// <summary>
+    /// Validates the portable ontology and storage-safe version using the same canonical
+    /// constraints as MicroBundleRepository's MicroBundleArtifactIdentity/address contract.
+    /// BundleId is the historical property name for the ontology string, never a local numeric handle.
+    /// </summary>
     public bool IsValid =>
-        MinimumInclusive.Major >= 0 && MinimumInclusive.Minor >= 0 && MinimumInclusive.Patch >= 0 &&
-        (MaximumExclusive is null ||
-         (MaximumExclusive.Value.Major >= 0 && MaximumExclusive.Value.Minor >= 0 &&
-          MaximumExclusive.Value.Patch >= 0 &&
-          MinimumInclusive.CompareTo(MaximumExclusive.Value) < 0));
-
-    public bool Contains(ContractVersion version) =>
-        IsValid && version.CompareTo(MinimumInclusive) >= 0 &&
-        (MaximumExclusive is null || version.CompareTo(MaximumExclusive.Value) < 0);
-
-    public override string ToString() => MaximumExclusive is null
-        ? $">={MinimumInclusive}"
-        : $">={MinimumInclusive} <{MaximumExclusive.Value}";
-}
-
-/// <summary>What an Experience requires, independent of the host's provider or input device.</summary>
-public sealed record SemanticInteractionRequirement(
-    string CapabilityId,
-    ContractVersionRange ContractVersions,
-    bool Required = true,
-    string? Rationale = null);
-
-/// <summary>The immutable identity of one published MicroBundle artifact.</summary>
-public sealed record ArtifactIdentity(string BundleId, string Version, string Sha256)
-{
-    public bool IsValid =>
-        IsValidIdentityPart(BundleId) &&
-        IsValidIdentityPart(Version) &&
+        IsValidOntology(BundleId) &&
+        IsValidVersion(Version) &&
         !string.IsNullOrWhiteSpace(Sha256) &&
         Sha256.Length == 64 &&
         Sha256.All(Uri.IsHexDigit);
@@ -54,10 +33,23 @@ public sealed record ArtifactIdentity(string BundleId, string Version, string Sh
     public string StableKey =>
         $"{BundleId.Length}:{BundleId}{Version.Length}:{Version}{Sha256.ToLowerInvariant()}";
 
-    private static bool IsValidIdentityPart(string value) =>
+    private static bool IsValidOntology(string value) =>
         !string.IsNullOrWhiteSpace(value) &&
-        string.Equals(value, value.Trim(), StringComparison.Ordinal) &&
-        !value.Any(char.IsControl);
+        string.Equals(value, value.Normalize(System.Text.NormalizationForm.FormC), StringComparison.Ordinal) &&
+        !value.Any(char.IsControl) &&
+        !value.Any(char.IsWhiteSpace) &&
+        value.IndexOfAny(['\\', '?', '#', '%']) < 0 &&
+        !value.StartsWith("/", StringComparison.Ordinal) &&
+        !value.EndsWith("/", StringComparison.Ordinal) &&
+        !value.Contains("//", StringComparison.Ordinal) &&
+        value.Split('/').All(segment => segment is not ("" or "." or ".."));
+
+    private static bool IsValidVersion(string value) =>
+        !string.IsNullOrWhiteSpace(value) &&
+        value is not ("." or "..") &&
+        !value.Any(char.IsControl) &&
+        !value.Any(char.IsWhiteSpace) &&
+        value.IndexOfAny(['<', '>', ':', '"', '/', '\\', '|', '?', '*', '%']) < 0;
 }
 
 /// <summary>A provider's declared semantic contract support and the immutable artifact implementing it.</summary>
