@@ -30,8 +30,8 @@ public sealed class SudokuDeductionEngineTests
         // Row zero has four vacancies and is missing 6, 7, 8, and 9.
         // Columns one through three each block 9, leaving it unique at column zero.
         for (var column = 4; column < 9; column++) values[column] = column - 3;
-        values[4 * 9 + 1] = 9;
-        values[4 * 9 + 2] = 8;
+        values[3 * 9 + 1] = 9;
+        values[4 * 9 + 2] = 9;
         values[5 * 9 + 3] = 9;
         var board = new SudokuBoardSnapshot(values);
 
