@@ -19,9 +19,14 @@ The prototype includes:
 - A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
 - Pause, manual next-group, visibility suspension, and reduced-motion behavior.
 
-The browser is the first playable manifestation. A renderer-independent C# domain now lives in [src/LogicPuzzles](../../src/LogicPuzzles/README.md), with a deterministic variant generator, bounded solution counter, player-entry rules, live row/column/region candidate calculation, conflict detection, and a pure semantic-group frame projector. The core C# domain remains independent of runtime packages. An optional adapter now drives its semantic-group frame contract through FSM_API's integer-backed nine-state cycle; the host supplies measured elapsed time and owns processing-group ticks, while the adapter creates no timer or scheduler. FSM_Execution remains outside this per-frame state-machine path because it owns higher-level workflows, not FSM primitives. The browser cycle still uses its local presentation driver and is not yet connected to the C# adapter. The projects are not yet MicroBundles.
+The browser is the first playable manifestation. A renderer-independent C# domain now lives in [src/LogicPuzzles](../../src/LogicPuzzles/README.md), with a deterministic variant generator, bounded solution counter, player-entry rules, live row/column/region candidate calculation, player-owned pencil marks, conflict detection, and a pure semantic-group frame projector. The core C# domain remains independent of runtime packages. An optional adapter now drives its semantic-group frame contract through FSM_API's integer-backed nine-state cycle; the host supplies measured elapsed time and owns processing-group ticks, while the adapter creates no timer or scheduler. FSM_Execution remains outside this per-frame state-machine path because it owns higher-level workflows, not FSM primitives. The browser cycle still uses its local presentation driver and is not yet connected to the C# adapter. The projects are not yet MicroBundles.
 
-Candidate values are recomputed from the current board and are empty for filled cells. This is the first domain-owned candidate capability; persistent player pencil marks, elimination history, hint policy, difficulty metadata, and solver explanations remain future work.
+The C# domain now distinguishes three concepts:
+- **Legal candidates** are recomputed from the current board's row, column, and region; filled cells have none.
+- **Pencil marks** are player-authored annotations stored independently by `SudokuPencilMarks`. They are distinct per cell and are not automatically removed when the board changes; the session/host owns their lifecycle.
+- **Solver eliminations and hints** are not implemented yet. They must be represented as explainable deductions, not conflated with player notes or legal-candidate calculation.
+
+Persistent notes are currently a C# domain capability only; the browser has not yet been wired to this model. Hint policy, elimination history, difficulty metadata, and solver explanations remain future work.
 
 ## Sudoku: nine living symbols
 
