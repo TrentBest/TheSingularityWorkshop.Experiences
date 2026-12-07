@@ -17,6 +17,32 @@ public readonly record struct ContractVersion(int Major, int Minor, int Patch) :
 /// <summary>A half-open semantic contract version interval: minimum inclusive, maximum exclusive.</summary>
 public sealed record ContractVersionRange(ContractVersion MinimumInclusive, ContractVersion? MaximumExclusive = null)
 {
+    public bool IsValid =>
+        MinimumInclusive.Major >= 0 && MinimumInclusive.Minor >= 0 && MinimumInclusive.Patch >= 0 &&
+        (MaximumExclusive is null ||
+         (MaximumExclusive.Value.Major >= 0 && MaximumExclusive.Value.Minor >= 0 &&
+          MaximumExclusive.Value.Patch >= 0 &&
+          MinimumInclusive.CompareTo(MaximumExclusive.Value) < 0));
+
+    public bool Contains(ContractVersion version) =>
+        IsValid && version.CompareTo(MinimumInclusive) >= 0 &&
+        (MaximumExclusive is null || version.CompareTo(MaximumExclusive.Value) < 0);
+
+    public override string ToString() => MaximumExclusive is null
+        ? $">={MinimumInclusive}"
+        : $">={MinimumInclusive} <{MaximumExclusive.Value}";
+}
+
+/// <summary>What an Experience requires, independent of the host's provider or input device.</summary>
+public sealed record SemanticInteractionRequirement(
+    string CapabilityId,
+    ContractVersionRange ContractVersions,
+    bool Required = true,
+    string? Rationale = null);
+
+/// <summary>The immutable identity of one published MicroBundle artifact.</summary>
+public sealed record ArtifactIdentity(string BundleId, string Version, string Sha256)
+{
     /// <summary>
     /// Validates the portable ontology and storage-safe version using the same canonical
     /// constraints as MicroBundleRepository's MicroBundleArtifactIdentity/address contract.
