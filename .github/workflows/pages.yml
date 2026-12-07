@@ -207,11 +207,21 @@ jobs:
               html = html.replace("</head>", style + chr(10) + "</head>", 1)
               html = html.replace("</body>", mark + chr(10) + "</body>", 1)
               page.write_text(html, encoding="utf-8")
+          required_markers = [
+              'href="https://github.com/TrentBest/StoryBuilder"',
+              'aria-label="Jazz hands: explore the connected repository story"',
+              '<span class="hands" aria-hidden="true">👐</span>',
+              '<span>JAZZ HANDS</span>',
+              '@media(prefers-reduced-motion:reduce){#singularity-jazz-hands .hands{animation:none}}',
+          ]
           for page in pages:
               html = page.read_text(encoding="utf-8")
               if html.count('id="singularity-jazz-hands"') != 1 or html.count('id="singularity-jazz-hands-style"') != 1:
                   raise SystemExit(f"Jazz Hands stamp is missing or duplicated: {page}")
-          print(f"Jazz Hands verified exactly once on all {len(pages)} published HTML page(s).")
+              for marker in required_markers:
+                  if marker not in html:
+                      raise SystemExit(f"Jazz Hands contract marker is missing from {page}: {marker}")
+          print(f"Jazz Hands signature, StoryBuilder link, and reduced-motion treatment verified on all {len(pages)} published HTML page(s).")
           PY
 
       - name: Upload the Experiences Observatory
