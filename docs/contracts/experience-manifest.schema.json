@@ -54,13 +54,13 @@
             "type": "string",
             "minLength": 1,
             "description": "Historical property name for the canonical hierarchical ontology string. The parser additionally enforces Unicode Form C normalization; this value is never a repository-local numeric handle.",
-            "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)(?:\\\\.|\\\\.\\\\.)(?:/|$))(?!.*[\\\\\\\\?#%\\\\s\\\\u0000-\\\\u001F\\\\u007F-\\\\u009F])[^/]+(?:/[^/]+)*$"
+            "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)(?:\\.|\\.\\.)(?:/|$))(?!.*[\\\\?#%\\s\\u0000-\\u001F\\u007F-\\u009F])[^/]+(?:/[^/]+)*$"
           },
           "version": {
             "type": "string",
             "minLength": 1,
             "description": "Exact immutable artifact version encoded as one portable, storage-safe path segment.",
-            "pattern": "^(?!\\\\.{1,2}$)(?!.*[<>:\\\"/\\\\\\\\|?*%\\\\s\\\\u0000-\\\\u001F\\\\u007F-\\\\u009F]).+$"
+            "pattern": "^(?!\\.{1,2}$)(?!.*[<>:\"/\\\\|?*%\\s\\u0000-\\u001F\\u007F-\\u009F]).+$"
           },
           "sha256": {
             "type": "string",
