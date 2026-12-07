@@ -27,10 +27,12 @@ public sealed class SudokuDeductionEngineTests
     public void FindsHiddenSingleEvenWhenTheTargetCellHasMultipleCandidates()
     {
         var values = new int[81];
-        // Row zero is missing 8 and 9. Both empty cells can take 8, but only
-        // column zero can take 9 because column one already contains a 9.
-        for (var column = 2; column < 9; column++) values[column] = column - 1;
+        // Row zero has four vacancies and is missing 6, 7, 8, and 9.
+        // Columns one through three each block 9, leaving it unique at column zero.
+        for (var column = 4; column < 9; column++) values[column] = column - 3;
         values[4 * 9 + 1] = 9;
+        values[4 * 9 + 2] = 8;
+        values[5 * 9 + 3] = 9;
         var board = new SudokuBoardSnapshot(values);
 
         var deduction = SudokuDeductionEngine.FindNextDeduction(board);
@@ -41,7 +43,7 @@ public sealed class SudokuDeductionEngineTests
         Assert.Equal(new SudokuSymbolId(9), deduction.Symbol);
         Assert.Equal(SudokuUnitKind.Row, deduction.UnitKind);
         Assert.Equal(0, deduction.UnitIndex);
-        Assert.Equal(new[] { 8, 9 }, deduction.CandidateSymbols.Select(candidate => candidate.Value));
+        Assert.Equal(new[] { 6, 7, 8, 9 }, deduction.CandidateSymbols.Select(candidate => candidate.Value));
     }
 
     [Fact]
