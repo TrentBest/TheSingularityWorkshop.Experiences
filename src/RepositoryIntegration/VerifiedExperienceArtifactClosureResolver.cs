@@ -55,10 +55,11 @@ public static class VerifiedExperienceArtifactClosureResolver
         foreach (var descriptor in resolution.OrderedArtifacts)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (descriptor?.Identity is not { IsValid: true } artifact)
+            if (descriptor is null || descriptor.Identity is null || !descriptor.Identity.IsValid)
                 return Failure(new("repository-binding.invalid-artifact",
                     "The Experience metadata closure contains an invalid artifact identity."));
 
+            var artifact = descriptor.Identity;
             if (!bindingsByKey.TryAdd(artifact.StableKey, null!))
                 return Failure(new("repository-binding.duplicate-artifact",
                     $"The Experience metadata closure contains duplicate artifact '{artifact.BundleId}@{artifact.Version}'."));
