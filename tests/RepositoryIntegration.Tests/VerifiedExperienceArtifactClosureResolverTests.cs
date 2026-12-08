@@ -1,0 +1,176 @@
+using System.Text;
+using TheSingularityWorkshop.Experiences.Contracts;
+using TheSingularityWorkshop.Experiences.RepositoryIntegration;
+using TheSingularityWorkshop.MicroBundleRepository.Local;
+using Xunit;
+
+namespace TheSingularityWorkshop.Experiences.RepositoryIntegration.Tests;
+
+public sealed class VerifiedExperienceArtifactClosureResolverTests
+{
+    [Fact]
+    public async Task ReturnsExactVerifiedBytesInDependencyFirstOrder()
+    {
+        var root = NewRepositoryRoot();
+        try
+        {
+            var repository = new FileSystemMicroBundleRepository(root);
+            var dependencyBytes = Encoding.UTF8.GetBytes("dependency bytes");
+            var experienceBytes = Encoding.UTF8.GetBytes("experience bytes");
+            var dependency = await repository.PutAsync("workshop/runtime/core", "1.0.0", dependencyBytes);
+            var experience = await repository.PutAsync("workshop/sample/experience", "2.0.0", experienceBytes);
+            var resolution = Resolution(ToIdentity(dependency), ToIdentity(experience));
+
+            var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(resolution, repository);
+
+            Assert.True(result.Success);
+            Assert.Empty(result.Issues);
+            Assert.Equal(
+                new[] { ToIdentity(dependency).StableKey, ToIdentity(experience).StableKey },
+                result.OrderedArtifacts.Select(item => item.Identity.StableKey));
+            Assert.Equal(dependencyBytes, result.OrderedArtifacts[0].Content.ToArray());
+            Assert.Equal(experienceBytes, result.OrderedArtifacts[1].Content.ToArray());
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task MissingExactRevisionFailsTheWholeClosure()
+    {
+        var root = NewRepositoryRoot();
+        try
+        {
+            var repository = new FileSystemMicroBundleRepository(root);
+            var existing = await repository.PutAsync(
+                "workshop/first", "1.0.0", Encoding.UTF8.GetBytes("first"));
+            var missing = new ArtifactIdentity("workshop/missing", "1.0.0", new string('b', 64));
+
+            var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+                Resolution(ToIdentity(existing), missing), repository);
+
+            Assert.False(result.Success);
+            Assert.Empty(result.OrderedArtifacts);
+            Assert.Contains(result.Issues, issue => issue.Code == "repository-binding.artifact-missing");
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task MissingBytesFailEvenWhenIdentityBindingWasPersisted()
+    {
+        var root = NewRepositoryRoot();
+        try
+        {
+            var repository = new FileSystemMicroBundleRepository(root);
+            var binding = await repository.PutAsync(
+                "workshop/missing/bytes", "1.0.0", Encoding.UTF8.GetBytes("original bytes"));
+            var artifact = ToIdentity(binding);
+            File.Delete(ArtifactPath(root, binding));
+
+            var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+                Resolution(artifact), repository);
+
+            Assert.False(result.Success);
+            Assert.Empty(result.OrderedArtifacts);
+            Assert.Contains(result.Issues, issue =>
+                issue.Code is "repository-binding.artifact-bytes-missing" or "repository-binding.artifact-read-failed");
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task CorruptBytesFailClosed()
+    {
+        var root = NewRepositoryRoot();
+        try
+        {
+            var repository = new FileSystemMicroBundleRepository(root);
+            var binding = await repository.PutAsync(
+                "workshop/corrupt/bytes", "1.0.0", Encoding.UTF8.GetBytes("original bytes"));
+            var artifact = ToIdentity(binding);
+            await File.WriteAllTextAsync(ArtifactPath(root, binding), "tampered bytes");
+
+            var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+                Resolution(artifact), repository);
+
+            Assert.False(result.Success);
+            Assert.Empty(result.OrderedArtifacts);
+            Assert.Contains(result.Issues, issue =>
+                issue.Code is "repository-binding.artifact-read-failed" or "repository-binding.hash-mismatch");
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task FailedMetadataResolutionCannotRetrieveArtifacts()
+    {
+        var resolution = new ExperienceResolution(
+            false, [], [], [new ContractIssue("artifact.missing-dependency", "Missing dependency.")]);
+
+        var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+            resolution, new FileSystemMicroBundleRepository(NewRepositoryRoot()));
+
+        Assert.False(result.Success);
+        Assert.Empty(result.OrderedArtifacts);
+        Assert.Contains(result.Issues, issue => issue.Code == "artifact.missing-dependency");
+    }
+
+    [Fact]
+    public async Task DuplicateArtifactInResolvedClosureFailsClosed()
+    {
+        var root = NewRepositoryRoot();
+        try
+        {
+            var repository = new FileSystemMicroBundleRepository(root);
+            var binding = await repository.PutAsync(
+                "workshop/duplicate", "1.0.0", Encoding.UTF8.GetBytes("duplicate"));
+            var artifact = ToIdentity(binding);
+
+            var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+                Resolution(artifact, artifact), repository);
+
+            Assert.False(result.Success);
+            Assert.Empty(result.OrderedArtifacts);
+            Assert.Contains(result.Issues, issue => issue.Code == "repository-binding.duplicate-artifact");
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    private static ExperienceResolution Resolution(params ArtifactIdentity[] artifacts) =>
+        new(true, [], artifacts.Select(item => new ArtifactDescriptor(item, [])).ToArray(), []);
+
+    private static ArtifactIdentity ToIdentity(
+        TheSingularityWorkshop.MicroBundleRepository.Core.MicroBundleIdentityBinding binding) =>
+        new(binding.Identity.Ontology, binding.Identity.Version, binding.Identity.ContentHash);
+
+    private static string ArtifactPath(
+        string root,
+        TheSingularityWorkshop.MicroBundleRepository.Core.MicroBundleIdentityBinding binding) =>
+        Path.Combine(root,
+            binding.Address.BundleId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            binding.Address.Version,
+            binding.Address.ContentHash + ".bundle");
+
+    private static string NewRepositoryRoot() =>
+        Path.Combine(Path.GetTempPath(), "WorkshopExperienceVerifiedClosure", Guid.NewGuid().ToString("N"));
+}
