@@ -6,7 +6,9 @@
 **Root source checkpoint:** `5242a9124125bb132dd3ecd28015a8581f104ae6`
 **Holiday Sudoku exhibit:** `docs/site/sudoku/index.html` at `f1f855e26fe2a7220db75b79c3113fb8dfbf1b2f`
 **Seasonal calendar module/tests:** `docs/site/sudoku/seasonal-calendar.mjs` / `seasonal-calendar.test.mjs`
-**Readiness:** source implemented; exact-head workflow verification, artifact inspection, deployment, and public-route observation remain separate gates
+**Readiness:** Holiday Sudoku is featured as the first playable door; source and verification pass on the latest development head. The verified Pages artifact was uploaded, but deployment was skipped and public-route behavior remains unverified.
+
+**Latest exact-head evidence:** `09e417db4a8e7d8d43a20ade0d229d2c233688ec` · [Pages workflow run #344](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47967268499) · Build/tests passed · visitor-site checks passed · artifact uploaded · CiAi deployment skipped
 
 ## Repository role
 
