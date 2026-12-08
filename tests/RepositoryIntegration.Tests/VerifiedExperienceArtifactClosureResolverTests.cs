@@ -1,6 +1,7 @@
 using System.Text;
 using TheSingularityWorkshop.Experiences.Contracts;
 using TheSingularityWorkshop.Experiences.RepositoryIntegration;
+using TheSingularityWorkshop.MicroBundleRepository.Core;
 using TheSingularityWorkshop.MicroBundleRepository.Local;
 using Xunit;
 
@@ -133,7 +134,7 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             false, [], [], [new ContractIssue("artifact.missing-dependency", "Missing dependency.")]);
 
         var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
-            resolution, new FileSystemMicroBundleRepository(NewRepositoryRoot()));
+            resolution, new NeverCalledRepository());
 
         Assert.False(result.Success);
         Assert.Empty(result.OrderedArtifacts);
@@ -176,7 +177,7 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             []);
 
         var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
-            incomplete, new FileSystemMicroBundleRepository(NewRepositoryRoot()));
+            incomplete, new NeverCalledRepository());
 
         Assert.False(result.Success);
         Assert.Empty(result.OrderedArtifacts);
@@ -197,7 +198,7 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             []);
 
         var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
-            reversed, new FileSystemMicroBundleRepository(NewRepositoryRoot()));
+            reversed, new NeverCalledRepository());
 
         Assert.False(result.Success);
         Assert.Empty(result.OrderedArtifacts);
@@ -221,4 +222,28 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
 
     private static string NewRepositoryRoot() =>
         Path.Combine(Path.GetTempPath(), "WorkshopExperienceVerifiedClosure", Guid.NewGuid().ToString("N"));
+
+    private sealed class NeverCalledRepository : IMicroBundleIdentityRepository
+    {
+        public ValueTask<MicroBundleIdentityBinding> PutAsync(
+            string ontology, string version, ReadOnlyMemory<byte> content,
+            CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException("Repository I/O must not occur for an invalid metadata resolution.");
+
+        public ValueTask<MicroBundleIdentityBinding?> ResolveAsync(
+            MicroBundleArtifactIdentity identity, CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException("Repository I/O must not occur for an invalid metadata resolution.");
+
+        public ValueTask<MicroBundleIdentityBinding?> ResolveAsync(
+            ulong bundleId, CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException("Repository I/O must not occur for an invalid metadata resolution.");
+
+        public ValueTask<MicroBundleArtifact?> GetAsync(
+            MicroBundleArtifactAddress address, CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException("Repository I/O must not occur for an invalid metadata resolution.");
+
+        public ValueTask PutAsync(
+            MicroBundleArtifact artifact, CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException("Repository I/O must not occur for an invalid metadata resolution.");
+    }
 }
