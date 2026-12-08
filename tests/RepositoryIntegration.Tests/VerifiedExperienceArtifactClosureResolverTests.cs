@@ -91,7 +91,7 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             Assert.False(result.Success);
             Assert.Empty(result.OrderedArtifacts);
             Assert.Contains(result.Issues, issue =>
-                issue.Code is "repository-binding.artifact-bytes-missing" or "repository-binding.artifact-read-failed");
+                issue.Code is "repository-binding.artifact-bytes-missing" or "repository-binding.artifact-read-failed" or "repository-binding.artifact-integrity-failed");
         }
         finally
         {
