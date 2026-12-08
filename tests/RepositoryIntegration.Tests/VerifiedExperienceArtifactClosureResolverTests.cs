@@ -118,7 +118,7 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             Assert.False(result.Success);
             Assert.Empty(result.OrderedArtifacts);
             Assert.Contains(result.Issues, issue =>
-                issue.Code is "repository-binding.artifact-read-failed" or "repository-binding.hash-mismatch");
+                issue.Code is "repository-binding.artifact-read-failed" or "repository-binding.artifact-integrity-failed");
         }
         finally
         {
