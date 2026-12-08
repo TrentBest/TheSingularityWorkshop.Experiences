@@ -64,7 +64,7 @@ The host-neutral manifest v1 and pure metadata resolver are implemented in `src/
 - [x] Validate Experience identity, artifact roots, and semantic requirements during strict parsing.
 - [x] Resolve declared capability providers and dependency-first immutable artifact metadata closure; fail on missing/ambiguous providers, missing artifacts, or dependency cycles.
 - [ ] Remove the need for host-compiled MicroBundle discovery through repository-backed artifact resolution and verified materialization.
-- [x] Retrieve repository-backed artifact bytes and verify them against the declared SHA-256 before any executable materialization (`src/RepositoryIntegration`); executable materialization remains a later gate.
+- [x] Retrieve repository-backed artifact bytes through the Repository-owned verified-artifact contract and preserve the manifest's exact SHA-256 identity before any executable materialization (`src/RepositoryIntegration`); executable materialization remains a later gate.
 
 
 ## Phase 3 — Capability-driven repository-backed composition
