@@ -1,6 +1,6 @@
 # Experience Composition Model
 
-**Status:** architecture model with an implemented identity/resolution subset. The relationship model below is a design target; it does not claim that the host runtime, embedding protocol, connection protocol, or continuation resolver is already implemented.
+**Status:** architecture model with an implemented host-neutral manifest/metadata resolver and a separate Repository-backed verified-byte adapter. The relationship model below is a design target; it does not claim that the host runtime, embedding protocol, connection protocol, or continuation resolver is already implemented.
 
 ## Executable subset today
 
