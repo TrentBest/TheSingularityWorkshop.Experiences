@@ -19,7 +19,16 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             var experienceBytes = Encoding.UTF8.GetBytes("experience bytes");
             var dependency = await repository.PutAsync("workshop/runtime/core", "1.0.0", dependencyBytes);
             var experience = await repository.PutAsync("workshop/sample/experience", "2.0.0", experienceBytes);
-            var resolution = Resolution(ToIdentity(dependency), ToIdentity(experience));
+            var dependencyIdentity = ToIdentity(dependency);
+            var experienceIdentity = ToIdentity(experience);
+            var resolution = new ExperienceResolution(
+                true,
+                [],
+                [
+                    new ArtifactDescriptor(dependencyIdentity, []),
+                    new ArtifactDescriptor(experienceIdentity, [new ArtifactDependency(dependencyIdentity)])
+                ],
+                []);
 
             var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(resolution, repository);
 
@@ -154,6 +163,45 @@ public sealed class VerifiedExperienceArtifactClosureResolverTests
             if (Directory.Exists(root))
                 Directory.Delete(root, recursive: true);
         }
+    }
+
+    [Fact]
+    public async Task IncompleteDependencyClosureFailsBeforeRepositoryResolution()
+    {
+        var dependency = new ArtifactIdentity("workshop/dependency", "1.0.0", new string('a', 64));
+        var root = new ArtifactIdentity("workshop/root", "1.0.0", new string('b', 64));
+        var incomplete = new ExperienceResolution(
+            true, [],
+            [new ArtifactDescriptor(root, [new ArtifactDependency(dependency)])],
+            []);
+
+        var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+            incomplete, new FileSystemMicroBundleRepository(NewRepositoryRoot()));
+
+        Assert.False(result.Success);
+        Assert.Empty(result.OrderedArtifacts);
+        Assert.Contains(result.Issues, issue => issue.Code == "repository-binding.incomplete-closure");
+    }
+
+    [Fact]
+    public async Task DependencyAfterItsDependentFailsBeforeRepositoryResolution()
+    {
+        var dependency = new ArtifactIdentity("workshop/dependency", "1.0.0", new string('a', 64));
+        var root = new ArtifactIdentity("workshop/root", "1.0.0", new string('b', 64));
+        var reversed = new ExperienceResolution(
+            true, [],
+            [
+                new ArtifactDescriptor(root, [new ArtifactDependency(dependency)]),
+                new ArtifactDescriptor(dependency, [])
+            ],
+            []);
+
+        var result = await VerifiedExperienceArtifactClosureResolver.ResolveAsync(
+            reversed, new FileSystemMicroBundleRepository(NewRepositoryRoot()));
+
+        Assert.False(result.Success);
+        Assert.Empty(result.OrderedArtifacts);
+        Assert.Contains(result.Issues, issue => issue.Code == "repository-binding.dependency-order-invalid");
     }
 
     private static ExperienceResolution Resolution(params ArtifactIdentity[] artifacts) =>
