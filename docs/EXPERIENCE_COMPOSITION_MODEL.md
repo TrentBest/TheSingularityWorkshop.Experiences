@@ -10,11 +10,18 @@ The repository has a real, host-neutral contract and deterministic resolver for 
 - `docs/contracts/experience-manifest.schema.json` and `docs/contracts/experience-manifest.example.json` describe and demonstrate that v1 wire contract.
 - `src/Contracts/SemanticRequirements.cs` implements semantic contract-version ranges, provider matching, explicit ambiguity failure, immutable artifact dependency-closure traversal, and structured contract diagnostics. `ArtifactIdentity.BundleId` is the historical field name for the canonical hierarchical ontology string—not a numeric ID—and its validation now matches MicroBundleRepository: Unicode Form C, exact ordinal ontology text, no ambiguous/unsafe path segments, a single storage-safe version segment, and a 64-character SHA-256.
 - `src/Contracts/ExperienceManifestResolver.cs` combines manifest validation, provider selection, and dependency-first artifact closure resolution. It is deliberately pure: it performs no repository I/O, byte/hash verification, executable loading, host selection, or runtime activation.
+- `src/RepositoryIntegration/VerifiedExperienceArtifactClosureResolver.cs` is a separate repository adapter. It consumes the resolved dependency-first closure through MicroBundleRepository's `IMicroBundleIdentityRepository`, resolves each exact ontology/version/SHA-256 revision, retrieves the bytes, independently recomputes SHA-256, and returns the complete verified byte closure in dependency-first order. Repository-local numeric addresses are scoped to the adapter operation and are not exposed in the result.
 - `tests/Contracts.Tests/ExperienceManifestTests.cs` and `ExperienceManifestResolverTests.cs` exercise identity validation, canonical serialization, strict parsing, provider selection, missing/ambiguous capability failures, and deterministic artifact closure behavior.
 
-This is a meaningful executable foundation, not the complete Experience domain. The general embedding/connection/continuation relationships, instance/session identity, host lifecycle, persistence, repository-backed byte materialization, and host/FSM_COS activation path remain unimplemented or separately owned. A manifest or successful metadata resolution alone does not prove that an Experience is enterable.
+This is a meaningful executable foundation, not the complete Experience domain. The general embedding/connection/continuation relationships, instance/session identity, host lifecycle, executable materialization, cache integration, and host/FSM_COS activation path remain unimplemented or separately owned. Repository-backed retrieval and SHA-256 verification now exist as a separate adapter, but verified bytes are not loaded or activated. A manifest or successful metadata resolution alone does not prove that an Experience is enterable.
 
 ## Portable artifact to host composition handoff (planned)
+
+### Repository-backed byte verification (implemented adapter slice)
+
+The `RepositoryIntegration` project consumes `ExperienceResolution` without changing the portable manifest or pure metadata resolver. It asks Repository for each exact `(ontology, version, SHA-256)` binding, retrieves the corresponding artifact bytes, checks the returned address, recomputes SHA-256, and returns a complete dependency-first set of verified bytes. A missing revision, missing byte object, mismatched address, duplicate identity, aliased repository handle, or digest mismatch fails the entire result with no partial artifact list. The repository-local address map remains private to the adapter call.
+
+This does **not** materialize assemblies, populate an AnyApp/platform cache, assign FSM_COS slots, translate Domain IDs, or activate an Experience. The source-integration test uses the real filesystem Repository adapter from its `development` source checkout; no package publication is involved.
 
 The authored Experience manifest is already shaped for the portable identity boundary:
 
