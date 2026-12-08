@@ -114,8 +114,8 @@ public static class VerifiedExperienceArtifactClosureResolver
             }
             catch (ArgumentException exception)
             {
-                return Failure(new("repository-binding.identity-invalid",
-                    $"Repository rejected '{artifact.BundleId}@{artifact.Version}': {exception.Message}"));
+                return Failure(new("repository-binding.artifact-integrity-failed",
+                    $"Repository rejected the stored identity binding or its artifact bytes for '{artifact.BundleId}@{artifact.Version}': {exception.Message}"));
             }
 
             if (binding is null)
