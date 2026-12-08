@@ -102,6 +102,11 @@ public static class VerifiedExperienceArtifactClosureResolver
                     cancellationToken);
             }
             catch (OperationCanceledException) { throw; }
+            catch (InvalidDataException exception)
+            {
+                return Failure(new("repository-binding.artifact-integrity-failed",
+                    $"Repository could not verify the stored revision for '{artifact.BundleId}@{artifact.Version}': {exception.Message}"));
+            }
             catch (IOException exception)
             {
                 return Failure(new("repository-binding.identity-resolution-failed",
@@ -148,6 +153,11 @@ public static class VerifiedExperienceArtifactClosureResolver
                 stored = await repository.GetAsync(binding.Address, cancellationToken);
             }
             catch (OperationCanceledException) { throw; }
+            catch (InvalidDataException exception)
+            {
+                return Failure(new("repository-binding.artifact-integrity-failed",
+                    $"Repository could not verify retrieved bytes for '{artifact.BundleId}@{artifact.Version}': {exception.Message}"));
+            }
             catch (IOException exception)
             {
                 return Failure(new("repository-binding.artifact-read-failed",
