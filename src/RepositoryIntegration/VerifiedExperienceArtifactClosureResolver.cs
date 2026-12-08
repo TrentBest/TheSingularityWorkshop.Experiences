@@ -39,7 +39,7 @@ public static class VerifiedExperienceArtifactClosureResolver
         ArgumentNullException.ThrowIfNull(repository);
 
         if (!resolution.Success)
-            return Failure(resolution.Issues.Count > 0
+            return FailureMany(resolution.Issues.Count > 0
                 ? resolution.Issues
                 : [new("repository-binding.source-resolution-failed",
                     "The Experience metadata resolution failed; repository retrieval was not attempted.")]);
@@ -186,8 +186,8 @@ public static class VerifiedExperienceArtifactClosureResolver
         return new(true, verified.AsReadOnly(), Array.Empty<ContractIssue>());
     }
 
-    private static VerifiedExperienceArtifactClosure Failure(ContractIssue issue) => Failure([issue]);
+    private static VerifiedExperienceArtifactClosure Failure(ContractIssue issue) => FailureMany(new[] { issue });
 
-    private static VerifiedExperienceArtifactClosure Failure(IReadOnlyList<ContractIssue> issues) =>
+    private static VerifiedExperienceArtifactClosure FailureMany(IReadOnlyList<ContractIssue> issues) =>
         new(false, Array.Empty<VerifiedExperienceArtifact>(), issues);
 }
