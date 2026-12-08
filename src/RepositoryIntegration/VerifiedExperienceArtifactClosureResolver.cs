@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using TheSingularityWorkshop.Experiences.Contracts;
 using TheSingularityWorkshop.MicroBundleRepository.Core;
 
@@ -156,8 +155,8 @@ public static class VerifiedExperienceArtifactClosureResolver
             }
             catch (ArgumentException exception)
             {
-                return Failure(new("repository-binding.artifact-address-invalid",
-                    $"Repository rejected the stored address for '{artifact.BundleId}@{artifact.Version}': {exception.Message}"));
+                return Failure(new("repository-binding.artifact-integrity-failed",
+                    $"Repository rejected the returned artifact bytes or address for '{artifact.BundleId}@{artifact.Version}': {exception.Message}"));
             }
 
             if (stored is null)
@@ -168,11 +167,9 @@ public static class VerifiedExperienceArtifactClosureResolver
                 return Failure(new("repository-binding.address-mismatch",
                     $"Repository returned bytes at a different address for '{artifact.BundleId}@{artifact.Version}'."));
 
-            var actualHash = Convert.ToHexString(SHA256.HashData(stored.Content.Span));
-            if (!StringComparer.OrdinalIgnoreCase.Equals(actualHash, artifact.Sha256))
-                return Failure(new("repository-binding.hash-mismatch",
-                    $"Retrieved bytes for '{artifact.BundleId}@{artifact.Version}' do not match the manifest SHA-256."));
-
+            // MicroBundleArtifact is the Repository-owned verified-byte value: its constructor
+            // rejects content whose SHA-256 does not match the immutable address. Do not duplicate
+            // Repository's hashing/storage implementation in Experiences.
             verified.Add(new VerifiedExperienceArtifact(artifact, stored.Content));
         }
 
