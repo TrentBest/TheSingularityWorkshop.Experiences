@@ -159,7 +159,22 @@ document.getElementById("reset").addEventListener("click",()=>{values=puzzle.map
 document.getElementById("newGame").addEventListener("click",()=>{makePuzzle();selected=-1;render();say("A new puzzle is ready. It is a Sudoku-preserving transformation of a known-unique template.")});
 document.getElementById("pause").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"Resume symbol cycle":"Pause symbol cycle";if(paused)stopCycle();else startCycle()});
 document.getElementById("step").addEventListener("click",nextGroup);
-document.addEventListener("keydown",e=>{if(!holidayOverture.hidden)return;if(e.key>="1"&&e.key<="9")enter(Number(e.key));if(e.key==="Backspace"||e.key==="Delete")enter(0);if(e.key==="ArrowRight"&&selected>=0){selected=Math.min(80,selected+1);render()}if(e.key==="ArrowLeft"&&selected>=0){selected=Math.max(0,selected-1);render()}});
+document.addEventListener("keydown",e=>{
+  if(!holidayOverture.hidden)return;
+  const target=e.target;
+  if(target instanceof HTMLElement && target.closest("input,select,textarea,[contenteditable=true]"))return;
+  if(target instanceof HTMLElement && target.matches("button:not(.cell)") && target.closest("#board")===null)return;
+  if(e.key>="1"&&e.key<="9"){e.preventDefault();enter(Number(e.key));return}
+  if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();enter(0);return}
+  if(selected<0)return;
+  const moves={"ArrowRight":1,"ArrowLeft":-1,"ArrowDown":9,"ArrowUp":-9};
+  if(Object.hasOwn(moves,e.key)){
+    e.preventDefault();
+    selected=Math.max(0,Math.min(80,selected+moves[e.key]));
+    render();
+    board.querySelector('[data-index="'+selected+'"]')?.focus();
+  }
+});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCycle();else startCycle()});
 makePuzzle();initSkins();render();startCycle();
 </script>
