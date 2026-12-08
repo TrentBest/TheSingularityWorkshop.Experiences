@@ -49,20 +49,51 @@ public static class VerifiedExperienceArtifactClosureResolver
             return Failure(new("repository-binding.empty-closure",
                 "A successful Experience resolution must contain at least one artifact."));
 
-        // Resolve every portable identity first. The map is local to this operation and never escapes.
+        // Validate closure completeness and dependency-first order before any repository I/O.
+        var positions = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (var index = 0; index < resolution.OrderedArtifacts.Count; index++)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var descriptor = resolution.OrderedArtifacts[index];
+            if (descriptor is null || descriptor.Identity is null || !descriptor.Identity.IsValid)
+                return Failure(new("repository-binding.invalid-artifact",
+                    "The Experience metadata closure contains an invalid artifact identity."));
+
+            if (!positions.TryAdd(descriptor.Identity.StableKey, index))
+                return Failure(new("repository-binding.duplicate-artifact",
+                    $"The Experience metadata closure contains duplicate artifact '{descriptor.Identity.BundleId}@{descriptor.Identity.Version}'."));
+        }
+
+        for (var index = 0; index < resolution.OrderedArtifacts.Count; index++)
+        {
+            var descriptor = resolution.OrderedArtifacts[index];
+            if (descriptor.Dependencies is null)
+                return Failure(new("repository-binding.invalid-dependencies",
+                    $"Artifact '{descriptor.Identity.BundleId}@{descriptor.Identity.Version}' has a null dependency list."));
+
+            foreach (var dependency in descriptor.Dependencies)
+            {
+                if (dependency is null || dependency.Artifact is null || !dependency.Artifact.IsValid)
+                    return Failure(new("repository-binding.invalid-dependency",
+                        $"Artifact '{descriptor.Identity.BundleId}@{descriptor.Identity.Version}' contains an invalid dependency."));
+
+                if (!positions.TryGetValue(dependency.Artifact.StableKey, out var dependencyIndex))
+                    return Failure(new("repository-binding.incomplete-closure",
+                        $"Dependency '{dependency.Artifact.BundleId}@{dependency.Artifact.Version}' is absent from the resolved closure."));
+
+                if (dependencyIndex >= index)
+                    return Failure(new("repository-binding.dependency-order-invalid",
+                        $"Dependency '{dependency.Artifact.BundleId}@{dependency.Artifact.Version}' does not precede dependent artifact '{descriptor.Identity.BundleId}@{descriptor.Identity.Version}'."));
+            }
+        }
+
+        // The repository-local identity map is scoped to this operation and never escapes.
         var bindingsByKey = new Dictionary<string, MicroBundleIdentityBinding>(StringComparer.Ordinal);
         var handles = new HashSet<ulong>();
         foreach (var descriptor in resolution.OrderedArtifacts)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (descriptor is null || descriptor.Identity is null || !descriptor.Identity.IsValid)
-                return Failure(new("repository-binding.invalid-artifact",
-                    "The Experience metadata closure contains an invalid artifact identity."));
-
             var artifact = descriptor.Identity;
-            if (!bindingsByKey.TryAdd(artifact.StableKey, null!))
-                return Failure(new("repository-binding.duplicate-artifact",
-                    $"The Experience metadata closure contains duplicate artifact '{artifact.BundleId}@{artifact.Version}'."));
 
             MicroBundleIdentityBinding? binding;
             try
@@ -101,7 +132,7 @@ public static class VerifiedExperienceArtifactClosureResolver
                 return Failure(new("repository-binding.aliased-handle",
                     $"Repository-local address '{binding.Address.BundleId}' is aliased by multiple portable artifacts."));
 
-            bindingsByKey[artifact.StableKey] = binding;
+            bindingsByKey.Add(artifact.StableKey, binding);
         }
 
         // Retrieve and independently hash every artifact. Do not expose a partial closure on failure.
