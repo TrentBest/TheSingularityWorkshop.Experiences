@@ -134,7 +134,7 @@ public static class VerifiedExperienceArtifactClosureResolver
             bindingsByKey.Add(artifact.StableKey, binding);
         }
 
-        // Retrieve and independently hash every artifact. Do not expose a partial closure on failure.
+        // Retrieve Repository-verified artifact values. Do not expose a partial closure on failure.
         var verified = new List<VerifiedExperienceArtifact>(resolution.OrderedArtifacts.Count);
         foreach (var descriptor in resolution.OrderedArtifacts)
         {
