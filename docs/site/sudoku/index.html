@@ -48,7 +48,7 @@
 <h2 style="margin-top:22px">What the motion means</h2>
 <p>The active symbol is a semantic group: all visible instances share one identity. The board changes only its emphasis—not values, candidates, or the solution. Later, this same group model can animate rows, columns, regions, and clue relationships.</p>
 <h2 style="margin-top:22px">The reasoning behind the grid</h2>
-<p>The C# domain now keeps legal candidates, player pencil marks, and solver deductions separate. Its first explainable solving techniques are naked singles and hidden singles; each deduction records why a symbol belongs in a cell. This domain engine is not yet connected to the browser board, so this exhibit remains a playable presentation prototype rather than a solver-powered client.</p>
+<p>The C# domain keeps legal candidates, player pencil marks, and solver deductions separate. Its first explainable solving techniques are naked singles and hidden singles; a separate session can apply one supported deduction on request and record immutable before/after board states. The C# domain is not yet connected to the browser board, so this exhibit remains a playable presentation prototype rather than a solver-powered client.</p>
 <div class="controls"><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs">Inspect the deduction engine ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs">Inspect its tests ↗</a></div>
 </aside>
 </div>
