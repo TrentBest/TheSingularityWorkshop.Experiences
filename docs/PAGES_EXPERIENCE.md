@@ -8,7 +8,7 @@
 **Seasonal calendar module/tests:** `docs/site/sudoku/seasonal-calendar.mjs` / `seasonal-calendar.test.mjs`
 **Readiness:** Holiday Sudoku is featured as the first playable door; source and verification pass on the latest development head. The verified Pages artifact was uploaded, but deployment was skipped and public-route behavior remains unverified.
 
-**Latest exact-head evidence:** `09e417db4a8e7d8d43a20ade0d229d2c233688ec` · [Pages workflow run #344](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47967268499) · Build/tests passed · visitor-site checks passed · artifact uploaded · CiAi deployment skipped
+**Latest verified implementation checkpoint:** `8c6c1015d99e2bac03c80cc04a0e395cda12ce65` · [Build run #1897](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/48190427623) · [Pages verification run #347](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/48190428162) · Build/test matrix passed, including Sudoku domain tests, FSM_API adapter tests, and source-integration builds; visitor-site validation passed; Observatory artifact assembled and uploaded; CiAi deployment skipped. [Sith Policy run #959](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/48190427573) remains failed because the repository has more than the permitted two permanent branches. The keyboard-focus follow-up is committed after this checkpoint and awaits its own exact-head verification.
 
 ## Repository role
 
@@ -49,7 +49,7 @@ The hero now includes a live workflow proof console for the latest development B
 
 The catalogue distinguishes playable browser entries from previews, design notes, and project documentation. Those labels describe the current visitor entry point, not package release readiness. A page build does not establish that an external destination is live, that a domain runtime is connected, or that a manifest has been admitted.
 
-Holiday Sudoku's nearest-holiday recommendation and next-date labels are driven by the isolated `docs/site/sudoku/seasonal-calendar.mjs` module. The exhibit overture derives its nine symbols from the same skin data, so the scene does not create a second symbol registry. `seasonal-calendar.test.mjs` covers upcoming-date rollover, the browser-local calendar, Thanksgiving, Evergreen, and unknown skin identities. The skin changes symbol artwork only; Sudoku rules and values are unchanged.
+Holiday Sudoku's nearest-holiday recommendation and next-date labels are driven by the isolated `docs/site/sudoku/seasonal-calendar.mjs` module. The exhibit overture derives its nine symbols from the same skin data, so the scene does not create a second symbol registry. `seasonal-calendar.test.mjs` covers upcoming-date rollover, the browser-local calendar, Thanksgiving, Evergreen, and unknown skin identities. The skin changes symbol artwork only; Sudoku rules and values are unchanged. The board supports arrow-key movement in all four directions, numeric entry, and Backspace/Delete clearing. Board focus is retained after selection and value entry; the grid uses a roving tab stop so keyboard users do not have to tab through all 81 cells.
 
 Source implementation, exact-revision build/test verification, Pages artifact assembly/inspection, authorized deployment, public-route observation, and independent runtime exercise are separate states. The Pages workflow validates on development pushes and pull requests, then stamps the shared 👐 **JAZZ HANDS** signature onto every HTML page in the assembled artifact and uploads that artifact on every successful verification. The stamp includes the StoryBuilder return link, compact warm-gold treatment, and reduced-motion behavior; the artifact assembly step validates exactly one signature and stylesheet per HTML page. The separate CiAi deployment job still requires a manual dispatch from `development` with `deploy=true`. A validated/uploaded artifact is not a deployment, and no deployment is implied by this source change.
 
@@ -59,7 +59,7 @@ This implementation follows the shared five-beat visitor grammar while keeping a
 
 ## Next evidence gates
 
-1. Run the Pages workflow against the exact source checkpoint and inspect the uploaded artifact.
+1. Keep the Pages workflow green against the exact source checkpoint and inspect the uploaded artifact.
 2. Verify Skip, Replay, keyboard navigation, focus containment, reduced-motion behavior, and narrow-screen layout in a browser.
 3. Replace the latest-run workflow badges with exact-source evidence only if the build pipeline can produce a trustworthy, current artifact manifest; do not hardcode green states.
 4. Coordinate the Observatory's destination declaration and shared-world handoff with StoryBuilder #21/#26; keep narrative canon in StoryBuilder and Experience maturity/evidence here.
