@@ -100,7 +100,7 @@ Coordinate the five-beat visitor grammar and shared-world continuity through Sto
 
 ## Pages: Observatory versus runtime
 
-The Experiences Pages root is currently the **Observatory**: a public arrival, discovery, preview, and evidence surface. It has a five-beat cinematic threshold and a searchable catalogue. Its current catalogue is a conventional scrolling browser directory.
+The Experiences Pages root is currently the **Observatory**: a public arrival, discovery, preview, and evidence surface. It has a five-beat cinematic threshold, a fixed-stage instrument deck, a searchable catalogue paged in bounded six-destination groups, and a How it works view that explains the five readiness gates. The readiness card is an authored contract explainer, not a live directory status feed or a simulated transition.
 
 It is not yet the FPS Holodeck runtime. It does not currently prove first-person locomotion, a visible 3D construct, in-world doors, live artifact-backed destination discovery, FSM_COS composition from a door selection, or a return-to-Holodeck transition.
 
