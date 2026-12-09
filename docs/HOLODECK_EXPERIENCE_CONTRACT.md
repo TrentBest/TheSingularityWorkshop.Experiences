@@ -1,6 +1,6 @@
 # FPS Holodeck Experience destination contract
 
-**Status:** domain contract proposal; not an implemented player runtime, directory API, or transition protocol.
+**Status:** partially implemented domain contract. Versioned destination/relationship value contracts, exact-revision relationship resolution, and declared host-capability compatibility checks are implemented and tested. A live destination directory, runtime readiness proof, player runtime, and transition protocol/activation remain unimplemented.
 **Owner:** TheSingularityWorkshop.Experiences
 **Coordination:** [Experiences #79](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/79), [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21), and [StoryBuilder #26](https://github.com/TrentBest/StoryBuilder/issues/26).
 
@@ -38,7 +38,7 @@ The existing ExperienceManifest schema v1 is the identity authority. It supplies
 
 A destination door must resolve to that canonical identity. A display title, URL, repository path, storage address, or host-local slot is not an Experience identity.
 
-The current v1 manifest does **not** describe hosting relationships, spatial placement, transition behavior, or runtime readiness. Do not add those semantics by overloading v1, and do not create a parallel numeric ID registry. A future destination/relationship descriptor must be separately specified and versioned after the existing contract audit.
+The current v1 manifest does **not** describe hosting relationships, spatial placement, transition behavior, or runtime readiness. Do not add those semantics by overloading v1, and do not create a parallel numeric ID registry. A separately versioned destination projection now exists in `src/Contracts/ExperienceDestinationContracts.cs`. It derives identity and immutable artifact roots from manifest v1 without changing the manifest schema. `ExperienceRelationshipResolver` resolves a declaration only for an exact source revision, destination revision, relationship kind, and accepted contract version; it rejects missing, unsupported, self, invalid, and ambiguous edges. `ExperienceHostCompatibilityResolver` checks declared host capabilities against required/optional semantic requirements and deterministically chooses the highest compatible version. These are pure declaration resolvers, not a live directory or proof that host code is operational.
 
 ## Discovery is a sequence of proofs
 
@@ -82,7 +82,7 @@ The player interaction belongs to the host:
 6. On rejection, the host preserves the current session and exposes an inspectable reason. It must not partially activate a destination or silently substitute a different version.
 7. On successful exit/return, the host restores the shared Holodeck context and refreshes destination readiness before another selection.
 
-This is a behavioral target, not a claim that the transition request/result protocol already exists.
+The request and admission-decision value objects now exist in `ExperienceDestinationContracts.cs`. Relationship resolution and host capability declaration checks are implemented, but the end-to-end transition protocol is not: the host must still supply real readiness evidence, compose the exact artifact closure through FSM_COS, activate it, preserve the current session on failure, and prove the return path. Domain admission is not runtime entry.
 
 ## Shared construct and destination content
 
@@ -110,7 +110,7 @@ The Pages surface may preview the intended Holodeck journey and link to real Exp
 
 1. Audit existing manifest v1, Experience composition, authored directory, and room catalogs.
 2. Specify relationship/destination semantics without changing manifest v1.
-3. Add validation and contract tests for identity, artifact closure, compatibility, staleness, and fail-closed transition outcomes.
+3. Add validation and contract tests for identity, artifact closure, compatibility, staleness, and fail-closed transition outcomes. **Implemented subset:** exact-revision relationship resolution and declared host-capability compatibility are tested; runtime readiness, artifact verification handoff, and host activation remain open.
 4. Represent existing Experiences with maturity labels derived from actual evidence.
 5. Coordinate the shared-world and visitor narrative with StoryBuilder.
 6. Have the host owner implement the FPS construct, player interaction, in-world doors, and transition lifecycle against the agreed contract.
