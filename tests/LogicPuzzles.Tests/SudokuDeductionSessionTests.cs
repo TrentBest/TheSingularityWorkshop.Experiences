@@ -36,7 +36,11 @@ public sealed class SudokuDeductionSessionTests
 
         Assert.NotNull(step);
         Assert.Equal(1, step.SequenceNumber);
-        Assert.Equal(preview, step.Deduction);
+        Assert.Equal(preview.Technique, step.Deduction.Technique);
+        Assert.Equal(preview.Cell, step.Deduction.Cell);
+        Assert.Equal(preview.Symbol, step.Deduction.Symbol);
+        Assert.Equal(preview.CandidateSymbols.Select(symbol => symbol.Value),
+            step.Deduction.CandidateSymbols.Select(symbol => symbol.Value));
         Assert.Equal(0, step.BoardBefore[new SudokuCellId(0, 0)]);
         Assert.Equal(4, step.BoardAfter[new SudokuCellId(0, 0)]);
         Assert.Equal(4, session.Snapshot()[new SudokuCellId(0, 0)]);
