@@ -227,8 +227,16 @@ jobs:
           dotnet-version: 10.0.x
       - name: Restore Logic Puzzles domain tests
         run: dotnet restore tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj
-      - name: Run Sudoku domain and semantic-group contract tests
-        run: dotnet test tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj --configuration Release --no-restore
+      - name: Run Sudoku domain, deduction-session, and semantic-group contract tests
+        run: dotnet test tests/LogicPuzzles.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.Tests.csproj --configuration Release --no-restore --logger "trx;LogFileName=logic-puzzles.trx" --results-directory ./TestResults/logic-puzzles
+      - name: Upload Logic Puzzles test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logic-puzzles-test-results
+          path: TestResults/logic-puzzles/
+          if-no-files-found: warn
+          retention-days: 14
 
   # The host-driven semantic-group cycle is tested against the pinned FSM_API development source.
   test-logic-puzzles-fsm-api:
