@@ -66,4 +66,16 @@ public sealed class ExperienceRelationshipResolverTests
         Assert.True(optional.Compatible);
         Assert.Empty(optional.Selections);
     }
+
+    [Fact]
+    public void DuplicateOptionalRequirementsAreRejectedEvenWhenNoHostCapabilityIsPresent()
+    {
+        var requirement = new SemanticInteractionRequirement("workshop.input.gaze",
+            new(new(1, 0, 0)), Required: false);
+        var result = ExperienceHostCompatibilityResolver.Resolve(
+            [requirement, requirement], []);
+
+        Assert.False(result.Compatible);
+        Assert.Contains(result.Issues, issue => issue.Code == "host.requirement.duplicate");
+    }
 }
