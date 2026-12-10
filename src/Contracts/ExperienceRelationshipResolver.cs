@@ -113,6 +113,7 @@ public static class ExperienceHostCompatibilityResolver
         var capabilityList = hostCapabilities.ToArray();
         var issues = new List<ContractIssue>();
         var selections = new List<HostCapabilitySelection>();
+        var requirementIds = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var requirement in requirementList)
         {
@@ -123,10 +124,18 @@ public static class ExperienceHostCompatibilityResolver
             }
 
             if (string.IsNullOrWhiteSpace(requirement.CapabilityId) ||
+                !string.Equals(requirement.CapabilityId, requirement.CapabilityId.Trim(), StringComparison.Ordinal) ||
+                requirement.CapabilityId.Any(char.IsControl) ||
                 requirement.ContractVersions is null ||
                 !requirement.ContractVersions.IsValid)
             {
                 issues.Add(new("host.requirement.invalid", "A host compatibility requirement has an invalid capability ID or version range."));
+                continue;
+            }
+
+            if (!requirementIds.Add(requirement.CapabilityId))
+            {
+                issues.Add(new("host.requirement.duplicate", $"The requirement set contains duplicate capability ID '{requirement.CapabilityId}'."));
                 continue;
             }
 
@@ -155,9 +164,6 @@ public static class ExperienceHostCompatibilityResolver
             string.IsNullOrWhiteSpace(capability.CapabilityId) ||
             !IsValidVersion(capability.ContractVersion)))
             issues.Add(new("host.capability.invalid", "The host capability declaration contains an invalid entry."));
-
-        if (selections.Select(item => item.CapabilityId).Distinct(StringComparer.Ordinal).Count() != selections.Count)
-            issues.Add(new("host.requirement.duplicate", "The requirement set contains duplicate capability IDs."));
 
         var ordered = selections
             .OrderBy(item => item.CapabilityId, StringComparer.Ordinal)
