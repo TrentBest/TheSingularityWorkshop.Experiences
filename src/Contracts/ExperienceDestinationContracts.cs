@@ -74,11 +74,13 @@ public sealed record ExperienceRevisionReference(
         string.Equals(ExperienceKey, other.ExperienceKey, StringComparison.Ordinal);
 
     public bool IdentifiesSameRevision(ExperienceRevisionReference other) =>
+        other is not null &&
+        ArtifactRoots is not null &&
+        other.ArtifactRoots is not null &&
         IdentifiesSameExperience(other) &&
         string.Equals(Version, other.Version, StringComparison.Ordinal) &&
-        other.ArtifactRoots is not null &&
-        ArtifactRoots.Select(item => item.StableKey).Order(StringComparer.Ordinal)
-            .SequenceEqual(other.ArtifactRoots.Select(item => item.StableKey).Order(StringComparer.Ordinal), StringComparer.Ordinal);
+        ArtifactRoots.Select(item => item?.StableKey).Order(StringComparer.Ordinal)
+            .SequenceEqual(other.ArtifactRoots.Select(item => item?.StableKey).Order(StringComparer.Ordinal), StringComparer.Ordinal);
 }
 
 /// <summary>
@@ -134,8 +136,10 @@ public sealed record ExperienceDestinationDescriptor(
             throw new InvalidOperationException("An Experience destination maturity description is required.");
         if (Requirements is null || Requirements.Any(item => item is null))
             throw new InvalidOperationException("An Experience destination requirement list cannot be null or contain null entries.");
-        if (SupportedRelationships is null || SupportedRelationships.Distinct().Count() != SupportedRelationships.Count)
-            throw new InvalidOperationException("An Experience destination relationship list cannot be null or contain duplicates.");
+        if (SupportedRelationships is null ||
+            SupportedRelationships.Any(kind => !Enum.IsDefined(kind)) ||
+            SupportedRelationships.Distinct().Count() != SupportedRelationships.Count)
+            throw new InvalidOperationException("An Experience destination relationship list cannot be null, contain unknown kinds, or contain duplicates.");
         if (EvidenceReferences is null || EvidenceReferences.Any(string.IsNullOrWhiteSpace))
             throw new InvalidOperationException("An Experience destination evidence-reference list cannot be null or contain blank entries.");
     }
