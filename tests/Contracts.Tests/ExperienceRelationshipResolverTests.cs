@@ -37,7 +37,7 @@ public sealed class ExperienceRelationshipResolverTests
         var target = ExperienceDestinationDescriptor.FromManifest(Manifest(2, "target"),
             "Purpose", "Playable", [ExperienceRelationshipKind.Embedding]);
         var declaration = new ExperienceRelationship(source, target.Revision,
-            ExperienceRelationshipKind.Embedding, "workshop.embed", new(new(1, 0, 0)));
+            ExperienceRelationshipKind.Embedding, "workshop.embed", new(new(1, 0, 0), new(2, 0, 0)));
 
         Assert.False(ExperienceRelationshipResolver.Resolve(source, target,
             ExperienceRelationshipKind.Connection, new(1, 0, 0), [declaration]).Success);
