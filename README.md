@@ -23,6 +23,16 @@ flowchart TD
 
 An Experience defines what is being experienced; WebApp, AnyApp, and VR are different manifestations of that shared experience—not separate definitions of it.
 
+### Featured: Holiday Sudoku — Experiences Observatory
+
+[Play Holiday Sudoku](docs/site/sudoku/index.html) · [Logic Puzzles domain contract](src/LogicPuzzles/README.md) · [FSM_API semantic-group adapter](src/LogicPuzzles.FsmApi/README.md)
+
+Holiday Sudoku is the first featured browser manifestation of the Logic Puzzles Experience. Its static browser page currently owns its own local interaction and presentation behavior; it is **not yet an end-to-end client of the C# domain**. The C# project is the host-independent source for validated puzzle definitions, Sudoku-preserving variants, uniqueness checks, player-entry rules, derived candidates, independent pencil marks, and explainable naked/hidden-single deductions with explicit apply/preview history.
+
+The optional FSM_API adapter projects the nine-symbol semantic-group cycle into an integer-backed state machine. It does not own puzzle rules, browser timing, or rendering. The Observatory page's animated grouping cue is presently browser-local; passing C# domain or adapter tests must not be presented as proof that the browser invokes those implementations.
+
+The boundary and remaining integration work are tracked in [the WebPage Holiday Sudoku showcase contract](https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md).
+
 ## 🟣 02 Why
 
 An Experience should survive changes in presentation. Keeping the Experience and its artifacts independent lets browser, desktop, and VR hosts share identity and semantics while each host remains responsible for its own interaction and rendering.
