@@ -1,11 +1,10 @@
 import {createRuneLayout} from "./academy-layout.mjs";
 const glyphs={Earth:"🜃",Water:"🜄",Air:"🜁",Fire:"🜂",Spirit:"✧",Soul:"◈"};
-const sounds={Earth:{type:"triangle",from:58,to:42,filter:260},Water:{type:"sine",from:310,to:520,filter:1800},Air:{type:"triangle",from:640,to:920,filter:4200},Fire:{type:"sawtooth",from:130,to:78,filter:760},Spirit:{type:"sine",from:440,to:660,filter:3200},Soul:{type:"square",from:116,to:82,filter:540}};
 const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),alignment=document.getElementById("alignment"),seed=document.getElementById("seed");
 const left=document.getElementById("trigger-left"),right=document.getElementById("trigger-right"),begin=document.getElementById("begin-cast"),buttons=document.getElementById("rune-buttons");
 const status=document.getElementById("academy-status"),perception=document.getElementById("perception-note"),sphere=document.getElementById("casting-sphere");
 const soundButton=document.getElementById("hear-cue"),readout=document.getElementById("layout-readout");
-let selected="Fire",admitted=false,audio=null;
+let selected="Fire",admitted=false;
 function updateAdmission(){
  const ready=left.checked&&right.checked;begin.disabled=!ready;
  document.getElementById("admission-state").textContent=ready?"Both triggers held — stance can be admitted.":"Hold both triggers together to enter the casting stance.";
@@ -35,7 +34,7 @@ function render(){
  for(const p of layout.placements){
   const b=document.createElement("button");b.type="button";b.className="rune";b.dataset.aspect=p.aspect;
   b.style.left="calc(50% + "+(p.x/layout.radiusMeters*39)+"%)";b.style.top="calc(50% - "+(p.y/layout.radiusMeters*39)+"%)";
-  b.setAttribute("aria-label",p.aspect+" emblem. Activate to hear its synthesized sound cue.");
+  b.setAttribute("aria-label",p.aspect+" emblem. Activate to hear its original mono source sound cue.");
   const glyph=document.createElement("span");glyph.className="rune-glyph";glyph.textContent=glyphs[p.aspect];
   const label=document.createElement("span");label.className="rune-label";label.textContent=p.aspect;b.append(glyph,label);
   b.addEventListener("click",()=>playCue(p.aspect));buttons.append(b);
