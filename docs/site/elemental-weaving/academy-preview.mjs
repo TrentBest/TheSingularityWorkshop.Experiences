@@ -6,7 +6,7 @@ const guidanceContext=document.getElementById("guidance-context"),campusGuidance
 const left=document.getElementById("trigger-left"),right=document.getElementById("trigger-right"),begin=document.getElementById("begin-cast"),buttons=document.getElementById("rune-buttons");
 const status=document.getElementById("academy-status"),perception=document.getElementById("perception-note"),sphere=document.getElementById("casting-sphere");
 const soundButton=document.getElementById("hear-cue"),readout=document.getElementById("layout-readout");
-let selected="Fire",admitted=false,activeAspects=new Set();
+const MAX_SEED=(1n<<64n)-1n;\nlet selected="Fire",admitted=false,activeAspects=new Set();\nfunction readSeed(){\n const raw=seed.value.trim();\n if(!/^[0-9]{1,20}$/.test(raw))throw new RangeError("Enter an unsigned 64-bit integer seed using digits only.");\n const value=BigInt(raw);\n if(value>MAX_SEED)throw new RangeError("Seed must not exceed 18446744073709551615.");\n return value;\n}
 function updateAdmission(){
  const ready=left.checked&&right.checked;begin.disabled=!ready;
  document.getElementById("admission-state").textContent=ready?"Both triggers held — stance can be admitted.":"Hold both triggers together to enter the casting stance.";
@@ -42,7 +42,7 @@ function applyGuidance(){
   :"Beyond campus, instructional prompts are absent. The same spell recipe and evaluator remain in force.";
 }
 function render(){
- const layout=createRuneLayout(BigInt(seed.value||"0"),alignment.value,"academy-forward",.42);buttons.replaceChildren();activeAspects=new Set(layout.placements.map(p=>p.aspect));
+ let layout;\n try{layout=createRuneLayout(readSeed(),alignment.value,"academy-forward",.42);seed.setCustomValidity("");}\n catch(error){seed.setCustomValidity(error.message);readout.textContent=error.message;status.textContent=error.message;return;}\n buttons.replaceChildren();activeAspects=new Set(layout.placements.map(p=>p.aspect));
  for(const p of layout.placements){
   const path=filamentLayer.querySelector('[data-aspect="'+p.aspect+'"]');
   if(path){
@@ -63,7 +63,7 @@ function render(){
 }
 left.addEventListener("change",updateAdmission);right.addEventListener("change",updateAdmission);
 alignment.addEventListener("change",render);observer.addEventListener("change",applyPerception);guidanceContext.addEventListener("change",applyGuidance);seed.addEventListener("change",render);
-document.getElementById("reshuffle").addEventListener("click",()=>{seed.value=String((BigInt(seed.value||"0")+1n)&((1n<<64n)-1n));render();});
+document.getElementById("reshuffle").addEventListener("click",()=>{try{seed.value=String((readSeed()+1n)&MAX_SEED);render();}catch(error){seed.setCustomValidity(error.message);readout.textContent=error.message;status.textContent=error.message;seed.reportValidity();}});
 begin.addEventListener("click",()=>{if(!left.checked||!right.checked)return;admitted=true;field.classList.add("casting");status.textContent="Dual-trigger gate admitted. Filaments are an illustration, not evaluator output.";applyPerception();});
 document.getElementById("reset-lesson").addEventListener("click",()=>{left.checked=false;right.checked=false;admitted=false;field.classList.remove("casting");observer.value="caster";updateAdmission();render();status.textContent="Lesson reset. No spell has been evaluated or completed.";});
 soundButton.addEventListener("click",()=>playCue(selected));
