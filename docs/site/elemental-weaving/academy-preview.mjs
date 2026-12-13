@@ -1,12 +1,12 @@
 import {createRuneLayout} from "./academy-layout.mjs";
 import {resolveAcademyPerception} from "./academy-perception.mjs";
 const glyphs={Earth:"🜃",Water:"🜄",Air:"🜁",Fire:"🜂",Spirit:"✧",Soul:"◈"};
-const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),alignment=document.getElementById("alignment"),seed=document.getElementById("seed");
+const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),alignment=document.getElementById("alignment"),seed=document.getElementById("seed"),filamentLayer=document.getElementById("element-filaments");
 const guidanceContext=document.getElementById("guidance-context"),campusGuidance=document.getElementById("campus-guidance"),guidanceStatus=document.getElementById("guidance-status");
 const left=document.getElementById("trigger-left"),right=document.getElementById("trigger-right"),begin=document.getElementById("begin-cast"),buttons=document.getElementById("rune-buttons");
 const status=document.getElementById("academy-status"),perception=document.getElementById("perception-note"),sphere=document.getElementById("casting-sphere");
 const soundButton=document.getElementById("hear-cue"),readout=document.getElementById("layout-readout");
-let selected="Fire",admitted=false,activeAspects=[];
+let selected="Fire",admitted=false,activeAspects=new Set();
 function updateAdmission(){
  const ready=left.checked&&right.checked;begin.disabled=!ready;
  document.getElementById("admission-state").textContent=ready?"Both triggers held — stance can be admitted.":"Hold both triggers together to enter the casting stance.";
@@ -25,7 +25,7 @@ function playCue(aspect){
 }
 
 function applyPerception(){
- const mode=observer.value,policy=resolveAcademyPerception(mode,activeAspects);
+ const mode=observer.value,policy=resolveAcademyPerception(mode);
  const visible=new Set(policy.visibleAspects);
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!visible.has(button.dataset.aspect);
  for(const filament of field.querySelectorAll(".filament"))filament.hidden=!admitted||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
@@ -42,7 +42,15 @@ function applyGuidance(){
   :"Beyond campus, instructional prompts are absent. The same spell recipe and evaluator remain in force.";
 }
 function render(){
- const layout=createRuneLayout(BigInt(seed.value||"0"),alignment.value,"academy-forward",.42);activeAspects=layout.placements.map(p=>p.aspect);buttons.replaceChildren();
+ const layout=createRuneLayout(BigInt(seed.value||"0"),alignment.value,"academy-forward",.42);buttons.replaceChildren();activeAspects=new Set(layout.placements.map(p=>p.aspect));
+ for(const p of layout.placements){
+  const path=filamentLayer.querySelector('[data-aspect="'+p.aspect+'"]');
+  if(path){
+   const x=300+(p.x/layout.radiusMeters)*210,y=300-(p.y/layout.radiusMeters)*210;
+   const controlX=(x+300)/2+(x-300)*.08,controlY=(y+300)/2-18;
+   path.setAttribute("d","M "+x.toFixed(1)+" "+y.toFixed(1)+" Q "+controlX.toFixed(1)+" "+controlY.toFixed(1)+" 300 300");
+  }
+ }
  for(const p of layout.placements){
   const b=document.createElement("button");b.type="button";b.className="rune";b.dataset.aspect=p.aspect;
   b.style.left="calc(50% + "+(p.x/layout.radiusMeters*39)+"%)";b.style.top="calc(50% - "+(p.y/layout.radiusMeters*39)+"%)";
