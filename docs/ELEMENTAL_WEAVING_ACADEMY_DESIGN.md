@@ -1,0 +1,228 @@
+# Elemental Weaving Academy
+
+**Status:** authored design / implementation contract  
+**Owner:** Experiences  
+**Primary runner:** MyVR (required for the immersive manifestation)  
+**Optional exploration:** desktop FPS manifestation  
+**Narrative authority:** StoryBuilder  
+**Rules authority:** SURPS  
+**Reusable procedure authority:** Gestures  
+**Presentation authorities:** Renderer / Visualize
+
+This document defines the Experience-owned casting model and the cross-domain seams for the Elemental Weaving Academy. It is a design contract, not evidence that live Quest tracking, spell execution, particle rendering, or production gesture recognition already exists.
+
+The academy is the player's first school of embodied spellcraft. It is a beginning, not the boundary of the magical world: lessons teach a difficult physical language that players later use without assistance in a much larger Workshop universe.
+
+## 1. Design principles
+
+1. **Embodied, not menu-driven.** A spell is performed through spatially located elemental connections, coordinated hands, rhythm/hold behavior, and a learned weave.
+2. **Teach, then withdraw.** The academy exposes ideal gestures and recipe cues. Beyond academy grounds, instructional overlays disappear; the player must remember.
+3. **One rules model, multiple hosts.** Spell recipes and progression are host-neutral. MyVR is the required immersive runner; desktop FPS is an optional manifestation, not a second rules implementation.
+4. **Visible evidence, not visual authority.** Threads, particles, ghosts and spheres visualize authoritative Experience/Gestures state; the visual effect itself never proves a spell phase succeeded.
+5. **Perception is part of the world.** Alignment and magical aptitude determine what an observer can perceive during a cast. Completed magic manifests to everyone.
+6. **SURPS-grounded consequences.** Spell effects, costs, resistance, alignment and character progression must use SURPS rules/ontology. This document does not invent replacement mechanics.
+
+## 2. Elemental emblems
+
+Each cast exposes exactly five reachable emblems:
+
+- Earth
+- Water
+- Air
+- Fire
+- exactly one alignment emblem: **Spirit** or **Soul**
+
+A caster's alignment determines which alignment emblem is active for them: Spirit for a sufficiently good-aligned caster, Soul for an evil-aligned caster. The precise threshold and alignment progression are SURPS-owned rules and must be resolved against the canonical SURPS contract rather than hard-coded here.
+
+Spirit is always above the four common emblems; Soul is always below them. This vertical invariant allows trained observers to infer the alignment-element position from hand placement. The four common emblems occupy the other positions. Their assignment to those positions may be deterministically permuted between casts, so players must learn the spatial arrangement rather than memorize a fixed element-to-coordinate mapping.
+
+Every emblem has a stable semantic identity and an authored presentation identity: glyph, particle signature, color/material treatment, and optional sound/haptic cue. These are Experience declarations consumed by presentation adapters; they are not renderer-specific assets embedded in the spell rules.
+
+## 3. Entering casting mode
+
+Both hand triggers must be held simultaneously to enter the casting stance. One trigger alone does not admit a cast. On successful admission:
+
+1. The five active emblems appear within the player's reachable forward space.
+2. Their elemental particle signatures become active.
+3. The current lesson may project ideal ghosted hand placements and a procedure preview.
+4. The Experience begins a cast session with a stable cast identity, recipe reference, deterministic seed, and explicit lifecycle state.
+
+The trigger requirement is a semantic rule. MyVR maps physical devices to left/right trigger observations and supplies timestamps, confidence/freshness, and coordinate-frame conversion. Experience contracts must not name Quest controller buttons or vendor-specific pose types.
+
+## 4. Hand connection and thread formation
+
+A spell recipe declares which hand(s) connect to which emblems and in what order or overlap. A connection is not accepted merely because a rendered hand looks close: the host supplies observations, Gestures evaluates the reusable spatial/temporal affordance, and the Experience applies spell-specific recipe rules.
+
+For each valid connection:
+
+1. The corresponding avatar hand follows the achieved tracked hand/controller position through the host's supported avatar mapping.
+2. Elemental particles travel from the emblem along the corresponding avatar arm.
+3. Their path may wander organically over the arm, according to the declared presentation profile.
+4. At the elbow, the particles visibly leap toward the casting sphere.
+5. The contribution joins the sphere as a jittering, particulate filament, like yarn being wound around a ball.
+6. The sphere's rotation and weave response reflect authored spell complexity and current evaluated casting state.
+
+The visual model distinguishes at least:
+- source emblem and element identity;
+- left/right effector contribution;
+- valid connection interval;
+- arm-path and elbow-transfer presentation;
+- sphere contribution and accumulated weave state;
+- completion, interruption or rejection.
+
+The Experience owns the authoritative contribution/recipe state. Renderer/Visualize own the reusable rune, particle, thread and sphere presentation primitives. MyVR integrates the presentation into the immersive frame. Gestures owns reusable procedure/affordance evaluation, not spell identity or particle simulation.
+
+## 5. Contact, rhythm, hold and power
+
+While both triggers remain held, each hand can supply a secondary-button contact signal. The Experience recipe declares how this signal is interpreted:
+
+- **Rhythmic recipe:** alternating presses contribute a cadence measurement. Faster valid alternation may contribute more power, subject to recipe-defined bounds and SURPS-grounded costs/consequences.
+- **Sustained recipe:** a continuous hold contributes a duration measurement.
+- **Mixed recipe:** a sequence may combine holds, alternation, simultaneous contact, switching, or ordered phases.
+
+These are recipe semantics, not a universal hard-coded rule. Store the observed events with per-hand identity and monotonic timestamps so the same input trace and recipe version can be evaluated deterministically. The host reports press/hold observations; Gestures evaluates applicable reusable timing/coordination procedures; Experiences interprets them according to the spell recipe.
+
+The academy may display cadence, hold and phase cues. Those explanatory values are not available as instructional overlays beyond the school grounds.
+
+## 6. Casting sphere and complexity
+
+The casting sphere collects contributions from the elbows and winds their particulate filaments into a coherent weave. Spell complexity may affect sphere rotation speed, weave topology, phase count and required coordination. The mapping from recipe complexity to visual behavior is presentation policy; spell success remains determined by the recipe evaluator.
+
+The Experience must distinguish:
+- requested/ideal weave;
+- observed hand/contact trace;
+- accepted procedure phases;
+- accumulated elemental contributions;
+- strain/cost state;
+- completion evidence;
+- manifested result.
+
+A visually impressive sphere cannot turn an incomplete or invalid trace into a successful spell.
+
+## 7. Observer perception
+
+Perception rules apply to in-progress magic. They are not merely particle visibility settings.
+
+| Observer | During casting | After completion |
+|---|---|---|
+| Caster | Their active emblems, own hand/arm contributions, sphere and casting feedback | Manifested spell |
+| Magic-user observer | Other caster's hand positions and visible post-elbow contributions, subject to the observer's inability to perceive opposing-alignment energy | Manifested spell |
+| Non-magic-user | No in-progress emblems, magical threads or casting sphere | Manifested spell |
+
+A good-aligned observer cannot perceive Soul energy. An evil-aligned observer cannot perceive Spirit energy. The observer can still see the other caster's hand positions and all contributions that are perceptible to them after those contributions leave the elbows. The invariant Spirit-above / Soul-below placement helps trained observers infer the hidden contribution's identity without revealing its energy.
+
+The caster's own alignment emblem is visible to them. The academy may intentionally expose additional teaching projections to learners as a lesson aid; this is a bounded campus teaching exception, not a change to the world's general observer-perception rules.
+
+On successful completion, the spell manifests and becomes visible to everyone, including non-magic-users. The transition from hidden/incomprehensible casting to universally visible manifestation is a core dramatic beat.
+
+## 8. Academy guidance and mastery boundary
+
+### On campus
+
+The lesson system may show:
+- ideal ghosted hand positions and posture;
+- the intended emblem connection order;
+- which hands participate and when;
+- required simultaneous connections;
+- rhythm/alternation cues;
+- sustained-hold cues;
+- an idealized gesture replay for each taught spell;
+- accessible warnings when the learner is approaching a failure or strain threshold.
+
+The learner should be taught quickly through clear, diegetic demonstrations. Difficulty comes from performing the procedure accurately, coordinating both hands, remembering sequences and managing the recipe's timing—not from opaque interface design.
+
+### Beyond campus
+
+Instructional help is absent:
+- no ghost hands or ideal pose;
+- no emblem selection or placement guide;
+- no recipe/order prompts;
+- no cadence meter or press-rate hint;
+- no hold-duration hint;
+- no ideal gesture replay.
+
+The spell system itself remains the same. Only the availability of instructional affordances changes with the Experience's authored location/context. This policy must be tested as an Experience rule, not implemented as a hidden host-only toggle.
+
+## 9. Strain, interruption and failure
+
+The Experience owns spell-specific strain, safe duration, warning thresholds, recovery and burnout consequences, but those rules must be grounded in SURPS where they affect character resources or outcomes. Thread thickness or sphere animation is a projection of authoritative state, not a strain meter by itself.
+
+Explicitly handle:
+- trigger release;
+- secondary-button release or invalid cadence;
+- lost tracking or low-confidence observations;
+- stale or out-of-order timestamps;
+- invalid coordinate frames;
+- unreachable or blocked targets;
+- missing simultaneous connection;
+- premature release;
+- interruption, cancellation and session loss;
+- invalid recipe/version or unavailable required capability.
+
+Invalid or stale input must not silently complete a spell. The result should identify whether the cast is incomplete, interrupted, rejected, failed, or indeterminate, and apply only the consequences authorized by the recipe and SURPS.
+
+## 10. Portable records and deterministic evaluation
+
+The first implementation slice should define versioned, host-neutral records for:
+
+- element and emblem identity;
+- alignment-emblem selection reference;
+- rune layout and permutation seed;
+- cast session and spell recipe identity;
+- hand/effector role;
+- semantic trigger/contact/press/hold observations;
+- timestamp and coordinate-frame metadata;
+- accepted affordance/procedure phases;
+- elemental thread contributions;
+- sphere/weave accumulation;
+- strain/cost state;
+- completion/interruption evidence;
+- observer perception result;
+- campus guidance availability.
+
+Use stable semantic IDs, explicit schema versions, declared units/frames and deterministic seeds. Do not invent numeric runtime IDs or repository-private artifact handles. Immutable artifact identity and dependency closure follow the canonical MicroBundle publication contract.
+
+Given the same recipe version, policy version, seed and valid observation trace, the Experience evaluation should produce the same result. Hardware tracking noise is an input observation and should be captured in reproducible test traces rather than hidden inside nondeterministic rule logic.
+
+## 11. Ownership and integration boundaries
+
+| Concern | Authority |
+|---|---|
+| Runnable academy Experience, spells, recipes, rune permutations, weave semantics, progression, campus guidance policy and save state | Experiences |
+| Canonical school, teachers, students, places, history, scenes, lesson beats and narrative continuity | StoryBuilder |
+| Alignment, spell effects/costs/resistance and character-rule consequences | SURPS |
+| Reusable spatial affordances, procedure phases, multi-effector timing/coordination and deterministic guidance evaluation | Gestures |
+| Device/session observations, coordinate/time conversion, tracking confidence, avatar mapping, immersive local presentation and haptics | MyVR |
+| Physical contact, constraints and achieved physical outcomes where relevant | Physics |
+| Reusable glyph, ghost, particle, thread and sphere presentation | Renderer / Visualize |
+| Composition and dependency closure | FSM_COS / MicroBundleDomain / MicroBundleRepository according to their contracts |
+
+Do not move spell catalogs or school canon into Gestures or MyVR. Do not make Experiences depend on a host-specific device SDK. Do not create a parallel SURPS rules system or duplicate StoryBuilder narrative records.
+
+## 12. Vertical slice and evidence gates
+
+1. **Emblems:** exactly five active identities; Spirit/Soul mutually exclusive; Spirit-above/Soul-below invariant; deterministic common-element permutation.
+2. **Casting admission:** both-trigger gate with explicit invalid/release behavior.
+3. **One connection:** one hand reaches one emblem; deterministic accepted contact; arm-to-elbow-to-sphere contribution trace.
+4. **Two connections:** simultaneous two-hand coordination and interruption behavior.
+5. **Weave input:** one alternating-press recipe and one sustained-hold recipe; deterministic cadence/duration and recipe-specific power behavior.
+6. **Sphere:** presentation consumes evaluator-backed contributions; complexity changes the authored weave/rotation presentation without becoming a success authority.
+7. **Perception:** tests for caster, good and evil magic-user observers, and non-magic-users; opposing alignment energy is hidden; completed manifestation is universal.
+8. **Campus boundary:** lesson ghosts and recipe cues appear on campus and disappear outside, with no change to the underlying spell contract.
+9. **SURPS:** validate spell identity, alignment, costs, consequences and progression against canonical rules.
+10. **MyVR:** consume the supported host contract; keep deterministic software tests distinct from device/hardware verification.
+11. **StoryBuilder:** bind authored school/place/character/lesson IDs and continuity; do not duplicate narrative canon.
+
+Every demo and Pages projection must label its evidence level: **conceptual**, **simulated**, **evaluator-backed**, or **hardware-verified**. No live Quest tracking, production spell runtime, or hardware success claim is permitted without exact source, tests and device evidence.
+
+## 13. Related work
+
+- Experiences [#80 — Elemental Weaving Academy](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/80)
+- Gestures [#42 — Adaptive gesture ghosts and learned action affordances](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/42)
+- Gestures [#43 — Reusable Gesture MicroBundles](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/43)
+- MyVR [#47 — Spatial gesture-guidance adapter](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/47)
+- StoryBuilder [#21 — Unified Workshop universe and Pages coordination](https://github.com/TrentBest/StoryBuilder/issues/21)
+
+## 14. Publication and deployment guardrail
+
+Implementation work belongs on `development`. This design does not authorize merge to `master`, package publication, release, Pages deployment, or branch deletion. The Pages experience should be coordinated through StoryBuilder and should show only the evidence level the implementation has actually earned.
