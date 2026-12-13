@@ -28,7 +28,7 @@ function applyPerception(){
  const mode=observer.value,policy=resolveAcademyPerception(mode,[...activeAspects]);
  const visible=new Set(policy.visibleAspects);
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!visible.has(button.dataset.aspect);
- for(const filament of field.querySelectorAll(".filament"))filament.hidden=!admitted||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
+ for(const filament of field.querySelectorAll(".filament"))filament.hidden=!admitted||!activeAspects.has(filament.dataset.aspect)||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
  document.getElementById("hand-positions").hidden=!policy.handPositions;
  sphere.hidden=!policy.completedManifestation&&!(admitted&&policy.inProgressSphere);
  sphere.classList.toggle("manifested",policy.completedManifestation);sphere.classList.toggle("growing",admitted&&!policy.completedManifestation&&policy.inProgressSphere);sphere.classList.toggle("concealed",!policy.inProgressSphere&&!policy.completedManifestation);field.classList.toggle("concealed-magic",!policy.inProgressSphere&&!policy.completedManifestation);
