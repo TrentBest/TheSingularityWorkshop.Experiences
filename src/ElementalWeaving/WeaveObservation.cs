@@ -122,37 +122,37 @@ public readonly record struct WeaveThreadContribution(
     double ElbowToSphereProgress,
     double Thickness);
 
-/// <summary>Provides the weave session snapshot value for the Academy domain.</summary>
+/// <summary>Immutable evaluated cast snapshot, including phase progress, normalized strain, thread contributions, audio events and the deterministic rune layout.</summary>
+/// <param name="CastId">Stable identifier for this casting session.</param>
+/// <param name="RecipeId">Stable identity of the recipe evaluated by this session.</param>
+/// <param name="State">Current terminal or in-progress session state.</param>
+/// <param name="InterruptionReason">Reason for interruption or burnout, when applicable.</param>
+/// <param name="CurrentPhaseIndex">Zero-based index of the active phase, or the phase count after completion.</param>
+/// <param name="CompletedPhaseCount">Number of recipe phases completed successfully.</param>
+/// <param name="CurrentPhaseId">Stable identity of the active phase, or null after completion.</param>
+/// <param name="PhaseProgress">Normalized progress of the active phase in the range [0, 1].</param>
+/// <param name="SphereProgress">Normalized overall weave progress in the range [0, 1].</param>
+/// <param name="Strain">Current recipe-normalized strain value.</param>
+/// <param name="StrainWarning">Whether current strain has reached the recipe warning threshold.</param>
+/// <param name="RhythmPowerContribution">Mean normalized contribution from accepted alternating presses.</param>
+/// <param name="LastTimestampNanoseconds">Timestamp of the most recently accepted observation, in nanoseconds.</param>
+/// <param name="Threads">Immutable evaluated hand-to-elbow and elbow-to-sphere contribution records.</param>
+/// <param name="AudioCues">Ordered recipe-authorized audio cues emitted by completed phases.</param>
+/// <param name="RuneLayout">Deterministic rune layout generated from the recipe seed.</param>
 public sealed record WeaveSessionSnapshot(
-    /// <summary>Provides the cast id value for the Academy domain.</summary>
     string CastId,
-    /// <summary>Provides the recipe id value for the Academy domain.</summary>
     string RecipeId,
-    /// <summary>Provides the state value for the Academy domain.</summary>
     WeaveSessionState State,
-    /// <summary>Provides the interruption reason value for the Academy domain.</summary>
     WeaveInterruptionReason InterruptionReason,
-    /// <summary>Provides the current phase index value for the Academy domain.</summary>
     int CurrentPhaseIndex,
-    /// <summary>Provides the completed phase count value for the Academy domain.</summary>
     int CompletedPhaseCount,
-    /// <summary>Provides the current phase id value for the Academy domain.</summary>
     string? CurrentPhaseId,
-    /// <summary>Provides the phase progress value for the Academy domain.</summary>
     double PhaseProgress,
-    /// <summary>Provides the sphere progress value for the Academy domain.</summary>
     double SphereProgress,
-    /// <summary>Provides the strain value for the Academy domain.</summary>
     double Strain,
-    /// <summary>Provides the strain warning value for the Academy domain.</summary>
     bool StrainWarning,
-    /// <summary>Provides the rhythm power contribution value for the Academy domain.</summary>
     double RhythmPowerContribution,
-    /// <summary>Provides the last timestamp nanoseconds value for the Academy domain.</summary>
     long LastTimestampNanoseconds,
-    /// <summary>Provides the threads value for the Academy domain.</summary>
     IReadOnlyList<WeaveThreadContribution> Threads,
-    /// <summary>Provides the audio cues value for the Academy domain.</summary>
     IReadOnlyList<CastingAudioCue> AudioCues,
-    /// <summary>Provides the rune layout value for the Academy domain.</summary>
     RuneLayout RuneLayout);
