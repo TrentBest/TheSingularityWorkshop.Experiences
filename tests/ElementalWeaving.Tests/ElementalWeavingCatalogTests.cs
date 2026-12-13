@@ -54,6 +54,25 @@ public sealed class ElementalWeavingCatalogTests
     }
 
     [Fact]
+    public void SeedZeroMatchesTheAcademyPreviewGoldenVector()
+    {
+        var layout = CastingRuneLayoutFactory.Create(0UL, ElementalAspect.Spirit);
+        Assert.Equal(new[] { ElementalAspect.Spirit, ElementalAspect.Air, ElementalAspect.Water, ElementalAspect.Earth, ElementalAspect.Fire },
+            layout.Placements.Select(x => x.Aspect));
+    }
+
+    [Fact]
+    public void SpiritAndSoulAnchorOppositeVerticalVertices()
+    {
+        var spirit = CastingRuneLayoutFactory.Create(42UL, ElementalAspect.Spirit);
+        var soul = CastingRuneLayoutFactory.Create(42UL, ElementalAspect.Soul);
+        Assert.True(spirit.Placements[0].Y > 0d);
+        Assert.True(soul.Placements[0].Y < 0d);
+        Assert.All(spirit.Placements.Skip(1), p => Assert.True(p.Y < spirit.Placements[0].Y));
+        Assert.All(soul.Placements.Skip(1), p => Assert.True(p.Y > soul.Placements[0].Y));
+    }
+
+    [Fact]
     public void DifferentSeedsCanChangeRunePermutation()
     {
         var first = CastingRuneLayoutFactory.Create(1, ElementalAspect.Spirit);
