@@ -35,10 +35,14 @@ public sealed class WeaveSession
         _lastTimestampNanoseconds = startTimestampNanoseconds;
     }
 
+    /// <summary>Gets the stable identifier of this casting session.</summary>
     public string CastId { get; }
+    /// <summary>Gets the stable identity of the recipe evaluated by this session.</summary>
     public string RecipeId => _recipe.RecipeId;
+    /// <summary>Gets the deterministic rune layout selected by the recipe seed.</summary>
     public RuneLayout RuneLayout { get; }
 
+    /// <summary>Starts a session after validating simultaneous trigger admission.</summary>
     public static WeaveSession Start(
         WeaveRecipe recipe,
         string castId,
@@ -52,6 +56,7 @@ public sealed class WeaveSession
         return new WeaveSession(recipe, castId, admission.TimestampNanoseconds);
     }
 
+    /// <summary>Applies the next normalized observation and returns the resulting authoritative snapshot.</summary>
     public WeaveSessionSnapshot Apply(WeaveObservation observation)
     {
         EnsureInProgress();
@@ -131,6 +136,7 @@ public sealed class WeaveSession
         return Snapshot;
     }
 
+    /// <summary>Interrupts an in-progress session with the cancellation reason.</summary>
     public WeaveSessionSnapshot Cancel()
     {
         if (_state == WeaveSessionState.InProgress)
@@ -138,6 +144,7 @@ public sealed class WeaveSession
         return Snapshot;
     }
 
+    /// <summary>Gets an immutable view of current phase, progress, strain, threads and emitted audio cues.</summary>
     public WeaveSessionSnapshot Snapshot
     {
         get
