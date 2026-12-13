@@ -317,7 +317,7 @@ The currently implemented host-neutral source slice lives in:
 - `tests/ElementalWeaving.Tests` — catalog identity, Spirit/Soul mutual exclusion in a cast layout, deterministic seeded permutation, regular-pentagon geometry, invalid fifth-aspect rejection, and audio cue validation.
 - `experiences/ElementalWeavingAcademy/README.md` — the Experience-owned home and authority boundary.
 
-The layout factory requires the caller to choose either Spirit or Soul, includes all four common elements, permutes the five identities with a fixed xorshift32/Fisher–Yates algorithm, and assigns them to the five vertices of a normalized regular pentagon. This is a deterministic placement contract; it does not establish alignment eligibility or apply SURPS rules.
+The layout factory requires the caller to choose either Spirit or Soul, includes all four common elements, and permutes only those four common identities with fixed SplitMix64/Fisher–Yates. Spirit anchors the upper vertex; Soul anchors the lower vertex. The five vertices form a configurable-radius regular pentagon in a declared coordinate frame. Seed zero has a golden vector shared with the browser lesson preview. This is a deterministic placement contract; it does not establish alignment eligibility or apply SURPS rules.
 
 The audio model carries semantic elemental identity, recipe ID, normalized intensity and sequence. It does not contain audio assets, playback, spatialization, mixing or a host adapter. Its shared-world audibility flag records the design rule that visual magical perception must not mute casting audio; actual observer delivery remains unimplemented.
 
