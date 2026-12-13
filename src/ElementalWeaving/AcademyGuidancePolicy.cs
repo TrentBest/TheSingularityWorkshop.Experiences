@@ -1,5 +1,12 @@
 namespace TheSingularityWorkshop.Experiences.ElementalWeaving;
-public enum AcademyGuidanceContext { OnCampus = 0, BeyondCampus = 1 }
+/// <summary>Identifies the academy guidance context values used by the Academy domain.</summary>
+public enum AcademyGuidanceContext
+{
+    /// <summary>Represents the on campus value in the Academy contract.</summary>
+    OnCampus = 0,
+    /// <summary>Represents the beyond campus value in the Academy contract.</summary>
+    BeyondCampus = 1
+}
 /// <summary>Instructional affordance availability; it never changes spell identity or evaluation.</summary>
 public sealed record AcademyGuidanceAvailability(
     AcademyGuidanceContext Context,
@@ -16,6 +23,7 @@ public static class AcademyGuidancePolicy
 {
     private static readonly AcademyGuidanceAvailability Campus = new(AcademyGuidanceContext.OnCampus, true, true, true, true, true, true, true, true);
     private static readonly AcademyGuidanceAvailability BeyondCampus = new(AcademyGuidanceContext.BeyondCampus, false, false, false, false, false, false, false, false);
+    /// <summary>Executes resolve for the declared Academy contract.</summary>
     public static AcademyGuidanceAvailability Resolve(AcademyGuidanceContext context) => context switch
     {
         AcademyGuidanceContext.OnCampus => Campus,
