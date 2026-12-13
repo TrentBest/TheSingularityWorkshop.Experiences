@@ -304,6 +304,19 @@ The evidence labels in §12 remain mandatory. Audio authored assets, a local sim
 
 ## 19. Implementation baseline (verified 2026-12-13)
 
-The repository source inventory at this checkpoint contains the existing `src/Elements` project, whose `Element` record models a chemical element by atomic number, symbol, name and atomic weight. It is not an elemental-magic runtime. No academy casting evaluator, spell-recipe model, Spirit/Soul alignment policy, elemental audio event/profile implementation, companion session protocol, or MyVR presentation adapter was found in the inspected source tree.
+The existing `src/Elements` project models chemical elements by atomic number, symbol, name and atomic weight. It remains a chemistry/atomic ontology and is not an elemental-magic runtime.
 
-Accordingly, sections 1–18 are the target contract and acceptance criteria, not a statement that those systems already exist. The next source implementation must not disguise the chemistry Elements package as magic or place speculative transport/host code inside the Experience. First bind the canonical SURPS alignment/spell-rule references and implement the smallest host-neutral Experience-owned casting/evaluation core with deterministic tests. Add audio cue declarations as data consumed by a host audio adapter, not an embedded audio engine. Treat ServerApp as the preferred optional desktop compute host and advance its #5 remote-compute contract against MyVR's device/session boundary. AnyApp remains an independent peer desktop host and is used only where its actual local capabilities benefit the Experience. Add remote workload/session adapters only after the cross-repository contract is agreed and exercised. Pages may dramatize the academy as a clearly labeled conceptual or simulated exhibit until evaluator-backed and hardware-verified evidence exists.
+A separate `src/ElementalWeaving` project is now implemented and included in the solution. It owns:
+- Five Academy aspect identities: Fire, Water, Air, Earth and Spirit.
+- Element-material emblem descriptions, so emblem identity is more than a generic colored glyph.
+- Distinct quiet, sustained and peak acoustic cue descriptions for each aspect.
+- A recipe-authorized casting-audio event with normalized intensity and sequence metadata.
+- A shared-world audibility invariant: visual magical perception does not suppress casting sound for any observer.
+
+The new project has an accompanying xUnit test project covering the five identities, distinct material/acoustic signatures, shared-world audibility and invalid intensity/sequence inputs. Its README records the semantic boundary and host responsibilities.
+
+This is a real semantic-domain implementation, but it is intentionally not an audio engine, renderer, asset library, spell recipe evaluator, alignment policy, companion protocol, or MyVR presentation adapter. It does not yet prove that a recipe evaluator emits the cue, that CreatorNetwork/SFX assets are resolved, or that a headset/desktop host plays the result. Those remain integration gates.
+
+The catalog currently uses Spirit as the Academy aspect name. Whether canonical SURPS requires a distinct Soul term or a Spirit/Soul relationship remains unresolved. No spell recipes, alignment thresholds, alignment consequences or progression rules are invented locally. Bind those to canonical SURPS before implementing spell admission or post-cast alignment effects.
+
+Sections 1–18 remain the target contract and acceptance criteria except for the elemental identity/emblem/audio semantics now represented by the new project. The companion architecture remains: MyVR is the thin device wrapper; ServerApp is the preferred optional desktop compute host; AnyApp is an independent peer desktop manifestation. ServerApp's remote MyVR pairing, network workload protocol, GPU capability reservation, remote presentation streaming and MyVR integration are not yet established by source evidence. Pages may dramatize the academy as a clearly labeled conceptual or simulated exhibit until evaluator-backed and hardware-verified evidence exists.
