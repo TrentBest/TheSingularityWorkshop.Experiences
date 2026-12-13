@@ -25,7 +25,7 @@ function playCue(aspect){
 }
 
 function applyPerception(){
- const mode=observer.value,policy=resolveAcademyPerception(mode);
+ const mode=observer.value,policy=resolveAcademyPerception(mode,[...activeAspects]);
  const visible=new Set(policy.visibleAspects);
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!visible.has(button.dataset.aspect);
  for(const filament of field.querySelectorAll(".filament"))filament.hidden=!admitted||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
