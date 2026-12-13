@@ -23,3 +23,14 @@ test("completed manifestation is visible to every observer and has no active tea
  assert.deepEqual(p.visibleAspects,ALL);assert.equal(p.completedManifestation,true);assert.equal(p.inProgressFilaments,false);assert.equal(p.handPositions,false);assert.equal(p.inProgressSphere,true);assert.equal(p.audibleToObserver,true);
 });
 test("unknown observer modes fail closed",()=>assert.throws(()=>resolveAcademyPerception("spectator"),RangeError));
+
+test("aligned magic-user sees an in-progress sphere only when it contains a visible contribution",()=>{
+ const spirit=resolveAcademyPerception("good-mage",["Soul"]);
+ const soul=resolveAcademyPerception("evil-mage",["Spirit"]);
+ const visible=resolveAcademyPerception("good-mage",["Fire"]);
+ assert.equal(spirit.inProgressSphere,false);assert.equal(soul.inProgressSphere,false);assert.equal(visible.inProgressSphere,true);
+});
+test("caster retains own sphere visibility without a contribution and invalid contributions fail closed",()=>{
+ assert.equal(resolveAcademyPerception("caster").inProgressSphere,true);
+ assert.throws(()=>resolveAcademyPerception("good-mage",["Lightning"]),TypeError);
+});
