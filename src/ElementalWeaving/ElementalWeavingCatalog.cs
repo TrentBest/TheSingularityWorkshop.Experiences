@@ -1,6 +1,20 @@
 namespace TheSingularityWorkshop.Experiences.ElementalWeaving;
 /// <summary>The six elemental identities available to a cast: four common aspects and two mutually exclusive alignment aspects.</summary>
-public enum ElementalAspect { Fire, Water, Air, Earth, Spirit, Soul }
+public enum ElementalAspect
+{
+    /// <summary>Represents the fire aspect in the Academy contract.</summary>
+    Fire,
+    /// <summary>Represents the water aspect in the Academy contract.</summary>
+    Water,
+    /// <summary>Represents the air aspect in the Academy contract.</summary>
+    Air,
+    /// <summary>Represents the earth aspect in the Academy contract.</summary>
+    Earth,
+    /// <summary>Represents the spirit aspect in the Academy contract.</summary>
+    Spirit,
+    /// <summary>Represents the soul aspect in the Academy contract.</summary>
+    Soul
+}
 /// <summary>How an element is materially evidenced in its emblem, not merely painted as a symbol.</summary>
 public sealed record ElementalEmblemMaterial(string PrimaryMedium, string MotionOrStructure, string ReadabilityCue);
 /// <summary>Authored acoustic descriptors and the stable identity of the corresponding Experience-owned source asset; hosts still own playback.</summary>
@@ -20,11 +34,17 @@ public sealed record CastingAudioCue
         if (sequence < 0) throw new ArgumentOutOfRangeException(nameof(sequence));
         Aspect = aspect; RecipeId = recipeId.Trim(); AudioAssetId = audioAssetId.Trim(); Intensity = intensity; Sequence = sequence;
     }
+    /// <summary>Provides the aspect value for the Academy domain.</summary>
     public ElementalAspect Aspect { get; }
+    /// <summary>Provides the recipe id value for the Academy domain.</summary>
     public string RecipeId { get; }
+    /// <summary>Provides the audio asset id value for the Academy domain.</summary>
     public string AudioAssetId { get; }
+    /// <summary>Provides the intensity value for the Academy domain.</summary>
     public double Intensity { get; }
+    /// <summary>Provides the sequence value for the Academy domain.</summary>
     public long Sequence { get; }
+    /// <summary>Provides the audible to all observers value for the Academy domain.</summary>
     public bool AudibleToAllObservers => true;
 }
 /// <summary>Canonical Academy identities and semantic casting-audio event factory. Hosts own rendering and playback.</summary>
@@ -52,7 +72,9 @@ public static class ElementalWeavingCatalog
                 new("Anima, memory and vital essence", "Layered soul filaments, memory echoes and inward-pulsing forms", "Distinct inner-depth shimmer and echoing patterns"),
                 new("academy.alignment.soul.v1", "A low, intimate soul-hum", "Layered memory echoes and resonant undertones", "A vast, enveloping soul-chorus at peak intensity", "Deep, enveloping and inward-resonant"))
         };
+    /// <summary>Provides the all value for the Academy domain.</summary>
     public static IReadOnlyCollection<ElementalIdentity> All => Identities.Values.OrderBy(x => x.Aspect).ToArray();
+    /// <summary>Executes get for the declared Academy contract.</summary>
     public static ElementalIdentity Get(ElementalAspect aspect) =>
         Identities.TryGetValue(aspect, out var identity) ? identity : throw new ArgumentOutOfRangeException(nameof(aspect));
     /// <summary>Creates a shared-world cue from an already-authorized recipe event.</summary>
