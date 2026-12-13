@@ -13,6 +13,21 @@ The roadmap is ordered around a working path rather than repository completeness
 - [ ] Review theory against existing WebApp, AnyApp, FSM_COS, and MicroBundleRepository implementations.
 - [x] Define an atomic ontology test corpus using Elements, Digital Logic, and Software Design Patterns.
 
+## Elemental Weaving Academy — first portable domain slice
+
+- [x] Define six stable elemental identities and distinct authored glyph/material/particle/audio profile IDs.
+- [x] Generate exactly five rune placements on a regular pentagon with a deterministic seed; Spirit remains at the upper vertex and Soul at the lower vertex.
+- [x] Require both semantic hand triggers for casting admission.
+- [x] Keep alignment-required, reinforcing, and reductive policies distinct and require an opaque SURPS rule reference for non-neutral interactions.
+- [x] Add normalized elemental sound intent without embedding an audio engine.
+- [x] Add C# golden-vector and geometry tests.
+- [ ] Bind spell/alignment references to the canonical SURPS rules contract before evaluating spell consequences.
+- [ ] Adapt Gestures spatial acceptance to Experience spell recipes without duplicating the gesture evaluator.
+- [ ] Integrate MyVR device observations through its supported host contract; keep Quest hardware evidence separate.
+- [ ] Implement deterministic one-hand/two-hand recipe phases, switching, interruption, strain and burnout.
+- [ ] Add observer-perception and shared-audio tests against the completed spell-event model.
+- [ ] Coordinate the academy's canonical school, faculty, campus and lesson continuity with StoryBuilder.
+
 ## Phase 1 — Independent artifacts
 
 - [x] Create independent Forge MicroBundle project.

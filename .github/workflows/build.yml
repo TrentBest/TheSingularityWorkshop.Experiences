@@ -108,6 +108,19 @@ jobs:
       - name: Run semantic contract tests
         run: dotnet test tests/Contracts.Tests/TheSingularityWorkshop.Experiences.Contracts.Tests.csproj --configuration Release --no-restore
 
+  # Portable Academy casting contracts are tested without a host or device SDK.
+  test-elemental-weaving:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore Elemental Weaving domain tests
+        run: dotnet restore tests/ElementalWeaving.Tests/TheSingularityWorkshop.Experiences.ElementalWeaving.Tests.csproj
+      - name: Run deterministic Elemental Weaving domain tests
+        run: dotnet test tests/ElementalWeaving.Tests/TheSingularityWorkshop.Experiences.ElementalWeaving.Tests.csproj --configuration Release --no-restore
+
   test-github-learning-studio:
     runs-on: ubuntu-24.04
     steps:
