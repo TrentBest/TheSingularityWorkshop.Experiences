@@ -13,71 +13,90 @@ public sealed record ElementalAudioIdentity(string QuietTexture, string Sustaine
 public sealed record ElementalIdentity(ElementalAspect Aspect, string DisplayName, ElementalEmblemMaterial Emblem, ElementalAudioIdentity Audio);
 
 /// <summary>A rune's stable identity and location on the normalized casting plane.</summary>
-public sealed record RunePlacement(ElementalAspect Aspect, int VertexIndex, double X, double Y, double AngleRadians);
+public sealed record RunePlacement(ElementalAspect Aspect, int VertexIndex, double X, double Y, double Z);
 
 /// <summary>
 /// Five active rune placements for one cast: Fire, Water, Air, Earth, and exactly one of Spirit or Soul.
-/// Coordinates are normalized to a unit-radius regular pentagon; index zero is at the top.
+/// The alignment emblem anchors the top vertex for Spirit or bottom vertex for Soul.
 /// </summary>
 public sealed record CastingRuneLayout
 {
-    internal CastingRuneLayout(int seed, IReadOnlyList<RunePlacement> placements)
+    internal CastingRuneLayout(ulong seed, string coordinateFrameId, double radiusMeters, IReadOnlyList<RunePlacement> placements)
     {
         Seed = seed;
+        CoordinateFrameId = coordinateFrameId;
+        RadiusMeters = radiusMeters;
         Placements = placements;
     }
 
-    public int Seed { get; }
+    public ulong Seed { get; }
+    public string CoordinateFrameId { get; }
+    public double RadiusMeters { get; }
     public IReadOnlyList<RunePlacement> Placements { get; }
 }
 
 /// <summary>
-/// Deterministic, host-independent five-rune layout. A fixed PRNG and Fisher-Yates permutation keep
-/// the same seed reproducible without depending on System.Random implementation details.
+/// Deterministic, host-independent five-rune layout. The Spirit/Soul emblem anchors the upper/lower
+/// vertex respectively; the four common elements are permuted with SplitMix64 and Fisher-Yates.
 /// </summary>
 public static class CastingRuneLayoutFactory
 {
     private static readonly ElementalAspect[] CommonAspects =
-        [ElementalAspect.Fire, ElementalAspect.Water, ElementalAspect.Air, ElementalAspect.Earth];
+        [ElementalAspect.Earth, ElementalAspect.Water, ElementalAspect.Air, ElementalAspect.Fire];
 
-    public static CastingRuneLayout Create(int seed, ElementalAspect alignmentAspect)
+    private static readonly (double X, double Y)[] CommonVertices =
+    [
+        (0d, 1d),
+        (-0.5877852522924731d, 0.8090169943749475d),
+        (-0.9510565162951535d, -0.3090169943749474d),
+        (0.9510565162951535d, -0.3090169943749474d),
+        (0.5877852522924735d, 0.8090169943749475d)
+    ];
+
+    public static CastingRuneLayout Create(
+        ulong seed,
+        ElementalAspect alignmentAspect,
+        string coordinateFrameId = "viewer-forward",
+        double radiusMeters = 0.35d)
     {
         if (alignmentAspect is not (ElementalAspect.Spirit or ElementalAspect.Soul))
             throw new ArgumentOutOfRangeException(nameof(alignmentAspect), "A cast must select exactly one of Spirit or Soul.");
+        ArgumentException.ThrowIfNullOrWhiteSpace(coordinateFrameId);
+        if (!double.IsFinite(radiusMeters) || radiusMeters <= 0d)
+            throw new ArgumentOutOfRangeException(nameof(radiusMeters), "Radius must be finite and positive.");
 
-        var aspects = new ElementalAspect[5];
-        Array.Copy(CommonAspects, aspects, CommonAspects.Length);
-        aspects[4] = alignmentAspect;
-
-        var random = new StableRandom(unchecked((uint)seed));
-        for (var i = aspects.Length - 1; i > 0; i--)
+        var common = (ElementalAspect[])CommonAspects.Clone();
+        var random = new StableRandom(seed);
+        for (var i = common.Length - 1; i > 0; i--)
         {
-            var j = (int)(random.NextUInt() % (uint)(i + 1));
-            (aspects[i], aspects[j]) = (aspects[j], aspects[i]);
+            var j = (int)(random.NextUInt64() % (ulong)(i + 1));
+            (common[i], common[j]) = (common[j], common[i]);
         }
 
+        var sign = alignmentAspect == ElementalAspect.Spirit ? 1d : -1d;
         var placements = new RunePlacement[5];
         for (var i = 0; i < placements.Length; i++)
         {
-            var angle = -Math.PI / 2 + (2 * Math.PI * i / 5);
-            placements[i] = new RunePlacement(
-                aspects[i], i, Math.Cos(angle), Math.Sin(angle), angle);
+            var aspect = i == 0 ? alignmentAspect : common[i - 1];
+            var vertex = CommonVertices[i];
+            placements[i] = new RunePlacement(aspect, i, vertex.X * radiusMeters * sign, vertex.Y * radiusMeters * sign, 0d);
         }
 
-        return new CastingRuneLayout(seed, Array.AsReadOnly(placements));
+        return new CastingRuneLayout(seed, coordinateFrameId.Trim(), radiusMeters, Array.AsReadOnly(placements));
     }
 
-    private struct StableRandom(uint state)
+    private struct StableRandom(ulong state)
     {
-        private uint _state = state == 0 ? 0x9E3779B9u : state;
+        private ulong _state = state;
 
-        public uint NextUInt()
+        public ulong NextUInt64()
         {
-            // xorshift32: deterministic across runtimes and platforms.
-            _state ^= _state << 13;
-            _state ^= _state >> 17;
-            _state ^= _state << 5;
-            return _state;
+            // SplitMix64: deterministic across runtimes and platforms.
+            _state = unchecked(_state + 0x9E3779B97F4A7C15UL);
+            var value = _state;
+            value = unchecked((value ^ (value >> 30)) * 0xBF58476D1CE4E5B9UL);
+            value = unchecked((value ^ (value >> 27)) * 0x94D049BB133111EBUL);
+            return value ^ (value >> 31);
         }
     }
 }
