@@ -36,7 +36,8 @@ The sequence advances automatically over approximately 21 seconds when motion is
 
 ## Accessibility and media
 
-- Silent by default. No audio asset, narration, or autoplay media is claimed.
+- The **root Observatory arrival** is silent: it has no narration, audio asset, or autoplay media. This statement applies only to the root cinematic, not every linked exhibit.
+- The separate Elemental Weaving Academy lesson offers six original mono WAV cues after explicit visitor activation. They are authored exhibit assets, not autoplay, spatial playback, or CreatorNetwork integration; see the Academy section below.
 - Reduced-motion preference disables automatic beat progression and decorative orbital animation; manual controls remain available.
 - The sequence is keyboard-operable and includes visible progress, captions-as-text, skip, replay, and a narrow-screen layout.
 - The orbital emblem is authored CSS illustration. It is not Renderer output, Visualize scene execution, live telemetry, or a physical simulation.
