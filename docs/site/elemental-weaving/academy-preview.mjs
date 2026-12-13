@@ -28,10 +28,10 @@ function applyPerception(){
  const mode=observer.value,policy=resolveAcademyPerception(mode,[...activeAspects]);
  const visible=new Set(policy.visibleAspects);
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!visible.has(button.dataset.aspect);
- for(const filament of field.querySelectorAll(".filament"))filament.hidden=!admitted||!activeAspects.has(filament.dataset.aspect)||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
- document.getElementById("hand-positions").hidden=!policy.handPositions;
- sphere.hidden=!policy.completedManifestation&&!(admitted&&policy.inProgressSphere);
- sphere.classList.toggle("manifested",policy.completedManifestation);sphere.classList.toggle("growing",admitted&&!policy.completedManifestation&&policy.inProgressSphere);sphere.classList.toggle("concealed",!policy.inProgressSphere&&!policy.completedManifestation);field.classList.toggle("concealed-magic",!policy.inProgressSphere&&!policy.completedManifestation);
+ for(const filament of field.querySelectorAll(".filament"))filament.classList.toggle("concealed",!admitted||!activeAspects.has(filament.dataset.aspect)||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments);
+ document.getElementById("hand-positions").classList.toggle("concealed",!policy.handPositions);
+ const sphereVisible=policy.completedManifestation||(admitted&&policy.inProgressSphere);
+ sphere.classList.toggle("manifested",policy.completedManifestation);sphere.classList.toggle("growing",admitted&&!policy.completedManifestation&&policy.inProgressSphere);sphere.classList.toggle("concealed",!sphereVisible);
  perception.textContent=mode==="non-mage"?"The in-progress emblems, filaments, hand positions and sphere are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":mode==="completed"?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
 }
 function applyGuidance(){
