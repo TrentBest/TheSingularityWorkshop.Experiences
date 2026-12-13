@@ -10,7 +10,7 @@ let selected="Fire",admitted=false;
 function updateAdmission(){
  const ready=left.checked&&right.checked;begin.disabled=!ready;
  document.getElementById("admission-state").textContent=ready?"Both triggers held — stance can be admitted.":"Hold both triggers together to enter the casting stance.";
- if(!ready&&admitted){admitted=false;field.classList.remove("casting");status.textContent="A trigger was released. The simulated stance is closed.";}
+ if(!ready&&admitted){admitted=false;field.classList.remove("casting");status.textContent="A trigger was released. The simulated stance is closed.";applyPerception();}
 }
 function playCue(aspect){
  const slug=aspect.toLowerCase();
@@ -28,8 +28,9 @@ function applyPerception(){
  const mode=observer.value,policy=resolveAcademyPerception(mode);
  const visible=new Set(policy.visibleAspects);
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!visible.has(button.dataset.aspect);
- for(const filament of field.querySelectorAll(".filament"))filament.hidden=!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
+ for(const filament of field.querySelectorAll(".filament"))filament.hidden=!admitted||!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
  document.getElementById("hand-positions").hidden=!policy.handPositions;
+ sphere.hidden=!policy.completedManifestation&&!(admitted&&policy.inProgressSphere);
  sphere.classList.toggle("manifested",policy.completedManifestation);sphere.classList.toggle("growing",admitted&&!policy.completedManifestation&&policy.inProgressSphere);sphere.classList.toggle("concealed",!policy.inProgressSphere&&!policy.completedManifestation);field.classList.toggle("concealed-magic",!policy.inProgressSphere&&!policy.completedManifestation);
  perception.textContent=mode==="non-mage"?"The in-progress emblems, filaments, hand positions and sphere are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":mode==="completed"?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
 }
