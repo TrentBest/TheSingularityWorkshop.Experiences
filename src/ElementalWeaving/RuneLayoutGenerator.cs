@@ -2,6 +2,7 @@ namespace TheSingularityWorkshop.Experiences.ElementalWeaving;
 /// <summary>Creates reproducible five-emblem casting layouts; Spirit is uppermost and Soul lowermost.</summary>
 public static class RuneLayoutGenerator
 {
+    /// <summary>Provides the current schema version value for the Academy domain.</summary>
     public const int CurrentSchemaVersion = 1;
     private static readonly (double X, double Y)[] UnitVertices =
     [
