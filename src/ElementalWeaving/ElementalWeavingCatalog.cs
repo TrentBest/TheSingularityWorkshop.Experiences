@@ -1,18 +1,48 @@
 namespace TheSingularityWorkshop.Experiences.ElementalWeaving;
 
 /// <summary>Elemental identities available to the Academy. A cast selects Spirit or Soul, never both.</summary>
-public enum ElementalAspect { Fire, Water, Air, Earth, Spirit, Soul }
+public enum ElementalAspect
+{
+    /// <summary>Combustion, flame and heat.</summary>
+    Fire,
+    /// <summary>Flowing liquid and fluid force.</summary>
+    Water,
+    /// <summary>Moving air, pressure and vortices.</summary>
+    Air,
+    /// <summary>Stone, soil and mineral matter.</summary>
+    Earth,
+    /// <summary>The upper alignment emblem.</summary>
+    Spirit,
+    /// <summary>The lower alignment emblem.</summary>
+    Soul
+}
 
 /// <summary>How an element must be materially evidenced in its emblem, not merely painted as a symbol.</summary>
+/// <param name="PrimaryMedium">The material or medium that composes the emblem.</param>
+/// <param name="MotionOrStructure">The element-specific motion or internal structure.</param>
+/// <param name="ReadabilityCue">The cue that makes the element recognizable.</param>
 public sealed record ElementalEmblemMaterial(string PrimaryMedium, string MotionOrStructure, string ReadabilityCue);
 
 /// <summary>Semantic audio identity. These are cue descriptors, not audio assets or an audio engine.</summary>
+/// <param name="QuietTexture">The element's quiet or initial acoustic texture.</param>
+/// <param name="SustainedBody">The element's sustained acoustic body.</param>
+/// <param name="PeakCharacter">The element's peak-intensity acoustic character.</param>
+/// <param name="SpatialCharacter">The intended spatial character of the sound.</param>
 public sealed record ElementalAudioIdentity(string QuietTexture, string SustainedBody, string PeakCharacter, string SpatialCharacter);
 
 /// <summary>Immutable authored identity joining an element to its emblem and acoustic grammar.</summary>
+/// <param name="Aspect">The stable elemental identity.</param>
+/// <param name="DisplayName">The learner-facing display name.</param>
+/// <param name="Emblem">The element-authored material grammar.</param>
+/// <param name="Audio">The element-authored acoustic grammar.</param>
 public sealed record ElementalIdentity(ElementalAspect Aspect, string DisplayName, ElementalEmblemMaterial Emblem, ElementalAudioIdentity Audio);
 
-/// <summary>A rune's stable identity and location on the normalized casting plane.</summary>
+/// <summary>A rune's stable identity and location on the casting plane.</summary>
+/// <param name="Aspect">The element assigned to this vertex.</param>
+/// <param name="VertexIndex">The stable vertex index in the pentagon.</param>
+/// <param name="X">Horizontal coordinate in the declared frame.</param>
+/// <param name="Y">Vertical coordinate in the declared frame.</param>
+/// <param name="Z">Depth coordinate in the declared frame.</param>
 public sealed record RunePlacement(ElementalAspect Aspect, int VertexIndex, double X, double Y, double Z);
 
 /// <summary>
@@ -116,10 +146,13 @@ public sealed record CastingAudioCue
         if (sequence < 0) throw new ArgumentOutOfRangeException(nameof(sequence));
         Aspect = aspect; RecipeId = recipeId; Intensity = intensity; Sequence = sequence;
     }
+    /// <summary>The elemental identity producing the cue.</summary>
     public ElementalAspect Aspect { get; }
+    /// <summary>The stable recipe identifier that authorized the cue.</summary>
     public string RecipeId { get; }
     /// <summary>Recipe-authorized normalized intensity; the host maps this to safe output levels.</summary>
     public double Intensity { get; }
+    /// <summary>Monotonic event sequence within the producer's stream.</summary>
     public long Sequence { get; }
     /// <summary>Always true: visual magical perception is not an audio-muting policy.</summary>
     public bool AudibleToAllObservers => true;
@@ -154,11 +187,21 @@ public static class ElementalWeavingCatalog
                 new("A subtle remembered tone", "Layered breath, intimate resonance and returning motifs", "A powerful gathering of interwoven voices and memory", "Personal, enveloping and motif-driven"))
         };
 
+    /// <summary>All six authored identities in stable enum order.</summary>
     public static IReadOnlyCollection<ElementalIdentity> All => Identities.Values.OrderBy(x => x.Aspect).ToArray();
+
+    /// <summary>Gets one authored identity.</summary>
+    /// <param name="aspect">The requested elemental aspect.</param>
+    /// <returns>The immutable elemental identity.</returns>
     public static ElementalIdentity Get(ElementalAspect aspect) =>
         Identities.TryGetValue(aspect, out var identity) ? identity : throw new ArgumentOutOfRangeException(nameof(aspect));
 
     /// <summary>Creates a shared-world cue from an already-authorized recipe event.</summary>
+    /// <param name="aspect">The elemental source of the sound event.</param>
+    /// <param name="recipeId">The recipe that authorized the event.</param>
+    /// <param name="intensity">Finite normalized recipe-authorized intensity.</param>
+    /// <param name="sequence">Non-negative producer sequence number.</param>
+    /// <returns>A validated semantic cue for host playback adapters.</returns>
     public static CastingAudioCue CreateCastingCue(ElementalAspect aspect, string recipeId, double intensity, long sequence) =>
         new(aspect, recipeId, intensity, sequence);
 }
