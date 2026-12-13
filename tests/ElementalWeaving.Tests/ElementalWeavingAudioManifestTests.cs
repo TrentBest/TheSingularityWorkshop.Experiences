@@ -22,9 +22,9 @@ public sealed class ElementalWeavingAudioManifestTests
             Assert.True(bytes.Length > 44);
             Assert.Equal("RIFF", Encoding.ASCII.GetString(bytes, 0, 4));
             Assert.Equal("WAVE", Encoding.ASCII.GetString(bytes, 8, 4));
-            Assert.Equal(1, BitConverter.ToUInt16(bytes, 22));
+            Assert.Equal((ushort)1, BitConverter.ToUInt16(bytes, 22));
             Assert.Equal(22050, BitConverter.ToInt32(bytes, 24));
-            Assert.Equal(16, BitConverter.ToUInt16(bytes, 34));
+            Assert.Equal((ushort)16, BitConverter.ToUInt16(bytes, 34));
         }
     }
 }
