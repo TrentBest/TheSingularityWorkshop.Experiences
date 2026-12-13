@@ -19,6 +19,8 @@ Implemented and tested:
 - Distinct quiet/sustained/peak acoustic identities and recipe-authorized casting cue records; shared-world audibility is independent of visual magical perception.
 - Deterministic five-vertex rune layout with four common aspects, Spirit above or Soul below, and a seeded common-aspect permutation.
 - A host-neutral dual-trigger admission evaluator over a timestamped, already-normalized input snapshot.
+- Versioned spell recipes and a deterministic session evaluator with ordered one-/two-hand phases, sustained holds, alternating press rhythms, connection switching, normalized thread/sphere progress, recipe-supplied strain/burnout and safe interruption.
+- Six original mono WAV SFX assets with stable manifest IDs; completed recipe phases emit asset-bound shared-world cue events.
 - Opaque, versioned SURPS rule references for non-neutral alignment interactions. No local alignment thresholds or consequences are invented.
 
 ## Cross-repository integration evidence
@@ -30,12 +32,12 @@ Implemented and tested:
 
 ## Next gates
 
-1. Bind an authored recipe to deterministic spell-phase evaluation only after its procedure/observation inputs and recipe semantics are specified.
+1. Connect the deterministic evaluator to a narrow Experiences ↔ Gestures ↔ MyVR adapter using actual source contracts; spatial recognition and device acquisition remain with those owners.
 2. Resolve canonical SURPS rule identities and evaluation semantics.
-3. Define the narrow Experiences ↔ Gestures ↔ MyVR adapter using actual source contracts, including stale/lost tracking and interruption outcomes.
-4. Add trace fixtures that distinguish evaluator-backed results from browser simulation.
-5. Advance to a rendered MyVR Experience only after the host can submit a non-empty projection layer; physical headset verification remains a separate gate.
+3. Add skill/difficulty acceptance envelopes through Gestures without changing recipe identity or duplicating spatial recognition.
+4. Implement reusable C# observer-perception policy and align it with the lesson exhibit.
+5. Render the evaluated thread/sphere contribution model through Renderer/Visualize; advance to MyVR only after the host can submit a non-empty projection layer.
 
-The browser Academy remains a **simulated lesson preview**: it demonstrates rune layout, observer filtering, locally synthesized cue identity and the dual-trigger gate. It does not evaluate spell recipes or gestures, apply SURPS consequences, acquire Quest tracking, or play production spatial audio. No live Quest, companion compute or production spell simulation is claimed.
+The browser Academy remains a **simulated lesson preview**: it demonstrates rune layout, observer filtering, original mono SFX assets and the dual-trigger gate. The separately tested C# recipe evaluator is not executed by the browser page; the exhibit does not perform spatial gesture recognition, apply SURPS consequences, acquire Quest tracking, or spatialize audio. No live Quest, companion compute or production spell simulation is claimed.
 
 Implementation work belongs on `development`. This document does not authorize merge to `master`, package publication, release, Pages deployment, or branch deletion.

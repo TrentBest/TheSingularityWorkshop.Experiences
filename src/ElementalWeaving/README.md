@@ -11,12 +11,15 @@ This project contains the host-neutral executable domain foundation for the Elem
 - Shared-world audibility: magical visual-perception rules do not mute casting sound for observers who cannot see in-progress magic.
 - A deterministic regular-pentagon rune layout: Spirit occupies the upper vertex, Soul the lower vertex, and the four common aspects are permuted from a stable seed.
 - A dual-trigger casting-admission gate over host-normalized input state.
+- Versioned spell recipes with ordered one-hand/two-hand phases, sustained holds and alternating secondary-button presses.
+- A deterministic session evaluator for connection switching, thread/sphere progress, recipe-bounded rhythm power, strain/recovery, burnout and safe interruption.
+- Recipe-phase completion events that emit the connected aspects' stable audio asset IDs.
 - Distinct alignment-required, reinforcing and reductive policy references.
 
 ## Not implemented
-This project does not acquire controller/hand input, evaluate spatial affordances, synchronize multiple effectors, evaluate spell recipes, calculate strain/burnout, apply SURPS rules, render particles, play spatial audio, or connect to MyVR/ServerApp.
+This project does not acquire controller/hand input, perform spatial affordance recognition, map tracked arm geometry, apply SURPS consequences, render particles/yarn, play spatial audio, or connect to MyVR/ServerApp. It consumes host-normalized observations and Gestures acceptance results. Skill/difficulty acceptance envelopes and reusable observer-perception policy remain future work.
 
-The catalog uses Soul as the owner's intended term, not Darkness. The WAV assets are original procedural synthesis authored for this Experience; no third-party samples are used. Eligibility and consequences remain SURPS-owned; the Experience stores opaque references and does not invent thresholds, alignment deltas, spell costs or consequences. MyVR and Gestures retain their device and procedure responsibilities.
+The catalog uses Soul as the owner's intended term, not Darkness. The WAV assets are original procedural synthesis authored for this Experience; no third-party samples are used. Recipe fixture strain values are test fixtures, not global or canonical spell defaults. Eligibility and consequences remain SURPS-owned; the Experience stores opaque references and does not invent thresholds, alignment deltas, spell costs or consequences. MyVR and Gestures retain their device and procedure responsibilities.
 
 Run focused tests with:
 

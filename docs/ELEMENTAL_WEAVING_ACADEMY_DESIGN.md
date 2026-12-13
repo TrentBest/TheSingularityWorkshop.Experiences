@@ -311,15 +311,21 @@ The executable domain is separate from the chemistry-oriented `src/Elements` pro
 The current `src/ElementalWeaving` implementation provides:
 
 - **Material emblem grammar:** each aspect has a primary medium, motion/structure and readability cue. The emblem is materially evidenced, not only a coloured glyph.
-- **Acoustic identity:** each aspect has distinct quiet texture, sustained body, peak character and spatial character.
-- **Casting audio event:** a recipe-authorized event carries aspect, recipe ID, normalized intensity and sequence metadata. Its shared-world audibility invariant is independent of magical visual perception. Hosts still own asset resolution, spatialization, mixing, safe output and playback.
-- **Rune layout:** five positions form a regular pentagon in an explicitly named local frame. Spirit is fixed at the upper vertex; Soul at the lower vertex; Earth, Water, Air and Fire are deterministically permuted across the remaining vertices with a stable SplitMix64/Fisher–Yates seed.
+- **Acoustic identity and assets:** each of the six aspects has distinct quiet texture, sustained body, peak character and spatial character, a stable asset ID, and an original mono WAV cue. The manifest is tested against the catalog.
+- **Casting audio events:** a completed recipe phase emits a cue per connected aspect, carrying recipe ID, asset ID, normalized intensity and sequence metadata. The shared-world audibility invariant is independent of magical visual perception.
+- **Rune layout:** five positions form a regular pentagon in an explicitly named local frame. Spirit is fixed at the upper vertex; Soul at the lower vertex; Earth, Water, Air and Fire are deterministically permuted with a stable SplitMix64/Fisher–Yates seed.
 - **Casting admission:** a simultaneous host-normalized snapshot admits a stance only when both hand triggers are held.
-- **Alignment policy references:** Required, Reinforcing and Reductive are separate policy kinds; non-neutral policies require an opaque SURPS rule reference. No local thresholds, deltas, costs or consequences are evaluated.
+- **Versioned recipes and deterministic sessions:** ordered phases can require one hand or two simultaneous hand/aspect connections. Sustained-hold and alternating-press phases are supported; faster valid alternation contributes a normalized recipe-bounded power value.
+- **Thread and sphere progress:** evaluated phases expose normalized hand-to-elbow and elbow-to-sphere thread contributions, plus deterministic sphere progress for a renderer.
+- **Strain and interruption:** recipes supply explicit warning/burnout thresholds, strain rate, recovery rate and maximum observation gap. Tracking loss, invalid/mismatched frames, stale or out-of-order samples, trigger release and cancellation fail safely. Burnout is terminal.
+- **Alignment policy references:** Required, Reinforcing and Reductive are separate policy kinds; non-neutral policies require an opaque SURPS rule reference. No local alignment thresholds, deltas, costs or character consequences are evaluated.
 
-The catalog tests verify all six material/acoustic identities, normalized cue bounds, sequence validation and universal audibility. The focused domain tests verify Spirit/Soul exclusivity and vertical placement, regular-pentagon geometry, deterministic seed-zero golden vector, dual-trigger admission and explicit SURPS policy references.
+The tests cover six distinct material/acoustic identities and asset IDs, WAV manifest integrity, Spirit/Soul exclusivity and vertical placement, regular-pentagon geometry, deterministic golden vectors, dual-trigger admission, one-/two-hand phases, pair switching, hold accumulation, alternating cadence, thread/sphere progress, recipe-authorized cue emission, configurable strain/burnout and safe interruption.
 
-This is semantic domain code, not a renderer, audio engine, asset library, spell recipe evaluator, alignment evaluator, MyVR adapter, or ServerApp transport. The source does **not** yet implement one-hand/two-hand recipe phases, multi-effector synchronization, arm/elbow contribution, sphere yarn accumulation, strain/burnout, SURPS consequence evaluation, real audio playback, Quest tracking, MyVR presentation, or companion compute.
+The thread records are normalized domain progress, not tracked arm geometry or rendered yarn. The recipe evaluator consumes host-normalized observations and Gestures acceptance results; it does not perform spatial recognition. Recipe fixture strain values are test data, not global defaults or SURPS rules.
+
+This is semantic domain code, not a renderer, spatial gesture engine, Quest tracking adapter, SURPS evaluator or ServerApp transport. Skill/difficulty acceptance envelopes, observer-perception policy in the reusable C# domain, live MyVR/Gestures adapters, actual thread geometry/rendering, host spatialization/playback, Quest verification and companion compute remain separate gates.
+
 
 The inspected Gestures contract provides reusable single-effector spatial target acceptance, not the Academy's multi-effector spell procedure. MyVR provides host-neutral timestamped pose observations and frame transforms, but native Quest tracking and an Academy manifestation remain separate evidence gates. No canonical SURPS source schema was found in the connected repository search. No Gestures, MyVR, SURPS, Renderer, Visualize, CreatorNetwork, AnyApp or ServerApp package dependency is introduced here.
 

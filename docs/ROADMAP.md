@@ -27,8 +27,14 @@ The roadmap is ordered around a working path rather than repository completeness
 - [ ] Bind spell/alignment eligibility and consequences to canonical SURPS rules.
 - [ ] Adapt Gestures spatial acceptance to Experience spell recipes without duplicating the gesture evaluator.
 - [ ] Integrate MyVR device observations through its supported host contract; keep Quest hardware evidence separate.
-- [ ] Implement deterministic one-hand/two-hand recipe phases, switching, interruption, arm/elbow transfer, sphere accumulation, strain and burnout.
-- [ ] Emit casting audio only from recipe-authorized evaluator outcomes and verify shared-world delivery in a host.
+- [x] Define versioned recipe records with ordered one-hand/two-hand phases, sustained holds, alternating presses and explicit strain policy.
+- [x] Evaluate accepted hand/aspect connections deterministically, including switching, arm-to-elbow/elbow-to-sphere thread progress and sphere accumulation.
+- [x] Interrupt on lost tracking, invalid/mismatched frames, stale/out-of-order observations, premature trigger release and cancellation.
+- [x] Evaluate recipe-supplied strain/recovery thresholds and terminal burnout; keep fixture values out of global defaults.
+- [x] Emit asset-bound casting audio events only when a recipe phase completes; verify sequence, intensity and shared-world audibility.
+- [ ] Implement reusable C# observer-perception policy and keep it aligned with the lesson exhibit.
+- [ ] Add skill/difficulty acceptance envelopes through the Gestures contract without duplicating spatial recognition.
+- [ ] Render the evaluated thread/sphere contribution model through Renderer/Visualize.
 - [ ] Coordinate the academy's canonical school, faculty, campus and lesson continuity with StoryBuilder.
 
 ## Phase 1 — Independent artifacts
