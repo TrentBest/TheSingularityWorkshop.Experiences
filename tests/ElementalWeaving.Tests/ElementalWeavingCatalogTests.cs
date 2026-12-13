@@ -58,7 +58,7 @@ public sealed class ElementalWeavingCatalogTests
     {
         var first = CastingRuneLayoutFactory.Create(1, ElementalAspect.Spirit);
         var second = CastingRuneLayoutFactory.Create(2, ElementalAspect.Spirit);
-        Assert.NotEqual(first.Placements.Select(x => x.Aspect), second.Placements.Select(x => x.Aspect));
+        Assert.False(first.Placements.Select(x => x.Aspect).SequenceEqual(second.Placements.Select(x => x.Aspect)));
     }
 
     [Theory]
