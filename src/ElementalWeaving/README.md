@@ -26,3 +26,7 @@ The catalog uses Soul as the owner's intended term, not Darkness. The WAV assets
 Run focused tests with:
 
     dotnet test tests/ElementalWeaving.Tests/TheSingularityWorkshop.Experiences.ElementalWeaving.Tests.csproj --configuration Release
+
+## Public API documentation
+
+The public domain surface carries XML documentation comments and the project emits an XML documentation file during build. The API describes its host-neutral inputs and outputs explicitly: timestamps are nanoseconds, rune positions are metres in the declared coordinate frame, normalized progress/intensity values are in the range [0, 1], and recipe-owned strain/cadence settings are not global spell defaults. The evaluator consumes normalized observations and already-accepted affordance results; it does not acquire devices or perform spatial recognition.
