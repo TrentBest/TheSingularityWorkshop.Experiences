@@ -1,4 +1,5 @@
 import {createRuneLayout} from "./academy-layout.mjs";
+import {resolveAcademyPerception} from "./academy-perception.mjs";
 const glyphs={Earth:"🜃",Water:"🜄",Air:"🜁",Fire:"🜂",Spirit:"✧",Soul:"◈"};
 const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),alignment=document.getElementById("alignment"),seed=document.getElementById("seed");
 const guidanceContext=document.getElementById("guidance-context"),campusGuidance=document.getElementById("campus-guidance"),guidanceStatus=document.getElementById("guidance-status");
@@ -23,12 +24,14 @@ function playCue(aspect){
  });
 }
 
-function isVisible(aspect,mode){if(mode==="non-mage")return false;if(mode==="good-mage"&&aspect==="Soul")return false;if(mode==="evil-mage"&&aspect==="Spirit")return false;return true;}
 function applyPerception(){
- const mode=observer.value,completed=mode==="completed";
- for(const button of buttons.querySelectorAll(".rune"))button.hidden=!(completed||isVisible(button.dataset.aspect,mode));
- sphere.classList.toggle("manifested",completed);sphere.classList.toggle("growing",admitted&&!completed&&mode!=="non-mage");sphere.classList.toggle("concealed",mode==="non-mage"&&!completed);field.classList.toggle("concealed-magic",mode==="non-mage"&&!completed);
- perception.textContent=mode==="non-mage"?"The in-progress emblems, filaments and sphere are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":completed?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
+ const mode=observer.value,policy=resolveAcademyPerception(mode);
+ const visible=new Set(policy.visibleAspects);
+ for(const button of buttons.querySelectorAll(".rune"))button.hidden=!visible.has(button.dataset.aspect);
+ for(const filament of field.querySelectorAll(".filament"))filament.hidden=!visible.has(filament.dataset.aspect)||!policy.inProgressFilaments;
+ document.getElementById("hand-positions").hidden=!policy.handPositions;
+ sphere.classList.toggle("manifested",policy.completedManifestation);sphere.classList.toggle("growing",admitted&&!policy.completedManifestation&&policy.inProgressSphere);sphere.classList.toggle("concealed",!policy.inProgressSphere&&!policy.completedManifestation);field.classList.toggle("concealed-magic",!policy.inProgressSphere&&!policy.completedManifestation);
+ perception.textContent=mode==="non-mage"?"The in-progress emblems, filaments, hand positions and sphere are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":mode==="completed"?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
 }
 function applyGuidance(){
  const onCampus=guidanceContext.value==="campus";
