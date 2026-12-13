@@ -75,7 +75,9 @@ public sealed class WeaveSessionTests
             [WeavePhase.SustainedHold("left-only", ElementalAspect.Fire, null, 50_000_000L)],
             200_000_000L, SafeStrain());
         var session = Start(recipe);
-        var result = session.Apply(Sample(50_000_000L, ElementalAspect.Fire, null));
+        var firstContact = session.Apply(Sample(50_000_000L, ElementalAspect.Fire, null));
+        Assert.Equal(0d, firstContact.PhaseProgress);
+        var result = session.Apply(Sample(100_000_000L, ElementalAspect.Fire, null));
         Assert.Equal(WeaveSessionState.Completed, result.State);
         Assert.Single(result.Threads);
         Assert.Single(result.AudioCues);
@@ -136,7 +138,9 @@ public sealed class WeaveSessionTests
             [WeavePhase.SustainedHold("long-hold", ElementalAspect.Fire, ElementalAspect.Water, 2_000_000_000L)],
             2_000_000_000L, new StrainPolicy(0.5d, 0.75d, 0.5d, 0d));
         var session = Start(recipe);
-        var result = session.Apply(Sample(2_000_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
+        session.Apply(Sample(1_000_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
+        session.Apply(Sample(2_000_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
+        var result = session.Apply(Sample(3_000_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
         Assert.Equal(WeaveSessionState.BurnedOut, result.State);
         Assert.Equal(WeaveInterruptionReason.Burnout, result.InterruptionReason);
         Assert.Equal(0, result.CompletedPhaseCount);
