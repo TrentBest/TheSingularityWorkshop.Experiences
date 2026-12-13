@@ -14,10 +14,12 @@ This project contains the host-neutral executable domain foundation for the Elem
 - Versioned spell recipes with ordered one-hand/two-hand phases, sustained holds and alternating secondary-button presses.
 - A deterministic session evaluator for connection switching, thread/sphere progress, recipe-bounded rhythm power, strain/recovery, burnout and safe interruption. Sustained-hold time begins only after the first matching accepted contact observation; the preceding observation interval is never credited.
 - Recipe-phase completion events that emit the connected aspects' stable audio asset IDs.
+- Observer-perception policy for caster, Spirit-/Soul-aligned magic users and non-magic observers; sound audibility and completed manifestations remain universal.
+- Campus guidance policy that enables instructional affordances on campus and removes them beyond campus without changing recipe evaluation.
 - Distinct alignment-required, reinforcing and reductive policy references.
 
 ## Not implemented
-This project does not acquire controller/hand input, perform spatial affordance recognition, map tracked arm geometry, apply SURPS consequences, render particles/yarn, play spatial audio, or connect to MyVR/ServerApp. It consumes host-normalized observations and Gestures acceptance results. Skill/difficulty acceptance envelopes and reusable observer-perception policy remain future work.
+This project does not acquire controller/hand input, perform spatial affordance recognition, map tracked arm geometry, apply SURPS consequences, render particles/yarn, play spatial audio, or connect to MyVR/ServerApp. It consumes host-normalized observations and Gestures acceptance results. Skill/difficulty acceptance envelopes remain future work.
 
 The catalog uses Soul as the owner's intended term, not Darkness. The WAV assets are original procedural synthesis authored for this Experience; no third-party samples are used. Recipe fixture strain values are test fixtures, not global or canonical spell defaults. Eligibility and consequences remain SURPS-owned; the Experience stores opaque references and does not invent thresholds, alignment deltas, spell costs or consequences. MyVR and Gestures retain their device and procedure responsibilities.
 

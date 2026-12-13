@@ -32,7 +32,8 @@ The roadmap is ordered around a working path rather than repository completeness
 - [x] Interrupt on lost tracking, invalid/mismatched frames, stale/out-of-order observations, premature trigger release and cancellation.
 - [x] Evaluate recipe-supplied strain/recovery thresholds and terminal burnout; keep fixture values out of global defaults.
 - [x] Emit asset-bound casting audio events only when a recipe phase completes; verify sequence, intensity and shared-world audibility.
-- [ ] Implement reusable C# observer-perception policy and keep it aligned with the lesson exhibit.
+- [x] Implement reusable C# observer-perception policy for caster, magic-user and non-magic-user observers; preserve universal casting audibility and completed-manifestation visibility.
+- [x] Implement campus-vs-field instructional affordance policy without changing spell identity or evaluation.
 - [ ] Add skill/difficulty acceptance envelopes through the Gestures contract without duplicating spatial recognition.
 - [ ] Render the evaluated thread/sphere contribution model through Renderer/Visualize.
 - [ ] Coordinate the academy's canonical school, faculty, campus and lesson continuity with StoryBuilder.

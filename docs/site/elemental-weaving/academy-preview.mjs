@@ -1,6 +1,7 @@
 import {createRuneLayout} from "./academy-layout.mjs";
 const glyphs={Earth:"🜃",Water:"🜄",Air:"🜁",Fire:"🜂",Spirit:"✧",Soul:"◈"};
 const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),alignment=document.getElementById("alignment"),seed=document.getElementById("seed");
+const guidanceContext=document.getElementById("guidance-context"),campusGuidance=document.getElementById("campus-guidance"),guidanceStatus=document.getElementById("guidance-status");
 const left=document.getElementById("trigger-left"),right=document.getElementById("trigger-right"),begin=document.getElementById("begin-cast"),buttons=document.getElementById("rune-buttons");
 const status=document.getElementById("academy-status"),perception=document.getElementById("perception-note"),sphere=document.getElementById("casting-sphere");
 const soundButton=document.getElementById("hear-cue"),readout=document.getElementById("layout-readout");
@@ -26,8 +27,15 @@ function isVisible(aspect,mode){if(mode==="non-mage")return false;if(mode==="goo
 function applyPerception(){
  const mode=observer.value,completed=mode==="completed";
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!(completed||isVisible(button.dataset.aspect,mode));
- sphere.classList.toggle("manifested",completed);sphere.classList.toggle("growing",admitted&&!completed);
+ sphere.classList.toggle("manifested",completed);sphere.classList.toggle("growing",admitted&&!completed&&mode!=="non-mage");sphere.classList.toggle("concealed",mode==="non-mage"&&!completed);
  perception.textContent=mode==="non-mage"?"The in-progress emblems are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":completed?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
+}
+function applyGuidance(){
+ const onCampus=guidanceContext.value==="campus";
+ campusGuidance.hidden=!onCampus;
+ guidanceStatus.textContent=onCampus
+  ?"Campus lesson guidance is active: ghost hands, connection order, cadence, hold and strain warnings are available."
+  :"Beyond campus, instructional prompts are absent. The same spell recipe and evaluator remain in force.";
 }
 function render(){
  const layout=createRuneLayout(BigInt(seed.value||"0"),alignment.value,"academy-forward",.42);buttons.replaceChildren();
@@ -42,9 +50,9 @@ function render(){
  readout.textContent="Seed "+layout.seed+" · "+layout.coordinateFrameId+" · "+layout.alignmentAspect+" anchor · "+layout.placements.map(p=>p.aspect).join(" / ");applyPerception();
 }
 left.addEventListener("change",updateAdmission);right.addEventListener("change",updateAdmission);
-alignment.addEventListener("change",render);observer.addEventListener("change",applyPerception);seed.addEventListener("change",render);
+alignment.addEventListener("change",render);observer.addEventListener("change",applyPerception);guidanceContext.addEventListener("change",applyGuidance);seed.addEventListener("change",render);
 document.getElementById("reshuffle").addEventListener("click",()=>{seed.value=String((BigInt(seed.value||"0")+1n)&((1n<<64n)-1n));render();});
 begin.addEventListener("click",()=>{if(!left.checked||!right.checked)return;admitted=true;field.classList.add("casting");status.textContent="Dual-trigger gate admitted. Filaments are an illustration, not evaluator output.";applyPerception();});
 document.getElementById("reset-lesson").addEventListener("click",()=>{left.checked=false;right.checked=false;admitted=false;field.classList.remove("casting");observer.value="caster";updateAdmission();render();status.textContent="Lesson reset. No spell has been evaluated or completed.";});
 soundButton.addEventListener("click",()=>playCue(selected));
-render();updateAdmission();
+render();updateAdmission();applyGuidance();

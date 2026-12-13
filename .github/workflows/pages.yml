@@ -136,6 +136,8 @@ jobs:
               'id="trigger-right"',
               'id="begin-cast"',
               'id="observer"',
+              'id="guidance-context"',
+              'id="campus-guidance"',
               'academy-preview.mjs',
               "Simulated lesson preview",
               "Original Academy SFX assets",
