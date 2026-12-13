@@ -296,3 +296,10 @@ Add these gates to the sequence in §12:
 17. **Performance budget:** record CPU/GPU/frame-time, memory, network bandwidth and thermal behavior on the target headset and companion desktop. Do not infer performance from desktop simulation alone.
 
 The evidence labels in §12 remain mandatory. Audio authored assets, a local simulator, desktop rendering, and a successful protocol unit test are distinct evidence; none by itself establishes a working immersive companion-compute experience.
+
+
+## 19. Implementation baseline (verified 2026-12-13)
+
+The repository source inventory at this checkpoint contains the existing `src/Elements` project, whose `Element` record models a chemical element by atomic number, symbol, name and atomic weight. It is not an elemental-magic runtime. No academy casting evaluator, spell-recipe model, Spirit/Soul alignment policy, elemental audio event/profile implementation, companion session protocol, or MyVR presentation adapter was found in the inspected source tree.
+
+Accordingly, sections 1–18 are the target contract and acceptance criteria, not a statement that those systems already exist. The next source implementation must not disguise the chemistry Elements package as magic or place speculative transport/host code inside the Experience. First bind the canonical SURPS alignment/spell-rule references and inspect the actual MyVR, AnyApp and ServerApp contracts; then implement the smallest host-neutral Experience-owned casting/evaluation core with deterministic tests. Add audio cue declarations as data consumed by a host audio adapter, not an embedded audio engine. Add remote workload/session adapters only after the cross-repository contract is agreed and exercised. Pages may dramatize the academy as a clearly labeled conceptual or simulated exhibit until evaluator-backed and hardware-verified evidence exists.
