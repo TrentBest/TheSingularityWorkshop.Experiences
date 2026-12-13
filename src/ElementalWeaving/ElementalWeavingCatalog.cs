@@ -137,6 +137,11 @@ public static class CastingRuneLayoutFactory
 /// </summary>
 public sealed record CastingAudioCue
 {
+    /// <summary>Creates a validated shared-world casting cue.</summary>
+    /// <param name="aspect">The elemental identity.</param>
+    /// <param name="recipeId">The authorizing recipe identifier.</param>
+    /// <param name="intensity">Finite normalized intensity from zero through one.</param>
+    /// <param name="sequence">Non-negative producer sequence number.</param>
     public CastingAudioCue(ElementalAspect aspect, string recipeId, double intensity, long sequence)
     {
         if (!Enum.IsDefined(aspect)) throw new ArgumentOutOfRangeException(nameof(aspect));
@@ -162,6 +167,7 @@ public sealed record CastingAudioCue
 /// Canonical Academy elemental identities and semantic event factory. Rendering, asset lookup,
 /// spatialization, mixing and hardware output belong to host adapters.
 /// </summary>
+/// <summary>Canonical elemental identity catalog and shared-world cue factory.</summary>
 public static class ElementalWeavingCatalog
 {
     private static readonly IReadOnlyDictionary<ElementalAspect, ElementalIdentity> Identities =
