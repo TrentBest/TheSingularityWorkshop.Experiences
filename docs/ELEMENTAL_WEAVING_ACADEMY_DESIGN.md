@@ -226,3 +226,73 @@ Every demo and Pages projection must label its evidence level: **conceptual**, *
 ## 14. Publication and deployment guardrail
 
 Implementation work belongs on `development`. This design does not authorize merge to `master`, package publication, release, Pages deployment, or branch deletion. The Pages experience should be coordinated through StoryBuilder and should show only the evidence level the implementation has actually earned.
+
+
+## 15. Element-authored sound and shared acoustic reality
+
+Casting is audible to everyone in the shared scene, including non-magic-users. Magical perception controls what an observer can see; it does **not** mute the event. A non-magic-user may see no emblems, threads or sphere and still hear a caster's fire gathering, water building or air accelerating around them. Sound is a world event, not a private caster UI.
+
+Each elemental emblem is composed from its element, not merely decorated with an element-colored generic glyph:
+
+- **Fire:** living flame, ember flow, heat shimmer and combustion-like motion.
+- **Water:** coherent liquid motion, droplets, ripples and flowing volume.
+- **Air:** pressure-like distortion, dust, leaves, mist or other air-borne evidence, not a solid blue icon.
+- **Earth:** soil, stone, grit, mineral facets and grounded particulate motion.
+- **Spirit / Soul:** alignment-specific authored manifestations, with the perception restrictions in §7 preserved.
+
+Each element has its own authored sound identity and layered SFX profile. Sound should communicate the material and scale of the force, not just play a generic rising whoosh. Baseline examples:
+
+| Element | Quiet / initial cast | Amplified cast |
+|---|---|---|
+| Fire | close crackle, small flame, ember snaps | a broad, engulfing inferno roar; a huge dry-forest-scale wall of fire, without implying a literal forest is present |
+| Water | trickle, drops, a small stream | immense waterfall / torrent roar |
+| Air | barely audible breeze and subtle pressure movement | violent tornado-like wind surrounding the listener |
+| Earth | granular movement, settling grit, stone creak | deep tectonic rumble, grinding mass and heavy impacts |
+| Spirit / Soul | distinct, alignment-authored signature | a stronger version of that identity, still subject to observer perception |
+
+These are expressive references, not fixed audio assets or numeric loudness targets. CreatorNetwork / the Workshop SFX authoring pipeline may supply and version the actual assets. Experiences owns the semantic cue identity, elemental mapping, recipe trigger and intensity intent. The host owns spatial playback, attenuation, mixing, device output and synchronization. The audio asset itself must never be required to infer spell success.
+
+Amplification is recipe-defined. A valid rhythm, sustained hold or other declared input can drive an authored intensity envelope; it does not simply multiply volume without limit. The recipe declares the input-to-intensity mapping, clamps/curves, transition timing, and any SURPS-governed cost or risk. Fire should grow into a roar, water into a waterfall, and air into a tornado-scale soundscape as the evaluator accepts more amplification. The sound must remain legible, spatially coherent and safe for listeners; perceived intensity can grow through layers, density, bandwidth, motion and spatial extent rather than unsafe peak loudness.
+
+The soundscape follows the same authoritative cast event and world-space source as the visible effect. All nearby observers receive the audible event, even if perception filtering hides its magical visuals. Completed manifestations and their associated sound continue according to the authored effect. Test the observer matrix separately for visual visibility and audio audibility; never implement opposing-alignment visual occlusion by muting audio.
+
+## 16. Alignment interaction is a spell rule, not a universal gate
+
+Spells may interact with alignment in three materially different ways:
+
+1. **Alignment-required:** the caster must satisfy a SURPS-defined alignment requirement to use the spell. This is admission, not an alignment reward.
+2. **Alignment-reinforcing:** successful use reinforces or advances alignment according to SURPS rules. The spell's thematic identity may align with the consequence, but the Experience does not invent the amount or progression rule.
+3. **Alignment-reductive:** use reduces or shifts alignment according to SURPS rules, even where the caster otherwise qualifies to perform the spell.
+
+A spell may declare the applicable alignment interaction and canonical SURPS rule reference. Do not collapse all three into a single required-alignment check, infer alignment from Spirit/Soul emblem visibility, or assume every spell reinforces the caster's current alignment. The active Spirit/Soul emblem remains determined by the canonical alignment/threshold rule; a spell's alignment consequence is a separate rules evaluation. If a spell both requires and changes alignment, the admission check and post-use consequence must be explicit and ordered by SURPS. Missing or unresolved SURPS references must fail closed or return an explicit indeterminate result; no locally invented alignment thresholds or deltas.
+
+## 17. Companion compute: MyVR as sensor and display endpoint
+
+The academy's high-fidelity target is a **companion-compute architecture**: MyVR's immersive device does what the headset is good at—reporting tracking/input observations and presenting the experience—while a paired desktop ServerApp / AnyApp host performs heavier simulation, orchestration and GPU work when that capability is available.
+
+The intended data flow is:
+
+1. **MyVR device:** capture controller/hand poses, rotations, trigger/contact states, timestamps, tracking confidence, coordinate-frame identity and session health. Map observations to stable host-neutral records.
+2. **Companion session boundary:** authenticate and pair the device with the selected desktop host; negotiate protocol/schema versions, capabilities, clock mapping, coordinate frames, quality-of-service and session ownership. Reject stale, replayed, malformed or incompatible observations.
+3. **Desktop compute host:** evaluate the Experience's deterministic spell state, multi-hand procedures and expensive world/particle/field simulation; use desktop GPU resources for scene preparation and rendering where supported.
+4. **Presentation return path:** deliver versioned render/presentation output, spatial audio events and state acknowledgements to the immersive endpoint with explicit sequence numbers and timing metadata.
+5. **MyVR presentation:** present the received result and maintain only the minimum local work needed for input responsiveness, audio/device output, display timing and platform-required late pose correction/reprojection.
+
+This is a division of responsibility, not permission to move every operation off-device. Tracking acquisition, immediate input feedback, display timing and safety-critical local behavior must not depend on a round trip to the desktop. The host must distinguish authoritative simulation time from device observation time and define bounded handling for latency, packet loss, jitter, reconnect and out-of-order data. A late or missing desktop frame must not fabricate a successful cast or corrupt the next observation.
+
+AnyApp and ServerApp are candidate companion-host routes, not interchangeable proven implementations. Do not claim that either currently exposes the required MyVR pairing, streaming, remote-rendering or compute contract until its actual APIs and tests establish it. Keep the Experience contract host-neutral so a local desktop process, ServerApp, AnyApp, or a future supported host can implement the capability without leaking transport/vendor details into spell recipes.
+
+The first implementation must prove a narrow vertical slice before scaling: device observations in; deterministic cast evaluation and one elemental effect on desktop; versioned presentation/audio event out; MyVR endpoint presents it; measured latency and reconnect behavior recorded. Compare a local-only baseline with companion compute. The companion path is an explicit negotiated capability; unsupported or disconnected hosts produce a clear unavailable/degraded state, never silent semantic divergence. Do not claim Quest performance, GPU offload, or end-to-end streaming until exercised on the actual target hardware.
+
+## 18. Expanded vertical slice and evidence gates
+
+Add these gates to the sequence in §12:
+
+12. **Element-authored emblems:** verify each emblem's geometry/material/particle identity is composed from its element rather than a generic glyph with a color swap.
+13. **Shared audio perception:** verify all observer classes hear an in-progress cast while visual perception remains filtered; verify spatial source and distance behavior.
+14. **Recipe amplification:** test quiet and amplified Fire, Water and Air profiles with deterministic input traces; verify intensity envelopes, bounds and transitions, not just a volume scalar.
+15. **Alignment interaction:** test required, reinforcing and reductive spell policies independently against canonical SURPS rule references, including unresolved references and pre-/post-use ordering.
+16. **Companion compute:** test protocol negotiation, coordinate/time mapping, stale and out-of-order observations, packet loss, reconnect, presentation sequence ordering and local fallback; measure device-to-host and host-to-display latency on real hardware.
+17. **Performance budget:** record CPU/GPU/frame-time, memory, network bandwidth and thermal behavior on the target headset and companion desktop. Do not infer performance from desktop simulation alone.
+
+The evidence labels in §12 remain mandatory. Audio authored assets, a local simulator, desktop rendering, and a successful protocol unit test are distinct evidence; none by itself establishes a working immersive companion-compute experience.
