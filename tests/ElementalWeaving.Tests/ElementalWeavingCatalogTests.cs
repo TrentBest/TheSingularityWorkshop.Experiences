@@ -9,6 +9,7 @@ public sealed class ElementalWeavingCatalogTests
         var identities = ElementalWeavingCatalog.All;
         Assert.Equal(6, identities.Count);
         Assert.Equal(6, identities.Select(x => x.Aspect).Distinct().Count());
+        Assert.Equal(6, identities.Select(x => x.Audio.AssetId).Distinct(StringComparer.Ordinal).Count());
         Assert.All(identities, identity =>
         {
             Assert.False(string.IsNullOrWhiteSpace(identity.Emblem.PrimaryMedium));
@@ -28,6 +29,7 @@ public sealed class ElementalWeavingCatalogTests
         var cue = ElementalWeavingCatalog.CreateCastingCue(ElementalAspect.Fire, "academy.fire.seed", 0.12, 42);
         Assert.True(cue.AudibleToAllObservers);
         Assert.Equal(0.12, cue.Intensity);
+        Assert.Equal(ElementalWeavingCatalog.Get(ElementalAspect.Fire).Audio.AssetId, cue.AudioAssetId);
         Assert.Equal(42, cue.Sequence);
     }
     [Theory]

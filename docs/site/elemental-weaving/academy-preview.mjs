@@ -12,18 +12,17 @@ function updateAdmission(){
  if(!ready&&admitted){admitted=false;field.classList.remove("casting");status.textContent="A trigger was released. The simulated stance is closed.";}
 }
 function playCue(aspect){
- const AudioType=window.AudioContext||window.webkitAudioContext;
- if(!AudioType){status.textContent="Web Audio is unavailable; the aspect's authored acoustic identity remains defined.";return;}
- audio??=new AudioType();
- audio.resume().then(()=>{
-  const p=sounds[aspect],now=audio.currentTime,osc=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain();
-  osc.type=p.type;osc.frequency.setValueAtTime(p.from,now);osc.frequency.exponentialRampToValueAtTime(p.to,now+.62);
-  filter.type="lowpass";filter.frequency.setValueAtTime(p.filter,now);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.065,now+.06);gain.gain.exponentialRampToValueAtTime(.0001,now+.72);
-  osc.connect(filter);filter.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.75);
-  selected=aspect;soundButton.textContent="Hear "+aspect+" cue";status.textContent="Browser-synthesized "+aspect+" cue preview. Not a spatial audio asset.";
+ const slug=aspect.toLowerCase();
+ const player=new Audio("./audio/"+slug+".wav");
+ player.preload="none";player.volume=.72;
+ player.play().then(()=>{
+  selected=aspect;soundButton.textContent="Hear "+aspect+" cue";
+  status.textContent="Original "+aspect+" Academy SFX asset playing. Mono source cue; the host spatializes.";
+ }).catch(()=>{
+  status.textContent="The "+aspect+" SFX asset could not be played by this browser.";
  });
 }
+
 function isVisible(aspect,mode){if(mode==="non-mage")return false;if(mode==="good-mage"&&aspect==="Soul")return false;if(mode==="evil-mage"&&aspect==="Spirit")return false;return true;}
 function applyPerception(){
  const mode=observer.value,completed=mode==="completed";

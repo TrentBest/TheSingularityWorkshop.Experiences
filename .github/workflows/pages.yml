@@ -51,6 +51,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Stage original Academy SFX assets
+        shell: bash
+        run: |
+          mkdir -p docs/site/elemental-weaving/audio
+          cp src/ElementalWeaving/Assets/Audio/*.wav docs/site/elemental-weaving/audio/
+          cp src/ElementalWeaving/Assets/Audio/manifest.json docs/site/elemental-weaving/audio/manifest.json
       - name: Install Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -61,6 +67,7 @@ jobs:
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
+          import json
 
           root = Path("docs/site")
           required_pages = [root / "index.html", root / "lenny/index.html", root / "sudoku/index.html", root / "domino-studio/index.html", root / "elemental-weaving/index.html"]
@@ -131,12 +138,28 @@ jobs:
               'id="observer"',
               'academy-preview.mjs',
               "Simulated lesson preview",
-              "not final SFX assets or spatial audio",
+              "Original Academy SFX assets",
+              "Mono source cues; the host spatializes",
           ]
           for marker in required_academy_markers:
               if marker not in academy:
                   raise SystemExit(f"Elemental Weaving Academy preview is missing required behavior: {marker}")
-          print("Validated the five-beat Observatory, Holiday Sudoku, and simulated Elemental Weaving Academy exhibits.")
+          audio_dir = root / "elemental-weaving/audio"
+          audio_manifest = json.loads((audio_dir / "manifest.json").read_text(encoding="utf-8"))
+          audio_assets = audio_manifest.get("assets", [])
+          expected_aspects = {"Earth", "Water", "Air", "Fire", "Spirit", "Soul"}
+          if {asset.get("aspect") for asset in audio_assets} != expected_aspects or len(audio_assets) != 6:
+              raise SystemExit("Academy audio manifest must contain exactly six unique elemental aspects.")
+          if len({asset.get("assetId") for asset in audio_assets}) != 6:
+              raise SystemExit("Academy audio asset IDs must be unique.")
+          for asset in audio_assets:
+              audio_path = audio_dir / asset["file"]
+              data = audio_path.read_bytes()
+              if data[:4] != b"RIFF" or data[8:12] != b"WAVE" or len(data) < 44:
+                  raise SystemExit(f"Invalid Academy WAV asset: {audio_path}")
+              if int.from_bytes(data[22:24], "little") != 1 or int.from_bytes(data[24:28], "little") != 22050 or int.from_bytes(data[34:36], "little") != 16:
+                  raise SystemExit(f"Academy WAV must be mono 22.05 kHz PCM16: {audio_path}")
+          print("Validated the Observatory, Holiday Sudoku, Academy lesson, and six original mono SFX assets.")
 
           class PageParser(HTMLParser):
               def __init__(self):
@@ -204,6 +227,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Stage original Academy SFX assets
+        shell: bash
+        run: |
+          mkdir -p docs/site/elemental-weaving/audio
+          cp src/ElementalWeaving/Assets/Audio/*.wav docs/site/elemental-weaving/audio/
+          cp src/ElementalWeaving/Assets/Audio/manifest.json docs/site/elemental-weaving/audio/manifest.json
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash
         run: |

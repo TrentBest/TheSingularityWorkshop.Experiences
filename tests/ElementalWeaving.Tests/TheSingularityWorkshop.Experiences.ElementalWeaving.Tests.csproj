@@ -18,4 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/ElementalWeaving/TheSingularityWorkshop.Experiences.ElementalWeaving.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../src/ElementalWeaving/Assets/Audio/**/*" Link="Assets/Audio/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

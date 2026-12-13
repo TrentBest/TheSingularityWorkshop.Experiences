@@ -1,0 +1,48 @@
+{
+  "schema": "elemental-weaving.audio.v1",
+  "format": "wav-pcm-s16le",
+  "sampleRateHz": 22050,
+  "channels": 1,
+  "bitDepth": 16,
+  "durationSeconds": 2,
+  "spatialization": "mono source cues; host spatializes",
+  "provenance": "Original deterministic procedural synthesis authored for TheSingularityWorkshop.Experiences. No third-party samples.",
+  "assets": [
+    {
+      "aspect": "Earth",
+      "assetId": "academy.element.earth.v1",
+      "file": "earth.wav",
+      "description": "Low geological rumble, granular settling and a short stone-fracture transient."
+    },
+    {
+      "aspect": "Water",
+      "assetId": "academy.element.water.v1",
+      "file": "water.wav",
+      "description": "Flowing liquid noise, droplets and a soft cascading upper layer."
+    },
+    {
+      "aspect": "Air",
+      "assetId": "academy.element.air.v1",
+      "file": "air.wav",
+      "description": "A rising gust with filtered wind noise and a narrow pressure whistle."
+    },
+    {
+      "aspect": "Fire",
+      "assetId": "academy.element.fire.v1",
+      "file": "fire.wav",
+      "description": "Combustion crackle, ember transients and a warm expanding flame body."
+    },
+    {
+      "aspect": "Spirit",
+      "assetId": "academy.alignment.spirit.v1",
+      "file": "spirit.wav",
+      "description": "Luminous harmonic breath with layered, choir-like partials."
+    },
+    {
+      "aspect": "Soul",
+      "assetId": "academy.alignment.soul.v1",
+      "file": "soul.wav",
+      "description": "Deep inward resonance, slow pulse and layered memory-like harmonics."
+    }
+  ]
+}

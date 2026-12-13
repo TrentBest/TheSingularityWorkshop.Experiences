@@ -17,7 +17,8 @@ The roadmap is ordered around a working path rather than repository completeness
 
 - [x] Define six aspect identities: Fire, Water, Air, Earth, Spirit and Soul; each cast presents four common aspects and exactly one alignment aspect.
 - [x] Define materially composed emblem grammars and distinct quiet/sustained/peak/spatial acoustic identities.
-- [x] Define recipe-authorized casting audio cue events with normalized intensity, sequence metadata and shared-world audibility.
+- [x] Define recipe-authorized casting audio cue events with normalized intensity, sequence metadata, asset identity and shared-world audibility.
+- [x] Author six original mono PCM SFX assets with a stable manifest; validate WAV headers and package the assets with the domain project.
 - [x] Generate exactly five rune placements on a regular pentagon with a deterministic seed; Spirit is fixed at the upper vertex and Soul at the lower vertex.
 - [x] Require both semantic hand triggers for casting admission.
 - [x] Keep alignment-required, reinforcing and reductive policies distinct and require an opaque SURPS rule reference for non-neutral interactions.

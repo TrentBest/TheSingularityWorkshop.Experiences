@@ -16,4 +16,8 @@
     <RepositoryUrl>https://github.com/TrentBest/TheSingularityWorkshop.Experiences</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+  <ItemGroup>
+    <None Update="Assets/Audio/**/*.wav" Pack="true" PackagePath="contentFiles/any/any/Audio/%(Filename)%(Extension)" />
+    <None Update="Assets/Audio/manifest.json" Pack="true" PackagePath="contentFiles/any/any/Audio/manifest.json" />
+  </ItemGroup>
 </Project>

@@ -325,7 +325,7 @@ The inspected Gestures contract provides reusable single-effector spatial target
 
 ## 20. Pages and narrative evidence boundary — 2026-12-13
 
-The Observatory's Elemental Weaving Academy page is a **simulated teaching exhibit**. Its JavaScript layout module shares the deterministic Spirit/Soul golden vectors with the C# domain; its observer control illustrates the visual-perception matrix; and its user-initiated Web Audio tones are synthesized cue previews. They are not CreatorNetwork assets, production spatial audio, or proof of a live spell evaluator.
+The Observatory's Elemental Weaving Academy page is a **simulated teaching exhibit**. Its JavaScript layout module shares the deterministic Spirit/Soul golden vectors with the C# domain; its observer control illustrates the visual-perception matrix; and its cue controls play six original mono WAV SFX assets from `src/ElementalWeaving/Assets/Audio`. The manifest binds stable asset IDs to those files and the Pages workflow stages and validates them in the site artifact. These are Experience-owned first-party assets, not a CreatorNetwork integration; they are mono source cues for a future host to spatialize, not production spatial playback or proof of a live spell evaluator.
 
 StoryBuilder owns the school's founding, faculty, students, campus, lesson scenes, historical canon and narrative continuity. Experiences owns the executable elemental domain and spell recipes. SURPS remains the rules authority; Gestures the reusable procedure evaluator; MyVR the required immersive device wrapper; Renderer/Visualize the visual presentation primitives; ServerApp the preferred optional desktop compute candidate. AnyApp remains an independent peer manifestation.
 
