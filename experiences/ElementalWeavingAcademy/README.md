@@ -12,7 +12,30 @@ Its technical contract is [Elemental Weaving Academy design](../../docs/ELEMENTA
 - MyVR owns device observations, coordinate/time conversion, avatar mapping and immersive presentation.
 - Renderer/Visualize own reusable representation; hosts own playback and device output.
 
-## Current evidence
-Implemented and tested: six aspect identities, materially composed emblem grammars, distinct quiet/sustained/peak acoustic identities, recipe-authorized casting audio cues with shared-world audibility, deterministic five-vertex layout with Spirit above and Soul below, dual-trigger admission, and opaque SURPS alignment-policy references.
+## Current Experience evidence
 
-The next gates are authoritative SURPS evaluation, a narrow Gestures/MyVR adapter contract, deterministic spell-phase evaluation, and hardware evidence. No live Quest, spatial audio, companion compute or production spell simulation is claimed.
+Implemented and tested:
+- Six aspect identities with materially composed emblem grammars.
+- Distinct quiet/sustained/peak acoustic identities and recipe-authorized casting cue records; shared-world audibility is independent of visual magical perception.
+- Deterministic five-vertex rune layout with four common aspects, Spirit above or Soul below, and a seeded common-aspect permutation.
+- A host-neutral dual-trigger admission evaluator over a timestamped, already-normalized input snapshot.
+- Opaque, versioned SURPS rule references for non-neutral alignment interactions. No local alignment thresholds or consequences are invented.
+
+## Cross-repository integration evidence
+
+- **Gestures:** its VR Magic Spellcasting Scenario demonstrates evaluator-backed reach/channel/arc procedure fixtures using the CPU Gesture evaluator. The document explicitly does not claim controller acquisition, IK, spell validity, particles, audio, or a live VR implementation. It currently says Spirit/Darkness; that vocabulary conflicts with Experiences issue [#80](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/80), which explicitly establishes Spirit/Soul and rejects Darkness. Experiences' Spirit/Soul contract is authoritative for this Academy; the Gestures owner has been asked to reconcile its scenario.
+- **MyVR:** its portable core has timestamped, confidence-bearing spatial observations, coordinate-frame conversion and per-effector ordering. Its Android host integrates OpenXR session/frame/view and stereo swapchain lifecycle, but does not yet feed live controller/hand poses into that portable observation contract. It currently submits zero projection layers and displays diagnostic status text, not a rendered Experience. See the [Quest 2 host implementation record](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/blob/development/docs/QUEST2_ANDROID_HOST.md).
+- **StoryBuilder:** owns the Academy's narrative canon and visitor journey, not the spell evaluator or device adapter. The [coordination issue](https://github.com/TrentBest/StoryBuilder/issues/21) tracks the shared Pages narrative and handoff.
+- **SURPS:** alignment thresholds, effects, costs, resistance and character consequences remain rules-authority dependencies. Until a canonical SURPS rule contract is available to consume, the Experience retains opaque rule references rather than inventing mechanics.
+
+## Next gates
+
+1. Bind an authored recipe to deterministic spell-phase evaluation only after its procedure/observation inputs and recipe semantics are specified.
+2. Resolve canonical SURPS rule identities and evaluation semantics.
+3. Define the narrow Experiences ↔ Gestures ↔ MyVR adapter using actual source contracts, including stale/lost tracking and interruption outcomes.
+4. Add trace fixtures that distinguish evaluator-backed results from browser simulation.
+5. Advance to a rendered MyVR Experience only after the host can submit a non-empty projection layer; physical headset verification remains a separate gate.
+
+The browser Academy remains a **simulated lesson preview**: it demonstrates rune layout, observer filtering, locally synthesized cue identity and the dual-trigger gate. It does not evaluate spell recipes or gestures, apply SURPS consequences, acquire Quest tracking, or play production spatial audio. No live Quest, companion compute or production spell simulation is claimed.
+
+Implementation work belongs on `development`. This document does not authorize merge to `master`, package publication, release, Pages deployment, or branch deletion.
