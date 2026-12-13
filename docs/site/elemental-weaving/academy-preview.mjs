@@ -27,8 +27,8 @@ function isVisible(aspect,mode){if(mode==="non-mage")return false;if(mode==="goo
 function applyPerception(){
  const mode=observer.value,completed=mode==="completed";
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!(completed||isVisible(button.dataset.aspect,mode));
- sphere.classList.toggle("manifested",completed);sphere.classList.toggle("growing",admitted&&!completed&&mode!=="non-mage");sphere.classList.toggle("concealed",mode==="non-mage"&&!completed);
- perception.textContent=mode==="non-mage"?"The in-progress emblems are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":completed?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
+ sphere.classList.toggle("manifested",completed);sphere.classList.toggle("growing",admitted&&!completed&&mode!=="non-mage");sphere.classList.toggle("concealed",mode==="non-mage"&&!completed);field.classList.toggle("concealed-magic",mode==="non-mage"&&!completed);
+ perception.textContent=mode==="non-mage"?"The in-progress emblems, filaments and sphere are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":completed?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
 }
 function applyGuidance(){
  const onCampus=guidanceContext.value==="campus";

@@ -138,6 +138,7 @@ jobs:
               'id="observer"',
               'id="guidance-context"',
               'id="campus-guidance"',
+              'id="hand-positions"',
               'academy-preview.mjs',
               "Simulated lesson preview",
               "Original Academy SFX assets",
