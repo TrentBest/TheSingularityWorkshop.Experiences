@@ -3,7 +3,7 @@ namespace TheSingularityWorkshop.Experiences.ElementalWeaving;
 public enum ElementalAspect { Fire, Water, Air, Earth, Spirit, Soul }
 /// <summary>How an element is materially evidenced in its emblem, not merely painted as a symbol.</summary>
 public sealed record ElementalEmblemMaterial(string PrimaryMedium, string MotionOrStructure, string ReadabilityCue);
-/// <summary>Semantic audio identity; these are authored cue descriptors, not audio assets or an audio engine.</summary>
+/// <summary>Authored acoustic descriptors and the stable identity of the corresponding Experience-owned source asset; hosts still own playback.</summary>
 public sealed record ElementalAudioIdentity(string AssetId, string QuietTexture, string SustainedBody, string PeakCharacter, string SpatialCharacter);
 /// <summary>Immutable authored identity joining an element to its emblem and acoustic grammar.</summary>
 public sealed record ElementalIdentity(ElementalAspect Aspect, string DisplayName, ElementalEmblemMaterial Emblem, ElementalAudioIdentity Audio);
