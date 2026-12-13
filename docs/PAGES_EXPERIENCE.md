@@ -66,3 +66,12 @@ This implementation follows the shared five-beat visitor grammar while keeping a
 3. Replace the latest-run workflow badges with exact-source evidence only if the build pipeline can produce a trustworthy, current artifact manifest; do not hardcode green states.
 4. Coordinate the Observatory's destination declaration and shared-world handoff with StoryBuilder #21/#26; keep narrative canon in StoryBuilder and Experience maturity/evidence here.
 5. Only after owner authorization, use the existing explicit deployment gate; then observe the public route and test the actual visitor behavior.
+
+
+## Elemental Weaving Academy — simulated lesson exhibit
+
+The Observatory catalogue links to the Academy teaching simulation at `docs/site/elemental-weaving/index.html`. This is a separate exhibit, not a second Observatory opening and not a live host manifestation.
+
+It demonstrates the deterministic five-emblem layout (including the shared seed-zero golden vector), Spirit-above/Soul-below placement, dual-trigger admission, observer visual-perception filtering, and user-initiated browser-synthesized elemental cue previews. Those cues are local Web Audio synthesis—not final CreatorNetwork assets, spatial playback, or a production audio path. Moving filaments and the central sphere are illustrative, not evaluator output.
+
+The Pages workflow requires this page, checks its controls and evidence label, syntax-checks its modules, and runs the deterministic layout tests. Artifact assembly remains distinct from CiAi deployment and public-route verification.
