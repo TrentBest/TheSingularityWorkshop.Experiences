@@ -1,12 +1,13 @@
 const ASPECTS=Object.freeze(["Earth","Water","Air","Fire","Spirit","Soul"]);
 const MODES=Object.freeze(["caster","good-mage","evil-mage","non-mage","completed"]);
 /** Resolve the browser exhibit's observer presentation without changing spell state or audio audibility. */
-export function resolveAcademyPerception(mode){
+export function resolveAcademyPerception(mode,postElbowContributions=[]){
+ if(!Array.isArray(postElbowContributions)||postElbowContributions.some(aspect=>!ASPECTS.includes(aspect)))throw new TypeError("Post-elbow contributions must be known elemental aspects.");
  if(!MODES.includes(mode))throw new RangeError("Unknown Academy observer mode.");
  const completedManifestation=mode==="completed";
  const visibleAspects=mode==="non-mage"?[]:mode==="good-mage"?ASPECTS.filter(aspect=>aspect!=="Soul"):mode==="evil-mage"?ASPECTS.filter(aspect=>aspect!=="Spirit"):[...ASPECTS];
  const handPositions=mode!=="non-mage"&&!completedManifestation;
  const inProgressFilaments=!completedManifestation&&mode!=="non-mage";
- const inProgressSphere=completedManifestation||mode==="caster"||mode==="good-mage"||mode==="evil-mage";
+ const inProgressSphere=completedManifestation||mode==="caster"||(mode!=="non-mage"&&visibleAspects.some(aspect=>postElbowContributions.includes(aspect)));
  return Object.freeze({mode,visibleAspects:Object.freeze(visibleAspects),handPositions,inProgressFilaments,inProgressSphere,completedManifestation,audibleToObserver:true});
 }
