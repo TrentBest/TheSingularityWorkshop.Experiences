@@ -17,7 +17,7 @@ Its technical contract is [Elemental Weaving Academy design](../../docs/ELEMENTA
 Implemented and tested:
 - Six aspect identities with materially composed emblem grammars.
 - Distinct quiet/sustained/peak acoustic identities and recipe-authorized casting cue records; shared-world audibility is independent of visual magical perception.
-- Deterministic five-vertex rune layout with four common aspects, Spirit above or Soul below, and a recipe-owned permutation seed that preserves rune identity across casts.
+- Deterministic five-vertex rune layout with four common aspects, Spirit above or Soul below, and an unsigned 64-bit recipe-owned permutation seed that preserves rune identity across casts. The browser preview accepts the same full unsigned 64-bit range and rejects overflow rather than silently narrowing the seed.
 - A host-neutral dual-trigger admission evaluator over a timestamped, already-normalized input snapshot.
 - Versioned spell recipes and a deterministic session evaluator with ordered one-/two-hand phases, sustained holds, alternating press rhythms, connection switching, normalized thread/sphere progress, recipe-supplied strain/burnout and safe interruption.
 - Six original mono WAV SFX assets with stable manifest IDs; completed recipe phases emit asset-bound shared-world cue events.
