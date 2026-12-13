@@ -1,8 +1,11 @@
 namespace TheSingularityWorkshop.Experiences.ElementalWeaving;
 
+/// <summary>Provides the weave phase mode value for the Academy domain.</summary>
 public enum WeavePhaseMode
 {
+    /// <summary>Represents the sustained hold value in the Academy contract.</summary>
     SustainedHold = 0,
+    /// <summary>Represents the alternating presses value in the Academy contract.</summary>
     AlternatingPresses = 1
 }
 
@@ -41,16 +44,26 @@ public sealed class WeavePhase
             new[] { leftAspect, rightAspect }.Where(value => value.HasValue).Select(value => value!.Value).ToArray());
     }
 
+    /// <summary>Provides the phase id value for the Academy domain.</summary>
     public string PhaseId { get; }
+    /// <summary>Provides the left aspect value for the Academy domain.</summary>
     public ElementalAspect? LeftAspect { get; }
+    /// <summary>Provides the right aspect value for the Academy domain.</summary>
     public ElementalAspect? RightAspect { get; }
+    /// <summary>Provides the mode value for the Academy domain.</summary>
     public WeavePhaseMode Mode { get; }
+    /// <summary>Provides the required hold nanoseconds value for the Academy domain.</summary>
     public long RequiredHoldNanoseconds { get; }
+    /// <summary>Provides the required alternating presses value for the Academy domain.</summary>
     public int RequiredAlternatingPresses { get; }
+    /// <summary>Provides the minimum press interval nanoseconds value for the Academy domain.</summary>
     public long MinimumPressIntervalNanoseconds { get; }
+    /// <summary>Provides the maximum press interval nanoseconds value for the Academy domain.</summary>
     public long MaximumPressIntervalNanoseconds { get; }
+    /// <summary>Provides the required aspects value for the Academy domain.</summary>
     public IReadOnlyList<ElementalAspect> RequiredAspects { get; }
 
+    /// <summary>Executes sustained hold for the declared Academy contract.</summary>
     public static WeavePhase SustainedHold(
         string phaseId,
         ElementalAspect? leftAspect,
@@ -63,6 +76,7 @@ public sealed class WeavePhase
             requiredHoldNanoseconds, 0, 0, 0);
     }
 
+    /// <summary>Executes alternating presses for the declared Academy contract.</summary>
     public static WeavePhase AlternatingPresses(
         string phaseId,
         ElementalAspect leftAspect,
@@ -85,6 +99,7 @@ public sealed class WeavePhase
 /// <summary>Recipe-supplied normalized strain behavior. No global or SURPS thresholds are invented here.</summary>
 public sealed record StrainPolicy
 {
+    /// <summary>Executes strain policy for the declared Academy contract.</summary>
     public StrainPolicy(double warningThreshold, double burnoutThreshold, double strainPerSecond, double recoveryPerSecond)
     {
         if (!double.IsFinite(warningThreshold) || warningThreshold is <= 0d or > 1d)
@@ -102,9 +117,13 @@ public sealed record StrainPolicy
         RecoveryPerSecond = recoveryPerSecond;
     }
 
+    /// <summary>Provides the warning threshold value for the Academy domain.</summary>
     public double WarningThreshold { get; }
+    /// <summary>Provides the burnout threshold value for the Academy domain.</summary>
     public double BurnoutThreshold { get; }
+    /// <summary>Provides the strain per second value for the Academy domain.</summary>
     public double StrainPerSecond { get; }
+    /// <summary>Provides the recovery per second value for the Academy domain.</summary>
     public double RecoveryPerSecond { get; }
 }
 
@@ -114,6 +133,7 @@ public sealed record StrainPolicy
 /// </summary>
 public sealed class WeaveRecipe
 {
+    /// <summary>Executes weave recipe for the declared Academy contract.</summary>
     public WeaveRecipe(
         string recipeId,
         int schemaVersion,
@@ -162,12 +182,20 @@ public sealed class WeaveRecipe
         StrainPolicy = strainPolicy;
     }
 
+    /// <summary>Provides the recipe id value for the Academy domain.</summary>
     public string RecipeId { get; }
+    /// <summary>Provides the schema version value for the Academy domain.</summary>
     public int SchemaVersion { get; }
+    /// <summary>Provides the coordinate frame id value for the Academy domain.</summary>
     public string CoordinateFrameId { get; }
+    /// <summary>Provides the alignment aspect value for the Academy domain.</summary>
     public ElementalAspect AlignmentAspect { get; }
+    /// <summary>Provides the rune permutation seed value for the Academy domain.</summary>
     public ulong RunePermutationSeed { get; }
+    /// <summary>Provides the phases value for the Academy domain.</summary>
     public IReadOnlyList<WeavePhase> Phases { get; }
+    /// <summary>Provides the maximum observation gap nanoseconds value for the Academy domain.</summary>
     public long MaximumObservationGapNanoseconds { get; }
+    /// <summary>Provides the strain policy value for the Academy domain.</summary>
     public StrainPolicy StrainPolicy { get; }
 }
