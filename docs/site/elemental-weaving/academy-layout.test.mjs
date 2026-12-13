@@ -29,3 +29,9 @@ test("Invalid alignment, seed, frame and radius are rejected",()=>{
  assert.throws(()=>createRuneLayout(1n,"Spirit"," "));
  assert.throws(()=>createRuneLayout(1n,"Spirit","forward",0));
 });
+
+test("Unsigned 64-bit boundary seeds are accepted and overflow is rejected",()=>{
+ const maximum=(1n<<64n)-1n;
+ assert.equal(createRuneLayout(maximum,"Spirit").seed,maximum.toString());
+ assert.throws(()=>createRuneLayout(maximum+1n,"Spirit"),RangeError);
+});
