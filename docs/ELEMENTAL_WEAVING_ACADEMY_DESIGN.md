@@ -303,20 +303,21 @@ The evidence labels in §12 remain mandatory. Audio authored assets, a local sim
 
 
 
+
 ## 19. Verified source implementation baseline — 2026-12-13
 
-The executable domain is separate from the chemistry-oriented `src/Elements` project. The Academy implementation currently uses **five canon-bound aspects**: Fire, Water, Air, Earth and Spirit. The Soul/lower-anchor variant remains an explicit SURPS canon-binding question; it is not added as a sixth local aspect before the authoritative terminology is resolved.
+The executable domain is separate from the chemistry-oriented `src/Elements` project. The catalog defines **six distinct aspect identities**: Fire, Water, Air, Earth, Spirit and Soul. Each cast presents exactly five runes: the four common aspects plus exactly one alignment aspect—Spirit for a sufficiently good-aligned caster or Soul for an evil-aligned caster. SURPS remains the authority for eligibility and consequences.
 
 The current `src/ElementalWeaving` implementation provides:
 
 - **Material emblem grammar:** each aspect has a primary medium, motion/structure and readability cue. The emblem is materially evidenced, not only a coloured glyph.
 - **Acoustic identity:** each aspect has distinct quiet texture, sustained body, peak character and spatial character.
 - **Casting audio event:** a recipe-authorized event carries aspect, recipe ID, normalized intensity and sequence metadata. Its shared-world audibility invariant is independent of magical visual perception. Hosts still own asset resolution, spatialization, mixing, safe output and playback.
-- **Rune layout:** five positions form a regular pentagon in an explicitly named local frame. Spirit is fixed at the upper vertex; Earth, Water, Air and Fire are deterministically permuted across the remaining vertices with a stable seed.
+- **Rune layout:** five positions form a regular pentagon in an explicitly named local frame. Spirit is fixed at the upper vertex; Soul at the lower vertex; Earth, Water, Air and Fire are deterministically permuted across the remaining vertices with a stable SplitMix64/Fisher–Yates seed.
 - **Casting admission:** a simultaneous host-normalized snapshot admits a stance only when both hand triggers are held.
 - **Alignment policy references:** Required, Reinforcing and Reductive are separate policy kinds; non-neutral policies require an opaque SURPS rule reference. No local thresholds, deltas, costs or consequences are evaluated.
 
-The original catalog and its tests verify material/acoustic distinction, normalized cue bounds, sequence validation and universal audibility. The new focused tests verify rune uniqueness/geometry/golden-vector determinism, dual-trigger admission, and explicit SURPS policy references.
+The catalog tests verify all six material/acoustic identities, normalized cue bounds, sequence validation and universal audibility. The focused domain tests verify Spirit/Soul exclusivity and vertical placement, regular-pentagon geometry, deterministic seed-zero golden vector, dual-trigger admission and explicit SURPS policy references.
 
 This is semantic domain code, not a renderer, audio engine, asset library, spell recipe evaluator, alignment evaluator, MyVR adapter, or ServerApp transport. The source does **not** yet implement one-hand/two-hand recipe phases, multi-effector synchronization, arm/elbow contribution, sphere yarn accumulation, strain/burnout, SURPS consequence evaluation, real audio playback, Quest tracking, MyVR presentation, or companion compute.
 
@@ -324,8 +325,8 @@ The inspected Gestures contract provides reusable single-effector spatial target
 
 ## 20. Pages and narrative evidence boundary — 2026-12-13
 
-The Observatory's Elemental Weaving Academy page is a **simulated teaching exhibit**. Its JavaScript layout module shares the deterministic Spirit-upper golden vector with the C# domain; its observer control illustrates visual-perception rules; and its user-initiated Web Audio tones are synthesized cue previews. They are not CreatorNetwork assets, production spatial audio, or proof of a live spell evaluator.
+The Observatory's Elemental Weaving Academy page is a **simulated teaching exhibit**. Its JavaScript layout module shares the deterministic Spirit/Soul golden vectors with the C# domain; its observer control illustrates the visual-perception matrix; and its user-initiated Web Audio tones are synthesized cue previews. They are not CreatorNetwork assets, production spatial audio, or proof of a live spell evaluator.
 
 StoryBuilder owns the school's founding, faculty, students, campus, lesson scenes, historical canon and narrative continuity. Experiences owns the executable elemental domain and spell recipes. SURPS remains the rules authority; Gestures the reusable procedure evaluator; MyVR the required immersive device wrapper; Renderer/Visualize the visual presentation primitives; ServerApp the preferred optional desktop compute candidate. AnyApp remains an independent peer manifestation.
 
-The next implementation gate is to bind the canonical SURPS terminology and rule-reference schema, then extend deterministic spell-phase evaluation and connect typed observations/events through agreed Gestures/MyVR/ServerApp contracts. Do not claim hardware or remote-compute behavior until separately tested.
+The next implementation gate is to bind the canonical SURPS rule-reference schema, then extend deterministic spell-phase evaluation and connect typed observations/events through agreed Gestures/MyVR/ServerApp contracts. Do not claim hardware or remote-compute behavior until separately tested.

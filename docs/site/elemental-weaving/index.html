@@ -24,7 +24,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border
 <header class="shell"><a class="brand" href="../index.html">← Experiences Observatory</a><a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop story ↗</a></header>
 <main class="shell" data-evidence="Simulated lesson preview">
 <div class="eyebrow">A first lesson in embodied spellcraft</div><h1>Elemental Weaving Academy</h1>
-<p class="lede">Five emblems awaken on the casting plane: Earth, Water, Air, Fire, and Spirit. Spirit holds the upper vertex. A lower Soul variant remains gated on authoritative SURPS canon; the Academy is the beginning of a much larger magical world.</p>
+<p class="lede">Five emblems awaken on the casting plane: Earth, Water, Air, Fire, and one alignment emblem. Spirit occupies the upper vertex; Soul occupies the lower. The Academy is the beginning of a much larger magical world.</p>
 <div class="truth"><span>Simulated lesson preview</span><span>Dual-trigger admission</span><span>Deterministic rune layout</span><span>No live Quest tracking</span></div>
 <div class="grid">
 <section class="panel" aria-labelledby="casting-title"><h2 id="casting-title">The casting plane</h2><p class="muted">Select an observer, study the five vertices, and activate a rune to hear its browser-synthesized cue. The pentagram is seeded; the alignment vertex remains fixed above or below the common elements.</p>
@@ -34,7 +34,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border
 <p class="note" id="perception-note">The caster sees their own active emblems and the teaching projection.</p>
 </section>
 <aside class="panel controls" aria-labelledby="lesson-title"><h2 id="lesson-title">Lesson controls</h2>
-<p class="note">Spirit is the current canon-bound upper anchor. The Soul/lower-anchor variant awaits authoritative SURPS terminology and is not yet executable.</p>
+<div class="control"><label for="alignment">Active alignment emblem</label><select id="alignment"><option value="Spirit">Spirit — upper vertex</option><option value="Soul">Soul — lower vertex</option></select></div>
 <div class="control"><label for="seed">Deterministic cast seed</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="0"></div>
 <button class="action secondary" id="reshuffle" type="button">Permute the four common emblems</button>
 <div class="control"><label>Both hand triggers must be held together</label><div class="checks"><label class="check"><input id="trigger-left" type="checkbox"> Left trigger</label><label class="check"><input id="trigger-right" type="checkbox"> Right trigger</label></div><p class="muted" id="admission-state">Hold both triggers together to enter the casting stance.</p><button class="action" id="begin-cast" type="button" disabled>Enter casting stance</button></div>

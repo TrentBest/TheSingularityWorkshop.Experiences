@@ -1,7 +1,7 @@
 import {createRuneLayout} from "./academy-layout.mjs";
-const glyphs={Earth:"🜃",Water:"🜄",Air:"🜁",Fire:"🜂",Spirit:"✧"};
-const sounds={Earth:{type:"triangle",from:58,to:42,filter:260},Water:{type:"sine",from:310,to:520,filter:1800},Air:{type:"triangle",from:640,to:920,filter:4200},Fire:{type:"sawtooth",from:130,to:78,filter:760},Spirit:{type:"sine",from:440,to:660,filter:3200}};
-const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),seed=document.getElementById("seed");
+const glyphs={Earth:"🜃",Water:"🜄",Air:"🜁",Fire:"🜂",Spirit:"✧",Soul:"◈"};
+const sounds={Earth:{type:"triangle",from:58,to:42,filter:260},Water:{type:"sine",from:310,to:520,filter:1800},Air:{type:"triangle",from:640,to:920,filter:4200},Fire:{type:"sawtooth",from:130,to:78,filter:760},Spirit:{type:"sine",from:440,to:660,filter:3200},Soul:{type:"square",from:116,to:82,filter:540}};
+const field=document.getElementById("rune-field"),observer=document.getElementById("observer"),alignment=document.getElementById("alignment"),seed=document.getElementById("seed");
 const left=document.getElementById("trigger-left"),right=document.getElementById("trigger-right"),begin=document.getElementById("begin-cast"),buttons=document.getElementById("rune-buttons");
 const status=document.getElementById("academy-status"),perception=document.getElementById("perception-note"),sphere=document.getElementById("casting-sphere");
 const soundButton=document.getElementById("hear-cue"),readout=document.getElementById("layout-readout");
@@ -24,15 +24,15 @@ function playCue(aspect){
   selected=aspect;soundButton.textContent="Hear "+aspect+" cue";status.textContent="Browser-synthesized "+aspect+" cue preview. Not a spatial audio asset.";
  });
 }
-function isVisible(aspect,mode){if(mode==="non-mage")return false;if(mode==="evil-mage"&&aspect==="Spirit")return false;return true;}
+function isVisible(aspect,mode){if(mode==="non-mage")return false;if(mode==="good-mage"&&aspect==="Soul")return false;if(mode==="evil-mage"&&aspect==="Spirit")return false;return true;}
 function applyPerception(){
  const mode=observer.value,completed=mode==="completed";
  for(const button of buttons.querySelectorAll(".rune"))button.hidden=!(completed||isVisible(button.dataset.aspect,mode));
  sphere.classList.toggle("manifested",completed);sphere.classList.toggle("growing",admitted&&!completed);
- perception.textContent=mode==="non-mage"?"The in-progress emblems are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer can perceive the current Spirit emblem and visible contributions.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. The lower Soul variant remains pending SURPS canon binding.":completed?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
+ perception.textContent=mode==="non-mage"?"The in-progress emblems are unseen. The cast remains audible: use the cue button below.":mode==="good-mage"?"A good-aligned observer cannot perceive Soul energy. Hand positions and other visible contributions remain clues.":mode==="evil-mage"?"An evil-aligned observer cannot perceive Spirit energy. Hand positions and other visible contributions remain clues.":completed?"The spell has manifested. Its completed effect is visible to every observer class.":"The caster sees their own active emblems and the teaching projection.";
 }
 function render(){
- const layout=createRuneLayout(BigInt(seed.value||"0"),"academy-forward",.42);buttons.replaceChildren();
+ const layout=createRuneLayout(BigInt(seed.value||"0"),alignment.value,"academy-forward",.42);buttons.replaceChildren();
  for(const p of layout.placements){
   const b=document.createElement("button");b.type="button";b.className="rune";b.dataset.aspect=p.aspect;
   b.style.left="calc(50% + "+(p.x/layout.radiusMeters*39)+"%)";b.style.top="calc(50% - "+(p.y/layout.radiusMeters*39)+"%)";
@@ -41,10 +41,10 @@ function render(){
   const label=document.createElement("span");label.className="rune-label";label.textContent=p.aspect;b.append(glyph,label);
   b.addEventListener("click",()=>playCue(p.aspect));buttons.append(b);
  }
- readout.textContent="Seed "+layout.seed+" · "+layout.coordinateFrameId+" · Spirit upper anchor · "+layout.placements.map(p=>p.aspect).join(" / ");applyPerception();
+ readout.textContent="Seed "+layout.seed+" · "+layout.coordinateFrameId+" · "+layout.alignmentAspect+" anchor · "+layout.placements.map(p=>p.aspect).join(" / ");applyPerception();
 }
 left.addEventListener("change",updateAdmission);right.addEventListener("change",updateAdmission);
-observer.addEventListener("change",applyPerception);seed.addEventListener("change",render);
+alignment.addEventListener("change",render);observer.addEventListener("change",applyPerception);seed.addEventListener("change",render);
 document.getElementById("reshuffle").addEventListener("click",()=>{seed.value=String((BigInt(seed.value||"0")+1n)&((1n<<64n)-1n));render();});
 begin.addEventListener("click",()=>{if(!left.checked||!right.checked)return;admitted=true;field.classList.add("casting");status.textContent="Dual-trigger gate admitted. Filaments are an illustration, not evaluator output.";applyPerception();});
 document.getElementById("reset-lesson").addEventListener("click",()=>{left.checked=false;right.checked=false;admitted=false;field.classList.remove("casting");observer.value="caster";updateAdmission();render();status.textContent="Lesson reset. No spell has been evaluated or completed.";});

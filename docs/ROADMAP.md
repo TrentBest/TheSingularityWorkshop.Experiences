@@ -15,15 +15,15 @@ The roadmap is ordered around a working path rather than repository completeness
 
 ## Elemental Weaving Academy — first portable domain slice
 
-- [x] Define five canon-bound aspects: Fire, Water, Air, Earth and Spirit; keep the Soul/lower-anchor variant gated on SURPS canon binding.
+- [x] Define six aspect identities: Fire, Water, Air, Earth, Spirit and Soul; each cast presents four common aspects and exactly one alignment aspect.
 - [x] Define materially composed emblem grammars and distinct quiet/sustained/peak/spatial acoustic identities.
 - [x] Define recipe-authorized casting audio cue events with normalized intensity, sequence metadata and shared-world audibility.
-- [x] Generate exactly five rune placements on a regular pentagon with a deterministic seed; Spirit is fixed at the upper vertex and the four common aspects are permuted.
+- [x] Generate exactly five rune placements on a regular pentagon with a deterministic seed; Spirit is fixed at the upper vertex and Soul at the lower vertex.
 - [x] Require both semantic hand triggers for casting admission.
 - [x] Keep alignment-required, reinforcing and reductive policies distinct and require an opaque SURPS rule reference for non-neutral interactions.
-- [x] Add C# domain tests and a browser-layout golden-vector test.
+- [x] Add C# domain tests and browser-layout golden-vector tests.
 - [x] Add a clearly labelled simulated Academy lesson exhibit to the Observatory.
-- [ ] Bind the Soul/lower-anchor terminology and alignment rules to canonical SURPS references.
+- [ ] Bind spell/alignment eligibility and consequences to canonical SURPS rules.
 - [ ] Adapt Gestures spatial acceptance to Experience spell recipes without duplicating the gesture evaluator.
 - [ ] Integrate MyVR device observations through its supported host contract; keep Quest hardware evidence separate.
 - [ ] Implement deterministic one-hand/two-hand recipe phases, switching, interruption, arm/elbow transfer, sphere accumulation, strain and burnout.

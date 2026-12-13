@@ -3,33 +3,33 @@ using Xunit;
 namespace TheSingularityWorkshop.Experiences.ElementalWeaving.Tests;
 public sealed class RuneLayoutGeneratorTests
 {
-    [Fact]
-    public void Layout_has_five_unique_aspects_with_Spirit_at_the_upper_vertex()
+    [Theory]
+    [InlineData(ElementalAspect.Spirit, 1d)]
+    [InlineData(ElementalAspect.Soul, -1d)]
+    public void Layout_has_four_common_aspects_and_one_alignment_aspect(ElementalAspect alignment, double verticalSign)
     {
-        var layout = RuneLayoutGenerator.Create(42UL, "viewer-forward");
-        Assert.Equal(1, layout.SchemaVersion);
-        Assert.Equal(5, layout.Placements.Count);
+        var layout = RuneLayoutGenerator.Create(42UL, alignment, "viewer-forward");
+        Assert.Equal(1, layout.SchemaVersion); Assert.Equal(5, layout.Placements.Count);
         Assert.Equal(5, layout.Placements.Select(x => x.Aspect).Distinct().Count());
-        Assert.Equal(ElementalAspect.Spirit, layout.Placements[0].Aspect);
-        Assert.Equal(4, layout.Placements.Count(x => x.Aspect != ElementalAspect.Spirit));
-        Assert.All(layout.Placements.Skip(1), p => Assert.True(p.Position.Y < layout.Placements[0].Position.Y));
+        Assert.Equal(alignment, layout.AlignmentAspect); Assert.Equal(alignment, layout.Placements[0].Aspect);
+        Assert.Equal(4, layout.Placements.Count(x => x.Aspect is ElementalAspect.Earth or ElementalAspect.Water or ElementalAspect.Air or ElementalAspect.Fire));
+        foreach (var placement in layout.Placements.Skip(1))
+            Assert.True(verticalSign > 0d ? placement.Position.Y < layout.Placements[0].Position.Y : placement.Position.Y > layout.Placements[0].Position.Y);
     }
     [Fact]
     public void Layout_is_regular_and_all_vertices_have_equal_radius()
     {
         const double radius = 0.42d;
-        var layout = RuneLayoutGenerator.Create(0UL, "viewer-forward", radius);
+        var layout = RuneLayoutGenerator.Create(0UL, ElementalAspect.Spirit, "viewer-forward", radius);
         foreach (var p in layout.Placements)
         {
             var distance = Math.Sqrt(p.Position.X * p.Position.X + p.Position.Y * p.Position.Y + p.Position.Z * p.Position.Z);
-            Assert.InRange(Math.Abs(distance - radius), 0d, 1e-9d);
-            Assert.Equal(0d, p.Position.Z);
+            Assert.InRange(Math.Abs(distance - radius), 0d, 1e-9d); Assert.Equal(0d, p.Position.Z);
         }
         var expectedEdge = 2d * radius * Math.Sin(Math.PI / 5d);
         for (var i = 0; i < 5; i++)
         {
-            var a = layout.Placements[i].Position;
-            var b = layout.Placements[(i + 1) % 5].Position;
+            var a = layout.Placements[i].Position; var b = layout.Placements[(i + 1) % 5].Position;
             var edge = Math.Sqrt(Math.Pow(b.X - a.X, 2d) + Math.Pow(b.Y - a.Y, 2d));
             Assert.InRange(Math.Abs(edge - expectedEdge), 0d, 1e-9d);
         }
@@ -37,17 +37,18 @@ public sealed class RuneLayoutGeneratorTests
     [Fact]
     public void Seed_zero_matches_shared_golden_vector()
     {
-        var first = RuneLayoutGenerator.Create(0UL, "viewer-forward");
-        var second = RuneLayoutGenerator.Create(0UL, "viewer-forward");
+        var first = RuneLayoutGenerator.Create(0UL, ElementalAspect.Spirit, "viewer-forward");
+        var second = RuneLayoutGenerator.Create(0UL, ElementalAspect.Spirit, "viewer-forward");
         Assert.Equal(first.Placements, second.Placements);
         Assert.Equal(new[] { ElementalAspect.Spirit, ElementalAspect.Air, ElementalAspect.Water, ElementalAspect.Earth, ElementalAspect.Fire }, first.Placements.Select(x => x.Aspect));
     }
     [Fact]
-    public void Layout_rejects_invalid_frame_and_radius()
+    public void Layout_rejects_invalid_alignment_frame_and_radius()
     {
-        Assert.Throws<ArgumentException>(() => RuneLayoutGenerator.Create(1UL, " "));
-        Assert.Throws<ArgumentOutOfRangeException>(() => RuneLayoutGenerator.Create(1UL, "viewer-forward", 0d));
-        Assert.Throws<ArgumentOutOfRangeException>(() => RuneLayoutGenerator.Create(1UL, "viewer-forward", double.NaN));
+        Assert.Throws<ArgumentOutOfRangeException>(() => RuneLayoutGenerator.Create(1UL, ElementalAspect.Fire, "viewer-forward"));
+        Assert.Throws<ArgumentException>(() => RuneLayoutGenerator.Create(1UL, ElementalAspect.Spirit, " "));
+        Assert.Throws<ArgumentOutOfRangeException>(() => RuneLayoutGenerator.Create(1UL, ElementalAspect.Spirit, "viewer-forward", 0d));
+        Assert.Throws<ArgumentOutOfRangeException>(() => RuneLayoutGenerator.Create(1UL, ElementalAspect.Spirit, "viewer-forward", double.NaN));
     }
 }
 public sealed class CastingAdmissionEvaluatorTests
@@ -84,8 +85,7 @@ public sealed class AlignmentInteractionPolicyTests
         Assert.Equal(kind, policy.Kind); Assert.Same(reference, policy.RuleReference); Assert.Equal("SURPS", reference.Authority);
     }
     [Fact]
-    public void Neutral_policy_has_no_reference() =>
-        Assert.Null(new AlignmentInteractionPolicy(AlignmentInteractionKind.None).RuleReference);
+    public void Neutral_policy_has_no_reference() => Assert.Null(new AlignmentInteractionPolicy(AlignmentInteractionKind.None).RuleReference);
     [Theory]
     [InlineData(AlignmentInteractionKind.Required)]
     [InlineData(AlignmentInteractionKind.Reinforcing)]
