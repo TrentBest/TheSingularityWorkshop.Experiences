@@ -12,7 +12,7 @@ This project contains the host-neutral executable domain foundation for the Elem
 - A deterministic regular-pentagon rune layout: Spirit occupies the upper vertex, Soul the lower vertex, and the four common aspects are permuted from a seed stored in the versioned recipe, preserving spell identity across casts.
 - A dual-trigger casting-admission gate over host-normalized input state.
 - Versioned spell recipes with ordered one-hand/two-hand phases, sustained holds and alternating secondary-button presses.
-- A deterministic session evaluator for connection switching, thread/sphere progress, recipe-bounded rhythm power, strain/recovery, burnout and safe interruption.
+- A deterministic session evaluator for connection switching, thread/sphere progress, recipe-bounded rhythm power, strain/recovery, burnout and safe interruption. Sustained-hold time begins only after the first matching accepted contact observation; the preceding observation interval is never credited.
 - Recipe-phase completion events that emit the connected aspects' stable audio asset IDs.
 - Distinct alignment-required, reinforcing and reductive policy references.
 
