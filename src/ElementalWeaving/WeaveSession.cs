@@ -22,6 +22,7 @@ public sealed class WeaveSession
     private int _overallRhythmPowerSamples;
     private double _phaseProgress;
     private double _strain;
+    private bool _connectionsMatchedAtPreviousObservation;
     private long _nextAudioSequence;
     private WeaveSessionState _state = WeaveSessionState.InProgress;
     private WeaveInterruptionReason _interruptionReason;
@@ -88,19 +89,24 @@ public sealed class WeaveSession
         var phase = _recipe.Phases[_phaseIndex];
         if (!ConnectionsMatch(phase, observation))
         {
+            _connectionsMatchedAtPreviousObservation = false;
             ResetPhaseProgress();
             RemovePhaseThreads(phase.PhaseId);
             RecoverStrain(deltaNanoseconds);
             return Snapshot;
         }
 
-        if (!ApplyActiveStrain(deltaNanoseconds))
+        // The first matching sample establishes contact; it cannot prove that contact
+        // was held during the interval that ended at this observation.
+        var activeDeltaNanoseconds = _connectionsMatchedAtPreviousObservation ? deltaNanoseconds : 0L;
+        _connectionsMatchedAtPreviousObservation = true;
+        if (activeDeltaNanoseconds > 0 && !ApplyActiveStrain(activeDeltaNanoseconds))
             return Snapshot;
 
         if (phase.Mode == WeavePhaseMode.SustainedHold)
         {
             var remaining = phase.RequiredHoldNanoseconds - _holdElapsedNanoseconds;
-            _holdElapsedNanoseconds += Math.Min(deltaNanoseconds, remaining);
+            _holdElapsedNanoseconds += Math.Min(activeDeltaNanoseconds, remaining);
             _phaseProgress = (double)_holdElapsedNanoseconds / phase.RequiredHoldNanoseconds;
             UpdatePhaseThreads(phase, _phaseProgress);
             if (_holdElapsedNanoseconds >= phase.RequiredHoldNanoseconds)
@@ -305,6 +311,7 @@ public sealed class WeaveSession
         _phaseIndex++;
         _holdElapsedNanoseconds = 0;
         _phaseProgress = 0d;
+        _connectionsMatchedAtPreviousObservation = false;
         ResetRhythm();
         if (_phaseIndex >= _recipe.Phases.Count)
             _state = WeaveSessionState.Completed;
