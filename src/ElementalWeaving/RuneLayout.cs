@@ -12,10 +12,16 @@ public sealed class RuneLayout
         SchemaVersion = schemaVersion; Seed = seed; CoordinateFrameId = coordinateFrameId; RadiusMeters = radiusMeters; AlignmentAspect = alignmentAspect;
         _placements = Array.AsReadOnly(placements.ToArray());
     }
+    /// <summary>Provides the schema version value for the Academy domain.</summary>
     public int SchemaVersion { get; }
+    /// <summary>Provides the seed value for the Academy domain.</summary>
     public ulong Seed { get; }
+    /// <summary>Provides the coordinate frame id value for the Academy domain.</summary>
     public string CoordinateFrameId { get; }
+    /// <summary>Provides the radius meters value for the Academy domain.</summary>
     public double RadiusMeters { get; }
+    /// <summary>Provides the alignment aspect value for the Academy domain.</summary>
     public ElementalAspect AlignmentAspect { get; }
+    /// <summary>Provides the placements value for the Academy domain.</summary>
     public IReadOnlyList<RunePlacement> Placements => _placements;
 }
