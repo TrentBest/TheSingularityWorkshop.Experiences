@@ -26,11 +26,11 @@ public sealed class WeaveSession
     private WeaveSessionState _state = WeaveSessionState.InProgress;
     private WeaveInterruptionReason _interruptionReason;
 
-    private WeaveSession(WeaveRecipe recipe, string castId, ulong seed, long startTimestampNanoseconds)
+    private WeaveSession(WeaveRecipe recipe, string castId, long startTimestampNanoseconds)
     {
         _recipe = recipe;
         CastId = castId.Trim();
-        RuneLayout = RuneLayoutGenerator.Create(seed, recipe.AlignmentAspect, recipe.CoordinateFrameId);
+        RuneLayout = RuneLayoutGenerator.Create(recipe.RunePermutationSeed, recipe.AlignmentAspect, recipe.CoordinateFrameId);
         _lastTimestampNanoseconds = startTimestampNanoseconds;
     }
 
@@ -41,7 +41,6 @@ public sealed class WeaveSession
     public static WeaveSession Start(
         WeaveRecipe recipe,
         string castId,
-        ulong seed,
         CastingAdmissionObservation admission)
     {
         ArgumentNullException.ThrowIfNull(recipe);
@@ -49,7 +48,7 @@ public sealed class WeaveSession
         if (!CastingAdmissionEvaluator.Evaluate(admission).IsAdmitted)
             throw new InvalidOperationException("Both hand triggers must be held simultaneously before a weave session can start.");
 
-        return new WeaveSession(recipe, castId, seed, admission.TimestampNanoseconds);
+        return new WeaveSession(recipe, castId, admission.TimestampNanoseconds);
     }
 
     public WeaveSessionSnapshot Apply(WeaveObservation observation)

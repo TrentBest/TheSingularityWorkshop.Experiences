@@ -5,7 +5,7 @@ public sealed class WeaveSessionTests
 {
     private static StrainPolicy SafeStrain() => new(0.8d, 0.98d, 0.05d, 0.2d);
     private static WeaveRecipe TwoPhaseRecipe(long maxGap = 300_000_000L) => new(
-        "academy.two-element.lesson", 1, "academy-forward", ElementalAspect.Spirit,
+        "academy.two-element.lesson", 1, "academy-forward", ElementalAspect.Spirit, 0UL,
         [
             WeavePhase.SustainedHold("ignite-pair", ElementalAspect.Fire, ElementalAspect.Water, 100_000_000L),
             WeavePhase.SustainedHold("earth-air-switch", ElementalAspect.Earth, ElementalAspect.Air, 100_000_000L)
@@ -21,7 +21,7 @@ public sealed class WeaveSessionTests
             left.HasValue ? Contact(left.Value, leftPress) : null,
             right.HasValue ? Contact(right.Value, rightPress) : null);
     private static WeaveSession Start(WeaveRecipe recipe, long start = 0) =>
-        WeaveSession.Start(recipe, "cast-fixture-01", 0UL, new CastingAdmissionObservation(start, true, true));
+        WeaveSession.Start(recipe, "cast-fixture-01", new CastingAdmissionObservation(start, true, true));
 
     [Fact]
     public void Two_hand_hold_grows_arm_threads_and_sphere_then_completes_ordered_phases()
@@ -71,7 +71,7 @@ public sealed class WeaveSessionTests
     [Fact]
     public void Recipe_can_declare_a_single_hand_phase()
     {
-        var recipe = new WeaveRecipe("academy.single-hand", 1, "academy-forward", ElementalAspect.Spirit,
+        var recipe = new WeaveRecipe("academy.single-hand", 1, "academy-forward", ElementalAspect.Spirit, 1UL,
             [WeavePhase.SustainedHold("left-only", ElementalAspect.Fire, null, 50_000_000L)],
             200_000_000L, SafeStrain());
         var session = Start(recipe);
@@ -85,7 +85,7 @@ public sealed class WeaveSessionTests
     [Fact]
     public void Alternating_press_recipe_rewards_faster_valid_alternation_and_emits_asset_bound_cues()
     {
-        var recipe = new WeaveRecipe("academy.rhythm.lesson", 1, "academy-forward", ElementalAspect.Spirit,
+        var recipe = new WeaveRecipe("academy.rhythm.lesson", 1, "academy-forward", ElementalAspect.Spirit, 2UL,
             [WeavePhase.AlternatingPresses("alternating-pair", ElementalAspect.Fire, ElementalAspect.Water, 3, 50_000_000L, 250_000_000L)],
             300_000_000L, SafeStrain());
         var session = Start(recipe);
@@ -121,7 +121,7 @@ public sealed class WeaveSessionTests
     [Fact]
     public void Soul_recipe_uses_the_lower_anchor_and_only_its_selected_alignment_aspect()
     {
-        var recipe = new WeaveRecipe("academy.soul.fixture", 1, "academy-forward", ElementalAspect.Soul,
+        var recipe = new WeaveRecipe("academy.soul.fixture", 1, "academy-forward", ElementalAspect.Soul, 3UL,
             [WeavePhase.SustainedHold("soul-fire", ElementalAspect.Soul, ElementalAspect.Fire, 50_000_000L)],
             200_000_000L, SafeStrain());
         var session = Start(recipe);
@@ -132,7 +132,7 @@ public sealed class WeaveSessionTests
     [Fact]
     public void Burnout_is_recipe_configured_and_prevents_completion()
     {
-        var recipe = new WeaveRecipe("academy.strain.fixture", 1, "academy-forward", ElementalAspect.Spirit,
+        var recipe = new WeaveRecipe("academy.strain.fixture", 1, "academy-forward", ElementalAspect.Spirit, 4UL,
             [WeavePhase.SustainedHold("long-hold", ElementalAspect.Fire, ElementalAspect.Water, 2_000_000_000L)],
             2_000_000_000L, new StrainPolicy(0.5d, 0.75d, 0.5d, 0d));
         var session = Start(recipe);
@@ -181,15 +181,25 @@ public sealed class WeaveSessionTests
     [Fact]
     public void Recipe_rejects_the_non_selected_alignment_aspect()
     {
-        Assert.Throws<ArgumentException>(() => new WeaveRecipe("bad", 1, "academy-forward", ElementalAspect.Spirit,
+        Assert.Throws<ArgumentException>(() => new WeaveRecipe("bad", 1, "academy-forward", ElementalAspect.Spirit, 0UL,
             [WeavePhase.SustainedHold("wrong-alignment", ElementalAspect.Soul, ElementalAspect.Fire, 10L)],
             100L, SafeStrain()));
+    }
+
+    [Fact]
+    public void Recipe_seed_keeps_rune_identity_stable_across_casts()
+    {
+        var recipe = TwoPhaseRecipe();
+        var first = Start(recipe);
+        var second = WeaveSession.Start(recipe, "cast-fixture-02", new CastingAdmissionObservation(0L, true, true));
+        Assert.Equal(first.RuneLayout.Seed, second.RuneLayout.Seed);
+        Assert.Equal(first.RuneLayout.Placements, second.RuneLayout.Placements);
     }
 
     [Fact]
     public void Session_start_requires_both_triggers()
     {
         Assert.Throws<InvalidOperationException>(() => WeaveSession.Start(
-            TwoPhaseRecipe(), "cast-fixture-02", 0UL, new CastingAdmissionObservation(0L, true, false)));
+            TwoPhaseRecipe(), "cast-fixture-02", new CastingAdmissionObservation(0L, true, false)));
     }
 }

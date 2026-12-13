@@ -9,7 +9,7 @@ This project contains the host-neutral executable domain foundation for the Elem
 - Recipe-authorized casting audio cue data with normalized intensity, sequence metadata and stable asset IDs.
 - Six original mono WAV SFX assets plus a manifest, packed as domain content; the consuming host owns spatialization, mixing, attenuation and playback.
 - Shared-world audibility: magical visual-perception rules do not mute casting sound for observers who cannot see in-progress magic.
-- A deterministic regular-pentagon rune layout: Spirit occupies the upper vertex, Soul the lower vertex, and the four common aspects are permuted from a stable seed.
+- A deterministic regular-pentagon rune layout: Spirit occupies the upper vertex, Soul the lower vertex, and the four common aspects are permuted from a seed stored in the versioned recipe, preserving spell identity across casts.
 - A dual-trigger casting-admission gate over host-normalized input state.
 - Versioned spell recipes with ordered one-hand/two-hand phases, sustained holds and alternating secondary-button presses.
 - A deterministic session evaluator for connection switching, thread/sphere progress, recipe-bounded rhythm power, strain/recovery, burnout and safe interruption.

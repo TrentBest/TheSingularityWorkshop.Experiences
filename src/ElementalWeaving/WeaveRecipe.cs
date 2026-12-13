@@ -119,6 +119,7 @@ public sealed class WeaveRecipe
         int schemaVersion,
         string coordinateFrameId,
         ElementalAspect alignmentAspect,
+        ulong runePermutationSeed,
         IEnumerable<WeavePhase> phases,
         long maximumObservationGapNanoseconds,
         StrainPolicy strainPolicy)
@@ -155,6 +156,7 @@ public sealed class WeaveRecipe
         SchemaVersion = schemaVersion;
         CoordinateFrameId = coordinateFrameId.Trim();
         AlignmentAspect = alignmentAspect;
+        RunePermutationSeed = runePermutationSeed;
         Phases = Array.AsReadOnly(phaseArray);
         MaximumObservationGapNanoseconds = maximumObservationGapNanoseconds;
         StrainPolicy = strainPolicy;
@@ -164,6 +166,7 @@ public sealed class WeaveRecipe
     public int SchemaVersion { get; }
     public string CoordinateFrameId { get; }
     public ElementalAspect AlignmentAspect { get; }
+    public ulong RunePermutationSeed { get; }
     public IReadOnlyList<WeavePhase> Phases { get; }
     public long MaximumObservationGapNanoseconds { get; }
     public StrainPolicy StrainPolicy { get; }
