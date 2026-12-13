@@ -3,27 +3,19 @@
 This project contains the first host-neutral executable domain slice for the Elemental Weaving Academy.
 
 ## Implemented
+- Five stable Academy aspects: Fire, Water, Air, Earth and Spirit.
+- Material emblem grammars: each emblem's substance, motion/structure and readability evidence its element rather than merely displaying a colored icon.
+- Distinct acoustic identities from quiet texture through sustained body to peak character, with a spatial character for each aspect.
+- Recipe-authorized casting audio cue data with normalized intensity and sequence metadata.
+- Shared-world audibility: magical visual-perception rules do not mute casting sound for observers who cannot see in-progress magic.
+- A deterministic regular-pentagon rune layout with Spirit fixed at the upper vertex and the four common elements permuted from a seed.
+- A dual-trigger casting-admission gate over host-normalized input state.
+- Distinct alignment-required, reinforcing and reductive policy references.
 
-- Six distinct elemental identities: Fire, Water, Air, Earth, Spirit and Soul.
-- Element-authored emblem material descriptions and distinct quiet-to-peak acoustic identity descriptions.
-- A deterministic, seed-driven regular-pentagon layout with exactly four common elements and exactly one of Spirit or Soul.
-- Spirit anchors the upper vertex; Soul anchors the lower vertex. The four common elements permute across the remaining vertices.
-- Normalized rune-plane coordinates, configurable radius, coordinate-frame identity and stable vertex indices.
-- Recipe-authorized casting audio cue data with finite normalized intensity, sequence validation, and shared-world audibility semantics.
+## Not implemented
+This project does not acquire controller/hand input, evaluate spatial affordances, synchronize multiple effectors, evaluate spell recipes, calculate strain/burnout, apply SURPS rules, render particles, play spatial audio, or connect to MyVR/ServerApp.
 
-The rune-layout generator uses fixed SplitMix64 and Fisher–Yates permutation so a seed produces the same common-element ordering across supported runtimes. The five coordinates form a configurable-radius regular pentagon in a declared coordinate frame. Seed zero is covered by a golden vector shared with the browser lesson preview.
-
-## Explicitly not implemented
-
-This project does not yet implement Spirit/Soul vertical emblem composition, dual-trigger casting admission, spell recipes or phase evaluation, gesture synchronization, hand/arm contribution, strain or burnout, SURPS policy references or consequence evaluation, visual rendering, audio assets/playback, Quest tracking, MyVR presentation, or companion compute.
-
-The audio records describe semantic intent only. Hosts own asset resolution, spatialization, mixing, output safety and device playback. The Academy does not infer spell success from sound or presentation.
-
-## Authority boundaries
-
-Experiences owns elemental identities, casting layout, spell recipes and progression. StoryBuilder owns school canon, characters, campus places, scenes and continuity. SURPS owns alignment and character-rule consequences. Gestures owns reusable procedure evaluation. MyVR owns device observations and immersive presentation. Renderer/Visualize own reusable visual representation. Hosts own output and device integration.
-
-No SURPS thresholds, costs, alignment deltas or consequences are invented here. No cross-repository package dependency is introduced without source and dependency-policy evidence.
+Spirit is the current canon-bound alignment aspect. The lower Soul variant remains gated on authoritative SURPS terminology and must not be invented locally. SURPS references are opaque; no local thresholds, alignment deltas, spell costs or consequences are inferred. MyVR and Gestures retain their device and procedure responsibilities.
 
 Run focused tests with:
 

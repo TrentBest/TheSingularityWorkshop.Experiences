@@ -100,9 +100,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Expe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Experiences.VisualArts.Tests", "tests\VisualArts.Tests\TheSingularityWorkshop.Experiences.VisualArts.Tests.csproj", "{D1CE0000-0000-4000-8000-000000000004}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Experiences.ElementalWeaving", "src\ElementalWeaving\TheSingularityWorkshop.Experiences.ElementalWeaving.csproj", "{E1E1E1E1-0000-4000-8000-202612130001}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheSingularityWorkshop.Experiences.ElementalWeaving.Tests", "tests\ElementalWeaving.Tests\TheSingularityWorkshop.Experiences.ElementalWeaving.Tests.csproj", "{E1E1E1E1-0000-4000-8000-202612130002}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -306,13 +304,5 @@ Global
 		{D1CE0000-0000-4000-8000-000000000006}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D1CE0000-0000-4000-8000-000000000006}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D1CE0000-0000-4000-8000-000000000006}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130001}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130001}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130001}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130002}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130002}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E1E1E1E1-0000-4000-8000-202612130002}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

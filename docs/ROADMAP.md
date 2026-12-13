@@ -15,17 +15,19 @@ The roadmap is ordered around a working path rather than repository completeness
 
 ## Elemental Weaving Academy — first portable domain slice
 
-- [x] Define six stable elemental identities and distinct authored glyph/material/particle/audio profile IDs.
-- [x] Generate exactly five rune placements on a regular pentagon with a deterministic seed; Spirit remains at the upper vertex and Soul at the lower vertex.
+- [x] Define five canon-bound aspects: Fire, Water, Air, Earth and Spirit; keep the Soul/lower-anchor variant gated on SURPS canon binding.
+- [x] Define materially composed emblem grammars and distinct quiet/sustained/peak/spatial acoustic identities.
+- [x] Define recipe-authorized casting audio cue events with normalized intensity, sequence metadata and shared-world audibility.
+- [x] Generate exactly five rune placements on a regular pentagon with a deterministic seed; Spirit is fixed at the upper vertex and the four common aspects are permuted.
 - [x] Require both semantic hand triggers for casting admission.
-- [x] Keep alignment-required, reinforcing, and reductive policies distinct and require an opaque SURPS rule reference for non-neutral interactions.
-- [x] Add normalized elemental sound intent without embedding an audio engine.
-- [x] Add C# golden-vector and geometry tests.
-- [ ] Bind spell/alignment references to the canonical SURPS rules contract before evaluating spell consequences.
+- [x] Keep alignment-required, reinforcing and reductive policies distinct and require an opaque SURPS rule reference for non-neutral interactions.
+- [x] Add C# domain tests and a browser-layout golden-vector test.
+- [x] Add a clearly labelled simulated Academy lesson exhibit to the Observatory.
+- [ ] Bind the Soul/lower-anchor terminology and alignment rules to canonical SURPS references.
 - [ ] Adapt Gestures spatial acceptance to Experience spell recipes without duplicating the gesture evaluator.
 - [ ] Integrate MyVR device observations through its supported host contract; keep Quest hardware evidence separate.
-- [ ] Implement deterministic one-hand/two-hand recipe phases, switching, interruption, strain and burnout.
-- [ ] Add observer-perception and shared-audio tests against the completed spell-event model.
+- [ ] Implement deterministic one-hand/two-hand recipe phases, switching, interruption, arm/elbow transfer, sphere accumulation, strain and burnout.
+- [ ] Emit casting audio only from recipe-authorized evaluator outcomes and verify shared-world delivery in a host.
 - [ ] Coordinate the academy's canonical school, faculty, campus and lesson continuity with StoryBuilder.
 
 ## Phase 1 — Independent artifacts
