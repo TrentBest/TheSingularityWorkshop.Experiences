@@ -7,10 +7,11 @@ This project contains the first host-neutral executable domain slice for the Ele
 - Six distinct elemental identities: Fire, Water, Air, Earth, Spirit and Soul.
 - Element-authored emblem material descriptions and distinct quiet-to-peak acoustic identity descriptions.
 - A deterministic, seed-driven regular-pentagon layout with exactly four common elements and exactly one of Spirit or Soul.
-- Normalized rune-plane coordinates and stable vertex indices.
+- Spirit anchors the upper vertex; Soul anchors the lower vertex. The four common elements permute across the remaining vertices.
+- Normalized rune-plane coordinates, configurable radius, coordinate-frame identity and stable vertex indices.
 - Recipe-authorized casting audio cue data with finite normalized intensity, sequence validation, and shared-world audibility semantics.
 
-The rune-layout generator uses a fixed xorshift32 generator and Fisher–Yates permutation so a seed produces the same rune ordering across supported runtimes. The five coordinates form a unit-radius regular pentagon; vertex zero begins at the top.
+The rune-layout generator uses fixed SplitMix64 and Fisher–Yates permutation so a seed produces the same common-element ordering across supported runtimes. The five coordinates form a configurable-radius regular pentagon in a declared coordinate frame. Seed zero is covered by a golden vector shared with the browser lesson preview.
 
 ## Explicitly not implemented
 
