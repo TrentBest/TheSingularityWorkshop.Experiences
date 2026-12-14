@@ -65,7 +65,7 @@ public sealed class WeaveSessionTests
         Assert.Equal(WeaveSessionState.InProgress, wrongPair.State);
         Assert.Equal(0d, wrongPair.PhaseProgress);
         Assert.Equal(0, wrongPair.CompletedPhaseCount);
-        Assert.Empty(wrongPair.Threads.Where(thread => thread.PhaseId == "ignite-pair"));
+        Assert.DoesNotContain(wrongPair.Threads, thread => thread.PhaseId == "ignite-pair");
     }
 
     [Fact]
