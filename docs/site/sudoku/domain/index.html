@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <title>Sudoku Domain Lab · Experiences Observatory</title>
+  <style>
+    :root{color-scheme:dark;background:#0b1020;color:#f1f5ff;font:15px/1.6 system-ui,sans-serif}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:1.25rem;box-sizing:border-box}
+    main{width:min(720px,100%);padding:clamp(1.25rem,4vw,2.5rem);border:1px solid #8de5bd66;border-radius:18px;background:linear-gradient(145deg,#17243a,#0c1322);box-shadow:0 24px 80px #0008}
+    .eyebrow{color:#8de5bd;font-size:.65rem;font-weight:800;letter-spacing:.18em}
+    h1{margin:.6rem 0;font-size:clamp(2rem,6vw,3.5rem);line-height:1}
+    p{color:#aab8d0}
+    a{display:inline-block;margin:.5rem .75rem .25rem 0;color:#8de5bd}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">EXPERIENCES OBSERVATORY · HOST HANDOFF</p>
+    <h1>Sudoku Domain Lab</h1>
+    <p>This companion instrument is hosted by WebPage's Blazor runtime. When the Observatory is staged into WebPage, its host-owned route shell replaces this handoff page and loads the C# LogicPuzzles domain directly.</p>
+    <p>The standalone Experiences static site does not bundle the WebPage WebAssembly host. This page therefore makes the hosting boundary explicit rather than presenting a non-functional imitation of the domain lab.</p>
+    <a href="https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuDomainLab.razor">Inspect the WebPage Domain Lab source ↗</a>
+    <a href="../">Return to Holiday Sudoku ↗</a>
+  </main>
+</body>
+</html>
