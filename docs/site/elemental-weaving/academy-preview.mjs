@@ -6,7 +6,15 @@ const guidanceContext=document.getElementById("guidance-context"),campusGuidance
 const left=document.getElementById("trigger-left"),right=document.getElementById("trigger-right"),begin=document.getElementById("begin-cast"),buttons=document.getElementById("rune-buttons");
 const status=document.getElementById("academy-status"),perception=document.getElementById("perception-note"),sphere=document.getElementById("casting-sphere");
 const soundButton=document.getElementById("hear-cue"),readout=document.getElementById("layout-readout");
-const MAX_SEED=(1n<<64n)-1n;\nlet selected="Fire",admitted=false,activeAspects=new Set();\nfunction readSeed(){\n const raw=seed.value.trim();\n if(!/^[0-9]{1,20}$/.test(raw))throw new RangeError("Enter an unsigned 64-bit integer seed using digits only.");\n const value=BigInt(raw);\n if(value>MAX_SEED)throw new RangeError("Seed must not exceed 18446744073709551615.");\n return value;\n}
+const MAX_SEED=(1n<<64n)-1n;
+let selected="Fire",admitted=false,activeAspects=new Set();
+function readSeed(){
+ const raw=seed.value.trim();
+ if(!/^[0-9]{1,20}$/.test(raw))throw new RangeError("Enter an unsigned 64-bit integer seed using digits only.");
+ const value=BigInt(raw);
+ if(value>MAX_SEED)throw new RangeError("Seed must not exceed 18446744073709551615.");
+ return value;
+}
 function updateAdmission(){
  const ready=left.checked&&right.checked;begin.disabled=!ready;
  document.getElementById("admission-state").textContent=ready?"Both triggers held — stance can be admitted.":"Hold both triggers together to enter the casting stance.";
@@ -42,7 +50,10 @@ function applyGuidance(){
   :"Beyond campus, instructional prompts are absent. The same spell recipe and evaluator remain in force.";
 }
 function render(){
- let layout;\n try{layout=createRuneLayout(readSeed(),alignment.value,"academy-forward",.42);seed.setCustomValidity("");}\n catch(error){seed.setCustomValidity(error.message);readout.textContent=error.message;status.textContent=error.message;return;}\n buttons.replaceChildren();activeAspects=new Set(layout.placements.map(p=>p.aspect));
+ let layout;
+ try{layout=createRuneLayout(readSeed(),alignment.value,"academy-forward",.42);seed.setCustomValidity("");}
+ catch(error){seed.setCustomValidity(error.message);readout.textContent=error.message;status.textContent=error.message;return;}
+ buttons.replaceChildren();activeAspects=new Set(layout.placements.map(p=>p.aspect));
  for(const p of layout.placements){
   const path=filamentLayer.querySelector('[data-aspect="'+p.aspect+'"]');
   if(path){
