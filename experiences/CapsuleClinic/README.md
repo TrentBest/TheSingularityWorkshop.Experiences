@@ -6,7 +6,7 @@
 
 Capsule Clinic is an original Workshop project in the falling-capsule puzzle genre. The aim is to combine a quick-to-understand game with an architecture visitors can explore: one rules engine, explicit match rules, replaceable presentation, and a small, inspectable multiplayer boundary.
 
-The deterministic board and game loop now have focused tests; game and match-series lifecycles use FSM_API runtime instances. The project also includes an in-process authority contract, replay serialization/playback, and a pure four-pane player-selection policy. The arena design supports all participants in rooms of up to four and rank-neighbor comparison panes for larger rooms; the actual visual layout and real networked match do not yet exist.
+The deterministic game core, FSM_API-backed lifecycle, in-process authority contract, replay serialization/playback, and four-pane selection policy are implemented and tested. A first playable local browser host now accepts real keyboard and button input, submits semantic intents to the authoritative session, captures fresh snapshots, and renders the arena through Renderer → Visualize → GUI.SVG. This is a local single-player/practice slice, not a public hosted service or networked multiplayer game.
 
 ## 01 — What
 
@@ -54,7 +54,7 @@ The room can contain more players than the local screen can show. The local view
 - Every standings row has two separate values: **current round rank** and **rounds won in the match series**. Example: #2 · 4 wins. The host owns these values; clients cannot submit their own score or rank.
 - **“Unlimited” means hardware-scaled, not mathematically infinite:** we do not impose an arbitrary product-level player cap. The room should support as many concurrent players as the host can sustain; stronger hardware can raise that capacity without changing the game or its four-pane layout. Load tests and runtime resource controls discover the practical envelope, and any emergency safety ceiling is operational protection—not a gameplay limit.
 
-The pure ArenaPaneSelector and its tests define the selection policy. The rendered arena, central bar, authoritative versus pressure rules, and real network transport remain to be implemented.
+The pure ArenaPaneSelector and its tests define the selection policy. The browser slice currently renders a four-pane CPU/SVG arena with a local practice opponent. The larger multiplayer arena, central standings bar, authoritative versus pressure rules, real network transport, and disconnect/reconnect behavior remain outstanding.
 
 ## 04 — See the intended path
 
@@ -72,11 +72,13 @@ Each stage should remain useful and testable. Real sockets should come after the
 - [Experience and implementation contract](design/EXPERIENCE.md)
 - [Canonical product acceptance checklist](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/22)
 - [First playable presentation integration: GUI → Renderer → Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/29)
-- [Runnable browser slice](../../samples/CapsuleClinic.Web/README.md) — keyboard/button input, authoritative session, and refreshed SVG arena
+- [Runnable browser slice](../../samples/CapsuleClinic.Web/README.md) — launch instructions, keyboard/button input, authoritative local session, and Renderer → Visualize → GUI.SVG arena
 
 ### Current status
 
-**Stage: deterministic core, FSM_API-backed lifecycle, replay, authority contract, arena-selection policy, and a first runnable browser host.** Board placement, four-in-a-row resolution, pair-aware gravity, seeded piece generation, and the falling-capsule loop have focused tests. FSM_API owns the game and match-series lifecycle; disposable room and replay objects release their runtime instances. An in-process room validates protocol version, room/player identity, and monotonically increasing command sequences. Versioned replay serialization and playback are implemented. A pure arena selector specifies a fixed local upper-left pane, complete visibility for rooms of up to four, and leader/neighbor panes for larger rooms. `CapsuleClinicKeyboardBindings` maps arrow keys and Space to stable semantic intents, which are still submitted through the authoritative session; focused tests cover key mapping through snapshot and SVG generation. The new `samples/CapsuleClinic.Web` host wires real browser keyboard/button events through semantic intents and authoritative validation, then refreshes the arena from a fresh snapshot. It is an executable first-playable slice, but not yet the complete GUI → Renderer → Visualize path. The rendered 2×2 arena, wider central standings bar, authoritative versus pressure rules, real transport, disconnect/reconnect behavior, and named benchmarks remain outstanding. [CI run #974 passed all 34 jobs](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/40791673194), including Capsule Clinic tests and source-integration tests.
+**Implemented and locally runnable:** deterministic capsule rules, FSM_API-backed game/match lifecycle, in-process authority validation, replay serialization/playback, four-pane selection policy, semantic keyboard bindings, and the browser host. The host submits real browser input to the authoritative local session and refreshes the visible arena from a captured snapshot through Renderer → Visualize → GUI.SVG. Its current practice opponent and session are in-process and local to the running host. **Not yet delivered:** public visitor hosting, per-visitor session isolation, multiplayer transport, versus pressure rules, disconnect/reconnect, the full central standings presentation, and named performance benchmarks.
+
+**Availability boundary:** this sample is not a one-click public game yet. GitHub Pages can publish the static Observatory, but it cannot run the ASP.NET Core API endpoints used by this browser host. The current host also creates one process-wide session, so publishing it unchanged would make visitors share state. Before offering a public Play link, the host needs isolated per-visitor sessions and lifecycle cleanup, a supported ASP.NET Core hosting target, and an end-to-end smoke test against that deployed target. See the [availability handoff in issue #29](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/29).
 
 ---
 
