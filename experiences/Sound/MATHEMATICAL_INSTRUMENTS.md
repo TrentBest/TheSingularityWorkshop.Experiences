@@ -224,3 +224,7 @@ The first proof should be deliberately small but complete: edit a model, excite 
 - **GUI / AnyApp / WebPage:** manifestations and device/output adapters.
 
 SingularitySFX now exists on its governed `development` branch and contains a bounded .NET 10 `SineToneRenderer` with focused tests. That is a first oscillator primitive, not the modal-resonator proof described above, not a complete engine, and not an Experience/MicroBundle provider. Keep this design proposal distinct from implementation evidence until the source/score contracts, provider lifecycle, acoustic handoff, tests, and an end-to-end audible manifestation are implemented.
+
+## Cross-repository output milestone — 2026-12-16
+
+The first SingularitySFX offline slice now includes a mono float32 sine renderer and a PCM16 RIFF/WAVE encoder that returns an immutable-by-contract byte view, sample metadata, and SHA-256 digest. Focused tests cover the WAV header, PCM16 full-scale quantization, silence, and repeatable bytes/digest. This does not yet implement the damped modal-resonator instrument described in the first implementation sequence, a MicroBundle provider, an audio-device adapter, or an end-to-end audible Experience.
