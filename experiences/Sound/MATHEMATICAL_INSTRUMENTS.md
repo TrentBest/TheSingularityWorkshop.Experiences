@@ -1,6 +1,6 @@
 # Mathematical Instruments: Models That Make Sound
 
-**Status:** architecture proposal. This document defines authored instrument semantics and model boundaries; it does not claim a procedural synthesis engine, audio provider, or audible instrument has been implemented.
+**Status:** architecture proposal with one cross-repository executable seed. SingularitySFX now has a bounded offline sine-tone renderer, but this document does not claim a complete procedural instrument engine, Experience/MicroBundle audio provider, or audible device integration.
 
 ## Thesis
 
@@ -223,4 +223,4 @@ The first proof should be deliberately small but complete: edit a model, excite 
 - **FSM_API:** orchestration and lifecycle coordination, not per-sample DSP.
 - **GUI / AnyApp / WebPage:** manifestations and device/output adapters.
 
-This proposal does not claim that a SingularitySFX repository or engine exists. Keep the design in proposal status until the repository, contracts, provider implementation, tests, and audible proof exist.
+SingularitySFX now exists on its governed `development` branch and contains a bounded .NET 10 `SineToneRenderer` with focused tests. That is a first oscillator primitive, not the modal-resonator proof described above, not a complete engine, and not an Experience/MicroBundle provider. Keep this design proposal distinct from implementation evidence until the source/score contracts, provider lifecycle, acoustic handoff, tests, and an end-to-end audible manifestation are implemented.
