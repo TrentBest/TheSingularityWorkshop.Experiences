@@ -99,3 +99,5 @@ This first slice should not wait for a complete room-acoustics solver. Conversel
   <em>If a picture is worth a thousand words, what is a living picture worth?</em><br />
   <a href="https://github.com/TrentBest">GitHub</a> · <a href="https://www.patreon.com/TheSingularityWorkshop">Support the Workshop</a>
 </p>
+
+**Artifact milestone — 2026-12-16:** the SingularitySFX offline slice now also encodes the generated mono float32 signal as a PCM16 RIFF/WAVE byte artifact and reports sample metadata plus a SHA-256 digest. This remains a standalone core artifact, not a MicroBundle provider, device playback/capture, or an Experience runtime integration.
