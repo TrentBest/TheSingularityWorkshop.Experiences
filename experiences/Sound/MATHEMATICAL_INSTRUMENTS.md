@@ -216,14 +216,14 @@ The first proof should be deliberately small but complete: edit a model, excite 
 ## Ownership
 
 - **Experiences:** authored instrument identity, musical intent, performer/ensemble relationships, and user journey.
-- **Proposed SingularitySFX:** instrument-model execution, signal generation, sample/asset ingestion, processing, mixing, recording, playback, and export.
+- **SingularitySFX:** instrument-model execution, signal generation, sample/asset ingestion, processing, mixing, recording, playback, and export.
 - **Physics:** physical excitation/propagation/receiver models and validated numerical evidence.
 - **FSM_UserIO:** capture permissions, device discovery, and host-specific input acquisition lifecycle.
 - **Visualize:** model graphs, parameter curves, waveforms, spectra, notation and acoustic-field displays.
 - **FSM_API:** orchestration and lifecycle coordination, not per-sample DSP.
 - **GUI / AnyApp / WebPage:** manifestations and device/output adapters.
 
-SingularitySFX now exists on its governed `development` branch and contains a bounded .NET 10 `SineToneRenderer` with focused tests. That is a first oscillator primitive, not the modal-resonator proof described above, not a complete engine, and not an Experience/MicroBundle provider. Keep this design proposal distinct from implementation evidence until the source/score contracts, provider lifecycle, acoustic handoff, tests, and an end-to-end audible manifestation are implemented.
+SingularitySFX now exists on its `development` branch and contains a bounded .NET 10 `SineToneRenderer` plus a PCM16 RIFF/WAVE encoder. Its exact-head CI and Sith Policy passed at [1e91b21](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99): [CI 49694753045](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753045) · [Sith 49694753061](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753061). That is a first oscillator and artifact-encoding primitive, not the damped modal-resonator proof described above, not a complete engine, and not an Experience/MicroBundle provider. Keep this design proposal distinct from implementation evidence until the source/score contracts, provider lifecycle, acoustic handoff, and an end-to-end audible manifestation are implemented.
 
 ## Cross-repository output milestone — 2026-12-16
 
