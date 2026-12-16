@@ -14,6 +14,8 @@ An Experience defines *what* is being experienced. A MicroBundle is a reusable, 
 
 These are design documents; no executable sound bundle or synthesis engine is claimed.
 
+**Cross-repository implementation update — 2026-12-16:** SingularitySFX now has a first standalone .NET 10 offline mono float32 sine-tone renderer with focused tests. It is a real source-signal primitive, but it is not yet an Experience/MicroBundle provider, audible device integration, file encoder, recording workflow, instrument graph, or venue simulation. This Sound Experience proposal remains authored taxonomy and composition design; no sound-producing MicroBundle is claimed implemented here. See the [SingularitySFX implementation](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/tree/development).
+
 ## Composition examples
 
 - **Instrument → section → ensemble → performance:** a cello instrument can belong to a cello section, which participates in an orchestra performance.
