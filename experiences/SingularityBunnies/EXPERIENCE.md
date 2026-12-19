@@ -83,3 +83,16 @@ StoryBuilder owns the visitor's characters, scenes, chronology, field guide voic
 - [SingularityBunnies domain repository](https://github.com/TrentBest/SingularityBunnies)
 - [StoryBuilder Living Field Station journey](https://github.com/TrentBest/StoryBuilder/issues/37)
 - [Experiences coordination issue #82](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/82)
+
+
+## Development-source maturity recheck — 2026-12-19
+
+The current `SingularityBunnies/development` source has a deterministic .NET 10 headless population core: fixed-capacity parallel-array storage; stable non-reused rabbit IDs; explicit seeded scenarios; fixed-tick wandering/resting/recovery; bounded energy/age mortality; optional interval reproduction; immutable individual snapshots and aggregate telemetry; NUnit coverage; and a benchmark harness with 100–100,000-rabbit checkpoints. These facts do not imply that every benchmark tier has been measured successfully or that 100,000-rabbit throughput is a performance guarantee.
+
+A native snapshot → Renderer Event Horizon adapter → Visualize CPU/SVG composition proof passed at Bunnies source `745e74caa2dc260895ec427263d880d56319419d` (Actions run [50436583370](https://github.com/TrentBest/SingularityBunnies/actions/runs/50436583370)). This is an actual cross-repository composition artifact, but it is a top-down diagnostic SVG—not an interactive 3D scene, browser-hosted Visualize surface, GPU performance proof, or complete observer-relative simulation cadence.
+
+The current public [Living Field Station](https://trentbest.github.io/SingularityBunnies/) is a temporary Three.js/WebGL browser exhibit with a duplicate JavaScript simulation. Its Chromium acceptance and deployment verify that temporary exhibit only. It is explicitly not the production implementation and must not be adopted as the Workshop rendering stack. The native production path remains: authoritative .NET snapshots → Renderer → Visualize, with FSM_UserIO semantic visitor input and a host-owned player/camera. The rabbit FSM_API hierarchy, independent ear/joint processes, richer perception/social ecology, food/water ecology, and observer-reactive behavior remain design/roadmap work until the owning source and tests prove them. The current core does not create per-rabbit FSM_API handles.
+
+StoryBuilder #37's expanded field-station sequence is therefore a narrative target, not a list of existing simulation affordances. In particular, ambient foraging, awareness/ear tracking, close-range flight, individual follow behavior, and the proposed telemetry breakdown must remain labeled as future beats until implemented and tested. Do not make habitat interventions, food/resource observation, or pause/advance controls live visitor commands merely because they appear in the authored visitor journey.
+
+Evidence and ownership: [domain model](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/DOMAIN_MODEL.md), [exhibit migration gates](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/EXHIBIT.md), [FSM_API rabbit hierarchy](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/FSM_API_RABBIT_HIERARCHY.md), and [StoryBuilder #37](https://github.com/TrentBest/StoryBuilder/issues/37).
