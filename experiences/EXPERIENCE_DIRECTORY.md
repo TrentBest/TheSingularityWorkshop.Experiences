@@ -24,6 +24,15 @@ The intended journey is:
 
 The WebApp is the intended distribution and discovery surface; the Experiences repository remains the authored source of identity and intent. FSM_COS composes compatible capabilities. AnyApp may provide a desktop manifestation for heavier local work. None of these layers should be collapsed into a single implementation.
 
+## Additional authored Experiences
+
+These are independently defined Workshop Experiences, not additional Exploratorium exhibits. Their narrative journeys are authored by StoryBuilder; their domain behavior remains in their owning repositories. Both definitions are preforge contracts today, not claims of deployed manifestations or published MicroBundle artifacts.
+
+- [SingularityBunnies — living habitat and ecological observation](SingularityBunnies/EXPERIENCE.md) · domain: [SingularityBunnies](https://github.com/TrentBest/SingularityBunnies) · narrative: [StoryBuilder #37](https://github.com/TrentBest/StoryBuilder/issues/37)
+- [ConstructorBots — Construction Foundry and playable worksite](ConstructorBots/EXPERIENCE.md) · domain: [ConstructorBots](https://github.com/TrentBest/ConstructorBots) · narrative: [StoryBuilder #47](https://github.com/TrentBest/StoryBuilder/issues/47)
+
+Both entries deliberately defer a conforming ExperienceManifest v1 until the canonical numeric identity is allocated and immutable artifact roots exist. Candidate capability names are not provider registrations. See [coordination issue #82](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/82).
+
 ## First exhibit families
 ## Logic Puzzles — semantic deduction
 

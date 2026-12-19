@@ -6,10 +6,11 @@ public static class RuneLayoutGenerator
     public const int CurrentSchemaVersion = 1;
     private static readonly (double X, double Y)[] UnitVertices =
     [
-        (0d, 1d), (-0.5877852522924731d, 0.8090169943749475d),
-        (-0.9510565162951535d, -0.3090169943749474d),
-        (0.9510565162951535d, -0.3090169943749474d),
-        (0.5877852522924731d, 0.8090169943749475d)
+        // Five consecutive vertices at 72-degree intervals, starting at the upper anchor.
+        (0d, 1d), (-0.9510565162951535d, 0.3090169943749475d),
+        (-0.5877852522924731d, -0.8090169943749475d),
+        (0.5877852522924731d, -0.8090169943749475d),
+        (0.9510565162951535d, 0.3090169943749475d)
     ];
     /// <summary>Creates a regular pentagon with exactly one Spirit/Soul alignment aspect and four seeded common aspects.</summary>
     public static RuneLayout Create(ulong seed, ElementalAspect alignmentAspect, string coordinateFrameId, double radiusMeters = 0.35d)
