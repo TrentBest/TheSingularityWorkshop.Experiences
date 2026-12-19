@@ -33,6 +33,10 @@ The optional FSM_API adapter projects the nine-symbol semantic-group cycle into 
 
 The boundary and remaining integration work are tracked in [the WebPage Holiday Sudoku showcase contract](https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md).
 
+## Workshop visitor journey and structural drift
+
+The canonical [Visitor Passport and Structural Drift contract](docs/VISITOR_PASSPORT_AND_STRUCTURAL_DRIFT.md) defines a visitor-controlled local journey signal that can let independently authored Experiences develop subtle, coherent traces of one another without creating a global tracking system or changing their baseline worlds. Its implementation is tracked in [issue #87](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/87).
+
 ## 🟣 02 Why
 
 An Experience should survive changes in presentation. Keeping the Experience and its artifacts independent lets browser, desktop, and VR hosts share identity and semantics while each host remains responsible for its own interaction and rendering.
