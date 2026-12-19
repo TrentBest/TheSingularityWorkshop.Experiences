@@ -47,9 +47,11 @@ public sealed class WeaveSessionTests
         Assert.Equal(2, firstComplete.AudioCues.Count);
         Assert.All(firstComplete.AudioCues, cue => Assert.True(cue.AudibleToAllObservers));
 
-        var secondHalf = session.Apply(Sample(150_000_001L, ElementalAspect.Earth, ElementalAspect.Air));
+        // The next phase also needs an observed contact before its hold interval can accrue.
+        session.Apply(Sample(100_000_002L, ElementalAspect.Earth, ElementalAspect.Air));
+        var secondHalf = session.Apply(Sample(150_000_002L, ElementalAspect.Earth, ElementalAspect.Air));
         Assert.Equal(0.75d, secondHalf.SphereProgress, 3);
-        var completed = session.Apply(Sample(200_000_001L, ElementalAspect.Earth, ElementalAspect.Air));
+        var completed = session.Apply(Sample(200_000_002L, ElementalAspect.Earth, ElementalAspect.Air));
         Assert.Equal(WeaveSessionState.Completed, completed.State);
         Assert.Equal(1d, completed.SphereProgress);
         Assert.Equal(2, completed.CompletedPhaseCount);
