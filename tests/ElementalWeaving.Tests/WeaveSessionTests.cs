@@ -27,6 +27,8 @@ public sealed class WeaveSessionTests
     public void Two_hand_hold_grows_arm_threads_and_sphere_then_completes_ordered_phases()
     {
         var session = Start(TwoPhaseRecipe());
+        // Establish the accepted contact first; the evaluator cannot credit a hold interval before it observes the contact.
+        session.Apply(Sample(1L, ElementalAspect.Fire, ElementalAspect.Water));
         var firstHalf = session.Apply(Sample(50_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
         Assert.Equal(WeaveSessionState.InProgress, firstHalf.State);
         Assert.Equal(0.5d, firstHalf.PhaseProgress, 3);
