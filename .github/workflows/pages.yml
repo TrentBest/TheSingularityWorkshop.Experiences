@@ -219,6 +219,8 @@ jobs:
           node --check docs/site/elemental-weaving/academy-layout.mjs
           node --check docs/site/elemental-weaving/academy-preview.mjs
           node --check docs/site/elemental-weaving/academy-perception.mjs
+          node --check docs/site/shared/workshop-passport.js
+          node --test docs/site/shared/workshop-passport.test.cjs
           node --test docs/site/elemental-weaving/academy-layout.test.mjs docs/site/elemental-weaving/academy-perception.test.mjs
       - name: Ensure the Observatory root is not a meta-refresh redirect
         run: |
