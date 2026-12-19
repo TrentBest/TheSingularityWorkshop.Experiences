@@ -29,7 +29,7 @@ public sealed class WeaveSessionTests
         var session = Start(TwoPhaseRecipe());
         // Establish the accepted contact first; the evaluator cannot credit a hold interval before it observes the contact.
         session.Apply(Sample(1L, ElementalAspect.Fire, ElementalAspect.Water));
-        var firstHalf = session.Apply(Sample(50_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
+        var firstHalf = session.Apply(Sample(50_000_001L, ElementalAspect.Fire, ElementalAspect.Water));
         Assert.Equal(WeaveSessionState.InProgress, firstHalf.State);
         Assert.Equal(0.5d, firstHalf.PhaseProgress, 3);
         Assert.Equal(0.25d, firstHalf.SphereProgress, 3);
@@ -41,15 +41,15 @@ public sealed class WeaveSessionTests
             Assert.Equal(0.5d, thread.Thickness, 3);
         });
 
-        var firstComplete = session.Apply(Sample(100_000_000L, ElementalAspect.Fire, ElementalAspect.Water));
+        var firstComplete = session.Apply(Sample(100_000_001L, ElementalAspect.Fire, ElementalAspect.Water));
         Assert.Equal(1, firstComplete.CompletedPhaseCount);
         Assert.Equal(0.5d, firstComplete.SphereProgress, 3);
         Assert.Equal(2, firstComplete.AudioCues.Count);
         Assert.All(firstComplete.AudioCues, cue => Assert.True(cue.AudibleToAllObservers));
 
-        var secondHalf = session.Apply(Sample(150_000_000L, ElementalAspect.Earth, ElementalAspect.Air));
+        var secondHalf = session.Apply(Sample(150_000_001L, ElementalAspect.Earth, ElementalAspect.Air));
         Assert.Equal(0.75d, secondHalf.SphereProgress, 3);
-        var completed = session.Apply(Sample(200_000_000L, ElementalAspect.Earth, ElementalAspect.Air));
+        var completed = session.Apply(Sample(200_000_001L, ElementalAspect.Earth, ElementalAspect.Air));
         Assert.Equal(WeaveSessionState.Completed, completed.State);
         Assert.Equal(1d, completed.SphereProgress);
         Assert.Equal(2, completed.CompletedPhaseCount);
