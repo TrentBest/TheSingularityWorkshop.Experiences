@@ -39,9 +39,9 @@ public sealed class AcademyPresentationSnapshotTests
         Assert.Equal(AcademyPresentationSnapshot.CurrentSchemaVersion, first.SchemaVersion);
         Assert.Equal(domain.CastId, first.CastId);
         Assert.Equal(domain.RecipeId, first.RecipeId);
-        Assert.Equal(12, first.SourceRevision);
+        Assert.Equal(12L, first.SourceRevision);
         Assert.Equal("session-rev-12", first.SourceRevisionId);
-        Assert.Equal(7, first.ObserverRevision);
+        Assert.Equal(7L, first.ObserverRevision);
         Assert.Equal(domain.RuneLayout.CoordinateFrameId, first.CoordinateFrameId);
         Assert.Equal(5, first.Runes.Count);
         Assert.Equal(first.Runes, second.Runes);
