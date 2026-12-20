@@ -93,5 +93,35 @@
       ],
       "simulationProfile": null
     }
+  ],
+  "scaleDefinitions": [
+    {
+      "scaleId": "Z",
+      "label": "Z scale",
+      "ratioDenominator": 220,
+      "representation": "model",
+      "notes": "Nominal scale ratio only; track gauge and product compatibility are separate catalogue facts."
+    },
+    {
+      "scaleId": "N",
+      "label": "N scale",
+      "ratioDenominator": 160,
+      "representation": "model",
+      "notes": "Nominal scale ratio only; track gauge and product compatibility are separate catalogue facts."
+    },
+    {
+      "scaleId": "HO",
+      "label": "HO scale",
+      "ratioDenominator": 87,
+      "representation": "model",
+      "notes": "Nominal scale ratio only; electrical system and locomotive performance are model-specific."
+    },
+    {
+      "scaleId": "FULL_SIZE",
+      "label": "Full-size / 1:1",
+      "ratioDenominator": 1,
+      "representation": "full-size",
+      "notes": "A future simulation context, not part of the first hobby-space implementation."
+    }
   ]
 }
