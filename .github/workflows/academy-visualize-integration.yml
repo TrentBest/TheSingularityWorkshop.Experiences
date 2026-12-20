@@ -1,0 +1,69 @@
+name: Academy Renderer to Visualize integration
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - "src/ElementalWeaving/**"
+      - "integrations/ElementalWeaving.VisualizeIntegration/**"
+      - "tests/ElementalWeaving.VisualizeIntegration.Tests/**"
+      - ".github/workflows/academy-visualize-integration.yml"
+  pull_request:
+    paths:
+      - "src/ElementalWeaving/**"
+      - "integrations/ElementalWeaving.VisualizeIntegration/**"
+      - "tests/ElementalWeaving.VisualizeIntegration.Tests/**"
+      - ".github/workflows/academy-visualize-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  academy-frame-handoff:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Checkout Visualize integration source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: development
+          path: VisualizeSource
+      - name: Checkout Renderer source for the Visualize adapter
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: development
+          path: VisualizeSource/integrations/RendererAdapter/RendererSource
+      - name: Checkout FSM_API source beside Visualize
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: FSM_API
+      - name: Checkout FSM_API source for Visualize and Renderer
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: VisualizeSource/FSM_API
+      - name: Checkout MicroBundleDomain source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: VisualizeSource/TheSingularityWorkshop.MicroBundleDomain
+      - name: Checkout ProtocolAi source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: VisualizeSource/TheSingularityWorkshop.ProtocolAi
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore Academy Renderer integration tests
+        run: dotnet restore tests/ElementalWeaving.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.ElementalWeaving.VisualizeIntegration.Tests.csproj
+      - name: Run Academy Renderer integration tests
+        run: dotnet test tests/ElementalWeaving.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.ElementalWeaving.VisualizeIntegration.Tests.csproj --configuration Release --no-restore -m:1
