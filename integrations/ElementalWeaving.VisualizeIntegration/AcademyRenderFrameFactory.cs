@@ -17,7 +17,6 @@ public static class AcademyRenderFrameFactory
     private static readonly RenderResourceId RuneGeometryId = new(3);
     private static readonly RenderResourceId ThreadGeometryId = new(4);
     private static readonly RenderResourceId SphereGeometryId = new(5);
-    private static readonly RenderResourceId PlaneEntityId = new(1);
     private static readonly RenderResourceId RuneMaterialBaseId = new(10);
     private static readonly RenderResourceId ThreadMaterialBaseId = new(20);
     private static readonly RenderResourceId SphereMaterialId = new(30);
