@@ -74,6 +74,18 @@ public sealed class AcademyRenderFrameFactoryTests
             Assert.Equal(2, group.Select(command => command.PartId.Value).Distinct().Count());
         });
 
+        Assert.True(first.ResourceCatalog.TryGetGeometry(new VisualizerResourceId(3), out var runeGeometry));
+        Assert.NotNull(runeGeometry);
+        Assert.Equal(25, runeGeometry.Vertices.Count);
+        Assert.Equal(72, runeGeometry.Indices.Count);
+        for (var index = 0; index < runeGeometry.Indices.Count; index += 3)
+        {
+            var a = runeGeometry.Vertices[(int)runeGeometry.Indices[index]].Position;
+            var b = runeGeometry.Vertices[(int)runeGeometry.Indices[index + 1]].Position;
+            var c = runeGeometry.Vertices[(int)runeGeometry.Indices[index + 2]].Position;
+            Assert.True(Vector3.Cross(b - a, c - a).LengthSquared() > 0f);
+        }
+
         Assert.True(first.ResourceCatalog.TryGetGeometry(new VisualizerResourceId(5), out var sphere));
         Assert.NotNull(sphere);
     }
