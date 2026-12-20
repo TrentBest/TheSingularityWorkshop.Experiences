@@ -30,6 +30,7 @@ These are independently defined Workshop Experiences, not additional Exploratori
 
 - [SingularityBunnies — living habitat and ecological observation](SingularityBunnies/EXPERIENCE.md) · domain: [SingularityBunnies](https://github.com/TrentBest/SingularityBunnies) · narrative: [StoryBuilder #37](https://github.com/TrentBest/StoryBuilder/issues/37)
 - [ConstructorBots — Construction Foundry and playable worksite](ConstructorBots/EXPERIENCE.md) · domain: [ConstructorBots](https://github.com/TrentBest/ConstructorBots) · narrative: [StoryBuilder #47](https://github.com/TrentBest/StoryBuilder/issues/47)
+- [Model Railway Table — first-person cab driving, freight yards, and earned-economy progression](ModelRailway/design/EXPERIENCE.md) · mechanics: [GameSystems #4](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/issues/4) · experience: [#89](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/89)
 
 Both entries deliberately defer a conforming ExperienceManifest v1 until the canonical numeric identity is allocated and immutable artifact roots exist. Candidate capability names are not provider registrations. See [coordination issue #82](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/82).
 
