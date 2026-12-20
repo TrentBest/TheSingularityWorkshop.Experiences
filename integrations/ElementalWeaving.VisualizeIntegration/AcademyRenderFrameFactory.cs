@@ -64,13 +64,30 @@ public static class AcademyRenderFrameFactory
             var center = Vector3.Zero;
             var handToElbow = UnitProgress(thread.HandToElbowProgress, nameof(thread.HandToElbowProgress));
             var elbowToSphere = UnitProgress(thread.ElbowToSphereProgress, nameof(thread.ElbowToSphereProgress));
-            var thickness = PositiveFinite(thread.Thickness, nameof(thread.Thickness));
+            var thicknessFactor = UnitProgress(thread.Thickness, nameof(thread.Thickness));
+            var ribbonWidth = 0.002f + (0.006f * thicknessFactor);
             var elbow = Vector3.Lerp(start, center, handToElbow);
             var sphereEndpoint = Vector3.Lerp(elbow, center, elbowToSphere);
             var material = ThreadMaterial(thread.Aspect);
 
-            AddRibbon(commands, start, elbow, thickness, material, thread.SemanticId + ":hand-to-elbow");
-            AddRibbon(commands, elbow, sphereEndpoint, thickness, material, thread.SemanticId + ":elbow-to-sphere");
+            // Separate left/right semantic contributions into adjacent visual lanes. These offsets
+            // are presentation styling, not inferred device or hand positions.
+            var planarLength = MathF.Sqrt((center.X - start.X) * (center.X - start.X) +
+                (center.Y - start.Y) * (center.Y - start.Y));
+            if (planarLength > 0.00001f)
+            {
+                var lane = thread.Hand == WeaveHand.Left ? -1f : 1f;
+                var offset = new Vector3(
+                    -(center.Y - start.Y) / planarLength,
+                    (center.X - start.X) / planarLength,
+                    0f) * (lane * 0.006f);
+                start += offset;
+                elbow += offset;
+                sphereEndpoint += offset;
+            }
+
+            AddRibbon(commands, start, elbow, ribbonWidth, material, thread.SemanticId + ":hand-to-elbow");
+            AddRibbon(commands, elbow, sphereEndpoint, ribbonWidth, material, thread.SemanticId + ":elbow-to-sphere");
         }
 
         if (snapshot.SphereVisible)
@@ -93,7 +110,7 @@ public static class AcademyRenderFrameFactory
             snapshot.ObserverId,
             snapshot.ObserverRevision,
             snapshot.CoordinateFrameId,
-            "metre",
+            "meters",
             snapshot.SourceRevisionId);
 
         return new AcademyRenderFrame(frame, catalog, commands.Count,
@@ -259,13 +276,6 @@ public static class AcademyRenderFrameFactory
     {
         if (!double.IsFinite(value) || value < 0d || value > 1d)
             throw new ArgumentOutOfRangeException(name, "Presentation progress must be finite and within [0, 1].");
-        return (float)value;
-    }
-
-    private static float PositiveFinite(double value, string name)
-    {
-        if (!double.IsFinite(value) || value <= 0d || value > float.MaxValue)
-            throw new ArgumentOutOfRangeException(name, "Thread thickness must be finite, positive, and representable.");
         return (float)value;
     }
 
