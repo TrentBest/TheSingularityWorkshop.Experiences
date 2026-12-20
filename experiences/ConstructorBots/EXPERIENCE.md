@@ -47,23 +47,28 @@ The presentation capability is intentionally distinct from the domain capabiliti
 
 ## Manifestation intent
 
-- **WebApp/WebPage:** discovery, project briefing, and the bounded browser Yard/Garage experience where its current route is available.
-- **First-person worksite:** intended immersive manifestation in which visitors walk the site and interact with machines and construction objects through host-neutral semantic requests.
-- **AnyApp:** optional desktop companion for suitable non-frame-critical planning, simulation, or local computation.
-- **MyVR:** intended immersive manifestation; pose, controller input, and frame-critical presentation remain local to the headset.
+These are intended host roles, not claims of current cross-host compatibility.
+
+- **WebApp/WebPage:** browser discovery, project briefing, and the currently verified Yard/Garage and first-person Worksite Pages/WebAssembly manifestations.
+- **AnyApp:** intended desktop host and optional companion for suitable non-frame-critical planning, simulation, or local computation; no ConstructorBots AnyApp execution path is accepted yet.
+- **MyVR:** intended immersive manifestation; pose, controller input, and frame-critical presentation remain local to the headset; no ConstructorBots MyVR execution path is accepted yet.
+- **ServerApp:** intended headless/server-side computation or authoritative service role where the shared Experience and execution contracts declare it; no ConstructorBots ServerApp compatibility is accepted yet.
+- **ConsoleApp:** intended command-line/headless bootstrap, diagnostics, or automation role where declared by the shared contracts; no ConstructorBots ConsoleApp compatibility is accepted yet.
 - **Renderer/Visualize:** own scene realization and detail prioritization; do not own construction state or invent simulation outcomes.
 - **Physics:** owns physical contact, forces, and motion outcomes where integrated and validated; do not approximate these by scripted visual effects.
 
 ## Current maturity and evidence
 
-The repository currently contains substantial .NET 10 simulation work and a bounded Yard/Garage browser experience. That is not equivalent to a complete first-person cross-host worksite.
+The repository now contains substantial .NET 10 construction/logistics Simulation, the bounded Yard/Garage browser experience, and a source-composed first-person Worksite at `/fabrication-yard/worksite/`. The Worksite is a real browser Pages/WebAssembly proof, not yet the manifest-loaded five-host Experience runtime.
 
 Keep these gates visible:
-- production Renderer/Visualize integration is not yet established;
-- Physics grounding/contact integration is not yet established;
-- live AnyApp and MyVR execution paths are not yet established;
-- the cinematic opener must remain distinguishable from Simulation-backed gameplay;
-- any benchmark or fleet-scale claim must be tied to a reproducible run and measured result.
+- Renderer → Visualize scene composition is established for the browser Worksite proof; the state-colored ConstructorBot and realized output are source-composed, not yet loaded through an immutable MicroBundle closure.
+- Physics-backed player movement/support and static AABB collision are integrated in the Worksite world (revision 2); dynamic bot/vehicle collision, gravity, jumping, mesh/terrain collision, and a production character controller remain unimplemented.
+- The ConstructorBot work agent is dispatched through the existing FSM_API `ConstructionBotWorkAgent`, advances a real three-unit `ConstructionSystem` project, consumes one pre-stocked RawOre at its dedicated workcell, and explicitly realizes a Refinery only after `WorkComplete`. Its visual is a state-driven block-part assembly, not a full skeletal rig; RawOre is not logistics-delivered.
+- Only the browser Pages/WebAssembly host path is accepted. AnyApp, WebApp as a distinct native host, MyVR, ServerApp, and ConsoleApp compatibility must be declared and tested explicitly; do not infer it from a browser build.
+- The canonical Experience ID and immutable artifact root are still unallocated/unpublished. Keep the ExperienceManifest v1 binding gate below closed; do not invent numeric IDs, MicroBundle identities, versions, or SHA-256 values.
+- StoryBuilder's cinematic opener and canonical Foundry visitor sequence remain distinct from Simulation-backed gameplay.
+- Any benchmark or fleet-scale claim must be tied to a reproducible run and measured result.
 
 Each advertised interaction should link to the owning domain API, tests, and a reproducible scenario. Do not turn planned features into current capability claims.
 
@@ -91,6 +96,8 @@ StoryBuilder owns the foundry's characters, scenes, visitor pacing, and narrativ
 
 ## Development-source maturity recheck — 2026-12-19
 
+Historical checkpoint; the first-person/Renderer/Physics statements below are superseded by the 2026-12-20 recheck at the end of this document.
+
 The current ConstructorBots development source has a substantial .NET 10 construction/logistics Simulation, a bounded browser-local Blazor WebAssembly Yard/Garage, typed material and cargo/receipt flows, constrained logistics and route/commissioning domains, project/work progression, deterministic replay/evidence scenarios, and a source-derived vehicle-bay proving journey. The StoryBuilder #47 brief is the narrative integration reference; its exact-source claims and action-run references must be refreshed by the owning repository as new commits land.
 
 The first-person foundation has advanced but is not yet a first-person game. A host-neutral `FirstPersonPlayerSession` consumes FSM_UserIO semantic envelopes and uses FSM_API for session lifecycle; the Browser `/navigation-probe` maps keyboard/arrow/touch movement and pointer-lock/touch-drag look to planar pose telemetry. Deterministic assertions cover input equivalence, yaw/pitch, source-loss release, validation, inspection gating, lifecycle, and replay. A Physics-backed swept-AABB slide/top-face support adapter also has assertions, but it is not yet wired into the player loop or supplied a revisioned obstacle snapshot. The navigation probe has no camera/projection, world geometry, vertical movement, dynamic grounding, station interaction, or playable construction loop.
@@ -108,6 +115,8 @@ Evidence and ownership: [ConstructorBots development README](https://github.com/
 
 ## Cross-repository handoff recheck — 2026-12-19 (late)
 
+Historical checkpoint; the browser Worksite, constructor-bot integration, and authorized Pages deployment described in the 2026-12-20 recheck below supersede this snapshot.
+
 The latest ConstructorBots development head reviewed for this handoff is `a151b1910355bab4f118e634b844b6e86f58b421`. The Physics integration boundary has advanced: ConstructorBots.Experience now contains a narrow `FirstPersonPhysicsAdapter` over Physics' bounded swept-AABB movement/support primitives. It preserves the producer's bounded outcomes and returns proposed bounds without committing actor state. This is a real first-person adapter, so the earlier wording that described the adapter itself as absent is superseded. The browser navigation route still does not call it or provide a revisioned obstacle snapshot; it is not dynamic grounding, a complete player collision loop, or vehicle-route traversal evidence.
 
 StoryBuilder #47 and ConstructorBots #39/#40 now define a more explicit staged cinematic → actual playable Yard/Garage handoff and a separate first-person implementation sequence. The cinematic must distinguish source-backed Simulation facts from authored staging: construction montage and working bots may use verified domain evidence; weapons/conflict, smoke/fire/explosions, shipyard spectacle, sea battle, and air-versus-sea remain staged or conceptual unless their mechanics and physical/rendering evidence are implemented. The visitor must land in the actual bounded browser-local Yard/Garage with the exact notice **“UNDER DEVELOPMENT — THIS IS WHAT WE HAVE SO FAR.”** Preserve skip/replay, captions/text equivalents, reduced motion, keyboard/touch access, and a direct playable route. Do not imply continuous 3D camera or pointer-lock transfer.
@@ -115,3 +124,40 @@ StoryBuilder #47 and ConstructorBots #39/#40 now define a more explicit staged c
 The first-person playable slice remains gated on a complete deterministic Simulation loop, a real Renderer/Visualize scene, Physics consumption with a caller-owned revisioned obstacle snapshot, and host-specific acceptance. FSM_UserIO remains a semantic boundary, not an input library or authorization system. FSM_API compatibility must be checked against the selected dependency; development 2.0 APIs must not be mislabeled as compatible with the published legacy 1.x package. AnyApp/MyVR are not supported merely because a shared contract exists. No new Pages deployment is authorized by these handoffs.
 
 Evidence: [ConstructorBots development commit](https://github.com/TrentBest/ConstructorBots/commit/a151b1910355bab4f118e634b844b6e86f58b421), [FirstPersonPhysicsAdapter contract](https://github.com/TrentBest/ConstructorBots/blob/development/docs/FIRST_PERSON_PHYSICS_ADAPTER.md), [StoryBuilder #47](https://github.com/TrentBest/StoryBuilder/issues/47), [cinematic #39](https://github.com/TrentBest/ConstructorBots/issues/39), and [first-person playable slice #40](https://github.com/TrentBest/ConstructorBots/issues/40).
+
+## Development-source maturity recheck — 2026-12-20
+
+The current ConstructorBots `development` source has advanced from the 2026-12-19 first-person foundation into a source-composed player-operated Worksite. Exact source `264eae0b4ba4185b539597d1ed0829b4d4fd8234` passed [Pages run #1234](https://github.com/TrentBest/ConstructorBots/actions/runs/50601440768): .NET 10 build, deterministic Simulation projection, WebAssembly publish, Yard/Garage and Worksite Chromium acceptance, exact-source CiAi/Simulation gates, canonical two-branch gate, artifact upload, and deployment. The Simulation matrix passed on Ubuntu, Windows, and macOS. Follow-up [Pages run #1237](https://github.com/TrentBest/ConstructorBots/actions/runs/50601974913) also passed and deployed the Yard fleet identity/state display and the updated Experience destination evidence.
+
+### Verified browser Worksite
+
+- `FirstPersonPlayerSession` consumes FSM_UserIO semantic envelopes and uses FSM_API for lifecycle. The Browser host now runs the actual Worksite route, not only the `/navigation-probe` diagnostic.
+- `WorksiteSceneLayout` supplies the authored metre-scale static world, station anchors, and revisioned Physics AABB snapshot. World revision 2 adds the static `bot-workcell` bench collider. The player consumes the Physics swept-AABB/one-plane-slide and top-face support result; it does not claim gravity, jump eligibility, or dynamic-body collision.
+- `FabricationYardSceneComposer` uses the shared Renderer → Visualize path to render the worksite, a state-colored block-part ConstructorBot, its working tool pose, and the realized Refinery module. This is source-composed browser integration; it is not a MicroBundle-loaded scene.
+- The Yard fleet map identifies the commissioned unit as Constructor Bot / `BOT-01` and shows its staged FSM state.
+
+### Verified ConstructorBot work loop
+
+- `FabricationYardSession` manufactures and commissions a real `ConstructionBot` using BridgeKit factory stock, creates a separate `yard-bot-workcell` Warehouse with one pre-stocked RawOre, and stages an approved three-work-unit project requiring that bot and RawOre.
+- The Worksite exposes a proximity-gated dispatch control and reuses the existing `ConstructionBotWorkAgent`. Dispatch creates a per-agent FSM_API handle; the browser host advances its processing group at one logical work tick per second.
+- The agent advances the real `ConstructionSystem` project. The host calls `RealizeDesignedFacility` only after the project reaches `WorkComplete`, producing the planned Refinery output.
+- Chromium verifies the bot transitions through Working and Completed, consumes the RawOre, and exposes the realized output. The Yard smoke test verifies the fleet identity and staged state.
+
+### Shared manifest/runtime boundary — intentionally not duplicated
+
+The Worksite is **not yet** a manifest-loaded five-host runtime. ConstructorBots will supply its world, Simulation rules, semantic interactions, and visual assets to the shared Workshop pipeline; it will not implement a local session-manifest parser, MicroBundle resolver, RuntimeAssembly builder, or second execution engine.
+
+Reuse the existing owner contracts: [Experiences #11](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/11) for the canonical session manifest; [MicroBundleDomain #28](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/issues/28) and [MicroBundleRepository #24](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24) for portable immutable artifact identity and retrieval; [FSM_COS #51](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/51) and [#57](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/57) for closure/composition and the execution boundary; [FSM_Execution #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23) for typed RuntimeAssembly execution; [AnyApp #65/#70](https://github.com/TrentBest/AnyApp/issues/70) for portable composition and manifest-first host admission; and [CiAi #140](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/140) for source-backed capability/manifest provenance and explicit host compatibility.
+
+Experiences #11 currently names WebPage, WebApp, and AnyApp in its opening scope. The product target is AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp; the session manifest and compatibility declarations must be reconciled with that five-host target. No ConstructorBots compatibility is claimed for AnyApp, MyVR, ServerApp, or ConsoleApp. The current verified execution surface is browser Pages/WebAssembly only.
+
+### Remaining boundaries
+
+- The workcell RawOre is pre-stocked, not delivered through a logistics trip.
+- The ConstructorBot is a state-driven block-part visual, not a full articulated rig, and the bot itself is not a dynamic Physics collider.
+- Physics currently supplies the bounded player/static-AABB path; gravity, jump eligibility, dynamic bot/vehicle collision, mesh/terrain collision, depenetration, and a production character controller remain open.
+- The Worksite is source-composed, not yet loaded from an immutable ExperienceManifest/MicroBundle closure.
+- The numeric Experience ID and immutable artifact roots required by ExperienceManifest v1 have not been allocated/published. The v1 binding gate remains closed.
+- StoryBuilder #47 owns the Foundry narrative/cinematic sequence, including the staged bot-workcell dispatch and completed-output reveal; that narrative sequence is not claimed as implemented.
+
+Evidence and coordination: [ConstructorBots issue #40](https://github.com/TrentBest/ConstructorBots/issues/40), [StoryBuilder Construction Foundry #47](https://github.com/TrentBest/StoryBuilder/issues/47), [Physics character/world collision #73](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/73), [ConstructorBots implementation matrix](https://github.com/TrentBest/ConstructorBots/blob/development/docs/IMPLEMENTATION_DOCUMENTATION_MATRIX.md), [Pages run #1234](https://github.com/TrentBest/ConstructorBots/actions/runs/50601440768), and [Pages run #1237](https://github.com/TrentBest/ConstructorBots/actions/runs/50601974913).
