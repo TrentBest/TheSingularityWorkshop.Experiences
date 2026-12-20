@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "catalogueKey": "model-railway",
+  "revision": 1,
+  "items": [
+    {
+      "itemId": "starter.ho.track.straight-01",
+      "revision": 1,
+      "category": "track",
+      "displayName": "HO straight track section — starter stock",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "track-gauge-compatibility",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO",
+          "unit": null,
+          "status": "unverified",
+          "sourceIds": [],
+          "notes": "Illustrative starter record only. Replace with a manufacturer-backed product record before presenting a purchasable real-world part."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.turnout.left-01",
+      "revision": 1,
+      "category": "turnout",
+      "displayName": "HO left-hand turnout — starter stock",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.freight.boxcar-01",
+      "revision": 1,
+      "category": "freight-car",
+      "displayName": "HO boxcar — starter stock",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "research.prototype.locomotive.pending",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Historical locomotive research record — identity pending",
+      "recordStatus": "incomplete",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": {
+        "name": null,
+        "classOrDesignation": null,
+        "builder": null,
+        "railwayOrOperator": null,
+        "country": null,
+        "servicePeriod": null,
+        "gauge": null
+      },
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "prototype-identity",
+          "subject": "prototype",
+          "property": "identity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Deliberately empty research slot. Do not invent a prototype, builder, horsepower, speed or service history."
+        }
+      ],
+      "simulationProfile": null
+    }
+  ]
+}
