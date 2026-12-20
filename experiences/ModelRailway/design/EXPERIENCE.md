@@ -25,6 +25,9 @@ The shop is a diegetic, walkable environment with physical shelves and racks for
 
 ## Historical rolling-stock and parts catalogue
 
+The first data contract is now in [`catalog/model-railway-catalog.schema.json`](../catalog/model-railway-catalog.schema.json), with a deliberately incomplete, non-purchasable starter fixture in [`catalog/model-railway-catalog.example.json`](../catalog/model-railway-catalog.example.json). These records are research seeds, not validated historical facts or real stocked products.
+
+
 The catalogue may grow into a broad historical lineage of locomotives, engines, tenders, passenger stock, freight stock, track systems and accessories. It is a curated research collection, not a declaration that every historical record is complete or authoritative.
 
 Every catalogue record should preserve, where available:
