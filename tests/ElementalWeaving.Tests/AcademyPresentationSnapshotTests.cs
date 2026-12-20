@@ -10,7 +10,7 @@ public sealed class AcademyPresentationSnapshotTests
     private static WeaveSessionSnapshot ActiveCast()
     {
         var recipe = new WeaveRecipe(
-            "academy.presentation.fixture", 1, "academy-forward", ElementalAspect.Spirit, 0UL,
+            "academy.presentation.fixture", 1, "academy-forward", ElementalAspect.Soul, 0UL,
             [WeavePhase.SustainedHold("ignite-pair", ElementalAspect.Fire, ElementalAspect.Soul, 100_000_000L)],
             300_000_000L, SafeStrain());
         var session = WeaveSession.Start(
