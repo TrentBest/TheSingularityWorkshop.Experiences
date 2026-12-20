@@ -38,7 +38,7 @@ public static class AcademyRenderFrameFactory
         commands.Add(Command(
             PlaneGeometryId, PlaneMaterialId,
             Matrix4x4.CreateScale(2f, 2f, 1f) * Matrix4x4.CreateTranslation(0f, 0f, -0.04f),
-            6, "academy:casting-plane"));
+            6, "academy:casting-plane", "surface"));
 
         foreach (var rune in snapshot.Runes.OrderBy(value => value.VertexIndex))
         {
@@ -48,7 +48,7 @@ public static class AcademyRenderFrameFactory
             var position = ToVector3(rune.Position);
             var transform = Matrix4x4.CreateScale(0.11f)
                 * Matrix4x4.CreateTranslation(position.X, position.Y, position.Z + 0.03f);
-            commands.Add(Command(RuneGeometryId, material, transform, 36, rune.SemanticId));
+            commands.Add(Command(RuneGeometryId, material, transform, 36, rune.SemanticId, "rune-anchor"));
         }
 
         foreach (var thread in snapshot.Threads.OrderBy(value => value.SemanticId, StringComparer.Ordinal))
@@ -86,8 +86,8 @@ public static class AcademyRenderFrameFactory
                 sphereEndpoint += offset;
             }
 
-            AddRibbon(commands, start, elbow, ribbonWidth, material, thread.SemanticId + ":hand-to-elbow");
-            AddRibbon(commands, elbow, sphereEndpoint, ribbonWidth, material, thread.SemanticId + ":elbow-to-sphere");
+            AddRibbon(commands, start, elbow, ribbonWidth, material, thread.SemanticId, "hand-to-elbow");
+            AddRibbon(commands, elbow, sphereEndpoint, ribbonWidth, material, thread.SemanticId, "elbow-to-sphere");
         }
 
         if (snapshot.SphereVisible)
@@ -97,7 +97,7 @@ public static class AcademyRenderFrameFactory
             commands.Add(Command(
                 SphereGeometryId, SphereMaterialId,
                 Matrix4x4.CreateScale(radius) * Matrix4x4.CreateTranslation(0f, 0f, 0.05f),
-                SphereIndexCount, "academy:manifestation-sphere"));
+                SphereIndexCount, "academy:manifestation-sphere", "sphere-body"));
         }
 
         var sourceId = "academy:elemental-weaving:" + snapshot.CastId;
@@ -163,7 +163,8 @@ public static class AcademyRenderFrameFactory
         Vector3 end,
         double thickness,
         RenderResourceId material,
-        string semanticId)
+        string semanticEntityId,
+        string semanticPartId)
     {
         var delta = end - start;
         var length = delta.Length();
@@ -174,7 +175,7 @@ public static class AcademyRenderFrameFactory
         var transform = Matrix4x4.CreateScale(length, (float)thickness, 1f)
             * Matrix4x4.CreateRotationZ(angle)
             * Matrix4x4.CreateTranslation(start.X, start.Y, start.Z + 0.02f);
-        commands.Add(Command(ThreadGeometryId, material, transform, 6, semanticId));
+        commands.Add(Command(ThreadGeometryId, material, transform, 6, semanticEntityId, semanticPartId));
     }
 
     private static RenderDrawCommand Command(
@@ -182,10 +183,12 @@ public static class AcademyRenderFrameFactory
         RenderResourceId material,
         Matrix4x4 transform,
         int indexCount,
-        string semanticId) =>
+        string semanticEntityId,
+        string semanticPartId) =>
         new(geometry, material, transform, indexCount, 0, 0,
             RendererRepresentation.Interactive,
-            entity: new RenderEntityId(StableId(semanticId)));
+            entity: new RenderEntityId(StableId(semanticEntityId)),
+            partId: new RenderEntityPartId(StableId($"{semanticEntityId}:part:{semanticPartId}")));
 
     private static RenderResourceId RuneMaterial(ElementalAspect aspect) =>
         new(RuneMaterialBaseId.Value + (ulong)aspect + 1);
