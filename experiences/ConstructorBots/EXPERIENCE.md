@@ -47,7 +47,7 @@ The presentation capability is intentionally distinct from the domain capabiliti
 
 ## Manifestation intent
 
-These are intended host roles, not claims of current cross-host compatibility.
+These are intended host roles, not claims of current cross-host compatibility. The host boundaries are owned by [AnyApp #70](https://github.com/TrentBest/AnyApp/issues/70), [MyVR #42](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/42), [ServerApp #4/#29](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/29), and [FSM_API.ConsoleApp #3](https://github.com/TrentBest/FSM_API.ConsoleApp/issues/3).
 
 - **WebApp/WebPage:** browser discovery, project briefing, and the currently verified Yard/Garage and first-person Worksite Pages/WebAssembly manifestations.
 - **AnyApp:** intended desktop host and optional companion for suitable non-frame-critical planning, simulation, or local computation; no ConstructorBots AnyApp execution path is accepted yet.
