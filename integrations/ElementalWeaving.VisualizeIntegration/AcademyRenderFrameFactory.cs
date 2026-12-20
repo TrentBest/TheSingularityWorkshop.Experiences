@@ -131,7 +131,7 @@ public static class AcademyRenderFrameFactory
                 ],
                 [0, 1, 2, 0, 2, 3]));
 
-        catalog.SetGeometry(new VisualizerResourceId(RuneGeometryId.Value), CreateDisc(2));
+        catalog.SetGeometry(new VisualizerResourceId(RuneGeometryId.Value), CreateDisc(24));
         catalog.SetGeometry(new VisualizerResourceId(ThreadGeometryId.Value),
             new VisualizerGeometry(1,
                 [
