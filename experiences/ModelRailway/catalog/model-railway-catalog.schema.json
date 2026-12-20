@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/experiences/ModelRailway/catalog/model-railway-catalog.schema.json",
+  "title": "Model Railway Catalogue",
+  "description": "Versioned catalogue records separating purchasable scale-model parts from historical prototype claims and simulation parameters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "catalogueKey",
+    "revision",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogueKey": {
+      "const": "model-railway"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "kind",
+        "title",
+        "uri",
+        "retrievedOn",
+        "supports",
+        "limitations"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "manufacturer",
+            "museum",
+            "archive",
+            "railway-operator",
+            "book",
+            "journal",
+            "community",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "publishedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "retrievedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "subject",
+        "property",
+        "value",
+        "unit",
+        "status",
+        "sourceIds",
+        "notes"
+      ],
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "enum": [
+            "prototype",
+            "scale-model",
+            "simulation-parameter"
+          ]
+        },
+        "property": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "sourced",
+            "conflicting",
+            "estimated",
+            "incomplete",
+            "unverified"
+          ]
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemId",
+        "revision",
+        "category",
+        "displayName",
+        "recordStatus",
+        "scaleCompatibility",
+        "manufacturerPartNumbers",
+        "prototype",
+        "sources",
+        "claims",
+        "simulationProfile"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]+$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "category": {
+          "enum": [
+            "locomotive",
+            "tender",
+            "passenger-car",
+            "freight-car",
+            "track",
+            "turnout",
+            "crossing",
+            "signal",
+            "building",
+            "bridge",
+            "tunnel",
+            "scenery",
+            "wiring",
+            "controller",
+            "tool",
+            "fuel",
+            "maintenance"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordStatus": {
+          "enum": [
+            "research-seed",
+            "sourced",
+            "conflicting",
+            "incomplete",
+            "unverified"
+          ]
+        },
+        "scaleCompatibility": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "manufacturerPartNumbers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "manufacturer",
+              "partNumber"
+            ],
+            "properties": {
+              "manufacturer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "partNumber": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "prototype": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "classOrDesignation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "builder": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "railwayOrOperator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "servicePeriod": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gauge": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "simulationProfile": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "profileKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parameterSetRevision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "enum": [
+                "illustrative",
+                "derived",
+                "fitted",
+                "validated"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
