@@ -78,6 +78,8 @@ public sealed class AcademyRenderFrameFactoryTests
         Assert.NotNull(runeGeometry);
         Assert.Equal(25, runeGeometry.Vertices.Count);
         Assert.Equal(72, runeGeometry.Indices.Count);
+        Assert.All(first.Frame.Commands.Where(command => command.Geometry.Value == 3),
+            command => Assert.Equal(72, command.IndexCount));
         for (var index = 0; index < runeGeometry.Indices.Count; index += 3)
         {
             var a = runeGeometry.Vertices[(int)runeGeometry.Indices[index]].Position;
