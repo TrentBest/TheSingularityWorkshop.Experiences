@@ -30,3 +30,7 @@ Run focused tests with:
 ## Public API documentation
 
 The public domain surface carries XML documentation comments and the project emits an XML documentation file during build. The API describes its host-neutral inputs and outputs explicitly: timestamps are nanoseconds, rune positions are metres in the declared coordinate frame, normalized progress/intensity values are in the range [0, 1], and recipe-owned strain/cadence settings are not global spell defaults. The evaluator consumes normalized observations and already-accepted affordance results; it does not acquire devices or perform spatial recognition.
+
+## Multi-effector integration boundary
+
+The current session input is a normalized pair of hand contacts at one timestamp. That is a deterministic Experience-domain fixture; it is not proof that independently sampled hands were synchronized or accepted atomically by Gestures. The next provider seam is documented in [Multi-effector phase handoff requirements](../../docs/contracts/WEAVE_MULTI_EFFECTOR_CONSUMER_REQUIREMENTS.md). Gestures must own the generic synchronized phase result; Experiences maps that result to its recipe and retains spell progress, strain, burnout and completion authority. No Gestures package/project dependency is added until CiAi's exact-commit dependency gate authorizes it.
