@@ -50,7 +50,7 @@ public sealed class AcademyRenderFrameFactoryTests
         Assert.Equal("academy-observer", first.Frame.ObserverId);
         Assert.Equal(9L, first.Frame.ObserverRevision);
         Assert.Equal(snapshot.CoordinateFrameId, first.Frame.CoordinateFrame);
-        Assert.Equal("metre", first.Frame.SpatialUnit);
+        Assert.Equal("meters", first.Frame.SpatialUnit);
         Assert.True(first.Frame.HasSourceProvenance);
         Assert.True(first.Frame.HasObserverProvenance);
         Assert.True(first.Frame.HasSpatialProvenance);
