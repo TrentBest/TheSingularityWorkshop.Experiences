@@ -143,6 +143,18 @@ The current ConstructorBots `development` source has advanced from the 2026-12-1
 - The agent advances the real `ConstructionSystem` project. The host calls `RealizeDesignedFacility` only after the project reaches `WorkComplete`, producing the planned Refinery output.
 - Chromium verifies the bot transitions through Working and Completed, consumes the RawOre, and exposes the realized output. The Yard smoke test verifies the fleet identity and staged state.
 
+### Candidate capability evidence — not portable MicroBundle registrations
+
+| Candidate capability | Current source evidence | Portable/provider status |
+|---|---|---|
+| `workshop.construction.project-inspection` | Yard/Worksite snapshots expose project state, work completed/required, assigned bot identity, and output realization state. | Domain evidence exists; no separately published MicroBundle provider. |
+| `workshop.construction.material-inventory` | Simulation facility stock is visible; the bot workcell begins with one RawOre and the work loop consumes it. | Domain evidence exists; inventory access is not yet a portable semantic provider. |
+| `workshop.construction.logistics-planning` | The bounded Yard path supports service-hauler assignment and mine delivery through the existing Simulation session. | Bounded scenario behavior only; no general route-planning MicroBundle is registered. |
+| `workshop.construction.machine-dispatch` | The Worksite exposes a proximity-gated button that starts the existing FSM_API `ConstructionBotWorkAgent`. | Browser interaction is implemented, but the dispatch still calls a direct Blazor/C# handler; it is not yet a host-neutral FSM_UserIO semantic capability provider. |
+| `workshop.construction.project-execution` | The agent advances a real `ConstructionSystem` project and realizes its planned Refinery only after `WorkComplete`. | Simulation behavior is verified; no portable MicroBundle artifact/provider is published. |
+| `workshop.construction.world-presentation` | Renderer → Visualize composes the Worksite, state-driven ConstructorBot parts, and realized output module. | Browser source composition is verified; no immutable presentation MicroBundle is published. |
+
+These rows describe evidence behind the candidate requirements, not registered capability IDs, portable MicroBundles, or manifest entries. The next domain-facing refinement is to route machine dispatch through the shared semantic interaction/capability contract rather than leaving it as a browser-specific direct handler. Physics contact and StoryBuilder progression remain separate supporting contracts, not substitutes for these domain capabilities.
 ### Shared manifest/runtime boundary — intentionally not duplicated
 
 The Worksite is **not yet** a manifest-loaded five-host runtime. ConstructorBots will supply its world, Simulation rules, semantic interactions, and visual assets to the shared Workshop pipeline; it will not implement a local session-manifest parser, MicroBundle resolver, RuntimeAssembly builder, or second execution engine.
