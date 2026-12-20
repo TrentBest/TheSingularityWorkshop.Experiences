@@ -9,6 +9,7 @@
     "schemaVersion",
     "catalogueKey",
     "revision",
+    "scaleDefinitions",
     "items"
   ],
   "properties": {
@@ -26,6 +27,13 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/item"
+      }
+    },
+    "scaleDefinitions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scaleDefinition"
       }
     }
   },
@@ -327,8 +335,54 @@
             },
             "notes": {
               "type": "string"
+            },
+            "simulationDomain": {
+              "enum": [
+                "scale-model-locomotive",
+                "prototype-vehicle"
+              ]
             }
-          }
+          },
+          "required": [
+            "profileKey",
+            "parameterSetRevision",
+            "status",
+            "simulationDomain"
+          ]
+        }
+      }
+    },
+    "scaleDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scaleId",
+        "label",
+        "ratioDenominator",
+        "representation",
+        "notes"
+      ],
+      "properties": {
+        "scaleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ratioDenominator": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "representation": {
+          "enum": [
+            "model",
+            "full-size"
+          ]
+        },
+        "notes": {
+          "type": "string"
         }
       }
     }
