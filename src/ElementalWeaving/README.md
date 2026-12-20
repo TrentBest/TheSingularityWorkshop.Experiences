@@ -34,3 +34,11 @@ The public domain surface carries XML documentation comments and the project emi
 ## Multi-effector integration boundary
 
 The current session input is a normalized pair of hand contacts at one timestamp. That is a deterministic Experience-domain fixture; it is not proof that independently sampled hands were synchronized or accepted atomically by Gestures. The next provider seam is documented in [Multi-effector phase handoff requirements](../../docs/contracts/WEAVE_MULTI_EFFECTOR_CONSUMER_REQUIREMENTS.md). Gestures must own the generic synchronized phase result; Experiences maps that result to its recipe and retains spell progress, strain, burnout and completion authority. No Gestures package/project dependency is added until CiAi's exact-commit dependency gate authorizes it.
+
+## Production presentation boundary
+
+The Academy production scene is owned by the Workshop rendering path: **Experience snapshot → Renderer → Visualize → host surface**. Experiences retains all spell rules and publishes immutable, revisioned presentation state; Renderer owns observer-relative representation and neutral frame commands; Visualize owns resource realization and backend execution; AnyApp/MyVR/WebApp own device and surface lifecycle.
+
+The current browser lesson is a simulated teaching preview only. Its inline illustration is not evaluator output, live tracking, or production rendering. SVG is not the production target for this Experience, and it must not be replaced by a hand-written Canvas/WebGL/Three.js renderer. Reuse the existing Visualize `RendererFrameAdapter`, resource contracts, and GPU backend path. The detailed boundary and evidence ladder are in [Elemental Weaving presentation handoff](../../docs/contracts/ELEMENTAL_WEAVING_PRESENTATION_HANDOFF.md); implementation is tracked by [Experiences #88](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/88) and [Visualize #67](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/67).
+
+A software-Vulkan readback can establish deterministic backend correctness, but does not establish physical-GPU performance, AnyApp/MyVR host presentation, or headset verification. No Visualize/Renderer package dependency is added until CiAi's exact-commit dependency gate authorizes the runtime capability composition.
