@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+    <WorkshopVisualizeRoot Condition="'$(WorkshopVisualizeRoot)' == ''">$(MSBuildThisFileDirectory)../../VisualizeSource</WorkshopVisualizeRoot>
+    <WorkshopRendererAdapterProject Condition="Exists('$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj')">$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj</WorkshopRendererAdapterProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ElementalWeaving/TheSingularityWorkshop.Experiences.ElementalWeaving.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WorkshopRendererAdapterProject)' != ''">
+    <ProjectReference Include="$(WorkshopRendererAdapterProject)" />
+  </ItemGroup>
+  <Target Name="RequireVisualizeSource" BeforeTargets="ResolveReferences"
+          Condition="'$(WorkshopRendererAdapterProject)' == ''">
+    <Error Text="Academy presentation integration requires TheSingularityWorkshop.Visualize checked out at '$(WorkshopVisualizeRoot)'. Set WorkshopVisualizeRoot to that checkout." />
+  </Target>
+</Project>
