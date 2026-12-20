@@ -48,7 +48,7 @@ public static class AcademyRenderFrameFactory
             var position = ToVector3(rune.Position);
             var transform = Matrix4x4.CreateScale(0.11f)
                 * Matrix4x4.CreateTranslation(position.X, position.Y, position.Z + 0.03f);
-            commands.Add(Command(RuneGeometryId, material, transform, 36, rune.SemanticId, "rune-anchor"));
+            commands.Add(Command(RuneGeometryId, material, transform, RuneIndexCount, rune.SemanticId, "rune-anchor"));
         }
 
         foreach (var thread in snapshot.Threads.OrderBy(value => value.SemanticId, StringComparer.Ordinal))
@@ -131,7 +131,7 @@ public static class AcademyRenderFrameFactory
                 ],
                 [0, 1, 2, 0, 2, 3]));
 
-        catalog.SetGeometry(new VisualizerResourceId(RuneGeometryId.Value), CreateDisc(24));
+        catalog.SetGeometry(new VisualizerResourceId(RuneGeometryId.Value), CreateDisc(RuneSides));
         catalog.SetGeometry(new VisualizerResourceId(ThreadGeometryId.Value),
             new VisualizerGeometry(1,
                 [
@@ -295,6 +295,8 @@ public static class AcademyRenderFrameFactory
         return hash == 0 ? 1UL : hash;
     }
 
+    private const int RuneSides = 24;
+    private const int RuneIndexCount = RuneSides * 3;
     private const int SphereIndexCount = 12 * 8 * 6;
 }
 
