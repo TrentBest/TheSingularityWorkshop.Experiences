@@ -1,0 +1,31 @@
+name: Model Railway catalogue integrity
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - "experiences/ModelRailway/catalog/**"
+      - ".github/workflows/model-railway-catalog.yml"
+  pull_request:
+    paths:
+      - "experiences/ModelRailway/catalog/**"
+      - ".github/workflows/model-railway-catalog.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue:
+    name: Validate catalogue identity and provenance
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out development source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check catalogue validator syntax
+        run: node --check experiences/ModelRailway/catalog/model-railway-catalog.mjs
+      - name: Test catalogue integrity and immutable snapshots
+        run: node --test experiences/ModelRailway/catalog/model-railway-catalog.test.mjs
