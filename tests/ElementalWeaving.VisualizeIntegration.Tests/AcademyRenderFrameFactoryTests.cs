@@ -61,6 +61,19 @@ public sealed class AcademyRenderFrameFactoryTests
         Assert.Equal(11, first.CommandCount);
         Assert.All(first.Frame.Commands, command => Assert.True(command.IsValid));
         Assert.All(first.Frame.Commands, command => Assert.True(command.Entity.IsValid));
+        Assert.All(first.Frame.Commands, command => Assert.True(command.PartId.IsValid));
+
+        var threadDraws = first.Frame.Commands
+            .Where(command => command.Geometry.Value == 4)
+            .GroupBy(command => command.Entity.Value)
+            .ToArray();
+        Assert.Equal(2, threadDraws.Length);
+        Assert.All(threadDraws, group =>
+        {
+            Assert.Equal(2, group.Count());
+            Assert.Equal(2, group.Select(command => command.PartId.Value).Distinct().Count());
+        });
+
         Assert.True(first.ResourceCatalog.TryGetGeometry(new VisualizerResourceId(5), out var sphere));
         Assert.NotNull(sphere);
     }
