@@ -13,7 +13,7 @@ The existing browser lesson remains a **simulated teaching preview** while the r
 ## Ownership and data flow
 
 1. **Experiences** owns authoritative spell and lesson state: recipe, rune identities and deterministic placements, Spirit/Soul policy, accepted procedure evidence, progress, strain/recovery/burnout, interruption, completion, and observer-perception policy.
-2. Experiences publishes an immutable, revisioned presentation snapshot. It contains only the state needed to manifest the scene: stable semantic IDs, rune placements, thread endpoints/progress, sphere state, observer visibility decisions, guidance affordances, coordinate-frame identity, units, and source revision.
+2. Experiences publishes an immutable, revisioned presentation snapshot. The first implemented Academy snapshot carries stable semantic IDs, rune placements, thread progress, sphere state, observer visibility decisions, guidance affordances, coordinate-frame identity, and source/observer revisions. It does not yet carry hand-pose coordinates, explicit thread endpoint geometry, or a renderer resource catalog; those must come from the appropriate host/provider and scene-resource composition, never be fabricated by the Experience.
 3. **Renderer** consumes the host's observer context and Experience-owned semantic scene inputs. It owns Event Horizon/bucket classification, representation choice, and renderer-neutral `RenderFrame` output. It must preserve stable entity/part identity and source/observer provenance. It does not own spell rules or visual treatment.
 4. **Visualize** consumes the existing Renderer adapter output, resolves resource identities/ranges, manifests geometry/materials/instances, reuses valid work, and executes the selected backend. It owns no Academy game rules, input acquisition, or host lifecycle.
 5. **AnyApp/MyVR/WebApp** own device/window/browser lifecycle, input mapping, camera/observer updates, and the final surface. The same semantic snapshot and Renderer frame contract should remain host-neutral.
@@ -31,8 +31,8 @@ The existing browser lesson remains a **simulated teaching preview** while the r
 The first spatial Academy scene should be deliberately small and meaningful:
 
 - a casting plane with five stable rune anchors;
-- two hand/effector guide anchors, driven only by host-normalized observations;
-- thread segments whose endpoints/progress are projections of authoritative Experience state;
+- two hand/effector guide anchors, driven only by host-normalized observations (not yet present in the current snapshot contract; do not synthesize positions);
+- thread segments whose progress is projected from authoritative Experience state, with endpoint geometry supplied by the scene/resource composition;
 - a sphere whose growth is driven by the Experience evaluator's accepted progress;
 - observer-dependent visibility for Spirit/Soul and in-progress manifestations;
 - high detail near the active casting plane and cheaper context representations farther away.
