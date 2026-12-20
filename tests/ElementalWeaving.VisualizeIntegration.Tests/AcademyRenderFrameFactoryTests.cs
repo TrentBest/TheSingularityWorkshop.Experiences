@@ -2,6 +2,7 @@ using System.Numerics;
 using TheSingularityWorkshop.Experiences.ElementalWeaving;
 using TheSingularityWorkshop.Experiences.ElementalWeaving.VisualizeIntegration;
 using TheSingularityWorkshop.Renderer;
+using TheSingularityWorkshop.Visualize;
 using Xunit;
 
 namespace TheSingularityWorkshop.Experiences.ElementalWeaving.VisualizeIntegration.Tests;
