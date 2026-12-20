@@ -50,24 +50,43 @@ public sealed class AcademyPresentationSnapshot
 
     /// <summary>Current immutable scene-projection schema.</summary>
     public const int CurrentSchemaVersion = 1;
+    /// <summary>Version of the immutable presentation schema.</summary>
     public int SchemaVersion { get; }
+    /// <summary>Stable identity of the evaluated cast.</summary>
     public string CastId { get; }
+    /// <summary>Identity of the recipe evaluated by the domain.</summary>
     public string RecipeId { get; }
+    /// <summary>Monotonic revision supplied by the owning session.</summary>
     public long SourceRevision { get; }
+    /// <summary>Opaque source revision identity supplied by the owner.</summary>
     public string SourceRevisionId { get; }
+    /// <summary>Stable identity of the observer used for visibility filtering.</summary>
     public string ObserverId { get; }
+    /// <summary>Revision of the observer profile used for this projection.</summary>
     public long ObserverRevision { get; }
+    /// <summary>Coordinate frame in which semantic rune positions are expressed.</summary>
     public string CoordinateFrameId { get; }
+    /// <summary>Authoritative evaluator state at projection time.</summary>
     public WeaveSessionState SessionState { get; }
+    /// <summary>Evaluator interruption reason, if any.</summary>
     public WeaveInterruptionReason InterruptionReason { get; }
+    /// <summary>Monotonic timestamp of the source session snapshot.</summary>
     public long TimestampNanoseconds { get; }
+    /// <summary>Domain-computed manifestation progress.</summary>
     public double SphereProgress { get; }
+    /// <summary>Domain-computed casting strain.</summary>
     public double Strain { get; }
+    /// <summary>Whether the evaluator has raised its strain warning.</summary>
     public bool StrainWarning { get; }
+    /// <summary>Whether this observer may see hand-position guidance.</summary>
     public bool HandPositionsVisible { get; }
+    /// <summary>Whether this observer may perceive the manifestation sphere.</summary>
     public bool SphereVisible { get; }
+    /// <summary>Guidance availability resolved independently of spell progression.</summary>
     public AcademyGuidanceAvailability Guidance { get; }
+    /// <summary>Observer-filtered semantic rune anchors.</summary>
     public IReadOnlyList<AcademyRuneMarker> Runes { get; }
+    /// <summary>Observer-filtered thread progress segments.</summary>
     public IReadOnlyList<AcademyThreadSegment> Threads { get; }
 
     /// <summary>
