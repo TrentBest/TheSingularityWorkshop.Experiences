@@ -77,6 +77,66 @@ public sealed class StoryBuilderExperienceProjectionResolverTests
     }
 
     [Fact]
+    public void ParsesStoryBuilderExporterEnvelopeAndResolvesCanonicalDeclarations()
+    {
+        const string json = """
+        {
+          "schema": "storybuilder.experience-projection.v1",
+          "projection": {
+            "workspaceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "experienceId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+            "experienceRevisionId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+            "medium": "interactive",
+            "host": "AnyApp",
+            "outputProfile": "desktop",
+            "content": [
+              {
+                "referenceId": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+                "kind": "story",
+                "targetId": "11111111-1111-4111-8111-111111111111",
+                "targetRevisionId": null,
+                "sequence": 0,
+                "attribution": "authored-in-workspace"
+              }
+            ],
+            "children": [
+              {
+                "experienceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+                "revisionId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+                "sequence": 0,
+                "attribution": "nested-experience"
+              }
+            ]
+          }
+        }
+        """;
+
+        var projection = StoryBuilderExperienceProjectionArtifactParser.Parse(json);
+        var result = StoryBuilderExperienceProjectionResolver.Resolve(projection, Bindings());
+
+        Assert.Equal(RootId, projection.ExperienceId);
+        Assert.Equal(RootRevision, projection.ExperienceRevisionId);
+        Assert.Equal(7001UL, result.CanonicalManifest.ExperienceId);
+        Assert.Equal(7002UL, Assert.Single(result.Children).CanonicalManifest.ExperienceId);
+        Assert.Null(Assert.Single(result.Provenance.ContentReferences).TargetRevisionId);
+    }
+
+    [Fact]
+    public void ArtifactParserRejectsUnknownEnvelopeProperties()
+    {
+        const string json = """
+        {
+          "schema": "storybuilder.experience-projection.v1",
+          "projection": {},
+          "runtimeManifest": {}
+        }
+        """;
+
+        Assert.Throws<System.Text.Json.JsonException>(() =>
+            StoryBuilderExperienceProjectionArtifactParser.Parse(json));
+    }
+
+    [Fact]
     public void MissingPinnedChildRevisionFailsClosed()
     {
         var exception = Assert.Throws<InvalidOperationException>(() =>
