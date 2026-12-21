@@ -201,7 +201,15 @@ public sealed class StoryBuilderExperienceProjectionResolverTests
         Assert.Equal(
             forward.CanonicalManifest.ToCanonicalJson(),
             reversed.CanonicalManifest.ToCanonicalJson());
-        Assert.Equal(forward.Provenance, reversed.Provenance);
+        Assert.Equal(forward.Provenance.WorkspaceId, reversed.Provenance.WorkspaceId);
+        Assert.Equal(forward.Provenance.ExperienceId, reversed.Provenance.ExperienceId);
+        Assert.Equal(forward.Provenance.ExperienceRevisionId, reversed.Provenance.ExperienceRevisionId);
+        Assert.Equal(forward.Provenance.ProjectionSchema, reversed.Provenance.ProjectionSchema);
+        Assert.Equal(forward.Provenance.Medium, reversed.Provenance.Medium);
+        Assert.Equal(forward.Provenance.Host, reversed.Provenance.Host);
+        Assert.Equal(forward.Provenance.OutputProfile, reversed.Provenance.OutputProfile);
+        Assert.Equal(forward.Provenance.ContentReferences, reversed.Provenance.ContentReferences);
+        Assert.Equal(forward.Provenance.ChildReferences, reversed.Provenance.ChildReferences);
         Assert.Equal(
             forward.Children.Select(child => child.CanonicalManifest.ToCanonicalJson()),
             reversed.Children.Select(child => child.CanonicalManifest.ToCanonicalJson()));
