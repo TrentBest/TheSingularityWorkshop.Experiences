@@ -22,11 +22,13 @@ public static class ModelRailwayCatalogValidator
             return ["Catalogue must contain an items array."];
 
         var scaleIds = new HashSet<string>(StringComparer.Ordinal);
+        var modelScaleIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var scale in scales.EnumerateArray())
         {
             var id = ReadString(scale, "scaleId");
             if (id is null) { errors.Add("Every scale definition requires scaleId."); continue; }
             if (!scaleIds.Add(id)) errors.Add($"Duplicate scaleId '{id}'.");
+            if (ReadString(scale, "representation") == "model") modelScaleIds.Add(id);
             if (ReadNumber(scale, "ratioDenominator") is not > 0)
                 errors.Add($"Scale '{id}' must have a positive ratio denominator.");
         }
@@ -73,7 +75,7 @@ public static class ModelRailwayCatalogValidator
                 if (domain == "prototype-vehicle" &&
                     item.TryGetProperty("scaleCompatibility", out var modelScales) &&
                     modelScales.ValueKind == JsonValueKind.Array &&
-                    modelScales.EnumerateArray().Any(x => x.ValueKind == JsonValueKind.String && scaleIds.Contains(x.GetString()!)))
+                    modelScales.EnumerateArray().Any(x => x.ValueKind == JsonValueKind.String && modelScaleIds.Contains(x.GetString()!)))
                     errors.Add($"Item '{itemId}' cannot mix a prototype-vehicle profile with model-scale compatibility; use an explicit full-size scale record.");
             }
         }
