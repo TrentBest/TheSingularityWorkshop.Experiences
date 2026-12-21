@@ -15,6 +15,8 @@ public static class ModelRailwayCatalogValidator
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
         var errors = new List<string>();
+        if (root.ValueKind != JsonValueKind.Object)
+            return ["Catalogue root must be an object."];
 
         if (!root.TryGetProperty("scaleDefinitions", out var scales) || scales.ValueKind != JsonValueKind.Array)
             return ["Catalogue must contain a scaleDefinitions array."];
@@ -25,6 +27,7 @@ public static class ModelRailwayCatalogValidator
         var modelScaleIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var scale in scales.EnumerateArray())
         {
+            if (scale.ValueKind != JsonValueKind.Object) { errors.Add("Every scale definition must be an object."); continue; }
             var id = ReadString(scale, "scaleId");
             if (id is null) { errors.Add("Every scale definition requires scaleId."); continue; }
             if (!scaleIds.Add(id)) errors.Add($"Duplicate scaleId '{id}'.");
@@ -36,6 +39,7 @@ public static class ModelRailwayCatalogValidator
         var itemIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var item in items.EnumerateArray())
         {
+            if (item.ValueKind != JsonValueKind.Object) { errors.Add("Every catalogue item must be an object."); continue; }
             var itemId = ReadString(item, "itemId") ?? "<missing>";
             if (itemId == "<missing>") errors.Add("Every item requires itemId.");
             else if (!itemIds.Add(itemId)) errors.Add($"Duplicate itemId '{itemId}'.");
@@ -49,6 +53,7 @@ public static class ModelRailwayCatalogValidator
             if (item.TryGetProperty("sources", out var sources) && sources.ValueKind == JsonValueKind.Array)
                 foreach (var source in sources.EnumerateArray())
                 {
+                    if (source.ValueKind != JsonValueKind.Object) { errors.Add($"Item '{itemId}' contains a source that is not an object."); continue; }
                     var sourceId = ReadString(source, "sourceId");
                     if (sourceId is null) errors.Add($"Item '{itemId}' contains a source without sourceId.");
                     else if (!sourceIds.Add(sourceId)) errors.Add($"Item '{itemId}' contains duplicate sourceId '{sourceId}'.");
@@ -58,6 +63,7 @@ public static class ModelRailwayCatalogValidator
             if (item.TryGetProperty("claims", out var claims) && claims.ValueKind == JsonValueKind.Array)
                 foreach (var claim in claims.EnumerateArray())
                 {
+                    if (claim.ValueKind != JsonValueKind.Object) { errors.Add($"Item '{itemId}' contains a claim that is not an object."); continue; }
                     var claimId = ReadString(claim, "claimId");
                     if (claimId is null) errors.Add($"Item '{itemId}' contains a claim without claimId.");
                     else if (!claimIds.Add(claimId)) errors.Add($"Item '{itemId}' contains duplicate claimId '{claimId}'.");
@@ -84,12 +90,12 @@ public static class ModelRailwayCatalogValidator
     }
 
     private static string? ReadString(JsonElement element, string property) =>
-        element.TryGetProperty(property, out var value) && value.ValueKind == JsonValueKind.String
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(property, out var value) && value.ValueKind == JsonValueKind.String
             ? value.GetString()
             : null;
 
     private static double? ReadNumber(JsonElement element, string property) =>
-        element.TryGetProperty(property, out var value) && value.ValueKind == JsonValueKind.Number
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(property, out var value) && value.ValueKind == JsonValueKind.Number
             ? value.GetDouble()
             : null;
 }
