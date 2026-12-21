@@ -113,6 +113,43 @@ public sealed class AcademyRenderFrameFactoryTests
     }
 
     [Fact]
+    public void Magic_user_alignment_changes_projected_draws_without_mutating_spell_truth()
+    {
+        var domain = ActiveCast();
+        var progressBefore = domain.SphereProgress;
+
+        var goodMage = AcademyPresentationSnapshot.Create(
+            domain, MagicObserverProfile.MagicUser(ElementalAspect.Spirit),
+            "good-mage-observer", 10, 44, "academy-session-revision-44",
+            AcademyGuidanceContext.BeyondCampus);
+        var evilMage = AcademyPresentationSnapshot.Create(
+            domain, MagicObserverProfile.MagicUser(ElementalAspect.Soul),
+            "evil-mage-observer", 11, 44, "academy-session-revision-44",
+            AcademyGuidanceContext.BeyondCampus);
+
+        var goodFrame = AcademyRenderFrameFactory.Create(goodMage, HostView());
+        var evilFrame = AcademyRenderFrameFactory.Create(evilMage, HostView());
+
+        // The cast uses Soul. A Spirit-aligned observer cannot perceive that rune or its
+        // contribution, while a Soul-aligned observer can. Both still see the Fire contribution.
+        Assert.Equal(4, goodFrame.VisibleRuneCount);
+        Assert.Equal(1, goodFrame.VisibleThreadCount);
+        Assert.True(goodFrame.SphereVisible);
+        Assert.Equal(8, goodFrame.CommandCount);
+
+        Assert.Equal(5, evilFrame.VisibleRuneCount);
+        Assert.Equal(2, evilFrame.VisibleThreadCount);
+        Assert.True(evilFrame.SphereVisible);
+        Assert.Equal(11, evilFrame.CommandCount);
+
+        Assert.Equal("good-mage-observer", goodFrame.Frame.ObserverId);
+        Assert.Equal(10L, goodFrame.Frame.ObserverRevision);
+        Assert.Equal("evil-mage-observer", evilFrame.Frame.ObserverId);
+        Assert.Equal(11L, evilFrame.Frame.ObserverRevision);
+        Assert.Equal(progressBefore, domain.SphereProgress);
+    }
+
+    [Fact]
     public void Missing_host_view_is_not_synthesized_by_the_experience_adapter()
     {
         var domain = ActiveCast();
