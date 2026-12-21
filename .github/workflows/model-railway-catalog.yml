@@ -35,3 +35,7 @@ jobs:
         run: node --check experiences/ModelRailway/layout/model-railway-layout.mjs
       - name: Test layout geometry, Hermit snap proposals, and closed-loop validation
         run: node --test experiences/ModelRailway/layout/model-railway-layout.test.mjs
+      - name: Check parametric HO track mesh compiler syntax
+        run: node --check experiences/ModelRailway/layout/model-railway-track-mesh.mjs
+      - name: Test parametric HO track mesh geometry
+        run: node --test experiences/ModelRailway/layout/model-railway-track-mesh.test.mjs
