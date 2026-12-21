@@ -40,13 +40,14 @@ export function createTrackPieceDefinition(input) {
   return freeze({ partId, scaleId, ports: ports.map(port => ({ ...port, headingRadians: normalizeAngle(port.headingRadians) })), bounds: { ...bounds } });
 }
 
-export function createTrackLayout({ scaleId = "HO", tableWidth, tableDepth, placements = [] }) {
+export function createTrackLayout({ scaleId = "HO", revision = 1, tableWidth, tableDepth, placements = [] }) {
   if (typeof scaleId !== "string" || !scaleId.trim()) throw new TypeError("Layout scale identity is required.");
+  if (!Number.isSafeInteger(revision) || revision < 1) throw new RangeError("Layout revision must be a positive safe integer.");
   if (!finite(tableWidth) || tableWidth <= 0 || !finite(tableDepth) || tableDepth <= 0) {
     throw new RangeError("Table dimensions must be finite positive values in metres.");
   }
   if (!Array.isArray(placements)) throw new TypeError("Placements must be an array.");
-  const snapshot = { schema: "singularity.model-railway-layout.v1", revision: 1, scaleId, units: "metres", tableWidth, tableDepth, placements: placements.map(p => ({ ...p, position: { ...p.position } })) };
+  const snapshot = { schema: "singularity.model-railway-layout.v1", revision, scaleId, units: "metres", tableWidth, tableDepth, placements: placements.map(p => ({ ...p, position: { ...p.position } })) };
   const result = validateTrackLayout(snapshot);
   if (result.errors.length) throw new RangeError(result.errors.map(e => e.message).join(" "));
   return freeze(snapshot);
