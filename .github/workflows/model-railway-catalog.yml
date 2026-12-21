@@ -1,22 +1,24 @@
-name: Model Railway catalogue integrity
+name: Model Railway catalogue and layout integrity
 
 on:
   push:
     branches: [development]
     paths:
       - "experiences/ModelRailway/catalog/**"
+      - "experiences/ModelRailway/layout/**"
       - ".github/workflows/model-railway-catalog.yml"
   pull_request:
     paths:
       - "experiences/ModelRailway/catalog/**"
+      - "experiences/ModelRailway/layout/**"
       - ".github/workflows/model-railway-catalog.yml"
 
 permissions:
   contents: read
 
 jobs:
-  catalogue:
-    name: Validate catalogue identity and provenance
+  model-railway:
+    name: Validate catalogue and layout contracts
     runs-on: ubuntu-24.04
     steps:
       - name: Check out development source
@@ -29,3 +31,7 @@ jobs:
         run: node --check experiences/ModelRailway/catalog/model-railway-catalog.mjs
       - name: Test catalogue integrity and immutable snapshots
         run: node --test experiences/ModelRailway/catalog/model-railway-catalog.test.mjs
+      - name: Check layout planner syntax
+        run: node --check experiences/ModelRailway/layout/model-railway-layout.mjs
+      - name: Test layout geometry, Hermit snap proposals, and closed-loop validation
+        run: node --test experiences/ModelRailway/layout/model-railway-layout.test.mjs
