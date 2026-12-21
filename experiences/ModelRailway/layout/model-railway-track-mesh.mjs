@@ -31,6 +31,9 @@ function pathMetrics(centerline) {
   let totalLength = 0;
   for (let i = 0; i < centerline.length - 1; i++) {
     const a = centerline[i], b = centerline[i + 1];
+    if (Math.abs((b.y ?? 0) - (a.y ?? 0)) > 1e-9) {
+      throw new RangeError("Track mesh compiler currently accepts level centerlines only; graded geometry needs a 3D sweep.");
+    }
     const dx = b.x - a.x, dz = b.z - a.z;
     const length = Math.hypot(dx, dz);
     if (length <= 1e-9) throw new RangeError(`Centerline segment ${i} has zero length.`);
@@ -109,6 +112,9 @@ export function createHoTrackMesh({
   }
 
   const tieCount = Math.floor(metrics.totalLength / tieSpacingMetres) + 1;
+  if (!Number.isSafeInteger(tieCount) || tieCount > 100_000) {
+    throw new RangeError("Tie spacing would generate an unsafe number of sleepers.");
+  }
   for (let i = 0; i <= tieCount; i++) {
     const distance = Math.min(i * tieSpacingMetres, metrics.totalLength);
     const { point, tangent } = samplePath(metrics, distance);
