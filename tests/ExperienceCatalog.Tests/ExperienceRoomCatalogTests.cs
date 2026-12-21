@@ -60,4 +60,53 @@ public sealed class ExperienceRoomCatalogTests
 
         Assert.Throws<EndOfStreamException>(() => catalog.Unpack(stream));
     }
+
+    [Fact]
+    public void ModelRailwayCatalogue_AcceptsScaleAndSourceConsistentRecords()
+    {
+        var json = """
+        {
+          "scaleDefinitions": [
+            { "scaleId": "HO", "label": "HO", "ratioDenominator": 87, "representation": "model", "notes": "" },
+            { "scaleId": "FULL_SIZE", "label": "Full size", "ratioDenominator": 1, "representation": "full-size", "notes": "" }
+          ],
+          "items": [
+            {
+              "itemId": "locomotive.ho.001",
+              "scaleCompatibility": ["HO"],
+              "sources": [{ "sourceId": "maker-1" }],
+              "claims": [{ "claimId": "model-mass", "sourceIds": ["maker-1"] }],
+              "simulationProfile": { "simulationDomain": "scale-model-locomotive" }
+            }
+          ]
+        }
+        """;
+
+        Assert.Empty(ModelRailwayCatalogValidator.Validate(json));
+    }
+
+    [Fact]
+    public void ModelRailwayCatalogue_RejectsDuplicateIdsAndUnresolvedReferences()
+    {
+        var json = """
+        {
+          "scaleDefinitions": [
+            { "scaleId": "HO", "ratioDenominator": 87 },
+            { "scaleId": "HO", "ratioDenominator": 87 }
+          ],
+          "items": [
+            { "itemId": "duplicate", "scaleCompatibility": ["OO"], "sources": [], "claims": [{ "claimId": "claim", "sourceIds": ["missing"] }] },
+            { "itemId": "duplicate", "scaleCompatibility": [], "sources": [], "claims": [] }
+          ]
+        }
+        """;
+
+        var errors = ModelRailwayCatalogValidator.Validate(json);
+
+        Assert.Contains(errors, error => error.Contains("Duplicate scaleId"));
+        Assert.Contains(errors, error => error.Contains("Duplicate itemId"));
+        Assert.Contains(errors, error => error.Contains("unknown scale"));
+        Assert.Contains(errors, error => error.Contains("unknown source"));
+    }
+
 }
