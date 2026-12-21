@@ -51,6 +51,25 @@ test("layout rejects a track piece outside the table", () => {
   }), /extends beyond the table/);
 });
 
+test("layout rejects overlapping track-piece envelopes", () => {
+  const straight = createTrackPieceDefinition({
+    partId: "research.ho.clearance-straight",
+    scaleId: "HO",
+    ports: [
+      { id: "left", x: 0, z: 0, headingRadians: Math.PI },
+      { id: "right", x: 1, z: 0, headingRadians: 0 },
+    ],
+    bounds: { minX: 0, minZ: -0.05, maxX: 1, maxZ: 0.05 },
+  });
+  assert.throws(() => createTrackLayout({
+    scaleId: "HO", tableWidth: 4, tableDepth: 2,
+    placements: [
+      { placementId: "first", definition: straight, position: { x: 1, z: 1 }, rotationRadians: 0 },
+      { placementId: "overlapping", definition: straight, position: { x: 1.5, z: 1 }, rotationRadians: 0 },
+    ],
+  }), /envelope overlaps placement/);
+});
+
 test("Hermit snap proposal aligns opposing connector headings and commits only when valid", () => {
   const straight = createTrackPieceDefinition({
     partId: "research.ho.straight",

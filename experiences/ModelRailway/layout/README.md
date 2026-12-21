@@ -4,6 +4,7 @@ This directory contains host-neutral layout-authoring contracts for the first HO
 
 - Track part identities are separate from placed instances.
 - Geometry is supplied by the selected track-part record in metres; this module does not invent manufacturer dimensions.
+- Table bounds and conservative transformed track-piece envelopes are checked. Envelope overlap is rejected as an initial clearance safeguard; this may conservatively reject some curved arrangements whose bounding boxes overlap even when their rail centerlines do not.
 - Connector ports carry local positions and tangent headings. Hermit's snap proposal aligns opposing connector tangents and validates the resulting placement against table bounds.
 - Proposals are immutable and do not change the layout. The Experience commits only an explicit, valid proposal.
 - A closed-loop predicate requires a connected cycle, exactly two ports per piece, and every connector paired once.

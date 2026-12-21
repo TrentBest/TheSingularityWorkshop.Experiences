@@ -85,6 +85,7 @@ export function validateTrackLayout(layout, { snapTolerance = 0.002, headingTole
   const errors = [];
   if (!layout || !Array.isArray(layout.placements)) return { valid: false, errors: [{ path: "$", message: "A layout with placements is required." }] };
   const ids = new Set();
+  const worldBounds = [];
   for (const [index, placement] of layout.placements.entries()) {
     const path = `$.placements[${index}]`;
     if (!placement || typeof placement.placementId !== "string" || !placement.placementId.trim()) {
@@ -99,8 +100,24 @@ export function validateTrackLayout(layout, { snapTolerance = 0.002, headingTole
       errors.push({ path, message: "Placement pose must be finite." }); continue;
     }
     const b = placementBounds(placement);
+    worldBounds.push({ placementId: placement.placementId, bounds: b });
     if (b.minX < -snapTolerance || b.minZ < -snapTolerance || b.maxX > layout.tableWidth + snapTolerance || b.maxZ > layout.tableDepth + snapTolerance) {
       errors.push({ path, message: "Track piece extends beyond the table boundary." });
+    }
+  }
+  // Use transformed piece envelopes as a conservative first clearance test.
+  // Exact curved-rail separation can replace this without changing the layout contract.
+  for (let i = 0; i < worldBounds.length; i++) {
+    for (let j = i + 1; j < worldBounds.length; j++) {
+      const a = worldBounds[i], b = worldBounds[j];
+      const overlapX = Math.min(a.bounds.maxX, b.bounds.maxX) - Math.max(a.bounds.minX, b.bounds.minX);
+      const overlapZ = Math.min(a.bounds.maxZ, b.bounds.maxZ) - Math.max(a.bounds.minZ, b.bounds.minZ);
+      if (overlapX > snapTolerance && overlapZ > snapTolerance) {
+        errors.push({
+          path: a.placementId,
+          message: `Track envelope overlaps placement '${b.placementId}'; clearance is not satisfied.`,
+        });
+      }
     }
   }
   const ports = layout.placements.flatMap(getWorldPorts);
