@@ -190,4 +190,20 @@ public sealed class StoryBuilderExperienceProjectionResolverTests
         Assert.Empty(result.CanonicalManifest.Requirements);
         Assert.Single(result.Provenance.ContentReferences);
     }
+
+    [Fact]
+    public void ResolutionIsIndependentOfBindingCatalogEnumerationOrder()
+    {
+        var projection = Projection();
+        var forward = StoryBuilderExperienceProjectionResolver.Resolve(projection, Bindings());
+        var reversed = StoryBuilderExperienceProjectionResolver.Resolve(projection, Bindings().Reverse());
+
+        Assert.Equal(
+            forward.CanonicalManifest.ToCanonicalJson(),
+            reversed.CanonicalManifest.ToCanonicalJson());
+        Assert.Equal(forward.Provenance, reversed.Provenance);
+        Assert.Equal(
+            forward.Children.Select(child => child.CanonicalManifest.ToCanonicalJson()),
+            reversed.Children.Select(child => child.CanonicalManifest.ToCanonicalJson()));
+    }
 }
