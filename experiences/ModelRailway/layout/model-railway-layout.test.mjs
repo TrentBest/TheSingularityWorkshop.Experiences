@@ -85,11 +85,20 @@ test("scale mismatch and incompatible connector headings are rejected", () => {
     scaleId: "HO", tableWidth: 2, tableDepth: 2,
     placements: [{ placementId: "wrong", definition: wrongScale, position: { x: 0, z: 0 }, rotationRadians: 0 }],
   }), /scale does not match/);
+  const wrongJoin = createTrackPieceDefinition({
+    partId: "research.ho.heading-mismatch",
+    scaleId: "HO",
+    ports: [
+      { id: "left", x: 0, z: 0, headingRadians: Math.PI },
+      { id: "right", x: 1, z: 0, headingRadians: 0 },
+    ],
+    bounds: { minX: 0, minZ: -0.05, maxX: 1, maxZ: 0.05 },
+  });
   const invalid = {
     schema: "singularity.model-railway-layout.v1", scaleId: "HO", tableWidth: 3, tableDepth: 2,
     placements: [
-      { placementId: "a", definition: quarterCurve, position: { x: 0, z: 0 }, rotationRadians: 0 },
-      { placementId: "b", definition: quarterCurve, position: { x: 1, z: 0 }, rotationRadians: 0 },
+      { placementId: "a", definition: wrongJoin, position: { x: 0, z: 1 }, rotationRadians: 0 },
+      { placementId: "b", definition: wrongJoin, position: { x: 1, z: 1 }, rotationRadians: Math.PI },
     ],
   };
   assert.ok(validateTrackLayout(invalid).errors.some(error => error.message.includes("incompatible heading")));
