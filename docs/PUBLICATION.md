@@ -1,6 +1,6 @@
 # Experience publication
 
-Forge and Moniker are host-independent MicroBundles. Their build outputs are ordinary .NET assemblies containing the public parameterless `IMicroBundle` implementation.
+Forge and Moniker are host-independent MicroBundles. Their build outputs are ordinary .NET assemblies containing the public parameterless IMicroBundle implementation.
 
 ## Artifact boundary
 
@@ -60,3 +60,11 @@ This distinction is intentional:
 - **composition** materializes and executes it.
 
 No host is the source of truth for Forge or Moniker.
+
+## Experience-level publication identity
+
+The identity of a published Experience is a separate boundary from the identities of its dependency MicroBundles. Schema v1 currently supplies logical Experience metadata (experienceId, experienceKey, and authored version) and immutable dependency roots. It does not yet define the complete published Experience package, its cross-language canonical bytes, an Experience-level SHA-256, or an immutable publication pointer.
+
+Do not substitute a Git commit/blob SHA, Pages artifact ID, dependency-root digest, Repository-local numeric address, or FSM_COS runtime slot for that missing identity.
+
+See the [immutable Experience publication identity proposal](contracts/EXPERIENCE_PUBLICATION_IDENTITY.md) for the candidate package model, byte framing, provenance boundaries, and decisions still required. It is a review proposal, not an active publication contract; no identity or digest is assigned.
