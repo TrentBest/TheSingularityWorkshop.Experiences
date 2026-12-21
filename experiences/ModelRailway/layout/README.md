@@ -13,3 +13,7 @@ This directory contains host-neutral contracts for the first HO trainset.
 - These contracts do not render track, prove electrical continuity, simulate train motion, or replace Physics.
 
 The first geometry tests use synthetic fixtures solely to prove the contract. They are not purchasable HO track specifications. Physical model-locomotive motion is tracked separately in [Physics #87](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/87); the first playable trainset is tracked in [Experiences #92](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/92).
+
+- `createHoTrackMesh` compiles an explicitly dimensioned local centerline into separate rail and sleeper mesh buffers. HO nominal gauge defaults to 16.5 mm measured between inner rail faces, following NMRA S-3.2. Rail-head width/height and sleeper dimensions/spacing remain explicit asset parameters: the generated rectangular-profile mesh is a parametric visualization asset, not a manufacturer-specific rail profile or purchasable track specification.
+- Track mesh output carries HO representation scale, local coordinate-frame identity, metre units, and an explicit evidence classification. Its geometry is ready for a downstream asset adapter to translate into Visualize resource snapshots; it does not create resource IDs or claim a live Renderer frame.
+- Mesh compiler tests cover nominal gauge, straight and bent centerlines, and invalid/missing dimensions.
