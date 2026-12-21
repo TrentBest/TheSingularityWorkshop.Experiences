@@ -91,7 +91,16 @@ test("Hermit snap proposal aligns opposing connector headings and commits only w
   assert.equal(proposal.placement.position.x, 2);
   const committed = commitTrackPlacement(initial, proposal);
   assert.equal(committed.placements.length, 2);
+  assert.equal(committed.revision, initial.revision + 1);
+  assert.equal(initial.revision, 1);
   assert.equal(initial.placements.length, 1);
+});
+
+test("layout snapshots preserve explicit revisions and reject invalid revisions", () => {
+  const revision = createTrackLayout({ scaleId: "HO", revision: 7, tableWidth: 2, tableDepth: 2 });
+  assert.equal(revision.revision, 7);
+  assert.throws(() => createTrackLayout({ scaleId: "HO", revision: 0, tableWidth: 2, tableDepth: 2 }), /positive safe integer/);
+  assert.throws(() => createTrackLayout({ scaleId: "HO", revision: 1.5, tableWidth: 2, tableDepth: 2 }), /positive safe integer/);
 });
 
 test("scale mismatch and incompatible connector headings are rejected", () => {
