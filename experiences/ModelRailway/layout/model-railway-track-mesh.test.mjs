@@ -45,7 +45,7 @@ test("curved centerline produces oriented rails and sleepers", () => {
 });
 
 test("track mesh rejects missing dimensions and degenerate paths", () => {
-  assert.throws(() => createHoTrackMesh({ centerline: [{ x: 0, z: 0 }, { x: 1, z: 0 }] }), /Gauge must be finite and positive/);
+  assert.throws(() => createHoTrackMesh({ centerline: [{ x: 0, z: 0 }, { x: 1, z: 0 }] }), /Rail head width must be finite and positive/);
   assert.throws(() => createHoTrackMesh({ centerline: [{ x: 0, z: 0 }, { x: 0, z: 0 }], ...profile }), /zero length/);
   assert.throws(() => createHoTrackMesh({ centerline: [{ x: 0, z: 0 }, { x: 1, z: 0, y: 0.01 }], ...profile }), /level centerlines only/);
   assert.throws(() => createHoTrackMesh({
