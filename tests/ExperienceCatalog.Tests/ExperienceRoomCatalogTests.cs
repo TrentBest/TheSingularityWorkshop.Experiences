@@ -109,4 +109,18 @@ public sealed class ExperienceRoomCatalogTests
         Assert.Contains(errors, error => error.Contains("unknown source"));
     }
 
+
+    [Theory]
+    [InlineData("""{"scaleDefinitions":[null],"items":[]}""")]
+    [InlineData("""{"scaleDefinitions":[],"items":[null]}""")]
+    [InlineData("""{"scaleDefinitions":[],"items":[{"itemId":"x","sources":[null],"claims":[]}]}""")]
+    [InlineData("""{"scaleDefinitions":[],"items":[{"itemId":"x","sources":[],"claims":[null]}]}""")]
+    [InlineData("""null""")]
+    public void ModelRailwayCatalogue_MalformedJsonShapesReturnValidationErrors(string json)
+    {
+        var errors = ModelRailwayCatalogValidator.Validate(json);
+
+        Assert.NotEmpty(errors);
+    }
+
 }
