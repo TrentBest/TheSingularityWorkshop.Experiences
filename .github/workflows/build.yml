@@ -474,6 +474,24 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Renderer
           ref: development
           path: Experiences/TheSingularityWorkshop.Renderer
+      - name: Checkout FSM_API source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: Experiences/FSM_API
+      - name: Checkout ProtocolAi source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: Experiences/TheSingularityWorkshop.ProtocolAi
+      - name: Checkout MicroBundleDomain source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: Experiences/TheSingularityWorkshop.MicroBundleDomain
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
