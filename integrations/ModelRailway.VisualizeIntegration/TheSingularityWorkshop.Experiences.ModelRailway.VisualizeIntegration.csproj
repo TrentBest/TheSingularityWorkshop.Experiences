@@ -9,9 +9,13 @@
     <WorkshopVisualizeRoot Condition="'$(WorkshopVisualizeRoot)' == ''">$(MSBuildThisFileDirectory)../../VisualizeSource</WorkshopVisualizeRoot>
     <WorkshopRendererAdapterProject Condition="Exists('$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj')">$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj</WorkshopRendererAdapterProject>
     <WorkshopVisualizeGpuProject Condition="Exists('$(WorkshopVisualizeRoot)/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj')">$(WorkshopVisualizeRoot)/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj</WorkshopVisualizeGpuProject>
+    <WorkshopVisualizeGpuProject Condition="Exists('$(WorkshopVisualizeRoot)/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj')">$(WorkshopVisualizeRoot)/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj</WorkshopVisualizeGpuProject>
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopRendererAdapterProject)' != ''">
     <ProjectReference Include="$(WorkshopRendererAdapterProject)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WorkshopVisualizeGpuProject)' != ''">
+    <ProjectReference Include="$(WorkshopVisualizeGpuProject)" />
   </ItemGroup>
   <ItemGroup Condition="'$(WorkshopVisualizeGpuProject)' != ''">
     <ProjectReference Include="$(WorkshopVisualizeGpuProject)" />
