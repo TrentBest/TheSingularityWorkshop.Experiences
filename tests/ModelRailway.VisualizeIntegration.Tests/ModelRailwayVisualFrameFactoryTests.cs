@@ -1,7 +1,7 @@
 using System.Numerics;
 using TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration;
 using TheSingularityWorkshop.Renderer;
-using TheSingularityWorkshop.Visualize.GPU;
+using TheSingularityWorkshop.Visualize;
 
 namespace TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration.Tests;
 
