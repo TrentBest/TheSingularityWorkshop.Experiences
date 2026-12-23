@@ -473,7 +473,7 @@ jobs:
         with:
           repository: TrentBest/TheSingularityWorkshop.Renderer
           ref: development
-          path: Experiences/VisualizeSource/TheSingularityWorkshop.Renderer
+          path: Experiences/TheSingularityWorkshop.Renderer
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
