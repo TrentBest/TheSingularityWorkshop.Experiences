@@ -1,12 +1,12 @@
-# Model Railway Table — Experience Contract
+# Model Railway — Visual-first Experience Contract
 
-**Status:** authored vertical-slice contract; no playable railway scene or runtime integration is claimed yet.  
-**Owner:** Experiences owns the table world, player journey, layout authoring, jobs, catalogue, progression, and presentation.  
-**First proving ground:** one finite HO-scale table with a loop, siding, turnout, two blocks, one small freight yard, and one industry.
+**Status:** visual-first showcase mandate; no playable railway scene or runtime integration is claimed yet.  
+**Owner:** Experiences owns the railway world, automatic showcase composition, rolling-stock/track semantics, player journey, jobs, catalogue, progression, and presentation.  
+**First proving ground:** a visually rich, automatically composed HO railway with detailed rails, a locomotive, multiple cars, and a visible near/mid/far detail gradient. Human layout authoring is deferred.
 
 ## The promise
 
-This is a railway the player can inhabit and operate, not a static diorama. The player can build a layout, walk around it at model scale, climb into locomotive cabs, drive trains, switch freight cars, load and unload goods, dispatch movements, and gradually acquire a more ambitious railway.
+This is a railway the player can inhabit and operate, not a static diorama. The immediate mandate is to show the rails and trains at the best available visual quality, then keep increasing their detail. Experiences/Hermit automatically composes the showcase railway; the player is not asked to learn a track editor first. The player can later walk around it at model scale, climb into locomotive cabs, drive trains, switch freight cars, load and unload goods, dispatch movements, and gradually acquire a more ambitious railway.
 
 The visitor journey begins in a walkable model-railway hobby shop attached to rentable hobby bays. The store is a physical gateway into the railway: browse the shelves, inspect historic and contemporary stock, pick up components, carry them in a basket, rent a workspace, pass the access scanner, and bring the parts into the bay to build. The generic shop/rental venue pattern should be reusable by other hobby Experiences; railway-specific catalogue, parts compatibility, layout and operations remain here.
 
@@ -121,6 +121,16 @@ For major layout projects, use Economy's reusable project-finance contracts for 
 GameSystems is a recipe library, not a second FSM runtime or economy. Physics does not depend on presentation. Payment does not teleport inventory.
 
 ## First deterministic vertical slice
+
+The first implementation sequence is visual-first. Build and display a real railway scene before investing in player-facing construction workflows.
+
+- An automatically composed HO showcase railway with visible rails, sleepers, ballast, one detailed locomotive and multiple cars.
+- Close-up rolling-stock parts include body, cab, glazing, doors, bogies, wheelsets, couplers, underframe, lighting and material/marking details.
+- Near/mid/far tiers preserve stable semantic identities while reducing geometry/material/update work at distance.
+- An observer-driven Renderer selection and Visualize resource/submit path preserves exact source and observer provenance.
+- A declared scale ambition is tracked through footprint, track length, rolling-stock count and scene complexity; do not claim two-times-world-record scale until a defensible HO benchmark and comparison metric are documented.
+
+The earlier hobby-shop and first-table activities remain later Experience features, not gates for the first visual proof.
 
 - A small walkable hobby shop with a modest, source-labelled starter catalogue.
 - One rentable hobby bay with a declared access entitlement and scanner decision.
