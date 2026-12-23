@@ -51,3 +51,35 @@ test("player throttle motion reaches all three stable Visualize vehicle commands
     "each playback frame leaves the authored base submission untouched",
   );
 });
+
+test("reverse and stop commands are reflected by the rendered consist", () => {
+  const train = createTrainController({ route });
+  train.start();
+  train.setThrottle(1);
+  train.advance(0.25);
+  train.setDirection(-1);
+  const reversingState = train.advance(0.25);
+  const reversing = createTrainVisualFrame({
+    baseSubmission, manifest, state: reversingState,
+  });
+
+  assert.equal(reversingState.direction, -1);
+  assert.ok(reversingState.speedMetresPerSecond < 0);
+  for (const [index, vehicle] of reversingState.vehicles.entries()) {
+    const transform = reversing.commands[index].worldTransform;
+    assert.equal(transform[12], vehicle.pose.position.x);
+    assert.equal(transform[14], vehicle.pose.position.z);
+  }
+
+  const stoppedState = train.stop();
+  const stopped = createTrainVisualFrame({
+    baseSubmission, manifest, state: stoppedState,
+  });
+  assert.equal(stoppedState.running, false);
+  assert.equal(stoppedState.speedMetresPerSecond, 0);
+  assert.deepEqual(
+    stopped.commands.map(command => command.worldTransform),
+    reversing.commands.map(command => command.worldTransform),
+    "stopping preserves the consist pose while removing motion",
+  );
+});
