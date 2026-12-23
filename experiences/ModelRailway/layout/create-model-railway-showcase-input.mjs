@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { createStarterRailwaySimulation } from "./model-railway-starter-layout.mjs";
 
 const [inputPath, manifestPath] = process.argv.slice(2);
@@ -90,8 +91,8 @@ const manifest = {
   accelerationMetresPerSecondSquared: 0.08,
   evidenceClass: "renderer-exported-geometry-with-host-driven-kinematic-motion",
 };
-await mkdir(new URL(".", "file://" + inputPath).pathname, { recursive: true }).catch(() => {});
-await mkdir(new URL(".", "file://" + manifestPath).pathname, { recursive: true }).catch(() => {});
+await mkdir(dirname(resolve(inputPath)), { recursive: true });
+await mkdir(dirname(resolve(manifestPath)), { recursive: true });
 await writeFile(inputPath, JSON.stringify(input));
 await writeFile(manifestPath, JSON.stringify(manifest));
 console.log("MODEL_RAILWAY_INPUT_PARTS=" + parts.length);
