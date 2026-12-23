@@ -212,6 +212,16 @@ jobs:
           for script in /tmp/experiences-site-*.js /tmp/experiences-site-*.mjs; do
             if [ -f "$script" ]; then node --check "$script"; fi
           done
+          # The HO railway's authored starter layout and player-control motion are part of the verified Pages source.
+          node --check experiences/ModelRailway/catalog/model-railway-catalog.mjs
+          node --check experiences/ModelRailway/layout/model-railway-layout.mjs
+          node --check experiences/ModelRailway/layout/model-railway-scene-snapshot.mjs
+          node --check experiences/ModelRailway/layout/model-railway-track-assets.mjs
+          node --check experiences/ModelRailway/layout/model-railway-track-mesh.mjs
+          node --check experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.mjs
+          node --check experiences/ModelRailway/layout/model-railway-starter-layout.mjs
+          node --check experiences/ModelRailway/layout/model-railway-train-controller.mjs
+          node --test experiences/ModelRailway/catalog/*.test.mjs experiences/ModelRailway/layout/*.test.mjs
           node --check docs/site/domino-studio/hermit-domino-planner.js
           node --test docs/site/domino-studio/hermit-domino-planner.test.mjs
           node --check docs/site/sudoku/seasonal-calendar.mjs
