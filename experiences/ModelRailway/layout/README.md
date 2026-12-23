@@ -26,3 +26,11 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 - `createTrainController` provides deterministic player controls: start, stop, throttle, forward/reverse, and bounded simulation steps. It advances the locomotive around the closed route and samples trailing vehicle poses at stable coupler spacing.
 - The controller is intentionally kinematic at this stage. It is a playable-control contract and testable motion model, not Physics-owned traction, wheel/rail contact, braking curves, electrical pickup, or derailment simulation.
 - These are domain assets and motion state only. The Visualize adapter can turn host-mapped mesh parts into a validated browser-submission payload, but a Pages/browser host still has to consume that payload and present live controls before the experience is genuinely playable. Do not describe the current Pages build as a playable simulator until that host exists.
+
+## Renderer-backed browser player
+
+- `create-model-railway-showcase-input.mjs` composes the starter layout, HO track meshes, semantic rolling-stock meshes, stable numeric host identities, and initial poses into a deterministic input record.
+- `samples/ModelRailwayShowcase` maps that input into the typed Model Railway Visualize integration and exports the exact `visualize.browser-submission.v1` envelope through `VisualizerFrameSubmissionExporter`.
+- The Pages player consumes that exporter-produced envelope with the Visualize-owned browser runtime and WebGPU backend. It uses the starter route/controller to update vehicle world transforms and submits each immutable frame through the Visualize browser frame host. This is a real Workshop Visualize WebGPU presentation path, not a CSS/SVG/canvas substitute.
+- Current boundary: the initial geometry and resource snapshots are Renderer/Visualize-exported; train pose updates are deterministic host kinematics submitted through the Visualize backend. A live Renderer observer/evaluation loop and Physics-owned traction, braking, wheel/rail contact, and derailment remain future integration work.
+- Published player entry: [Model Railway — First HO Run](../../docs/site/model-railway/index.html). GitHub Pages URL: `https://trentbest.github.io/TheSingularityWorkshop.Experiences/model-railway/`.
