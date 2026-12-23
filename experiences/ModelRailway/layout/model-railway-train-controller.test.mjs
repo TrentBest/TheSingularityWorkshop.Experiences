@@ -59,3 +59,41 @@ test("invalid route, throttle, direction, and time steps fail closed", () => {
   assert.throws(() => train.setDirection(0), /Direction must be/);
   assert.throws(() => train.advance(0.5), /between 0 and 0.25/);
 });
+
+test("three-car consist completes repeated laps and preserves spacing across the route seam", () => {
+  const train = createTrainController({ route: oval });
+  train.start();
+  train.setThrottle(1);
+  const initialIds = train.getState().vehicles.map(vehicle => vehicle.carId);
+  let previous = train.getState().vehicles[0].pose.distanceMetres;
+  let forwardWraps = 0;
+  for (let step = 0; step < 800; step++) {
+    const state = train.advance(0.25);
+    const lead = state.vehicles[0].pose.distanceMetres;
+    if (lead < previous) forwardWraps++;
+    previous = lead;
+  }
+  let state = train.getState();
+  assert.ok(forwardWraps >= 4, `expected multiple forward laps, observed ${forwardWraps} route wraps`);
+  assert.deepEqual(state.vehicles.map(vehicle => vehicle.carId), initialIds);
+  const routeLength = state.routeLengthMetres;
+  const forwardSpacing = (state.vehicles[0].pose.distanceMetres - state.vehicles[1].pose.distanceMetres + routeLength) % routeLength;
+  const forwardCabooseSpacing = (state.vehicles[0].pose.distanceMetres - state.vehicles[2].pose.distanceMetres + routeLength) % routeLength;
+  assert.ok(Math.abs(forwardSpacing - 0.16) < 1e-6);
+  assert.ok(Math.abs(forwardCabooseSpacing - 0.32) < 1e-6);
+
+  train.setDirection(-1);
+  previous = train.getState().vehicles[0].pose.distanceMetres;
+  let reverseWraps = 0;
+  for (let step = 0; step < 800; step++) {
+    state = train.advance(0.25);
+    const lead = state.vehicles[0].pose.distanceMetres;
+    if (lead > previous) reverseWraps++;
+    previous = lead;
+  }
+  assert.ok(reverseWraps >= 4, `expected multiple reverse laps, observed ${reverseWraps} route wraps`);
+  const reverseBoxcarSpacing = (state.vehicles[0].pose.distanceMetres - state.vehicles[1].pose.distanceMetres + routeLength) % routeLength;
+  const reverseCabooseSpacing = (state.vehicles[0].pose.distanceMetres - state.vehicles[2].pose.distanceMetres + routeLength) % routeLength;
+  assert.ok(Math.abs(reverseBoxcarSpacing - (routeLength - 0.16)) < 1e-6);
+  assert.ok(Math.abs(reverseCabooseSpacing - (routeLength - 0.32)) < 1e-6);
+});
