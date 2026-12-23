@@ -33,16 +33,21 @@ var parts = input.Parts.Select(part =>
 
 // Orthographic overhead projection: table X maps to clip X and table Z maps to clip Y.
 // The browser host retains the same view while the train's source-owned poses change.
+var view = new Matrix4x4(
+    1, 0, 0, 0,
+    0, 0, -1, 0,
+    0, 1, 0, 0,
+    -1.2f, -0.6f, 2f, 1);
 var projection = new Matrix4x4(
     0.95f, 0, 0, 0,
-    0, 0, -0.05f, 0,
     0, 1.8f, 0, 0,
-    -1.14f, -1.08f, 0.5f, 1);
+    0, 0, 0.05f, 0,
+    0, 0, 0.4f, 1);
 var scene = new ModelRailwayVisualScene(
     input.SourceId, input.SourceRevision, input.SourceRevisionId,
     input.CoordinateFrame, input.SpatialUnit,
     input.ObserverId, input.ObserverRevision,
-    new RenderView(new Vector3(1.2f, 2f, 0.6f), Matrix4x4.Identity, projection),
+    new RenderView(new Vector3(1.2f, 2f, 0.6f), view, projection),
     parts);
 var frame = ModelRailwayVisualFrameFactory.Create(scene);
 var outputDirectory = Path.GetDirectoryName(Path.GetFullPath(args[1]));
