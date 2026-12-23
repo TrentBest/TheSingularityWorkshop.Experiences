@@ -80,10 +80,11 @@ export function createTrainController({
     direction,
     speedMetresPerSecond: speedMetresPerSecond * direction,
     routeLengthMetres: measured.totalLength,
-    vehicles: cars.map(car => ({
-      ...car,
-      pose: sampleRoute(measured, distanceMetres - car.distanceBehindMetres * direction),
-    })),
+    vehicles: cars.map(car => {
+      const pose = sampleRoute(measured, distanceMetres - car.distanceBehindMetres * direction);
+      if (direction < 0) pose.headingRadians = ((pose.headingRadians + Math.PI) % (Math.PI * 2));
+      return { ...car, pose };
+    }),
   });
 
   return Object.freeze({
