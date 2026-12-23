@@ -43,3 +43,9 @@ jobs:
         run: node --check experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.mjs
       - name: Test semantic HO rolling-stock geometry and detail tiers
         run: node --test experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.test.mjs
+      - name: Check scene snapshot and asset adapters
+        run: |
+          node --check experiences/ModelRailway/layout/model-railway-scene-snapshot.mjs
+          node --check experiences/ModelRailway/layout/model-railway-track-assets.mjs
+      - name: Test the complete railway layout and first-playable train controls
+        run: node --test experiences/ModelRailway/catalog/*.test.mjs experiences/ModelRailway/layout/*.test.mjs
