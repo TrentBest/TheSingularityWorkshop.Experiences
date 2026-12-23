@@ -108,6 +108,7 @@ jobs:
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-train-controller.mjs docs/site/model-railway/runtime/
+          cp experiences/ModelRailway/layout/model-railway-frame.mjs docs/site/model-railway/runtime/
       - name: Validate site files, local links, and browser scripts
         shell: bash
         run: |
@@ -135,7 +136,7 @@ jobs:
               raise SystemExit("Model Railway scene was not exported through Visualize v1.")
           if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
               raise SystemExit("Model Railway starter scene is missing its route or rendered parts.")
-          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-train-controller.mjs"]:
+          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-train-controller.mjs", "model-railway-frame.mjs"]:
               if not (railway / "runtime" / runtime_file).is_file():
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createTrainController']:
@@ -286,6 +287,7 @@ jobs:
           node --check experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.mjs
           node --check experiences/ModelRailway/layout/model-railway-starter-layout.mjs
           node --check experiences/ModelRailway/layout/model-railway-train-controller.mjs
+          node --check experiences/ModelRailway/layout/model-railway-frame.mjs
           node --test experiences/ModelRailway/catalog/*.test.mjs experiences/ModelRailway/layout/*.test.mjs
           node --check docs/site/domino-studio/hermit-domino-planner.js
           node --test docs/site/domino-studio/hermit-domino-planner.test.mjs
