@@ -56,7 +56,9 @@ addPart({
   worldTransform: identity,
 });
 for (const vehicle of initial.vehicles) {
-  const entityIdentity = 1000 + simulation.layout.consist.findIndex(item => item.stockId === vehicle.carId);
+  const consistEntry = simulation.layout.consist.find(item => item.stockId === vehicle.carId);
+  if (!consistEntry) throw new Error("Vehicle is missing from the authored consist: " + vehicle.carId);
+  const entityIdentity = 1000 + simulation.layout.consist.indexOf(consistEntry);
   const stock = simulation.rollingStock.find(item => item.stockId === vehicle.carId);
   let partIdentity = 1;
   for (const part of stock.parts) {
@@ -85,7 +87,7 @@ const manifest = {
   scaleId: simulation.layout.scaleId,
   table: simulation.layout.table,
   route: simulation.layout.route,
-  consist: simulation.layout.consist,
+  consist: simulation.layout.consist.map((item, index) => ({ ...item, entityIdentity: 1000 + index })),
   trainId: initial.trainId,
   maxSpeedMetresPerSecond: 0.12,
   accelerationMetresPerSecondSquared: 0.08,
