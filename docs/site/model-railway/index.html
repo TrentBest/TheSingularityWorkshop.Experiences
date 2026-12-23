@@ -92,6 +92,15 @@ let lastTimestamp = 0;
 let frameInFlight = false;
 let active = false;
 
+function updateControls(state) {
+  const speed = Math.abs(state.speedMetresPerSecond);
+  speedReadout.textContent = speed.toFixed(3) + " m/s";
+  directionReadout.textContent = state.direction > 0 ? "FORWARD" : "REVERSE";
+  document.getElementById("start").disabled = state.running;
+  document.getElementById("stop").disabled = !state.running;
+  document.getElementById("reverse").disabled = false;
+}
+
 function makeFrame(state) {
   return createTrainVisualFrame({ baseSubmission, manifest, state, parseSubmission: parseVisualizerBrowserSubmission });
 }
