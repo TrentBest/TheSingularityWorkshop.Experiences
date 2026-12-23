@@ -35,7 +35,7 @@ var parts = input.Parts.Select(part =>
 // The browser host retains the same view while the train's source-owned poses change.
 var projection = new Matrix4x4(
     0.95f, 0, 0, 0,
-    0, 0, 0.05f, 0,
+    0, 0, -0.05f, 0,
     0, 1.8f, 0, 0,
     -1.14f, -1.08f, 0.5f, 1);
 var scene = new ModelRailwayVisualScene(
