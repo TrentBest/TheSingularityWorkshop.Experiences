@@ -18,7 +18,7 @@ function layout(revision = 3) {
     scaleId: "HO",
     revision,
     tableWidth: 2,
-    tableDepth: 1,
+    tableDepth: 2,
     placements: [{
       placementId: "track-placement-001",
       definition: straight,
