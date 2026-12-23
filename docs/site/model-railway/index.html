@@ -110,7 +110,8 @@ function makeFrame(state) {
   const frame = structuredClone(baseSubmission);
   for (const vehicle of state.vehicles) {
     const index = manifest.consist.findIndex(item => item.stockId === vehicle.carId);
-    const entityId = 1000 + index;
+    const entityId = manifest.consist[index]?.entityIdentity;
+    if (!Number.isSafeInteger(entityId)) throw new Error("The railway manifest is missing a stable render identity for " + vehicle.carId + ".");
     const transform = worldTransform(vehicle.pose);
     for (const command of frame.commands) {
       if (command.entityId === entityId) command.worldTransform = transform;
