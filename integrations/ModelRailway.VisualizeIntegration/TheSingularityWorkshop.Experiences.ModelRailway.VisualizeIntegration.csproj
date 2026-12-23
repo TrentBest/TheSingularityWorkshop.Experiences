@@ -8,12 +8,16 @@
     <IsPackable>false</IsPackable>
     <WorkshopVisualizeRoot Condition="'$(WorkshopVisualizeRoot)' == ''">$(MSBuildThisFileDirectory)../../VisualizeSource</WorkshopVisualizeRoot>
     <WorkshopRendererAdapterProject Condition="Exists('$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj')">$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj</WorkshopRendererAdapterProject>
+    <WorkshopVisualizeGpuProject Condition="Exists('$(WorkshopVisualizeRoot)/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj')">$(WorkshopVisualizeRoot)/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj</WorkshopVisualizeGpuProject>
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopRendererAdapterProject)' != ''">
     <ProjectReference Include="$(WorkshopRendererAdapterProject)" />
   </ItemGroup>
+  <ItemGroup Condition="'$(WorkshopVisualizeGpuProject)' != ''">
+    <ProjectReference Include="$(WorkshopVisualizeGpuProject)" />
+  </ItemGroup>
   <Target Name="RequireWorkshopRendererSources" BeforeTargets="ResolveReferences"
           Condition="'$(WorkshopRendererAdapterProject)' == ''">
-    <Error Text="Model Railway Visualize integration requires Visualize and Renderer source checkouts under '$(WorkshopVisualizeRoot)'. Set WorkshopVisualizeRoot to the Visualize checkout." />
+    <Error Text="Model Railway Visualize integration requires Visualize, Visualize.GPU, and Renderer source checkouts under '$(WorkshopVisualizeRoot)'. Set WorkshopVisualizeRoot to the Visualize checkout." />
   </Target>
 </Project>
