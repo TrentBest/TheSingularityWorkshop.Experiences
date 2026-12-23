@@ -67,6 +67,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 import { parseVisualizerBrowserSubmission } from "./runtime/browser-submission.mjs";
 import { createVisualizerBrowserRuntime } from "./runtime/browser-runtime.mjs";
 import { createTrainController } from "./runtime/model-railway-train-controller.mjs";
+import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
 
 const canvas = document.querySelector("#railway");
 const status = document.querySelector("#status");
@@ -91,41 +92,8 @@ let lastTimestamp = 0;
 let frameInFlight = false;
 let active = false;
 
-function worldTransform(pose) {
-  const angle = pose.headingRadians + Math.PI / 2;
-  const c = Math.cos(angle), s = Math.sin(angle);
-  return [
-    c,0,-s,0, 0,1,0,0, s,0,c,0,
-    pose.position.x,0,pose.position.z,1
-  ];
-}
-
-function updateControls(state) {
-  speedReadout.textContent = Math.abs(state.speedMetresPerSecond).toFixed(3) + " m/s";
-  directionReadout.textContent = state.direction > 0 ? "FORWARD" : "REVERSE";
-  throttleValue.textContent = Math.round(state.throttle * 100) + "%";
-}
-
 function makeFrame(state) {
-  const frame = structuredClone(baseSubmission);
-  for (const vehicle of state.vehicles) {
-    const index = manifest.consist.findIndex(item => item.stockId === vehicle.carId);
-    const entityId = manifest.consist[index]?.entityIdentity;
-    if (!Number.isSafeInteger(entityId)) throw new Error("The railway manifest is missing a stable render identity for " + vehicle.carId + ".");
-    const transform = worldTransform(vehicle.pose);
-    let matchedCommands = 0;
-    for (const command of frame.commands) {
-      if (command.entityId === entityId) {
-        command.worldTransform = transform;
-        matchedCommands++;
-      }
-    }
-    if (matchedCommands === 0) {
-      throw new Error("The Visualize submission has no render commands for " + vehicle.carId +
-        " (entity identity " + entityId + ").");
-    }
-  }
-  return parseVisualizerBrowserSubmission(frame);
+  return createTrainVisualFrame({ baseSubmission, manifest, state, parseSubmission: parseVisualizerBrowserSubmission });
 }
 
 async function draw(state) {
