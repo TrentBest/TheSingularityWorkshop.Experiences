@@ -1,4 +1,6 @@
 import { createHoTrackMesh } from "./model-railway-track-mesh.mjs";
+import { createHoRollingStockMesh } from "./model-railway-rolling-stock-mesh.mjs";
+import { createTrainController } from "./model-railway-train-controller.mjs";
 
 /**
  * Authored first-playable HO oval. Coordinates are model-space metres on a
@@ -46,4 +48,27 @@ export function createStarterRailwayLayout() {
     ]),
     evidenceClass: "authored-parametric-first-playable-layout-not-manufacturer-track-plan",
   });
+}
+
+/** Composes the authored oval, semantic rolling-stock meshes, and player controls. */
+export function createStarterRailwaySimulation() {
+  const layout = createStarterRailwayLayout();
+  const rollingStock = layout.consist.map(vehicle => createHoRollingStockMesh({
+    stockId: vehicle.stockId,
+    kind: vehicle.kind,
+    lengthMetres: vehicle.kind === "locomotive" ? 0.15 : 0.12,
+    widthMetres: 0.035,
+    heightMetres: vehicle.kind === "locomotive" ? 0.052 : 0.045,
+    windowCount: vehicle.kind === "locomotive" ? 2 : 0,
+  }));
+  const controller = createTrainController({
+    route: layout.route,
+    trainId: "starter-local-freight",
+    cars: layout.consist.map(vehicle => ({
+      carId: vehicle.stockId,
+      kind: vehicle.kind,
+      distanceBehindMetres: vehicle.distanceBehindMetres,
+    })),
+  });
+  return Object.freeze({ layout, rollingStock: Object.freeze(rollingStock), controller });
 }
