@@ -16,9 +16,8 @@
   <ItemGroup Condition="'$(WorkshopVisualizeGpuProject)' != ''">
     <ProjectReference Include="$(WorkshopVisualizeGpuProject)" />
   </ItemGroup>
-  </ItemGroup>
   <Target Name="RequireWorkshopRendererSources" BeforeTargets="ResolveReferences"
-          Condition="'$(WorkshopRendererAdapterProject)' == ''">
+          Condition="'$(WorkshopRendererAdapterProject)' == '' or '$(WorkshopVisualizeGpuProject)' == ''">
     <Error Text="Model Railway Visualize integration requires Visualize, Visualize.GPU, and Renderer source checkouts under '$(WorkshopVisualizeRoot)'. Set WorkshopVisualizeRoot to the Visualize checkout." />
   </Target>
 </Project>
