@@ -39,3 +39,7 @@ jobs:
         run: node --check experiences/ModelRailway/layout/model-railway-track-mesh.mjs
       - name: Test parametric HO track mesh geometry
         run: node --test experiences/ModelRailway/layout/model-railway-track-mesh.test.mjs
+      - name: Check semantic HO rolling-stock mesh compiler syntax
+        run: node --check experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.mjs
+      - name: Test semantic HO rolling-stock geometry and detail tiers
+        run: node --test experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.test.mjs
