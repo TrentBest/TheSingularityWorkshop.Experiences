@@ -109,7 +109,7 @@ export function createHoRollingStockMesh({
       }
     });
   }
-  addPart(parts,"doors","door","painted-metal",["near","mid"],g=>{
+  addPart(parts,"doors","door","painted-metal",["near"],g=>{
     for(const x of [-halfL*0.66,halfL*0.66]) for(const side of [-1,1]) {
       appendBox(g,{x,y:bodyCenterY,z:side*halfW*0.952},[lengthMetres*0.1,bodyHeight*0.72,heightMetres*0.014]);
     }
