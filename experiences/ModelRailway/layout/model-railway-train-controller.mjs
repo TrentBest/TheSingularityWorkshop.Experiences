@@ -72,13 +72,15 @@ export function createTrainController({
   let direction = 1;
   let running = false;
 
-  const snapshot = () => ({
+  const snapshot = () => {
+    const signedSpeed = speedMetresPerSecond * direction;
+    return ({
     schema: "singularity.model-railway-train-state.v1",
     trainId,
     running,
     throttle,
     direction,
-    speedMetresPerSecond: speedMetresPerSecond * direction,
+    speedMetresPerSecond: signedSpeed === 0 ? 0 : signedSpeed,
     routeLengthMetres: measured.totalLength,
     vehicles: cars.map(car => {
       const pose = sampleRoute(measured, distanceMetres - car.distanceBehindMetres * direction);
@@ -86,6 +88,7 @@ export function createTrainController({
       return { ...car, pose };
     }),
   });
+  };
 
   return Object.freeze({
     start() { running = true; return snapshot(); },
