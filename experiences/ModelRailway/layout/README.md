@@ -19,3 +19,10 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 - `createHoTrackMesh` compiles an explicitly dimensioned local centerline into separate rail and sleeper mesh buffers. HO nominal gauge defaults to 16.5 mm measured between inner rail faces, following NMRA S-3.2. Rail-head width/height and sleeper dimensions/spacing remain explicit asset parameters: the generated rectangular-profile mesh is a parametric visualization asset, not a manufacturer-specific rail profile or purchasable track specification.
 - Track mesh output carries HO representation scale, local coordinate-frame identity, metre units, and an explicit evidence classification. It does not create resource IDs or claim a live Renderer frame.
 - Mesh compiler and asset resolver tests cover nominal gauge, straight and bent centerlines, source provenance, missing profiles, invalid dimensions, and unsupported scale rejection.
+
+## First-playable milestone
+
+- `createStarterRailwayLayout` authors the first fixed HO oval on a 2.4 m × 1.2 m table, with a closed centreline, explicit 16.5 mm gauge, parametric rail/sleeper mesh, and a three-vehicle starter consist.
+- `createTrainController` provides deterministic player controls: start, stop, throttle, forward/reverse, and bounded simulation steps. It advances the locomotive around the closed route and samples trailing vehicle poses at stable coupler spacing.
+- The controller is intentionally kinematic at this stage. It is a playable-control contract and testable motion model, not Physics-owned traction, wheel/rail contact, braking curves, electrical pickup, or derailment simulation.
+- These are domain assets and motion state only. The Visualize adapter can turn host-mapped mesh parts into a validated browser-submission payload, but a Pages/browser host still has to consume that payload and present live controls before the experience is genuinely playable. Do not describe the current Pages build as a playable simulator until that host exists.
