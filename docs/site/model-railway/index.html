@@ -113,8 +113,16 @@ function makeFrame(state) {
     const entityId = manifest.consist[index]?.entityIdentity;
     if (!Number.isSafeInteger(entityId)) throw new Error("The railway manifest is missing a stable render identity for " + vehicle.carId + ".");
     const transform = worldTransform(vehicle.pose);
+    let matchedCommands = 0;
     for (const command of frame.commands) {
-      if (command.entityId === entityId) command.worldTransform = transform;
+      if (command.entityId === entityId) {
+        command.worldTransform = transform;
+        matchedCommands++;
+      }
+    }
+    if (matchedCommands === 0) {
+      throw new Error("The Visualize submission has no render commands for " + vehicle.carId +
+        " (entity identity " + entityId + ").");
     }
   }
   return parseVisualizerBrowserSubmission(frame);
