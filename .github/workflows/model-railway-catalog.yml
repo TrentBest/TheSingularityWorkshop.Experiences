@@ -6,6 +6,7 @@ on:
     paths:
       - "experiences/ModelRailway/catalog/**"
       - "experiences/ModelRailway/layout/**"
+      - "samples/ModelRailwayShowcase/**"
       - ".github/workflows/model-railway-catalog.yml"
   pull_request:
     paths:
@@ -49,3 +50,53 @@ jobs:
           node --check experiences/ModelRailway/layout/model-railway-track-assets.mjs
       - name: Test the complete railway layout and first-playable train controls
         run: node --test experiences/ModelRailway/catalog/*.test.mjs experiences/ModelRailway/layout/*.test.mjs
+      - name: Checkout Visualize source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: development
+          path: VisualizeSource
+      - name: Checkout Renderer source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: development
+          path: TheSingularityWorkshop.Renderer
+      - name: Checkout FSM_API source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: FSM_API
+      - name: Checkout ProtocolAi source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: TheSingularityWorkshop.ProtocolAi
+      - name: Checkout MicroBundleDomain source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: TheSingularityWorkshop.MicroBundleDomain
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Export the starter HO scene through Renderer and Visualize
+        run: |
+          mkdir -p artifacts
+          node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs artifacts/model-railway-frame-input.json artifacts/railway-manifest.json
+          dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
+          dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json artifacts/model-railway-scene.json
+          python3 - <<'PY'
+          import json
+          with open("artifacts/model-railway-scene.json", encoding="utf-8") as stream:
+              scene = json.load(stream)
+          if scene.get("schema") != "visualize.browser-submission.v1":
+              raise SystemExit("Renderer/Visualize did not export the browser submission contract.")
+          if len(scene.get("commands", [])) < 3:
+              raise SystemExit("Starter railway export is missing rendered mesh commands.")
+          print(f"Validated exporter-produced railway frame with {len(scene['commands'])} draw commands.")
+          PY
