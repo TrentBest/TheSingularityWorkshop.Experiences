@@ -454,6 +454,37 @@ jobs:
       - name: Run motion contract tests
         run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release --no-restore
 
+  # The Model Railway bridge is compiled against current Visualize and Renderer development sources.
+  test-model-railway-visualize-integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Experiences
+        uses: actions/checkout@v7
+        with:
+          path: Experiences
+      - name: Checkout Visualize source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: development
+          path: Experiences/VisualizeSource
+      - name: Checkout Renderer source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: development
+          path: Experiences/VisualizeSource/TheSingularityWorkshop.Renderer
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore Model Railway integration tests
+        working-directory: Experiences
+        run: dotnet restore tests/ModelRailway.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration.Tests.csproj
+      - name: Run Model Railway Renderer / Visualize integration tests
+        working-directory: Experiences
+        run: dotnet test tests/ModelRailway.VisualizeIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration.Tests.csproj --configuration Release --no-restore
+
   source-integration:
     runs-on: ubuntu-24.04
     strategy:
