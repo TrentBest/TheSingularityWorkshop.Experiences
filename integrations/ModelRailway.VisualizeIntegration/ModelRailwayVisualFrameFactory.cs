@@ -2,7 +2,6 @@ using System.Numerics;
 using TheSingularityWorkshop.Renderer;
 using TheSingularityWorkshop.Renderer.VisualizeAdapter;
 using TheSingularityWorkshop.Visualize;
-using TheSingularityWorkshop.Visualize.GPU;
 
 namespace TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration;
 
