@@ -119,6 +119,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify the live railway browser bridge
+        shell: bash
+        run: |
+          node --check experiences/ModelRailway/layout/model-railway-physics-controller.mjs
+          node --test experiences/ModelRailway/layout/model-railway-physics-controller.test.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          page = Path("docs/site/model-railway/index.html").read_text(encoding="utf-8")
+          match = re.search(r'<script type="module">(.*?)</script>', page, re.S)
+          if not match:
+              raise SystemExit("Model Railway browser module script is missing.")
+          Path("/tmp/model-railway-page.mjs").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/model-railway-page.mjs
       - name: Verify the Physics-owned HO train observation bridge
         run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
       - name: Publish the immutable Physics observation bridge for the browser
