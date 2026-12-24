@@ -186,7 +186,7 @@ export async function createPhysicsTrainController({
         ));
         if (envelope?.schema !== "singularity.model-railway-browser-physics-envelope.v1"
           || !envelope.observation || envelope.observation.schema !== "singularity.model-railway-physics-observation.v1"
-          || !envelope.state || envelope.observation.sessionId.length !== 32) {
+          || !envelope.state || typeof envelope.observation.sessionId !== "string" || envelope.observation.sessionId.length !== 32) {
           throw new Error("The browser Physics host returned an invalid immutable observation envelope.");
         }
         immutableObservation = envelope.observation;
