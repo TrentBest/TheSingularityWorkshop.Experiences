@@ -27,10 +27,10 @@
       "physicalOwner": "Physics",
       "presentationOwner": "Visualize",
       "providerState": "unresolved",
-      "evidenceRequirement": "Bind only to a versioned Physics fire/thermal observation after Physics #33 defines and validates the supported state and energy semantics.",
+      "evidenceRequirement": "A bounded surface-combustion reference stepper and typed MicroBundle adapter exist on Physics development; bind only after the adapter's exact-head CI passes and the versioned observation/run-record contract is confirmed.",
       "limitations": [
-        "Do not infer combustion from flame appearance.",
-        "Do not claim room heating, convection, radiation, smoke transport, or fuel behavior unless the selected Physics model supplies those observations."
+        "The current bounded model is surface-cell combustion, not a gas-phase flame front.",
+        "Do not claim convection, radiation, airflow, smoke, pyrolysis, or room heating unless separate Physics observations support them."
       ]
     },
     {
@@ -39,10 +39,10 @@
       "physicalOwner": "Physics",
       "presentationOwner": "Visualize",
       "providerState": "unresolved",
-      "evidenceRequirement": "Bind only to a versioned particulate field whose supported transport and deposition semantics are explicitly applicable to snow.",
+      "evidenceRequirement": "Physics currently has a bounded 2D airborne mass-concentration field with source accounting and conservative advection; it does not model settling or deposition. A snow-specific model and its evidence are required before snowfall can be labelled simulated.",
       "limitations": [
-        "Dust or ash field support is not automatically a validated snow model.",
-        "Do not claim accumulation, settling, wind drift, or surface loading unless the selected model calculates it."
+        "Current particulate transport does not model settling, deposition, resuspension, or species-specific snow behavior.",
+        "Do not claim snow accumulation, wind drift, snow loading, or surface interaction without a validated model."
       ]
     }
   ],
