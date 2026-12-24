@@ -1,5 +1,10 @@
 using TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
 using TheSingularityWorkshop.Physics.Mechanics;
+using TrainState = TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.TrainState;
+using LocomotiveDefinition = TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.LocomotiveDefinition;
+using Consist = TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.Consist;
+using CarDefinition = TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.CarDefinition;
+using ControllerCommand = TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.ControllerCommand;
 using Xunit;
 
 namespace TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests;
