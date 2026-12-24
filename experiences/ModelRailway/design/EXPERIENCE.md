@@ -1,12 +1,12 @@
 # Model Railway — Visual-first Experience Contract
 
-**Status:** visual-first showcase mandate; no playable railway scene or runtime integration is claimed yet.  
+**Status:** first playable HO oval is deployed on GitHub Pages with live controls and deterministic host-kinematic motion. A tested source-level adapter now invokes the Physics-owned HO electric stepper, but the browser player has not yet switched to that adapter.  
 **Owner:** Experiences owns the railway world, automatic showcase composition, rolling-stock/track semantics, player journey, jobs, catalogue, progression, and presentation.  
-**First proving ground:** a visually rich, automatically composed HO railway with detailed rails, a locomotive, multiple cars, and a visible near/mid/far detail gradient. Human layout authoring is deferred.
+**First proving ground:** a 2.4 m × 1.2 m HO starter table with a closed oval, parametric track, diesel + boxcar + caboose, and a Workshop Visualize/WebGPU browser player. Track-plan selection, richer terrain, and first-person/cab exploration are being expanded in sibling issues.
 
 ## The promise
 
-This is a railway the player can inhabit and operate, not a static diorama. The immediate mandate is to show the rails and trains at the best available visual quality, then keep increasing their detail. Experiences/Hermit automatically composes the showcase railway; the player is not asked to learn a track editor first. The player can later walk around it at model scale, climb into locomotive cabs, drive trains, switch freight cars, load and unload goods, dispatch movements, and gradually acquire a more ambitious railway.
+This is a railway the player can inhabit and operate, not a static diorama. The first deployed player already lets a visitor start, stop, throttle and reverse the three-vehicle consist on the oval. Its browser motion remains a deterministic kinematic preview. The source-level Physics adapter is tested separately; it is not yet called by the browser host, so the public player must not be described as Physics-backed. The next increments add selectable layouts, trackside/cab exploration, richer terrain, and then a live host invocation of Physics.
 
 The visitor journey begins in a walkable model-railway hobby shop attached to rentable hobby bays. The store is a physical gateway into the railway: browse the shelves, inspect historic and contemporary stock, pick up components, carry them in a basket, rent a workspace, pass the access scanner, and bring the parts into the bay to build. The generic shop/rental venue pattern should be reusable by other hobby Experiences; railway-specific catalogue, parts compatibility, layout and operations remain here.
 
