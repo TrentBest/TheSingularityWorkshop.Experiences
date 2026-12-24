@@ -90,6 +90,58 @@ footer.shell.footer{flex:0 0 auto;padding:9px 0 10px}
   #catalogue{height:calc(100% - 155px)}
 }
 
+
+/* Responsive catalogue recovery: never strand a card's primary action below a clipped viewport. */
+#catalogue{height:auto;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 3px 10px;overscroll-behavior:contain}
+#catalogue>.cards{height:auto;grid-template-rows:none;grid-auto-rows:minmax(0,1fr);align-items:stretch}
+#catalogue .card{height:100%;min-height:190px;overflow:visible;overflow-wrap:anywhere}
+#catalogue .card p{overflow:visible;display:block}
+#catalogue .links{flex-wrap:wrap;gap:8px 16px}
+#catalogue .links a{display:inline-flex;align-items:center;min-height:40px;padding:7px 2px;text-decoration:underline;text-underline-offset:3px}
+#catalogue .links a:first-child{font-size:12px}
+.catalogue-controls{flex:0 0 auto;min-height:44px}
+.catalogue-controls button{min-width:88px;min-height:40px}
+@media(max-width:800px){
+  #catalogue>.cards{grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
+  #catalogue .card{min-height:180px}
+}
+@media(max-width:560px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body{display:block;min-height:100vh}
+  header.shell.top{position:relative}
+  main.shell{display:block;min-height:calc(100vh - 112px)}
+  .hero,.section{position:relative;inset:auto;overflow:visible;min-height:calc(100vh - 112px)}
+  .hero{display:none;padding:16px 0;grid-template-rows:auto auto}
+  .hero.active{display:grid}
+  .section{display:none;padding:20px 0}
+  .section.active{display:block}
+  #explore .toolbar{display:block}
+  #explore .search{width:100%;min-height:46px}
+  #explore .filters{overflow-x:auto;flex-wrap:nowrap;padding:4px 2px 10px}
+  #explore .filter{flex:0 0 auto;min-height:36px}
+  #catalogue{height:auto;max-height:none;overflow:visible;padding:0}
+  #catalogue>.cards{height:auto;grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:auto;gap:12px}
+  #catalogue .card{height:auto;min-height:0;padding:14px;overflow:visible}
+  #catalogue .card h4{font-size:17px}
+  #catalogue .card p{font-size:13px;line-height:1.5}
+  #catalogue .links{margin-top:8px;gap:8px 18px}
+  #catalogue .links a{min-height:44px;padding:8px 0;font-size:13px}
+  .catalogue-controls{margin:10px 0 22px;justify-content:space-between}
+  .catalogue-controls button{min-height:44px;min-width:100px}
+  footer.shell.footer{padding:16px 0 24px}
+}
+@media(max-height:520px) and (min-width:561px){
+  html,body{height:auto;min-height:100%;overflow-y:auto}
+  body{display:block}
+  main.shell{min-height:calc(100vh - 100px)}
+  .hero,.section{position:relative;inset:auto;min-height:calc(100vh - 100px);overflow:visible}
+  .section{display:none}
+  .section.active{display:block}
+  #catalogue{height:auto;max-height:none;overflow:visible}
+  #catalogue>.cards{height:auto;grid-template-rows:none;grid-auto-rows:auto}
+  #catalogue .card{min-height:180px;overflow:visible}
+}
+
 </style></head><body>
 <header class="shell top"><a class="brand" href="#top">✳ THE SINGULARITY WORKSHOP<br><span style="color:#8393ad;font-size:9px">EXPERIENCES</span></a><nav class="nav"><a href="#explore">Explore</a><a href="#about">How it works</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences">Source ↗</a></nav></header>
 
