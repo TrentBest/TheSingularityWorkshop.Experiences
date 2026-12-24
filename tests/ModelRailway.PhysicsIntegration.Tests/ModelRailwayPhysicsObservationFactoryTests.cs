@@ -37,10 +37,10 @@ public sealed class ModelRailwayPhysicsObservationFactoryTests
     {
         var first = Advance();
         var second = Advance(
-            previousState: new TrainState(first.StepIndex, first.ElapsedTimeSeconds,
-                first.IntegratedRouteDistanceMetres, first.SignedSpeedMetresPerSecond,
-                first.MotorAngularVelocityRadiansPerSecond, first.ElectricalEnergyConsumedJoules),
-            observationRevision: 2, previousObservation: first);
+            previousState: StateAfter(first),
+            observationRevision: 2,
+            observedAtUtc: first.ObservedAtUtc.AddMilliseconds(100),
+            previousObservation: first);
         Assert.True(second.IntegratedRouteDistanceMetres > first.IntegratedRouteDistanceMetres);
         Assert.Equal(2, second.StepIndex);
     }
@@ -50,8 +50,10 @@ public sealed class ModelRailwayPhysicsObservationFactoryTests
     {
         var first = Advance();
         Assert.Throws<ArgumentOutOfRangeException>(() => Advance(observationRevision: 1, previousObservation: first));
-        Assert.Throws<ArgumentOutOfRangeException>(() => Advance(layoutRevision: 6, observationRevision: 2, previousObservation: first));
-        Assert.Throws<ArgumentException>(() => Advance(sessionId: "another-session", observationRevision: 2, previousObservation: first));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Advance(layoutRevision: 6, observationRevision: 2,
+            observedAtUtc: first.ObservedAtUtc.AddMilliseconds(100), previousState: StateAfter(first), previousObservation: first));
+        Assert.Throws<ArgumentException>(() => Advance(sessionId: "another-session", observationRevision: 2,
+            observedAtUtc: first.ObservedAtUtc.AddMilliseconds(100), previousState: StateAfter(first), previousObservation: first));
     }
 
     [Fact]
@@ -62,6 +64,41 @@ public sealed class ModelRailwayPhysicsObservationFactoryTests
     }
 
     [Fact]
+    public void AdvanceRejectsForkedOrSkippedPhysicsState()
+    {
+        var first = Advance();
+        var nextTime = first.ObservedAtUtc.AddMilliseconds(100);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => Advance(
+            previousState: StateAfter(first) with { StepIndex = first.StepIndex },
+            observationRevision: 2, observedAtUtc: nextTime, previousObservation: first));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Advance(
+            previousState: StateAfter(first) with { StepIndex = first.StepIndex + 2 },
+            observationRevision: 2, observedAtUtc: nextTime, previousObservation: first));
+        Assert.Throws<ArgumentException>(() => Advance(
+            previousState: StateAfter(first) with { DistanceMetres = first.IntegratedRouteDistanceMetres + 1 },
+            observationRevision: 2, observedAtUtc: nextTime, previousObservation: first));
+    }
+
+    [Fact]
+    public void AdvanceRejectsSessionProvenanceAndTimestampDrift()
+    {
+        var first = Advance();
+        var nextState = StateAfter(first);
+        var nextTime = first.ObservedAtUtc.AddMilliseconds(100);
+
+        Assert.Throws<ArgumentException>(() => Advance(
+            previousState: nextState, observationRevision: 2, observedAtUtc: nextTime,
+            physicsSourceRevision: "22ddbb9cb73957a5997af7b74ed9c1435119585b", previousObservation: first));
+        Assert.Throws<ArgumentException>(() => Advance(
+            previousState: nextState, layoutRevisionId: "different-layout-id", observationRevision: 2,
+            observedAtUtc: nextTime, previousObservation: first));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Advance(
+            previousState: nextState, observationRevision: 2,
+            observedAtUtc: first.ObservedAtUtc, previousObservation: first));
+    }
+
+    [Fact]
     public void SnapshotConsistIdentitiesCannotBeMutatedByTheCaller()
     {
         var result = Advance();
@@ -69,6 +106,11 @@ public sealed class ModelRailwayPhysicsObservationFactoryTests
         Assert.Throws<NotSupportedException>(() => list[0] = "changed");
         Assert.Equal("starter-boxcar-01", result.ConsistCarIds[0]);
     }
+
+    private static TrainState StateAfter(ModelRailwayPhysicsObservation observation) =>
+        new(observation.StepIndex, observation.ElapsedTimeSeconds,
+            observation.IntegratedRouteDistanceMetres, observation.SignedSpeedMetresPerSecond,
+            observation.MotorAngularVelocityRadiansPerSecond, observation.ElectricalEnergyConsumedJoules);
 
     private static ModelRailwayPhysicsObservation Advance(
         TrainState? previousState = null, string layoutRevisionId = "starter-ho-oval:7",
