@@ -1,6 +1,8 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json;
+using System.Runtime.Versioning;
 using TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration;
 using TheSingularityWorkshop.Renderer;
 
@@ -8,7 +10,8 @@ using TheSingularityWorkshop.Renderer;
 /// Browser-callable bridge from the complete authored railway scene to the real
 /// Renderer observer policy and Visualize submission factory.
 /// </summary>
-public static class ModelRailwayRendererRuntime
+[SupportedOSPlatform("browser")]
+public static partial class ModelRailwayRendererRuntime
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -17,6 +20,7 @@ public static class ModelRailwayRendererRuntime
     };
 
     [JSExport]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The browser-WASM host publishes without trimming; the authored input DTO graph is retained by the host.")]
     public static string RebuildFrame(string authoredSceneJson, string observerJson)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(authoredSceneJson);
