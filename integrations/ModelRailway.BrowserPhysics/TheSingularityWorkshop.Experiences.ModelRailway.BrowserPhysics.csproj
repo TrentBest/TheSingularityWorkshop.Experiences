@@ -12,15 +12,33 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <WorkshopPhysicsRoot Condition="'$(WorkshopPhysicsRoot)' == ''">$(MSBuildThisFileDirectory)../../TheSingularityWorkshop.Physics</WorkshopPhysicsRoot>
     <WorkshopPhysicsProject Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and Exists('$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj')">$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj</WorkshopPhysicsProject>
+    <WorkshopPhysicsSourceRevision Condition="'$(WorkshopPhysicsSourceRevision)' == ''"></WorkshopPhysicsSourceRevision>
+    <WorkshopPhysicsProvenanceFile>$(IntermediateOutputPath)WorkshopPhysicsBuildProvenance.g.cs</WorkshopPhysicsProvenanceFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' != 'true'">
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' != ''">
     <ProjectReference Include="$(WorkshopPhysicsProject)" />
+    <Compile Include="../ModelRailway.PhysicsIntegration/ModelRailwayPhysicsObservationFactory.cs" Link="ModelRailwayPhysicsObservationFactory.cs" />
+    <Compile Include="$(WorkshopPhysicsProvenanceFile)" />
   </ItemGroup>
   <Target Name="RequireWorkshopPhysicsSource" BeforeTargets="ResolveReferences"
           Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' == ''">
     <Error Text="The browser Physics runtime requires TheSingularityWorkshop.Physics source at '$(WorkshopPhysicsRoot)'. Set WorkshopPhysicsRoot to the Physics checkout." />
+  </Target>
+  <Target Name="RequireExactWorkshopPhysicsRevision" BeforeTargets="CoreCompile"
+          Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true'">
+    <Error Condition="'$(WorkshopPhysicsSourceRevision)' == '' or !$([System.Text.RegularExpressions.Regex]::IsMatch('$(WorkshopPhysicsSourceRevision)', '^[0-9a-fA-F]{40}$'))"
+           Text="WorkshopPhysicsSourceRevision must be the exact 40-character Physics checkout commit SHA. Capture it with git rev-parse HEAD; mutable branch names are not provenance." />
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <ItemGroup>
+      <_WorkshopPhysicsProvenanceLine Include="namespace TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics;" />
+      <_WorkshopPhysicsProvenanceLine Include="internal static class WorkshopPhysicsBuildProvenance" />
+      <_WorkshopPhysicsProvenanceLine Include="{" />
+      <_WorkshopPhysicsProvenanceLine Include="    internal const string SourceRevision = &quot;$(WorkshopPhysicsSourceRevision)&quot;;" />
+      <_WorkshopPhysicsProvenanceLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(WorkshopPhysicsProvenanceFile)" Lines="@(_WorkshopPhysicsProvenanceLine)" Overwrite="true" />
   </Target>
 </Project>
