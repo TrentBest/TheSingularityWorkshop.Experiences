@@ -54,6 +54,17 @@ export function validateRailwayCameraNetwork(network) {
     else groupIds.add(group.groupId);
     if (!Array.isArray(group?.displayIds) || group.displayIds.length < 2 || new Set(group.displayIds).size !== group.displayIds.length || group.displayIds.some(id => !displayIds.has(id))) errors.push({ path: path+".displayIds", message: "A group needs at least two distinct existing displays." });
     if (!["shared-sequence","synchronized-selection"].includes(group?.policy)) errors.push({ path: path+".policy", message: "Unsupported display synchronization policy." });
+    if (["shared-sequence","synchronized-selection"].includes(group?.policy) && Array.isArray(group?.displayIds) && group.displayIds.every(id => displayIds.has(id))) {
+      const members = group.displayIds.map(id => displays.find(display => display.displayId === id));
+      const signatures = members.map(display => (Array.isArray(display?.feeds) ? [...display.feeds].sort((a,b) => a.order-b.order) : []).map(feed => `${feed.triggerZoneId ?? ""}|${feed.triggerKind ?? "enter"}`));
+      const first = JSON.stringify(signatures[0] ?? []);
+      if (members.some(display => !Array.isArray(display?.feeds) || JSON.stringify(display.feeds.slice().sort((a,b) => a.order-b.order).map(feed => `${feed.triggerZoneId ?? ""}|${feed.triggerKind ?? "enter"}`)) !== first)) {
+        errors.push({ path: path+".displayIds", message: "Synchronized displays must expose the same ordered trigger sequence." });
+      }
+      if (group.policy === "shared-sequence" && members.some(display => display?.mode !== "sequence")) {
+        errors.push({ path: path+".policy", message: "Shared-sequence groups require every member display to use sequence mode." });
+      }
+    }
   }
   return { valid: errors.length === 0, errors };
 }
