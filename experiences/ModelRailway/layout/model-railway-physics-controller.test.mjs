@@ -149,3 +149,28 @@ test("rejects unsupported frame deltas and invalid direction commands", async ()
   assert.throws(() => controller.advance(0.3), /between 0 and 0.25/);
   assert.throws(() => controller.setDirection(0), /Direction must be 1/);
 });
+
+test("Renderer observer rebuilds use the authored scene and do not mutate Physics state", async () => {
+  const physicsApi = createFakePhysicsApi();
+  let received = null;
+  physicsApi.RebuildFrame = (sceneJson, observerJson) => {
+    received = { scene: JSON.parse(sceneJson), observer: JSON.parse(observerJson) };
+    return JSON.stringify({
+      schema: "singularity.model-railway-observer-frame.v1",
+      browserSubmissionJson: "{}",
+      sourceId: "experiences.model-railway.layout",
+      sourceRevision: 1,
+      observerId: "model-railway-overhead-camera",
+      observerRevision: received.observer.observerRevision,
+      decisions: []
+    });
+  };
+  const controller = await createPhysicsTrainController({ route, physicsApi });
+  const authoredScene = { schema: "singularity.model-railway-render-input.v1", parts: [{ partKey: "rail" }] };
+  const observer = { observerRevision: 2, position: [1, 2, 3], view: Array(16).fill(0), projection: Array(16).fill(0) };
+  const result = controller.rebuildFrame(authoredScene, observer);
+  assert.equal(result.schema, "singularity.model-railway-observer-frame.v1");
+  assert.deepEqual(received.scene, authoredScene);
+  assert.deepEqual(received.observer, observer);
+  assert.equal(controller.getState().distanceMetres, 0);
+});
