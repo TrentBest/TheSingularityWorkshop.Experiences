@@ -40,7 +40,7 @@
       <_WorkshopPhysicsProvenanceLine Include="{" />
       <_WorkshopPhysicsProvenanceLine Include="    internal static class WorkshopPhysicsBuildProvenance" />
       <_WorkshopPhysicsProvenanceLine Include="    {" />
-      <_WorkshopPhysicsProvenanceLine Include="        internal const string SourceRevision = &quot;$(WorkshopPhysicsSourceRevision)&quot;;" />
+      <_WorkshopPhysicsProvenanceLine Include="        internal const string SourceRevision = &quot;$(WorkshopPhysicsSourceRevision)&quot;%3B" />
       <_WorkshopPhysicsProvenanceLine Include="    }" />
       <_WorkshopPhysicsProvenanceLine Include="}" />
     </ItemGroup>
