@@ -26,7 +26,7 @@ const colors = {
 const matrix = (pose) => {
   const angle = pose.headingRadians + Math.PI / 2;
   const c = Math.cos(angle), s = Math.sin(angle);
-  return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, pose.position.x, 0, pose.position.z, 1];
+  return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, pose.position.x, pose.position.y ?? 0, pose.position.z, 1];
 };
 const parts = [];
 let geometryId = 1000;
