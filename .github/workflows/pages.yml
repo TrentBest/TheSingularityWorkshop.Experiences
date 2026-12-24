@@ -313,6 +313,7 @@ jobs:
           node --check experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.mjs
           node --check experiences/ModelRailway/layout/model-railway-starter-layout.mjs
           node --check experiences/ModelRailway/layout/model-railway-train-controller.mjs
+          node --check experiences/ModelRailway/layout/model-railway-physics-controller.mjs
           node --check experiences/ModelRailway/layout/model-railway-frame.mjs
           node --test experiences/ModelRailway/catalog/*.test.mjs experiences/ModelRailway/layout/*.test.mjs
           node --check docs/site/domino-studio/hermit-domino-planner.js
