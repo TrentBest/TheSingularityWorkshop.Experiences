@@ -128,6 +128,7 @@ jobs:
         run: |
           mkdir -p artifacts docs/site/model-railway/runtime
           node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs artifacts/model-railway-frame-input.json docs/site/model-railway/railway-manifest.json
+          cp artifacts/model-railway-frame-input.json docs/site/model-railway/render-input.json
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json docs/site/model-railway/scene.json docs/site/model-railway/physics-observations.json
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-runtime.mjs docs/site/model-railway/runtime/
@@ -158,6 +159,9 @@ jobs:
           railway_html = (railway / "index.html").read_text(encoding="utf-8")
           railway_manifest = json.loads((railway / "railway-manifest.json").read_text(encoding="utf-8"))
           railway_scene = json.loads((railway / "scene.json").read_text(encoding="utf-8"))
+          railway_render_input = json.loads((railway / "render-input.json").read_text(encoding="utf-8"))
+          if railway_render_input.get("schema") != "singularity.model-railway-render-input.v1" or not railway_render_input.get("parts"):
+              raise SystemExit("Model Railway complete Renderer input is missing or invalid.")
           physics_trace = json.loads((railway / "physics-observations.json").read_text(encoding="utf-8"))
           if railway_manifest.get("schema") != "singularity.model-railway-browser-manifest.v1":
               raise SystemExit("Model Railway browser manifest has an unsupported schema.")
@@ -175,7 +179,7 @@ jobs:
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.glob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input.json', 'ModelRailwayRendererRuntime']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
           print("Validated exporter-produced Model Railway frame, starter manifest, WebGPU runtime, and player controls.")
