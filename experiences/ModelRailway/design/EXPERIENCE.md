@@ -1,12 +1,12 @@
 # Model Railway — Visual-first Experience Contract
 
-**Status:** first playable HO oval is deployed on GitHub Pages with live controls and deterministic host-kinematic motion. A tested source-level adapter now invokes the Physics-owned HO electric stepper, but the browser player has not yet switched to that adapter.  
+**Status:** first playable HO oval is deployed on GitHub Pages with live controls driven by the Physics-owned HO electric stepper compiled to .NET 10 WebAssembly. The browser player submits throttle/brake/direction commands and maps Physics-integrated route distance through Visualize.  
 **Owner:** Experiences owns the railway world, automatic showcase composition, rolling-stock/track semantics, player journey, jobs, catalogue, progression, and presentation.  
 **First proving ground:** a 2.4 m × 1.2 m HO starter table with a closed oval, parametric track, diesel + boxcar + caboose, and a Workshop Visualize/WebGPU browser player. Track-plan selection, richer terrain, and first-person/cab exploration are being expanded in sibling issues.
 
 ## The promise
 
-This is a railway the player can inhabit and operate, not a static diorama. The first deployed player already lets a visitor start, stop, throttle and reverse the three-vehicle consist on the oval. Its browser motion remains a deterministic kinematic preview. The source-level Physics adapter is tested separately; it is not yet called by the browser host, so the public player must not be described as Physics-backed. The next increments add selectable layouts, trackside/cab exploration, richer terrain, and then a live host invocation of Physics.
+This is a railway the player can inhabit and operate, not a static diorama. The deployed player lets a visitor start, stop, throttle and reverse the three-vehicle consist on the oval. Its browser controls call the Physics-owned `HoElectricTrainStepper` through .NET WebAssembly; the Visualize runtime only presents the resulting integrated route distance. The current solver is longitudinal and reduced-order, with explicitly illustrative parameters. It does not yet model articulated bogies, per-car coupler dynamics, derailment, collision response, or deformation. The next increments add selectable layouts, trackside/cab exploration, richer terrain, and deeper vehicle/track physics.
 
 The visitor journey begins in a walkable model-railway hobby shop attached to rentable hobby bays. The store is a physical gateway into the railway: browse the shelves, inspect historic and contemporary stock, pick up components, carry them in a basket, rent a workspace, pass the access scanner, and bring the parts into the bay to build. The generic shop/rental venue pattern should be reusable by other hobby Experiences; railway-specific catalogue, parts compatibility, layout and operations remain here.
 
