@@ -474,6 +474,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Renderer
           ref: development
           path: Experiences/TheSingularityWorkshop.Renderer
+      - name: Checkout Workshop Physics source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Physics
+          ref: development
+          path: Experiences/TheSingularityWorkshop.Physics
       - name: Checkout FSM_API source
         uses: actions/checkout@v7
         with:
