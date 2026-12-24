@@ -57,6 +57,12 @@ jobs:
           mkdir -p docs/site/elemental-weaving/audio
           cp src/ElementalWeaving/Assets/Audio/*.wav docs/site/elemental-weaving/audio/
           cp src/ElementalWeaving/Assets/Audio/manifest.json docs/site/elemental-weaving/audio/manifest.json
+      - name: Checkout Physics source (development)
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Physics
+          ref: development
+          path: PhysicsSource
       - name: Checkout Visualize browser runtime source
         uses: actions/checkout@v4
         with:
@@ -87,6 +93,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
           ref: development
           path: TheSingularityWorkshop.MicroBundleDomain
+      - name: Checkout Physics source (development)
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Physics
+          ref: development
+          path: PhysicsSource
       - name: Install .NET 10
         uses: actions/setup-dotnet@v4
         with:
