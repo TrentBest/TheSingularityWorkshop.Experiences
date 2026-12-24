@@ -60,6 +60,20 @@ test("reverse entry can be authored as a distinct transition", () => {
   assert.equal(state.displays.sequence.activeFeedIndex,1);
 });
 
+test("rejects synchronized groups whose displays have divergent trigger sequences", () => {
+  const invalid = {
+    cameras: [camera("a"), camera("b"), camera("c")],
+    displays: [
+      { displayId: "left", pose: { position: { x: 0,y: 1,z: 0 }, normal: { x: 0,y: 0,z: 1 } }, size: { widthMetres: 1,heightMetres: 0.5 }, mode: "sequence", feeds: [feed("a",0,"approach"),feed("b",1,"bridge")] },
+      { displayId: "right", pose: { position: { x: 1,y: 1,z: 0 }, normal: { x: 0,y: 0,z: 1 } }, size: { widthMetres: 1,heightMetres: 0.5 }, mode: "sequence", feeds: [feed("a",0,"approach"),feed("c",1,"tunnel")] },
+    ],
+    groups: [{ groupId: "wall", displayIds: ["left","right"], policy: "shared-sequence" }],
+  };
+  const result = validateRailwayCameraNetwork({ schema: "singularity.model-railway-camera-network.v1", ...invalid });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.message.includes("same ordered trigger sequence")));
+});
+
 test("rejects malformed camera records with domain validation instead of clone-time errors", () => {
   assert.throws(
     () => createRailwayCameraNetwork({ cameras: [{ cameraId: "broken" }], displays: [], groups: [] }),
