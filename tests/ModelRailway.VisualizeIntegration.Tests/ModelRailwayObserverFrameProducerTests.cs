@@ -36,7 +36,7 @@ public sealed class ModelRailwayObserverFrameProducerTests
             new ModelRailwayVisualPartCandidate(
                 Part("locomotive", "roof", 3, new Vector3(2.4f, 0, 0)), new[] { "mid", "far" }),
             new ModelRailwayVisualPartCandidate(
-                Part("locomotive", "door", 4, new Vector3(1, 0, 0)), new[] { "near" })
+                Part("locomotive", "door", 4, new Vector3(2.4f, 0, 0)), new[] { "near" })
         };
 
         var result = ModelRailwayObserverFrameProducer.Create(
