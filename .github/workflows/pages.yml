@@ -93,6 +93,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
           ref: development
           path: TheSingularityWorkshop.MicroBundleDomain
+      - name: Checkout Physics source for the HO train stepper
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Physics
+          ref: development
+          path: TheSingularityWorkshop.Physics
       - name: Install .NET 10
         uses: actions/setup-dotnet@v4
         with:
@@ -101,6 +107,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify the Physics-owned HO train observation bridge
+        run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
       - name: Build the starter HO scene through Workshop Visualize
         shell: bash
         run: |
