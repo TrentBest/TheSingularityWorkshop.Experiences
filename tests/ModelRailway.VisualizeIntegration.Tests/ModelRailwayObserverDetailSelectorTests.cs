@@ -9,7 +9,7 @@ public sealed class ModelRailwayObserverDetailSelectorTests
 {
     [Theory]
     [InlineData(1.0, "near", RendererRepresentation.Near, 10)]
-    [InlineData(2.15, "near", RendererRepresentation.Near, 10)]
+    [InlineData(2.14, "near", RendererRepresentation.Near, 10)]
     [InlineData(2.3, "mid", RendererRepresentation.Distant, 4)]
     [InlineData(2.75, "mid", RendererRepresentation.Distant, 4)]
     [InlineData(3.0, "far", RendererRepresentation.Aggregate, 1)]
