@@ -89,9 +89,16 @@ const manifest = {
   route: simulation.layout.route,
   consist: simulation.layout.consist.map((item, index) => ({ ...item, entityIdentity: 1000 + index })),
   trainId: initial.trainId,
-  maxSpeedMetresPerSecond: 0.12,
-  accelerationMetresPerSecondSquared: 0.08,
-  evidenceClass: "renderer-exported-geometry-with-host-driven-kinematic-motion",
+  physics: {
+    fixedStepSeconds: 1 / 60,
+    supplyVoltageVolts: 12,
+    supplyCurrentLimitAmperes: 0.5,
+    gradeRadians: 0,
+    parameterSetId: "illustrative-ho-electric-v1",
+    parameterMaturity: "Illustrative",
+    evidenceClass: "Physics-owned-HoElectricTrainStepper-via-dotnet-webassembly"
+  },
+  evidenceClass: "renderer-exported-geometry-with-Physics-integrated-longitudinal-motion",
 };
 await mkdir(dirname(resolve(inputPath)), { recursive: true });
 await mkdir(dirname(resolve(manifestPath)), { recursive: true });
