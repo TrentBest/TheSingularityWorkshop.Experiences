@@ -6,12 +6,16 @@ on:
     paths:
       - "experiences/ModelRailway/catalog/**"
       - "experiences/ModelRailway/layout/**"
+      - "integrations/ModelRailway.PhysicsIntegration/**"
+      - "tests/ModelRailway.PhysicsIntegration.Tests/**"
       - "samples/ModelRailwayShowcase/**"
       - ".github/workflows/model-railway-catalog.yml"
   pull_request:
     paths:
       - "experiences/ModelRailway/catalog/**"
       - "experiences/ModelRailway/layout/**"
+      - "integrations/ModelRailway.PhysicsIntegration/**"
+      - "tests/ModelRailway.PhysicsIntegration.Tests/**"
       - ".github/workflows/model-railway-catalog.yml"
 
 permissions:
@@ -82,10 +86,18 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
           ref: development
           path: TheSingularityWorkshop.MicroBundleDomain
+      - name: Check out Physics development source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Physics
+          ref: development
+          path: TheSingularityWorkshop.Physics
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Test Physics-owned HO motion observation integration
+        run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
       - name: Export the starter HO scene through Renderer and Visualize
         run: |
           mkdir -p artifacts
