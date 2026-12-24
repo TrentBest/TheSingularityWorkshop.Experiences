@@ -93,12 +93,6 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
           ref: development
           path: TheSingularityWorkshop.MicroBundleDomain
-      - name: Checkout Physics source (development)
-        uses: actions/checkout@v4
-        with:
-          repository: TrentBest/TheSingularityWorkshop.Physics
-          ref: development
-          path: PhysicsSource
       - name: Install .NET 10
         uses: actions/setup-dotnet@v4
         with:
@@ -113,7 +107,7 @@ jobs:
           mkdir -p artifacts docs/site/model-railway/runtime
           node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs artifacts/model-railway-frame-input.json docs/site/model-railway/railway-manifest.json
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
-          dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json docs/site/model-railway/scene.json
+          dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json docs/site/model-railway/scene.json docs/site/model-railway/physics-observations.json
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-runtime.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-frame-host.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-observer.mjs docs/site/model-railway/runtime/
@@ -142,10 +136,15 @@ jobs:
           railway_html = (railway / "index.html").read_text(encoding="utf-8")
           railway_manifest = json.loads((railway / "railway-manifest.json").read_text(encoding="utf-8"))
           railway_scene = json.loads((railway / "scene.json").read_text(encoding="utf-8"))
+          physics_trace = json.loads((railway / "physics-observations.json").read_text(encoding="utf-8"))
           if railway_manifest.get("schema") != "singularity.model-railway-browser-manifest.v1":
               raise SystemExit("Model Railway browser manifest has an unsupported schema.")
           if railway_scene.get("schema") != "visualize.browser-submission.v1":
               raise SystemExit("Model Railway scene was not exported through Visualize v1.")
+          if physics_trace.get("schema") != "singularity.model-railway-physics-observations.v1" or len(physics_trace.get("observations", [])) != 120:
+              raise SystemExit("Model Railway Physics source did not produce the expected deterministic 120-step observation trace.")
+          if physics_trace.get("solver") != "TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper":
+              raise SystemExit("Model Railway Physics trace does not identify the Physics-owned solver.")
           if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
               raise SystemExit("Model Railway starter scene is missing its route or rendered parts.")
           for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-train-controller.mjs", "model-railway-frame.mjs"]:
