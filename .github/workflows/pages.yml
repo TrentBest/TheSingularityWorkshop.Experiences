@@ -153,7 +153,7 @@ jobs:
       - name: Verify the Physics-owned HO train observation bridge
         run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
       - name: Publish the immutable Physics observation bridge for the browser
-        run: dotnet publish integrations/ModelRailway.BrowserPhysics/TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics.csproj --configuration Release --output docs/site/model-railway/physics-runtime -p:WorkshopUsePhysicsRepositorySource=true -p:WorkshopPhysicsSourceRevision="$WORKSHOP_PHYSICS_SOURCE_REVISION"
+        run: dotnet publish integrations/ModelRailway.BrowserPhysics/TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics.csproj --configuration Release --output docs/site/model-railway/physics-runtime --no-restore -m:1 -p:WorkshopUsePhysicsRepositorySource=true -p:WorkshopPhysicsSourceRevision="$WORKSHOP_PHYSICS_SOURCE_REVISION"
       - name: Stage the published WebAssembly browser payload at its stable URL
         shell: bash
         run: |
