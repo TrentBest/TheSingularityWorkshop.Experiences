@@ -142,6 +142,13 @@ footer.shell.footer{flex:0 0 auto;padding:9px 0 10px}
   #catalogue .card{min-height:180px;overflow:visible}
 }
 
+
+/* Clear primary and secondary card actions, including keyboard and touch states. */
+#catalogue .links a:first-child{padding:8px 12px;border:1px solid #91e6bb88;border-radius:9px;background:#16352f;color:#b8f3d3;font-size:12px;font-weight:800;text-decoration:none}
+#catalogue .links a:first-child:hover{background:#205344;border-color:#91e6bb}
+#catalogue .links a:last-child{color:var(--cyan);font-weight:750}
+#catalogue .links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
 </style></head><body>
 <header class="shell top"><a class="brand" href="#top">✳ THE SINGULARITY WORKSHOP<br><span style="color:#8393ad;font-size:9px">EXPERIENCES</span></a><nav class="nav"><a href="#explore">Explore</a><a href="#about">How it works</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences">Source ↗</a></nav></header>
 
@@ -292,7 +299,7 @@ function render(){
       const title=document.createElement("h4");title.textContent=x[0];
       const desc=document.createElement("p");desc.textContent=x[1]+" · "+x[5];
       const links=document.createElement("div");links.className="links";
-      const open=document.createElement("a");open.href=x[6];open.textContent=x[1]==="Play now"?"Play it ↗":x[4]==="run"?"Run locally ↗":"Explore ↗";
+      const open=document.createElement("a");open.href=x[6];open.textContent=x[4]==="play"?"Play now ↗":x[4]==="run"?"Run locally ↗":x[4]==="preview"?"Try preview ↗":"View design ↗";
       const details=document.createElement("a");details.href=x[7];details.textContent="Details ↗";
       links.append(open,details);card.append(top,title,desc,links);grid.append(card);
     });
