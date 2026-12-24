@@ -20,14 +20,14 @@ test("holiday invitation presents three authored SVG clutch moments", () => {
     assert.match(article, new RegExp('src="\\.\\/' + asset + '"'));
     const svg = readFileSync(resolve(site, asset), "utf8");
     assert.match(svg, /^<svg\b/);
-    assert.match(svg, /<title>/);
+    assert.match(svg, /<title\b/);
     assert.match(svg, /<desc>/);
   }
 });
 
 test("the pulse illustration includes a repeating highlight", () => {
   const pulse = readFileSync(resolve(site, "holiday-sudoku-pulse.svg"), "utf8");
-  assert.match(pulse, /repeatCount="indefinite"/);
+  assert.match(pulse, /\.region-pulse\{animation:region-pulse 3\.6s ease-in-out infinite\}/);
   assert.match(pulse, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(pulse, /class="region-pulse/);
   assert.match(pulse, /class="outline-pulse/);
