@@ -14,6 +14,7 @@
     <WorkshopPhysicsProject Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and Exists('$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj')">$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj</WorkshopPhysicsProject>
     <WorkshopPhysicsSourceRevision Condition="'$(WorkshopPhysicsSourceRevision)' == ''"></WorkshopPhysicsSourceRevision>
     <WorkshopPhysicsProvenanceFile>$(IntermediateOutputPath)WorkshopPhysicsBuildProvenance.g.cs</WorkshopPhysicsProvenanceFile>
+    <WorkshopVisualizeRoot Condition="'$(WorkshopVisualizeRoot)' == ''">$(MSBuildThisFileDirectory)../../VisualizeSource</WorkshopVisualizeRoot>
   </PropertyGroup>
   <PropertyGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' != 'true'">
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -22,6 +23,8 @@
     <ProjectReference Include="$(WorkshopPhysicsProject)" />
     <Compile Include="../ModelRailway.PhysicsIntegration/ModelRailwayPhysicsObservationFactory.cs" Link="ModelRailwayPhysicsObservationFactory.cs" />
     <Compile Include="$(WorkshopPhysicsProvenanceFile)" />
+    <ProjectReference Include="../ModelRailway.VisualizeIntegration/TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration.csproj"
+                      AdditionalProperties="WorkshopVisualizeRoot=$(WorkshopVisualizeRoot);WorkshopPhysicsRoot=$(WorkshopPhysicsRoot)" />
   </ItemGroup>
   <Target Name="RequireWorkshopPhysicsSource" BeforeTargets="ResolveReferences"
           Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' == ''">
