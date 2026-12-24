@@ -46,3 +46,11 @@ test("rejects invalid poses before creating a render submission", () => {
   const invalid = { vehicles: [{ carId: "diesel-01", pose: { position: { x: NaN, z: 2 }, headingRadians: 0 } }] };
   assert.throws(() => createTrainVisualFrame({ baseSubmission: base, manifest, state: invalid }), /invalid pose/);
 });
+
+test("preserves train elevation in the Visualize world transform", () => {
+  const gradedState = {
+    vehicles: [{ carId: "diesel-01", pose: { position: { x: 1, y: 0.42, z: 2 }, headingRadians: 0.3 } }],
+  };
+  const frame = createTrainVisualFrame({ baseSubmission: base, manifest, state: gradedState });
+  assert.equal(frame.commands[0].worldTransform[13], 0.42);
+});
