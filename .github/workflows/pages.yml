@@ -103,12 +103,16 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Install .NET WebAssembly browser tools
+        run: dotnet workload install wasm-tools
       - name: Install Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Verify the Physics-owned HO train observation bridge
         run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
+      - name: Publish the Physics-owned HO stepper for the browser
+        run: dotnet publish integrations/ModelRailway.BrowserPhysics/TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics.csproj --configuration Release --output docs/site/model-railway/physics-runtime -p:WorkshopUsePhysicsRepositorySource=true
       - name: Build the starter HO scene through Workshop Visualize
         shell: bash
         run: |
@@ -121,7 +125,7 @@ jobs:
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-observer.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs docs/site/model-railway/runtime/
-          cp experiences/ModelRailway/layout/model-railway-train-controller.mjs docs/site/model-railway/runtime/
+          cp experiences/ModelRailway/layout/model-railway-physics-controller.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-frame.mjs docs/site/model-railway/runtime/
       - name: Validate site files, local links, and browser scripts
         shell: bash
@@ -155,10 +159,13 @@ jobs:
               raise SystemExit("Model Railway Physics trace does not identify the Physics-owned solver.")
           if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
               raise SystemExit("Model Railway starter scene is missing its route or rendered parts.")
-          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-train-controller.mjs", "model-railway-frame.mjs"]:
+          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-frame.mjs"]:
               if not (railway / "runtime" / runtime_file).is_file():
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createTrainController']:
+          wasm_framework = railway / "physics-runtime/_framework"
+          if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.glob("*.wasm")):
+              raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
           print("Validated exporter-produced Model Railway frame, starter manifest, WebGPU runtime, and player controls.")
