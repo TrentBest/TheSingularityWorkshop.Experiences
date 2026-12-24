@@ -16,9 +16,9 @@ Choose a cell, choose a symbol, and work through the rows, columns, and 3×3 reg
 
 The seasonal artwork and the Sudoku rules are separate. Changing the skin changes the symbols and colors, not the puzzle's constraints. That separation is one of the ideas we're exploring across the Workshop: keep the underlying capability distinct from the way a person experiences it.
 
-The browser board is an openly labelled playable prototype. The companion C# Domain Lab demonstrates the Sudoku domain and deduction session separately; the browser board does not yet share its player-entry state with that C# domain. We would rather say exactly what works today than pretend the whole system is already connected.
+The browser board is an openly labelled playable prototype. The C# Sudoku domain and deduction engine have their own source and tests, but the standalone static exhibit does not bundle the WebPage WebAssembly host needed to run the companion Domain Lab. The browser board does not yet share its player-entry state with that C# domain. We would rather say exactly what works today than pretend the whole system is already connected.
 
-If you're curious, the exhibit links to the [deduction engine](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs), its [tests](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs), and the [C# Domain Lab](https://trentbest.github.io/WebPage/). No need to read any of that before playing.
+If you're curious, the exhibit links to the [deduction engine](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs), its [tests](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs), and the [C# Domain Lab](https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuDomainLab.razor). No need to read any of that before playing.
 
 ## Happy holidays
 
