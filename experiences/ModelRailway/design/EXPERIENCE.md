@@ -170,7 +170,7 @@ No unbounded open world, thousands of trains, complete prototype operating ruleb
 
 ## Current truth
 
-This is an authored contract. The hobby shop, rental gate, basket handling, first table, train cab, yard operations, wiring and economy loop are not yet implemented. The repository's existing Pages experience is not yet a railway manifestation. Ship a public preview only when it has a real runnable slice, not a static placeholder masquerading as a game.
+The first runnable HO oval is already a public railway manifestation: a 2.4 m × 1.2 m starter table, closed route, diesel + boxcar + caboose, and live browser start/stop/throttle/reverse controls. Its browser motion is still deterministic host-side kinematics. The separately tested C# Physics integration produces Physics-owned observations, but no browser or native host currently invokes that adapter as the player’s motion authority. The current Pages workflow is verifying the latest development head; do not treat a pending run as a deployed update. The hobby shop, rental gate, basket handling, train cab, yard operations, wiring and Economy loop remain future slices. Keep public claims tied to the exact runnable artifact.
 
 ## Delivery issues
 
