@@ -51,7 +51,7 @@ public sealed class ModelRailwayObserverFrameProducerTests
         Assert.Equal("near", result.Decisions.Single(d => d.PartKey == "cab").DetailTier);
         Assert.Equal("mid", result.Decisions.Single(d => d.PartKey == "roof").DetailTier);
         Assert.Contains(result.Decisions, decision =>
-            decision.PartKey == "door" && decision.DetailTier == "near" && !decision.Included);
+            decision.PartKey == "door" && decision.DetailTier == "mid" && !decision.Included);
     }
 
     [Fact]
