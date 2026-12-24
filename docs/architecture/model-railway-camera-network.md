@@ -68,3 +68,16 @@ Tests should cover stable identity, reference validation, transform validity, bo
 - Track plans and elevation: Issues #96 and #92
 - Free camera, FPS and living environment: Issue #98
 - Prototype mega-yard: Issue #97
+
+## GUI ownership boundary
+
+Do not implement a railway-specific screen/UI renderer. The Workshop GUI repository already specifies the semantic vocabulary we should consume: subject, representation, view, viewport, presentation surface, camera and transforms. See [GUI Spatial Contracts](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/master/docs/GUI_SPATIAL_CONTRACTS.md), [GUI Spatial Domain](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/master/docs/GUI_SPATIAL_DOMAIN.md), and [Manifest Boundary](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/master/docs/MANIFEST_BOUNDARY.md).
+
+The current GUI implementation status is important: these spatial contracts are specified, but typed executable spatial surface/view/viewport contracts, camera contracts, serialization, data binding and capability negotiation are not yet stable Core APIs. Core currently provides a recursive `GuiNode` semantic tree. Therefore Model Railway must not claim that a complete in-world GUI surface is already available. The cross-repository contract work is tracked in [GUI Issue #114](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/114).
+
+Target ownership:
+- Model Railway world/experience: stable attachment identity, local 3D transform, physical dimensions, camera observation references, feed sequencing and train-zone events.
+- GUI.Core: semantic view, viewport, presentation surface and interaction intent, through the reusable spatial contract being defined in GUI #114.
+- Renderer / Visualize / host adapter: actual manifestation and rendering of the GUI surface in the 3D world.
+
+Physical display dimensions are world units, not CSS pixels. The experience requests a GUI surface attached to a world entity and supplies the view content; it does not implement text, controls, hit testing or a second UI renderer.
