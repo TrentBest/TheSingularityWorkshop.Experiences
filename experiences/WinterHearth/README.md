@@ -31,8 +31,8 @@ No repository-local bundle numbers, GPU handles, host types, or second Experienc
 
 ## Physics and rendering prerequisites
 
-- [Physics #33 — bounded fire/combustion experiment](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/33): open. A thermal primitive is not yet a combustion model.
-- [Physics #72 — environmental particulate fields](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/72): open. Dust/ash transport is not automatically snow dynamics; the supported field semantics must be checked.
+- [Physics #33 — bounded fire/combustion experiment](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/33): a CPU reference surface-combustion stepper and typed MicroBundle adapter now exist on `development`; the latest build/test evidence is still pending. The current scope covers bounded surface-cell temperature, fuel/oxygen-limited reaction, depletion, and heat release—not a gas-phase flame front.
+- [Physics #72 — environmental particulate fields](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/72): a bounded 2D mass-concentration field, source accounting, and conservative donor-cell advection now exist. Settling, deposition, resuspension, species profiles, and snow behavior remain out of scope; this is not yet a snowfall model.
 - [Visualize #18 — natural-phenomena visual proof](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/18): open. Visualize owns the image-producing effects, not the physical state.
 - [Experiences #79 — FPS Holodeck destination contract](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/79) and [WebApp #14 — shared host pipeline](https://github.com/TrentBest/TheSingularityWorkshop.WebApp/issues/14): host presentation and handoff.
 
@@ -40,7 +40,7 @@ If a provider is missing, the room must say so and either omit that effect or sh
 
 ## First vertical slice
 
-1. Resolve the exact supported Physics fire and particulate contracts.
+1. Verify Physics #33's adapter CI and inspect the exact run-record contract; separately establish a snow-specific model before calling the window effect physically simulated.
 2. Map their observations to Visualize's existing scene/resource path; Renderer chooses observer-relative fidelity and cadence.
 3. Connect the same room definition to the first verified host surface.
 4. Keep the game surface high contrast, large enough to read, and usable with environmental effects enabled.
