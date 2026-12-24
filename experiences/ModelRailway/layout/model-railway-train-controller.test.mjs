@@ -97,3 +97,22 @@ test("three-car consist completes repeated laps and preserves spacing across the
   assert.ok(Math.abs(reverseBoxcarSpacing - (routeLength - 0.16)) < 1e-6);
   assert.ok(Math.abs(reverseCabooseSpacing - (routeLength - 0.32)) < 1e-6);
 });
+
+test("train poses follow 3D elevation and expose grade pitch", () => {
+  const route = [
+    { x: 0, y: 0, z: 0 },
+    { x: 1, y: 1, z: 0 },
+    { x: 2, y: 0, z: 0 },
+  ];
+  const train = createTrainController({ route });
+  train.start();
+  train.setThrottle(1);
+  const state = train.advance(0.25);
+  assert.ok(state.vehicles[0].pose.position.y > 0);
+  assert.ok(state.vehicles[0].pose.pitchRadians > 0);
+  assert.ok(Math.abs(Math.hypot(
+    state.vehicles[0].pose.tangent.x,
+    state.vehicles[0].pose.tangent.y,
+    state.vehicles[0].pose.tangent.z,
+  ) - 1) < 1e-12);
+});
