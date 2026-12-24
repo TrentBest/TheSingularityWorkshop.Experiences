@@ -70,7 +70,7 @@ public sealed class ModelRailwayPhysicsObservationFactoryTests
         var nextTime = first.ObservedAtUtc.AddMilliseconds(100);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => Advance(
-            previousState: StateAfter(first) with { StepIndex = first.StepIndex },
+            previousState: StateAfter(first) with { StepIndex = first.StepIndex + 1 },
             observationRevision: 2, observedAtUtc: nextTime, previousObservation: first));
         Assert.Throws<ArgumentOutOfRangeException>(() => Advance(
             previousState: StateAfter(first) with { StepIndex = first.StepIndex + 2 },
