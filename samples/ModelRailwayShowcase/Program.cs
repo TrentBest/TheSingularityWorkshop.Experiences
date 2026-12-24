@@ -58,6 +58,51 @@ Console.WriteLine($"SOURCE={frame.RendererFrame.SourceId}@{frame.RendererFrame.S
 Console.WriteLine($"COMMANDS={frame.RendererFrame.Commands.Count}");
 Console.WriteLine("BROWSER_SUBMISSION=visualize.browser-submission.v1");
 
+// Exercise the Physics-owned HO motor/wheel solver from the same source build
+// that exports the browser scene. This produces a deterministic evidence trace;
+// it does not yet replace the browser's interactive controller.
+var locomotive = new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.LocomotiveDefinition(
+    "starter-ho-electric", 0.35d, 0.004d, 12d, 0.012d, 0.012d,
+    20d, 0.72d, 0.5d, 0.2d, 0.02d, 0.000002d);
+var consist = new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.Consist(new[]
+{
+    new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.CarDefinition("boxcar-01", 0.20d, 0.02d),
+    new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.CarDefinition("caboose-01", 0.15d, 0.02d),
+});
+var physicsState = new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.TrainState(0, 0d, 0d, 0d, 0d, 0d);
+var observations = new List<TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.StepObservation>();
+for (var step = 0; step < 120; step++)
+{
+    var observation = HoElectricTrainPhysicsAdapter.Advance(
+        locomotive, consist, physicsState,
+        new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.ControllerCommand(0.6d, 0d, 1),
+        12d, 0.5d, 0d, 1d / 60d);
+    observations.Add(observation);
+    physicsState = observation.State;
+}
+if (observations.Count != 120 || observations[^1].State.DistanceMetres <= 0d)
+    throw new InvalidOperationException("The Physics-owned HO train stepper did not produce forward route progress.");
+if (args.Length >= 3)
+{
+    var physicsPath = Path.GetFullPath(args[2]);
+    Directory.CreateDirectory(Path.GetDirectoryName(physicsPath)!);
+    var physicsArtifact = new
+    {
+        schema = "singularity.model-railway-physics-observations.v1",
+        solver = "TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper",
+        parameterSetId = observations[0].ParameterSetId,
+        parameterProvenance = observations[0].ParameterProvenance,
+        parameterMaturity = observations[0].ParameterMaturity.ToString(),
+        fixedDeltaSeconds = 1d / 60d,
+        observations
+    };
+    await File.WriteAllTextAsync(physicsPath, JsonSerializer.Serialize(physicsArtifact, new JsonSerializerOptions { WriteIndented = true }));
+    Console.WriteLine($"MODEL_RAILWAY_PHYSICS_TRACE={physicsPath}");
+}
+Console.WriteLine($"PHYSICS_STEP_COUNT={observations.Count}");
+Console.WriteLine($"PHYSICS_DISTANCE_METRES={physicsState.DistanceMetres:F6}");
+Console.WriteLine($"PHYSICS_SPEED_METRES_PER_SECOND={physicsState.SpeedMetresPerSecond:F6}");
+
 internal sealed record FrameInput(
     string Schema, string SourceId, long SourceRevision, string SourceRevisionId,
     string CoordinateFrame, string SpatialUnit, string ObserverId, long ObserverRevision,
