@@ -71,10 +71,10 @@ export function createRailwayConstructionSheets({
     return '<rect data-member-id="' + escapeXml(member.memberId) + '" x="' + x.toFixed(3) + '" y="' + z.toFixed(3) + '" width="' + (member.size.x * 1000).toFixed(3) + '" height="' + (member.size.z * 1000).toFixed(3) + '" fill="none" stroke="#775a3a" stroke-width="1.2"/>';
   }).join("");
   const tableMarkup = '<rect data-layer="table-boundary" x="0" y="0" width="' + widthMm.toFixed(3) + '" height="' + depthMm.toFixed(3) + '" fill="none" stroke="#222" stroke-width="1.4"/>';
+  const allGeometry = tableMarkup + memberMarkup + pathMarkup;
   const calibrationMarkup = includeCalibration
-    ? '<g data-layer="calibration"><rect x="' + (widthMm + 8).toFixed(3) + '" y="0" width="100" height="100" fill="none" stroke="#111" stroke-width="0.5"/><text x="' + (widthMm + 8).toFixed(3) + '" y="112" font-size="8">100 mm calibration square — verify with ruler</text></g>'
+    ? '<g data-layer="calibration" font-family="sans-serif" fill="#111"><rect x="' + (pageWidthMm - marginMm - 100) + '" y="' + (pageHeightMm - marginMm - 108) + '" width="100" height="100" fill="none" stroke="#111" stroke-width="0.5"/><text x="' + (pageWidthMm - marginMm - 100) + '" y="' + (pageHeightMm - marginMm - 110) + '" font-size="4">100 mm calibration square</text><text x="' + (pageWidthMm - marginMm - 100) + '" y="' + (pageHeightMm - marginMm - 3) + '" font-size="3.5">Verify with ruler</text></g>'
     : "";
-  const allGeometry = tableMarkup + memberMarkup + pathMarkup + calibrationMarkup;
   const pages = [];
   for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
     const originX = column * stepX;
@@ -83,7 +83,7 @@ export function createRailwayConstructionSheets({
     const labels = '<g data-layer="page-labels" font-family="sans-serif" fill="#111"><text x="' + marginMm + '" y="6" font-size="4">MODEL RAILWAY / ' + escapeXml(layoutId) + ' / ' + escapeXml(scaleId) + '  —  1:1 MODEL PRINT</text><text x="' + marginMm + '" y="' + (pageHeightMm - 4) + '" font-size="4">Layout rev ' + layoutRevision + ' · Sheet ' + (row * columns + column + 1) + ' of ' + totalPages + ' · Align registration marks</text></g>';
     const transform = 'translate(' + (marginMm - originX) + ' ' + (marginMm - originY) + ')';
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + pageWidthMm + 'mm" height="' + pageHeightMm + 'mm" viewBox="0 0 ' + pageWidthMm + ' ' + pageHeightMm + '" data-layout-id="' + escapeXml(layoutId) + '" data-layout-revision="' + layoutRevision + '" data-print-scale="1:1-model">' +
-      '<rect width="100%" height="100%" fill="white"/>' + '<g transform="' + transform + '">' + allGeometry + '</g>' + registration + labels + '</svg>';
+      '<rect width="100%" height="100%" fill="white"/>' + '<g transform="' + transform + '">' + allGeometry + '</g>' + registration + labels + calibrationMarkup + '</svg>';
     pages.push(Object.freeze({ pageNumber: pages.length + 1, row, column, originXmm: originX, originYmm: originY, svg }));
   }
 
