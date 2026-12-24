@@ -102,7 +102,7 @@ let active = false;
 function updateControls(state) {
   const speed = Math.abs(state.speedMetresPerSecond);
   speedReadout.textContent = speed.toFixed(3) + " m/s";
-  directionReadout.textContent = state.direction > 0 ? "FORWARD" : "REVERSE";
+  directionReadout.textContent = state.physics?.isDirectionChangePending ? "BRAKING TO REVERSE" : (state.direction > 0 ? "FORWARD" : "REVERSE");
   document.getElementById("start").disabled = state.running;
   document.getElementById("stop").disabled = !state.running;
   document.getElementById("reverse").disabled = false;
@@ -183,7 +183,7 @@ try {
     supplyVoltageVolts: manifest.physics?.supplyVoltageVolts ?? 12,
     supplyCurrentLimitAmperes: manifest.physics?.supplyCurrentLimitAmperes ?? 0.5,
     gradeRadians: manifest.physics?.gradeRadians ?? 0
-  });;
+  });
   await runtime.initialize();
   for (const button of buttons) button.disabled = false;
   await draw(controller.getState());
