@@ -28,7 +28,14 @@ test("holiday invitation presents three authored SVG clutch moments", () => {
 test("the pulse illustration includes a repeating highlight", () => {
   const pulse = readFileSync(resolve(site, "holiday-sudoku-pulse.svg"), "utf8");
   assert.match(pulse, /repeatCount="indefinite"/);
-  assert.match(pulse, /attributeName="opacity"/);
+  assert.match(pulse, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(pulse, /class="region-pulse/);
+  assert.match(pulse, /class="outline-pulse/);
+  assert.doesNotMatch(pulse, /<animate\b/);
+  const placement = readFileSync(resolve(site, "holiday-sudoku-place.svg"), "utf8");
+  assert.match(placement, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(placement, /class="symbol-arrival-pulse"/);
+  assert.doesNotMatch(placement, /<animate\b/);
 });
 
 test("Sudoku keeps its board primary and moves technical detail behind links", () => {
