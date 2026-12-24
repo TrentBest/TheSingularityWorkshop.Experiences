@@ -22,14 +22,15 @@ export function createTrainVisualFrame({ baseSubmission, manifest, state, parseS
     }
     const pose = vehicle.pose;
     if (!pose || !pose.position || !Number.isFinite(pose.position.x)
-      || !Number.isFinite(pose.position.z) || !Number.isFinite(pose.headingRadians)) {
+      || !Number.isFinite(pose.position.z) || (pose.position.y !== undefined && !Number.isFinite(pose.position.y))
+      || !Number.isFinite(pose.headingRadians)) {
       throw new TypeError("The train controller returned an invalid pose for " + vehicle.carId + ".");
     }
     const angle = pose.headingRadians + Math.PI / 2;
     const c = Math.cos(angle), s = Math.sin(angle);
     const transform = [
       c,0,-s,0, 0,1,0,0, s,0,c,0,
-      pose.position.x,0,pose.position.z,1
+      pose.position.x,pose.position.y ?? 0,pose.position.z,1
     ];
     let matchedCommands = 0;
     for (const command of frame.commands) {
