@@ -65,6 +65,20 @@ public sealed class ModelRailwayObserverFrameProducerTests
     }
 
     [Fact]
+    public void Create_RejectsNonFiniteStructuralCandidateTransform()
+    {
+        var invalidRail = Part("main-line", "rail", 1, Vector3.Zero) with
+        {
+            WorldTransform = Matrix4x4.CreateTranslation(float.NaN, 0, 0)
+        };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            ModelRailwayObserverFrameProducer.Create(
+                Source(), Vector3.Zero, Identity, Identity, 1,
+                new[] { new ModelRailwayVisualPartCandidate(invalidRail, new[] { "near" }) }));
+    }
+
+    [Fact]
     public void Create_RejectsNonFiniteObserver()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
