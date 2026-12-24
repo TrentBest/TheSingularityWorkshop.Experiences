@@ -1,4 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices.JavaScript;
+using System.Runtime.Versioning;
 using System.Text.Json;
 using TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
 using TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics;
@@ -9,7 +11,8 @@ using TheSingularityWorkshop.Physics.Mechanics;
 /// Browser-callable boundary around the Experience-owned immutable observation factory.
 /// The browser supplies controller intent; Physics owns integrated motion and state.
 /// </summary>
-public static class ModelRailwayPhysicsRuntime
+[SupportedOSPlatform("browser")]
+public static partial class ModelRailwayPhysicsRuntime
 {
     private const string LayoutRevisionId = "starter-ho-oval:1";
     private const long LayoutRevision = 1;
@@ -62,6 +65,7 @@ public static class ModelRailwayPhysicsRuntime
 
     /// <summary>Starts a new provenance lineage and restores the deterministic initial state.</summary>
     [JSExport]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The browser-WASM host publishes without trimming; the runtime DTO graph is retained by the host.")]
     public static string Reset()
     {
         _state = InitialState;
@@ -74,10 +78,12 @@ public static class ModelRailwayPhysicsRuntime
 
     /// <summary>Returns the current Physics-owned longitudinal train state as JSON.</summary>
     [JSExport]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The browser-WASM host publishes without trimming; the runtime DTO graph is retained by the host.")]
     public static string GetState() => JsonSerializer.Serialize(StateView(_state), JsonOptions);
 
     /// <summary>Returns the current immutable Experience observation, or null before the first step.</summary>
     [JSExport]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The browser-WASM host publishes without trimming; the runtime DTO graph is retained by the host.")]
     public static string GetObservation() => JsonSerializer.Serialize(_previousObservation, JsonOptions);
 
     /// <summary>
@@ -85,6 +91,7 @@ public static class ModelRailwayPhysicsRuntime
     /// No speed, position, or route coordinate is accepted from the browser.
     /// </summary>
     [JSExport]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "The browser-WASM host publishes without trimming; the runtime DTO graph is retained by the host.")]
     public static string Advance(
         double throttle,
         double brakeForceNewtons,
