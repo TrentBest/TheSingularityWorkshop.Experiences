@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <WasmEnableHotReload>false</WasmEnableHotReload>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <WorkshopPhysicsRoot Condition="'$(WorkshopPhysicsRoot)' == ''">$(MSBuildThisFileDirectory)../../TheSingularityWorkshop.Physics</WorkshopPhysicsRoot>
+    <WorkshopPhysicsProject Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and Exists('$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj')">$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj</WorkshopPhysicsProject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' != ''">
+    <ProjectReference Include="$(WorkshopPhysicsProject)" />
+  </ItemGroup>
+  <Target Name="RequireWorkshopPhysicsSource" BeforeTargets="ResolveReferences"
+          Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' == ''">
+    <Error Text="The browser Physics runtime requires TheSingularityWorkshop.Physics source at '$(WorkshopPhysicsRoot)'. Set WorkshopPhysicsRoot to the Physics checkout." />
+  </Target>
+</Project>
