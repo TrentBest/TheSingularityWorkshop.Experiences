@@ -1,0 +1,70 @@
+{
+  "$schema": "./winter-hearth-room.schema.json",
+  "schemaVersion": 1,
+  "experienceKey": "winter-hearth",
+  "status": "concept",
+  "room": {
+    "roomId": "winter-hearth.main-room",
+    "title": "Winter Hearth",
+    "purpose": "A quiet, comfortable winter refuge where the player can settle in and play.",
+    "anchors": [
+      "window",
+      "hearth",
+      "game-table",
+      "seating",
+      "lighting"
+    ],
+    "gameSurface": {
+      "surfaceId": "winter-hearth.game-table",
+      "focusPolicy": "environmental-effects-yield-to-game",
+      "minimumContrastIntent": "very-high"
+    }
+  },
+  "phenomena": [
+    {
+      "phenomenonId": "winter-hearth.fireplace",
+      "kind": "fire",
+      "physicalOwner": "Physics",
+      "presentationOwner": "Visualize",
+      "providerState": "unresolved",
+      "evidenceRequirement": "Bind only to a versioned Physics fire/thermal observation after Physics #33 defines and validates the supported state and energy semantics.",
+      "limitations": [
+        "Do not infer combustion from flame appearance.",
+        "Do not claim room heating, convection, radiation, smoke transport, or fuel behavior unless the selected Physics model supplies those observations."
+      ]
+    },
+    {
+      "phenomenonId": "winter-hearth.window-snow",
+      "kind": "snowfall",
+      "physicalOwner": "Physics",
+      "presentationOwner": "Visualize",
+      "providerState": "unresolved",
+      "evidenceRequirement": "Bind only to a versioned particulate field whose supported transport and deposition semantics are explicitly applicable to snow.",
+      "limitations": [
+        "Dust or ash field support is not automatically a validated snow model.",
+        "Do not claim accumulation, settling, wind drift, or surface loading unless the selected model calculates it."
+      ]
+    }
+  ],
+  "comfort": {
+    "reducedMotion": false,
+    "snowPresentation": "subtle",
+    "flameBrightness": "comfortable",
+    "contrast": "very-high",
+    "gameFocus": false
+  },
+  "hostBoundary": {
+    "camera": "host-owned",
+    "locomotion": "host-owned",
+    "spatialInput": "host-owned",
+    "sceneLifecycle": "host-owned",
+    "transition": "host-owned"
+  },
+  "evidenceRules": [
+    "A concept room definition is not a rendered or playable 3D room.",
+    "A visual preview is not a Physics run.",
+    "Physical state and model provenance remain authoritative outside Visualize and the host.",
+    "Presentation quality and particle visibility never alter physical observations.",
+    "Player comfort preferences change presentation only, not physical truth."
+  ]
+}
