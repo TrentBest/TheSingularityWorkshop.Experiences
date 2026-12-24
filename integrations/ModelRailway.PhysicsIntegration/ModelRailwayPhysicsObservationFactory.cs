@@ -80,9 +80,8 @@ public static partial class ModelRailwayPhysicsObservationFactory
             // The next step must continue from the exact state represented by the
             // prior immutable observation. A caller cannot fork or rewrite motion
             // while keeping the same session/observation chain.
-            if (previousObservation.StepIndex == long.MaxValue
-                || previousState.StepIndex != previousObservation.StepIndex + 1)
-                throw new ArgumentOutOfRangeException(nameof(previousState), "Physics step index must advance exactly once from the previous observation.");
+            if (previousState.StepIndex != previousObservation.StepIndex)
+                throw new ArgumentOutOfRangeException(nameof(previousState), "Physics input state must continue the exact step represented by the previous observation.");
             if (previousState.ElapsedTimeSeconds != previousObservation.ElapsedTimeSeconds
                 || previousState.DistanceMetres != previousObservation.IntegratedRouteDistanceMetres
                 || previousState.SpeedMetresPerSecond != previousObservation.SignedSpeedMetresPerSecond
