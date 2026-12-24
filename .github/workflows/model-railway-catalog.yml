@@ -44,6 +44,8 @@ jobs:
         run: node --check experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.mjs
       - name: Test semantic HO rolling-stock geometry and detail tiers
         run: node --test experiences/ModelRailway/layout/model-railway-rolling-stock-mesh.test.mjs
+      - name: Check camera network contract syntax
+        run: node --check experiences/ModelRailway/layout/model-railway-camera-network.mjs
       - name: Check scene snapshot and asset adapters
         run: |
           node --check experiences/ModelRailway/layout/model-railway-scene-snapshot.mjs
