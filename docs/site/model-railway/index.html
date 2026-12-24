@@ -95,6 +95,12 @@ runtime.observeSize();
 let controller = null;
 let manifest = null;
 let baseSubmission = null;
+let authoredScene = null;
+let observerRevision = 1;
+let observerX = 1.2;
+let observerZ = 0.6;
+let observerZoom = 1;
+let observerDirty = false;
 let lastTimestamp = 0;
 let frameInFlight = false;
 let active = false;
@@ -106,6 +112,45 @@ function updateControls(state) {
   document.getElementById("start").disabled = state.running;
   document.getElementById("stop").disabled = !state.running;
   document.getElementById("reverse").disabled = false;
+}
+
+function makeObserverSample() {
+  return {
+    observerRevision: ++observerRevision,
+    position: [observerX, 2, observerZ],
+    view: [1,0,0,0, 0,0,-1,0, 0,1,0,0, -observerX,-observerZ,2,1],
+    projection: [0.95*observerZoom,0,0,0, 0,1.8*observerZoom,0,0, 0,0,0.05,0, 0,0,0.4,1]
+  };
+}
+
+async function rebuildObserverFrame() {
+  if (!controller || !authoredScene) return;
+  observerDirty = true;
+  if (frameInFlight) return;
+  frameInFlight = true;
+  try {
+    while (observerDirty) {
+      observerDirty = false;
+      const rebuilt = controller.rebuildFrame(authoredScene, makeObserverSample());
+      if (!rebuilt || rebuilt.schema !== "singularity.model-railway-observer-frame.v1"
+        || typeof rebuilt.browserSubmissionJson !== "string"
+        || rebuilt.observerRevision !== observerRevision) {
+        throw new Error("Renderer returned an invalid or stale observer frame.");
+      }
+      baseSubmission = parseVisualizerBrowserSubmission(JSON.parse(rebuilt.browserSubmissionJson));
+      await draw(controller.getState());
+      const counts = rebuilt.decisions.reduce((result, item) => {
+        if (item.included) result[item.detailTier] = (result[item.detailTier] ?? 0) + 1;
+        return result;
+      }, {});
+      status.textContent += "\\nRenderer observer " + rebuilt.observerRevision + " · included tiers " + JSON.stringify(counts);
+    }
+  } catch (error) {
+    status.textContent = "Observer rebuild failed: " + (error?.stack ?? error?.message ?? String(error));
+  } finally {
+    frameInFlight = false;
+    if (observerDirty) void rebuildObserverFrame();
+  }
 }
 
 function makeFrame(state) {
@@ -136,6 +181,7 @@ async function tick(timestamp) {
     status.textContent = "Frame failed: " + (error?.message ?? String(error));
   } finally {
     frameInFlight = false;
+    if (observerDirty) void rebuildObserverFrame();
     if (active) requestAnimationFrame(tick);
   }
 }
@@ -149,16 +195,19 @@ async function renderCurrent() {
     status.textContent = "Frame failed: " + (error?.message ?? String(error));
   } finally {
     frameInFlight = false;
+    if (observerDirty) void rebuildObserverFrame();
   }
 }
 
 try {
-  const [manifestResponse, sceneResponse, physicsResponse] = await Promise.all([
-    fetch("./railway-manifest.json"), fetch("./scene.json"), fetch("./physics-observations.json")
+  const [manifestResponse, sceneResponse, renderInputResponse, physicsResponse] = await Promise.all([
+    fetch("./railway-manifest.json"), fetch("./scene.json"), fetch("./render-input.json"), fetch("./physics-observations.json")
   ]);
-  if (!manifestResponse.ok || !sceneResponse.ok || !physicsResponse.ok) throw new Error("The generated railway scene or Physics evidence is missing from this Pages build.");
+  if (!manifestResponse.ok || !sceneResponse.ok || !renderInputResponse.ok || !physicsResponse.ok) throw new Error("The generated railway scene, complete Renderer input, or Physics evidence is missing from this Pages build.");
   manifest = await manifestResponse.json();
   baseSubmission = parseVisualizerBrowserSubmission(await sceneResponse.text());
+  authoredScene = await renderInputResponse.json();
+  if (authoredScene.schema !== "singularity.model-railway-render-input.v1" || !Array.isArray(authoredScene.parts)) throw new Error("The complete authored Renderer input failed its schema contract.");
   const physicsTrace = await physicsResponse.json();
   if (physicsTrace.schema !== "singularity.model-railway-physics-observations.v1"
     || physicsTrace.solver !== "TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper"
@@ -185,8 +234,17 @@ try {
     gradeRadians: manifest.physics?.gradeRadians ?? 0
   });
   await runtime.initialize();
+  const initialFrame = controller.rebuildFrame(authoredScene, {
+    observerRevision: ++observerRevision,
+    position: [observerX, 2, observerZ],
+    view: [1,0,0,0, 0,0,-1,0, 0,1,0,0, -observerX,-observerZ,2,1],
+    projection: [0.95,0,0,0, 0,1.8,0,0, 0,0,0.05,0, 0,0,0.4,1]
+  });
+  if (!initialFrame || initialFrame.schema !== "singularity.model-railway-observer-frame.v1") throw new Error("Renderer did not produce the initial live observer frame.");
+  baseSubmission = parseVisualizerBrowserSubmission(JSON.parse(initialFrame.browserSubmissionJson));
   for (const button of buttons) button.disabled = false;
   await draw(controller.getState());
+  status.textContent += "\\nRenderer observer " + initialFrame.observerRevision + " · live detail selection enabled";
   active = true;
   requestAnimationFrame(tick);
 } catch (error) {
@@ -216,6 +274,40 @@ throttle.addEventListener("input", () => {
   if (!controller) return;
   controller.setThrottle(Number(throttle.value) / 100);
   renderCurrent();
+});
+let dragPointer = null;
+canvas.addEventListener("pointerdown", event => {
+  dragPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointermove", event => {
+  if (!dragPointer || dragPointer.id !== event.pointerId) return;
+  const dx = event.clientX - dragPointer.x, dy = event.clientY - dragPointer.y;
+  dragPointer.x = event.clientX; dragPointer.y = event.clientY;
+  observerX -= dx * 0.006 / observerZoom;
+  observerZ += dy * 0.006 / observerZoom;
+  void rebuildObserverFrame();
+});
+canvas.addEventListener("pointerup", event => { if (dragPointer?.id === event.pointerId) dragPointer = null; });
+canvas.addEventListener("pointercancel", () => { dragPointer = null; });
+canvas.addEventListener("wheel", event => {
+  event.preventDefault();
+  observerZoom = Math.max(0.45, Math.min(2.5, observerZoom * (event.deltaY < 0 ? 1.08 : 1 / 1.08)));
+  void rebuildObserverFrame();
+}, { passive: false });
+window.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+  const step = 0.12 / observerZoom;
+  let moved = true;
+  if (key === "arrowleft" || key === "a") observerX -= step;
+  else if (key === "arrowright" || key === "d") observerX += step;
+  else if (key === "arrowup" || key === "w") observerZ -= step;
+  else if (key === "arrowdown" || key === "s") observerZ += step;
+  else moved = false;
+  if (moved && !["input","textarea"].includes(document.activeElement?.tagName?.toLowerCase())) {
+    event.preventDefault();
+    void rebuildObserverFrame();
+  }
 });
 window.addEventListener("pagehide", () => {
   active = false;
