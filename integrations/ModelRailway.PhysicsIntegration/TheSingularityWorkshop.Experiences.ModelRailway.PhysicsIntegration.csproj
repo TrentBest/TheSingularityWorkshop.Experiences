@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+    <WorkshopPhysicsRoot Condition="'$(WorkshopPhysicsRoot)' == ''">$(MSBuildThisFileDirectory)../../TheSingularityWorkshop.Physics</WorkshopPhysicsRoot>
+    <WorkshopPhysicsProject Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and Exists('$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj')">$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj</WorkshopPhysicsProject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' != 'true'">
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' != ''">
+    <ProjectReference Include="$(WorkshopPhysicsProject)" />
+  </ItemGroup>
+  <Target Name="RequireWorkshopPhysicsSource" BeforeTargets="ResolveReferences"
+          Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' == ''">
+    <Error Text="Model Railway Physics integration requires TheSingularityWorkshop.Physics source at '$(WorkshopPhysicsRoot)'. Set WorkshopPhysicsRoot to the Physics checkout." />
+  </Target>
+</Project>
