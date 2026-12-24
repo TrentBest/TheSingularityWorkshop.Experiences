@@ -233,7 +233,7 @@ jobs:
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'ModelRailwayRendererRuntime']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
           print("Validated all three exporter-produced Model Railway layouts, Physics trace, WebAssembly runtime, and player controls.")
