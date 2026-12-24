@@ -42,3 +42,10 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 - `createCameraDisplayPlayback` and `advanceCameraDisplayPlayback` provide deterministic, immutable display selection state driven by authored route-zone events. Event IDs make repeated delivery idempotent; enter, exit, reverse-enter and pause are distinct event kinds.
 - This is currently a host-neutral domain contract and deterministic playback state only. It does not yet capture a scene, render camera feeds, or put pixels onto a Visualize display surface. Those are subsequent Renderer/Visualize integration milestones.
 - The initial three-camera bridge/tunnel fixture demonstrates a sequential wall, a multi-view monitor and a synchronized display group. See [camera network architecture](../../../docs/architecture/model-railway-camera-network.md) and [Issue #99](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/99).
+
+## Shared 3D track-path foundation
+
+- `createRailwayTrackPath` defines an immutable, metre-based polyline in the `railway-world` coordinate frame. Points support elevation, and each segment records arc-length and a normalized 3D tangent.
+- `sampleRailwayTrackPath` samples by travelled distance, clamps open paths, and wraps closed paths. This gives train pose, camera placement, and future mesh sweeps a common geometric reference.
+- The path contract is intentionally separate from mesh compilation and physics. The current `createHoTrackMesh` still accepts level centerlines only; the new path contract does not claim that elevated rail geometry is rendered yet.
+- Tests cover graded segments, tangent normalization, closed-loop wrapping, clamping, and invalid/degenerate input.
