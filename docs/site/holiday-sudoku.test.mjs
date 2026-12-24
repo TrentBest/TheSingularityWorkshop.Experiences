@@ -21,7 +21,7 @@ test("holiday invitation presents three authored SVG clutch moments", () => {
     const svg = readFileSync(resolve(site, asset), "utf8");
     assert.match(svg, /^<svg\b/);
     assert.match(svg, /<title\b/);
-    assert.match(svg, /<desc>/);
+    assert.match(svg, /<desc\\b/);
   }
 });
 
