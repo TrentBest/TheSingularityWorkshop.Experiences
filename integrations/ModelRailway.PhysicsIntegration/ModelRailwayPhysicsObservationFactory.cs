@@ -3,6 +3,7 @@ using TheSingularityWorkshop.Physics.Mechanics;
 
 namespace TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
 
+/// <summary>Primitive, immutable evidence for one Physics-integrated Model Railway step.</summary>
 public sealed record ModelRailwayPhysicsObservation(
     string Schema, string ExperienceId, long LayoutRevision, string LayoutRevisionId,
     string SessionId, long ObservationRevision, DateTimeOffset ObservedAtUtc,
@@ -24,11 +25,15 @@ public sealed record ModelRailwayPhysicsObservation(
 /// <summary>Calls Physics for one fixed step and projects a bounded, read-only observation.</summary>
 public static partial class ModelRailwayPhysicsObservationFactory
 {
+    /// <summary>Stable Experience identity for every observation.</summary>
     public const string ExperienceIdentity = "experiences.model-railway";
+    /// <summary>Versioned Physics consumer contract identity.</summary>
     public const string PhysicsContractIdentity = "physics.ho-electric-train.v1";
+    /// <summary>Source documentation for the Physics contract.</summary>
     public const string PhysicsContractUri =
         "https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/HO_ELECTRIC_TRAIN_PHYSICS_V1.md";
 
+    /// <summary>Advances one Physics fixed step and stamps it with exact host-supplied provenance.</summary>
     public static ModelRailwayPhysicsObservation Advance(
         string layoutRevisionId, long layoutRevision, string sessionId, long observationRevision,
         DateTimeOffset observedAtUtc, string physicsSourceRevision,
