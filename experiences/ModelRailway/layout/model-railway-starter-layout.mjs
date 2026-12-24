@@ -9,7 +9,7 @@ import { createTrainController } from "./model-railway-train-controller.mjs";
  */
 export function createStarterRailwayLayout() {
   const table = Object.freeze({ widthMetres: 2.4, depthMetres: 1.2 });
-  const route = Object.freeze(Array.from({ length: 48 }, (_, index) => {
+  const route = Object.freeze(Array.from({ length: 192 }, (_, index) => {
     const angle = index / 48 * Math.PI * 2;
     return Object.freeze({
       x: 1.2 + Math.cos(angle) * 0.96,
