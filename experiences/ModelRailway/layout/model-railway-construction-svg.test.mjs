@@ -15,7 +15,8 @@ test("exports physical model-size overview with track, benchwork, provenance and
   assert.match(result.overviewSvg, /data-path-id="main"/);
   assert.match(result.overviewSvg, /data-member-id="joist-1"/);
   assert.match(result.overviewSvg, /viewBox="0 0 1828\.8 914\.4"/);
-  assert.match(result.overviewSvg, /100 mm calibration square/);
+  assert.match(result.pages[0].svg, /data-layer="calibration"/);
+  assert.match(result.pages[0].svg, /100 mm calibration square/);
   assert.equal(result.printMode, "one-to-one-model-size");
   assert.match(result.printerWarning, /disable fit-to-page/);
 });
