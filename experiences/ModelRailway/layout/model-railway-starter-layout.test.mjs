@@ -7,7 +7,7 @@ test("starter HO layout is a closed oval inside the authored hobby table", () =>
   assert.equal(layout.scaleId, "HO");
   assert.equal(layout.table.widthMetres, 2.4);
   assert.equal(layout.table.depthMetres, 1.2);
-  assert.equal(layout.route.length, 48);
+  assert.equal(layout.route.length, 192);
   assert.deepEqual(layout.track.centerline[0], layout.track.centerline.at(-1));
   for (const point of layout.route) {
     assert.ok(point.x > 0 && point.x < layout.table.widthMetres);
