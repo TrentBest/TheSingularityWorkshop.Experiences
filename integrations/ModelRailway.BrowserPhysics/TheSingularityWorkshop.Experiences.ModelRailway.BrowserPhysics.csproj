@@ -9,6 +9,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsPackable>false</IsPackable>
     <WasmEnableHotReload>false</WasmEnableHotReload>
+    <PublishTrimmed>false</PublishTrimmed>
     <InvariantGlobalization>true</InvariantGlobalization>
     <WorkshopPhysicsRoot Condition="'$(WorkshopPhysicsRoot)' == ''">$(MSBuildThisFileDirectory)../../TheSingularityWorkshop.Physics</WorkshopPhysicsRoot>
     <WorkshopPhysicsProject Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and Exists('$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj')">$(WorkshopPhysicsRoot)/TheSingularityWorkshop.Physics.csproj</WorkshopPhysicsProject>
