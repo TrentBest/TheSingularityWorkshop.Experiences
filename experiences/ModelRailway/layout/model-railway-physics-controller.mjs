@@ -10,7 +10,7 @@ async function loadPhysicsApi() {
   const exports = await getAssemblyExports(config.mainAssemblyName);
   await runMain();
   const api = exports.ModelRailwayPhysicsRuntime;
-  if (!api || typeof api.Advance !== "function" || typeof api.Reset !== "function" || typeof api.GetState !== "function") {
+  if (!api || typeof api.Advance !== "function" || typeof api.Reset !== "function" || typeof api.GetState !== "function" || typeof api.GetObservation !== "function") {
     throw new Error("The .NET WebAssembly build did not expose ModelRailwayPhysicsRuntime.");
   }
   return api;
@@ -99,6 +99,7 @@ export async function createPhysicsTrainController({
   const api = physicsApi ?? await loadPhysicsApi();
   api.Reset();
   let observation = { state: JSON.parse(api.GetState()) };
+  let immutableObservation = null;
   let accumulator = 0;
   let throttle = 0;
   let brakeForceNewtons = 0;
@@ -176,13 +177,20 @@ export async function createPhysicsTrainController({
       accumulator += deltaSeconds;
       let steps = 0;
       while (accumulator + 1e-12 >= fixedStepSeconds && steps < 16) {
-        observation = JSON.parse(api.Advance(
+        const envelope = JSON.parse(api.Advance(
           throttle,
           brakeForceNewtons,
           direction,
           gradeRadians,
           fixedStepSeconds
         ));
+        if (envelope?.schema !== "singularity.model-railway-browser-physics-envelope.v1"
+          || !envelope.observation || envelope.observation.schema !== "singularity.model-railway-physics-observation.v1"
+          || !envelope.state || envelope.observation.sessionId.length !== 32) {
+          throw new Error("The browser Physics host returned an invalid immutable observation envelope.");
+        }
+        immutableObservation = envelope.observation;
+        observation = { ...envelope.observation, state: envelope.state };
         accumulator -= fixedStepSeconds;
         steps++;
       }
@@ -193,6 +201,6 @@ export async function createPhysicsTrainController({
       return snapshot();
     },
     getState: snapshot,
-    getObservation: () => structuredClone(observation)
+    getObservation: () => immutableObservation ? structuredClone(immutableObservation) : null
   });
 }
