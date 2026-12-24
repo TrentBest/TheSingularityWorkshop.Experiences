@@ -34,6 +34,7 @@ public static class ModelRailwayObserverFrameProducer
     private static readonly HashSet<string> SupportedTiers = new(StringComparer.Ordinal)
         { "near", "mid", "far" };
 
+    /// <summary>Applies Renderer-selected detail to a complete authored candidate set and rebuilds one revisioned frame.</summary>
     public static ModelRailwayObserverFrameResult Create(
         ModelRailwayVisualScene source,
         Vector3 observerPosition,
@@ -64,6 +65,10 @@ public static class ModelRailwayObserverFrameProducer
                 candidate.DetailTiers.Any(tier => !SupportedTiers.Contains(tier)))
                 throw new ArgumentException("Every candidate must declare supported authored detail tiers.", nameof(candidates));
             var part = candidate.Part;
+            ArgumentException.ThrowIfNullOrWhiteSpace(part.EntityKey);
+            ArgumentException.ThrowIfNullOrWhiteSpace(part.PartKey);
+            if (!IsFinite(part.WorldTransform))
+                throw new ArgumentOutOfRangeException(nameof(candidates), "Every candidate world transform must be finite.");
             if (!partKeys.Add((part.EntityKey, part.PartKey)))
                 throw new ArgumentException("Candidate entity/part keys must be unique.", nameof(candidates));
 
