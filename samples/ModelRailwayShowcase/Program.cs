@@ -96,7 +96,7 @@ if (args.Length >= 3)
         fixedDeltaSeconds = 1d / 60d,
         observations
     };
-    await File.WriteAllTextAsync(physicsPath, JsonSerializer.Serialize(physicsArtifact, new JsonSerializerOptions { WriteIndented = true }));
+    await File.WriteAllTextAsync(physicsPath, JsonSerializer.Serialize(physicsArtifact, new JsonSerializerOptions { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase }));
     Console.WriteLine($"MODEL_RAILWAY_PHYSICS_TRACE={physicsPath}");
 }
 Console.WriteLine($"PHYSICS_STEP_COUNT={observations.Count}");
