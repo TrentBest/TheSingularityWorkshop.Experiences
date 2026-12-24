@@ -59,3 +59,10 @@ test("reverse entry can be authored as a distinct transition", () => {
   const state = advanceCameraDisplayPlayback(value,createCameraDisplayPlayback(value),{ eventId: "reverse-1", zoneId: "bridge", kind: "reverse-enter" });
   assert.equal(state.displays.sequence.activeFeedIndex,1);
 });
+
+test("rejects malformed camera records with domain validation instead of clone-time errors", () => {
+  assert.throws(
+    () => createRailwayCameraNetwork({ cameras: [{ cameraId: "broken" }], displays: [], groups: [] }),
+    error => error instanceof RangeError && error.message.includes("finite 3D vectors"),
+  );
+});
