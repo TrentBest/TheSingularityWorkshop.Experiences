@@ -59,6 +59,8 @@ export function validateRailwayCameraNetwork(network) {
 }
 
 export function createRailwayCameraNetwork(input) {
+  const initialValidation = validateRailwayCameraNetwork(input);
+  if (!initialValidation.valid) throw new RangeError(initialValidation.errors.map(error => error.message).join(" "));
   const network = {
     schema: "singularity.model-railway-camera-network.v1",
     revision: input?.revision ?? 1,
