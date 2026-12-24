@@ -34,6 +34,12 @@ jobs:
           repository: TrentBest/FSM_API
           ref: development
           path: FSM_API
+      - name: Check out Physics development source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Physics
+          ref: development
+          path: TheSingularityWorkshop.Physics
       - name: Capture exact Physics source provenance
         shell: bash
         run: |
@@ -109,6 +115,16 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Physics
           ref: development
           path: TheSingularityWorkshop.Physics
+      - name: Capture exact Physics source provenance
+        shell: bash
+        run: |
+          physics_source_revision="$(git -C TheSingularityWorkshop.Physics rev-parse HEAD)"
+          if [[ ! "$physics_source_revision" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "::error::Physics checkout did not resolve to a full 40-character commit SHA."
+            exit 1
+          fi
+          echo "WORKSHOP_PHYSICS_SOURCE_REVISION=$physics_source_revision" >> "$GITHUB_ENV"
+          echo "Pinned browser Physics source revision: $physics_source_revision"
       - name: Install .NET 10
         uses: actions/setup-dotnet@v4
         with:
