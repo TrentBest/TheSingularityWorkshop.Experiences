@@ -58,7 +58,7 @@ public sealed class ModelRailwayPhysicsObservationFactoryTests
     public void AdvanceRejectsNonExactPhysicsSourceIdentityAndNonUtcTimestamp()
     {
         Assert.Throws<ArgumentException>(() => Advance(physicsSourceRevision: "development"));
-        Assert.Throws<ArgumentException>(() => Advance(observedAtUtc: DateTimeOffset.Now));
+        Assert.Throws<ArgumentException>(() => Advance(observedAtUtc: new DateTimeOffset(2026, 12, 24, 2, 0, 0, TimeSpan.FromHours(-8))));
     }
 
     [Fact]
