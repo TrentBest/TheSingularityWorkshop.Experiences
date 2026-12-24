@@ -21,7 +21,7 @@ test("holiday invitation presents three authored SVG clutch moments", () => {
     const svg = readFileSync(resolve(site, asset), "utf8");
     assert.match(svg, /^<svg\b/);
     assert.match(svg, /<title\b/);
-    assert.match(svg, /<desc\\b/);
+    assert.match(svg, /<desc\b/);
   }
 });
 
@@ -51,4 +51,11 @@ test("visitor destinations and SVG assets resolve inside the Pages artifact", ()
   for (const asset of ["holiday-sudoku-place.svg", "holiday-sudoku-holidays.svg", "holiday-sudoku-pulse.svg"]) {
     assert.ok(existsSync(resolve(site, asset)));
   }
+});
+
+test("Observatory root hands visitors to the canonical Azure front door", () => {
+  const entry = readFileSync(resolve(site, "index.html"), "utf8");
+  assert.match(entry, /<link rel="canonical" href="https:\/\/lemon-ground-09f542010\.1\.azurestaticapps\.net\/">/);
+  assert.match(entry, /<meta http-equiv="refresh" content="0; url=https:\/\/lemon-ground-09f542010\.1\.azurestaticapps\.net\/">/);
+  assert.match(entry, /Continue to The Singularity Workshop — the canonical Azure front door/);
 });
