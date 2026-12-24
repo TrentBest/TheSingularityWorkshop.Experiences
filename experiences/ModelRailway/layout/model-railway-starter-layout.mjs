@@ -1,22 +1,18 @@
 import { createHoTrackMesh } from "./model-railway-track-mesh.mjs";
 import { createHoRollingStockMesh } from "./model-railway-rolling-stock-mesh.mjs";
 import { createTrainController } from "./model-railway-train-controller.mjs";
+import { createRailwayLayoutPreset } from "./model-railway-layout-presets.mjs";
 
 /**
  * Authored first-playable HO oval. Coordinates are model-space metres on a
  * 2.4 m × 1.2 m hobby table. The loop is deliberately simple and closed:
  * one main line, no switches, sidings, or player editor in milestone one.
  */
-export function createStarterRailwayLayout() {
+export function createStarterRailwayLayout({ layoutId = "oval" } = {}) {
   const table = Object.freeze({ widthMetres: 2.4, depthMetres: 1.2 });
-  const route = Object.freeze(Array.from({ length: 192 }, (_, index) => {
-    const angle = index / 48 * Math.PI * 2;
-    return Object.freeze({
-      x: 1.2 + Math.cos(angle) * 0.96,
-      z: 0.6 + Math.sin(angle) * 0.42,
-    });
-  }));
-  const closedCenterline = Object.freeze([...route, route[0]]);
+  const preset = createRailwayLayoutPreset(layoutId);
+  const route = preset.points;
+  const closedCenterline = preset.closedCenterline;
   const trackMesh = createHoTrackMesh({
     centerline: closedCenterline,
     gaugeMetres: 0.0165,
@@ -29,7 +25,7 @@ export function createStarterRailwayLayout() {
   });
   return Object.freeze({
     schema: "singularity.model-railway-starter-layout.v1",
-    layoutId: "starter-ho-oval",
+    layoutId: "starter-ho-" + preset.layoutId,
     revision: 1,
     scaleId: "HO",
     spatialUnit: "metres",
@@ -40,6 +36,8 @@ export function createStarterRailwayLayout() {
       gaugeMetres: trackMesh.gaugeMetres,
       centerline: closedCenterline,
       mesh: trackMesh,
+      maximumElevationMetres: preset.maximumElevationMetres,
+      minimumElevationMetres: preset.minimumElevationMetres,
     }),
     consist: Object.freeze([
       Object.freeze({ stockId: "starter-diesel-01", kind: "locomotive", distanceBehindMetres: 0 }),
@@ -51,8 +49,8 @@ export function createStarterRailwayLayout() {
 }
 
 /** Composes the authored oval, semantic rolling-stock meshes, and player controls. */
-export function createStarterRailwaySimulation() {
-  const layout = createStarterRailwayLayout();
+export function createStarterRailwaySimulation({ layoutId = "oval" } = {}) {
+  const layout = createStarterRailwayLayout({ layoutId });
   const rollingStock = layout.consist.map(vehicle => createHoRollingStockMesh({
     stockId: vehicle.stockId,
     kind: vehicle.kind,
