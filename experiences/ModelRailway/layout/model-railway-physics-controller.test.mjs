@@ -16,15 +16,25 @@ function createFakePhysicsApi() {
     electricalEnergyConsumedJoules: 0
   };
   const commands = [];
+  let sessionNumber = 0;
+  let sessionId = "";
+  let observationRevision = 0;
+  let lastObservation = null;
+  const sourceRevision = "0123456789abcdef0123456789abcdef01234567";
   return {
     commands,
     Reset() {
       state = { stepIndex: 0, elapsedTimeSeconds: 0, distanceMetres: 0,
         speedMetresPerSecond: 0, motorAngularVelocityRadiansPerSecond: 0,
         electricalEnergyConsumedJoules: 0 };
+      sessionNumber++;
+      sessionId = String(sessionNumber).padStart(32, "0");
+      observationRevision = 0;
+      lastObservation = null;
       return JSON.stringify(state);
     },
     GetState() { return JSON.stringify(state); },
+    GetObservation() { return JSON.stringify(lastObservation); },
     Advance(throttle, brake, direction, grade, delta) {
       commands.push({ throttle, brake, direction, grade, delta });
       const priorSpeed = state.speedMetresPerSecond;
@@ -44,8 +54,19 @@ function createFakePhysicsApi() {
         motorAngularVelocityRadiansPerSecond: speed / 0.004,
         electricalEnergyConsumedJoules: state.electricalEnergyConsumedJoules + throttle * 0.1 * delta
       };
-      return JSON.stringify({
-        state,
+      lastObservation = {
+        schema: "singularity.model-railway-physics-observation.v1",
+        experienceId: "experiences.model-railway",
+        layoutRevision: 1,
+        layoutRevisionId: "starter-ho-oval:1",
+        sessionId,
+        observationRevision: ++observationRevision,
+        observedAtUtc: new Date(1_800_000_000_000 + observationRevision).toISOString(),
+        physicsSourceRevision: sourceRevision,
+        physicsContractId: "physics.ho-electric-train.v1",
+        physicsContractUrl: "https://example.invalid/physics-contract",
+        integratedRouteDistanceMetres: state.distanceMetres,
+        signedSpeedMetresPerSecond: state.speedMetresPerSecond,
         requestedTractiveForceNewtons: 0.1,
         actualTractiveForceNewtons: 0.1,
         adhesionLimitNewtons: 0.2,
@@ -54,6 +75,11 @@ function createFakePhysicsApi() {
         isDirectionChangePending: reversing,
         parameterSetId: "test-physics-profile",
         parameterMaturity: "Illustrative"
+      };
+      return JSON.stringify({
+        schema: "singularity.model-railway-browser-physics-envelope.v1",
+        state,
+        observation: lastObservation
       });
     }
   };
@@ -71,6 +97,11 @@ test("fixed-step commands are sent to the Physics API and its distance drives re
   assert.equal(physicsApi.commands.length, 3);
   assert.ok(physicsApi.commands.every(command => command.throttle === 0.5 && command.direction === 1));
   assert.equal(state.physics.parameterSetId, "test-physics-profile");
+  const observation = controller.getObservation();
+  assert.equal(observation.schema, "singularity.model-railway-physics-observation.v1");
+  assert.equal(observation.observationRevision, 3);
+  assert.equal(observation.physicsSourceRevision, "0123456789abcdef0123456789abcdef01234567");
+  assert.equal(observation.integratedRouteDistanceMetres, state.distanceMetres);
 });
 
 test("reverse requests brake first and never overwrite the Physics velocity", async () => {
