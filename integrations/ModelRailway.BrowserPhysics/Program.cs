@@ -1,9 +1,9 @@
 using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json;
 using TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
+using TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics;
 using TheSingularityWorkshop.Physics.Mechanics;
 
-namespace TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics;
 
 /// <summary>
 /// Browser-callable boundary around the Experience-owned immutable observation factory.
