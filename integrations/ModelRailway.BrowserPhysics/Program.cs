@@ -69,8 +69,8 @@ public static class ModelRailwayPhysicsRuntime
             new HoElectricTrainStepper.ControllerCommand(throttle, brakeForceNewtons, direction),
             supplyVoltageVolts: 12d,
             supplyCurrentLimitAmperes: 0.5d,
-            gradeRadians,
-            deltaTimeSeconds);
+            gradeRadians: gradeRadians,
+            deltaTimeSeconds: deltaTimeSeconds);
 
         _state = observation.State;
         return JsonSerializer.Serialize(observation, JsonOptions);
