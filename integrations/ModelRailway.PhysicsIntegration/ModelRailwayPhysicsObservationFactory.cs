@@ -61,12 +61,34 @@ public static partial class ModelRailwayPhysicsObservationFactory
         {
             if (!StringComparer.Ordinal.Equals(previousObservation.SessionId, sessionId))
                 throw new ArgumentException("Previous observation belongs to a different runtime session.", nameof(previousObservation));
+            if (!StringComparer.Ordinal.Equals(previousObservation.Schema, "singularity.model-railway-physics-observation.v1")
+                || !StringComparer.Ordinal.Equals(previousObservation.ExperienceId, ExperienceIdentity)
+                || !StringComparer.Ordinal.Equals(previousObservation.PhysicsContractId, PhysicsContractIdentity))
+                throw new ArgumentException("Previous observation does not belong to this versioned Experience/Physics contract.", nameof(previousObservation));
+            if (!StringComparer.Ordinal.Equals(previousObservation.PhysicsSourceRevision, physicsSourceRevision))
+                throw new ArgumentException("Physics source revision cannot change within a runtime session.", nameof(physicsSourceRevision));
             if (observationRevision <= previousObservation.ObservationRevision)
                 throw new ArgumentOutOfRangeException(nameof(observationRevision), "Observation revision must increase monotonically within a session.");
+            if (observedAtUtc <= previousObservation.ObservedAtUtc)
+                throw new ArgumentOutOfRangeException(nameof(observedAtUtc), "Observation timestamp must increase monotonically within a session.");
             if (layoutRevision < previousObservation.LayoutRevision)
                 throw new ArgumentOutOfRangeException(nameof(layoutRevision), "Layout revision cannot regress within a session.");
-            if (previousState.StepIndex < previousObservation.StepIndex)
-                throw new ArgumentOutOfRangeException(nameof(previousState), "Physics step index cannot regress within a session.");
+            if (layoutRevision == previousObservation.LayoutRevision
+                && !StringComparer.Ordinal.Equals(layoutRevisionId, previousObservation.LayoutRevisionId))
+                throw new ArgumentException("Layout revision identity cannot change without a numeric revision change.", nameof(layoutRevisionId));
+
+            // The next step must continue from the exact state represented by the
+            // prior immutable observation. A caller cannot fork or rewrite motion
+            // while keeping the same session/observation chain.
+            if (previousObservation.StepIndex == long.MaxValue
+                || previousState.StepIndex != previousObservation.StepIndex + 1)
+                throw new ArgumentOutOfRangeException(nameof(previousState), "Physics step index must advance exactly once from the previous observation.");
+            if (previousState.ElapsedTimeSeconds != previousObservation.ElapsedTimeSeconds
+                || previousState.DistanceMetres != previousObservation.IntegratedRouteDistanceMetres
+                || previousState.SpeedMetresPerSecond != previousObservation.SignedSpeedMetresPerSecond
+                || previousState.MotorAngularVelocityRadiansPerSecond != previousObservation.MotorAngularVelocityRadiansPerSecond
+                || previousState.ElectricalEnergyConsumedJoules != previousObservation.ElectricalEnergyConsumedJoules)
+                throw new ArgumentException("Physics state must exactly continue the previous immutable observation.", nameof(previousState));
         }
 
         var step = HoElectricTrainStepper.Advance(locomotive, consist, previousState, command,
