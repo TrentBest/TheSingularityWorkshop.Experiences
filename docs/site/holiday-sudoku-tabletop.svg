@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Holiday Sudoku — a puzzle waiting on a winter table</title>
+<desc id="desc">A warmly lit winter room at night. A wooden table holds a luminous nine-by-nine Sudoku board made from holiday symbols, with a mug and evergreen branches nearby.</desc>
+<defs>
+  <linearGradient id="room" x2="0" y2="1"><stop stop-color="#172c43"/><stop offset="1" stop-color="#080f1d"/></linearGradient>
+  <linearGradient id="window" x2="0" y2="1"><stop stop-color="#1d4560"/><stop offset="1" stop-color="#0b1a2d"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9a6849"/><stop offset=".45" stop-color="#68442f"/><stop offset="1" stop-color="#35271f"/></linearGradient>
+  <linearGradient id="board" x2="1" y2="1"><stop stop-color="#1b3447"/><stop offset="1" stop-color="#0a1424"/></linearGradient>
+  <linearGradient id="glow" x2="1" y2="1"><stop stop-color="#baf4d7"/><stop offset="1" stop-color="#5ccaa7"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="light"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="680" rx="28" fill="url(#room)"/>
+<path d="M0 0h1200v430H0z" fill="#0d192b" opacity=".35"/>
+<rect x="70" y="65" width="310" height="270" rx="10" fill="#07111f" stroke="#7695a9" stroke-width="12"/>
+<rect x="86" y="81" width="278" height="238" rx="4" fill="url(#window)"/>
+<path d="M225 81v238M86 200h278" stroke="#7798ad" stroke-width="8" opacity=".55"/>
+<circle cx="298" cy="130" r="35" fill="#f4d18b" opacity=".9" filter="url(#light)"/>
+<circle cx="298" cy="130" r="27" fill="#f6e4b5"/>
+<g fill="#e6f4ff" opacity=".8">
+ <circle cx="125" cy="115" r="3"/><circle cx="178" cy="160" r="2"/><circle cx="330" cy="230" r="3"/><circle cx="145" cy="270" r="2"/><circle cx="260" cy="286" r="3"/>
+</g>
+<path d="M86 275q48-54 94-8t90-4q48-49 94 0v56H86z" fill="#d7e9ed" opacity=".16"/>
+<path d="M410 0v420M790 0v420" stroke="#d8e9f5" stroke-opacity=".05" stroke-width="3"/>
+<ellipse cx="610" cy="510" rx="460" ry="115" fill="#8de5bd" opacity=".13" filter="url(#soft)"/>
+<path d="M80 450L1120 450 1190 590 10 590z" fill="url(#wood)" stroke="#b98762" stroke-width="4"/>
+<path d="M110 482L1090 482M70 530L1130 530" stroke="#d49a6d" stroke-opacity=".2" stroke-width="4"/>
+<path d="M130 585l-24 95M1070 585l24 95" stroke="#4b3025" stroke-width="24" stroke-linecap="round"/>
+<g transform="translate(370 260) skewX(-8)">
+ <rect x="-20" y="-15" width="500" height="330" rx="24" fill="#7ee7c1" opacity=".15" filter="url(#soft)"/>
+ <rect width="460" height="285" rx="18" fill="#0a1423" stroke="#a9c5d6" stroke-width="7"/>
+ <rect x="15" y="15" width="430" height="255" rx="8" fill="url(#board)" stroke="#56748b" stroke-width="2"/>
+ <g stroke="#7896aa" stroke-opacity=".55" stroke-width="2">
+  <path d="M62.8 15v255M110.6 15v255M158.4 15v255M206.2 15v255M254 15v255M301.8 15v255M349.6 15v255M397.4 15v255"/>
+  <path d="M15 43.3h430M15 71.6h430M15 99.9h430M15 128.2h430M15 156.5h430M15 184.8h430M15 213.1h430M15 241.4h430"/>
+ </g>
+ <g stroke="#c6e4ee" stroke-width="4">
+  <path d="M158.4 15v255M301.8 15v255M15 99.9h430M15 184.8h430"/>
+ </g>
+ <g fill="#b8f2d5" filter="url(#light)">
+  <circle cx="39" cy="57" r="7"/><circle cx="135" cy="85" r="7"/><circle cx="230" cy="114" r="7"/><circle cx="325" cy="142" r="7"/><circle cx="421" cy="199" r="7"/>
+ </g>
+ <g fill="#f4d18b" font-family="system-ui,sans-serif" font-size="24" text-anchor="middle">
+  <text x="87" y="62">🍪</text><text x="182" y="91">⛄</text><text x="278" y="119">🎄</text><text x="373" y="147">🎁</text>
+  <text x="87" y="175">🍬</text><text x="182" y="203">🌿</text><text x="278" y="232">🎅</text><text x="373" y="260">❄️</text>
+ </g>
+</g>
+<g transform="translate(900 360)">
+ <ellipse cx="55" cy="95" rx="75" ry="20" fill="#1b1110" opacity=".4"/>
+ <path d="M0 15h110l-12 76q-43 25-86 0z" fill="#d9e7e8" stroke="#9bb8c1" stroke-width="5"/>
+ <path d="M110 32q65-10 40 48q-13 20-47 6" fill="none" stroke="#b6d1d8" stroke-width="12"/>
+ <ellipse cx="55" cy="18" rx="55" ry="13" fill="#4b3028"/>
+ <ellipse cx="55" cy="18" rx="46" ry="9" fill="#6c3e2d"/>
+ <path d="M18 18q37-12 74 0" fill="none" stroke="#f2c987" stroke-width="3" opacity=".6"/>
+</g>
+<g transform="translate(105 370)" fill="none" stroke="#4f9d7a" stroke-width="9" stroke-linecap="round">
+ <path d="M0 0q70 45 110 0q42 48 92 3"/>
+ <path d="M25 8l-20-22M60 24l-4 24M96 8l20-22M145 18l2 28M180 15l24-17"/>
+</g>
+<g fill="#dceaf5" font-family="system-ui,sans-serif">
+ <text x="600" y="640" text-anchor="middle" font-size="17" letter-spacing="5" opacity=".75">A PLACE TO PAUSE. A PATTERN TO FIND.</text>
+</g>
+</svg>
