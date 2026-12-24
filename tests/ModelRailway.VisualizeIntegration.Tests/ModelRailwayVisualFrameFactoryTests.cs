@@ -78,7 +78,7 @@ public sealed class ModelRailwayVisualFrameFactoryTests
             "railway-observer",
             12,
             new RenderView(new Vector3(0, 0.4f, 0.8f), Matrix4x4.Identity, Matrix4x4.Identity),
-            parts);
+            parts.Length == 0 ? [Part()] : parts);
 
     private static ModelRailwayVisualPart Part(
         ulong entity = 501,
