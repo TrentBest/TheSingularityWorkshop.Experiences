@@ -173,7 +173,12 @@ jobs:
           for layout in oval figure-eight over-under; do
             node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/railway-manifest-$layout.json" "$layout"
             cp "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/render-input-$layout.json"
-            dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/scene-$layout.json" "docs/site/model-railway/physics-observations.json"
+            if [ "$layout" = "oval" ]; then
+              # Physics trace is one deterministic session artifact, not a per-layout render output.
+              dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/scene-$layout.json" "docs/site/model-railway/physics-observations.json"
+            else
+              dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/scene-$layout.json"
+            fi
           done
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-runtime.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-frame-host.mjs docs/site/model-railway/runtime/
@@ -202,8 +207,12 @@ jobs:
           railway = root / "model-railway"
           railway_html = (railway / "index.html").read_text(encoding="utf-8")
           physics_trace = json.loads((railway / "physics-observations.json").read_text(encoding="utf-8"))
-          if physics_trace.get("schema") != "singularity.model-railway-physics-observations.v1" or len(physics_trace.get("observations", [])) != 120:
-              raise SystemExit("Model Railway Physics source did not produce the expected deterministic 120-step observation trace.")
+          observations = physics_trace.get("observations")
+          if physics_trace.get("schema") != "singularity.model-railway-physics-observations.v1":
+              raise SystemExit(f"Model Railway Physics trace has unexpected schema: {physics_trace.get('schema')!r}; keys={sorted(physics_trace)}")
+          if not isinstance(observations, list) or len(observations) != 120:
+              actual_count = len(observations) if isinstance(observations, list) else type(observations).__name__
+              raise SystemExit(f"Model Railway Physics trace must contain 120 observations; received {actual_count}.")
           if physics_trace.get("solver") != "TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper":
               raise SystemExit("Model Railway Physics trace does not identify the Physics-owned solver.")
           for layout_id in ("oval", "figure-eight", "over-under"):
