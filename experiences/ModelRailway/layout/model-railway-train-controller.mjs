@@ -11,10 +11,10 @@ function measureRoute(points) {
     if (!a || !b || !finite(a.x) || !finite(a.z) || !finite(b.x) || !finite(b.z)) {
       throw new TypeError("Route points must have finite x and z coordinates.");
     }
-    const dx = b.x - a.x, dz = b.z - a.z;
-    const length = Math.hypot(dx, dz);
+    const dx = b.x - a.x, dy = (b.y ?? 0) - (a.y ?? 0), dz = b.z - a.z;
+    const length = Math.hypot(dx, dy, dz);
     if (length <= 1e-6) throw new RangeError("A railway route cannot contain zero-length segments.");
-    segments.push({ a, b, dx, dz, length, start: totalLength });
+    segments.push({ a, b, dx, dy, dz, length, start: totalLength });
     totalLength += length;
   }
   if (!finite(totalLength) || totalLength <= 0) throw new RangeError("Route length must be positive.");
@@ -25,11 +25,13 @@ function sampleRoute(route, distance) {
   const d = ((distance % route.totalLength) + route.totalLength) % route.totalLength;
   const segment = route.segments.find(item => d < item.start + item.length) ?? route.segments[0];
   const t = (d - segment.start) / segment.length;
-  const tangent = { x: segment.dx / segment.length, z: segment.dz / segment.length };
+  const tangent = { x: segment.dx / segment.length, y: segment.dy / segment.length, z: segment.dz / segment.length };
+  const horizontalLength = Math.hypot(tangent.x, tangent.z);
   return {
     distanceMetres: d,
-    position: { x: segment.a.x + segment.dx * t, y: 0, z: segment.a.z + segment.dz * t },
+    position: { x: segment.a.x + segment.dx * t, y: (segment.a.y ?? 0) + segment.dy * t, z: segment.a.z + segment.dz * t },
     headingRadians: Math.atan2(tangent.x, tangent.z),
+    pitchRadians: Math.atan2(tangent.y, horizontalLength),
     tangent,
   };
 }
