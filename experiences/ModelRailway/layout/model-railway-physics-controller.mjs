@@ -2,7 +2,11 @@ const finite = Number.isFinite;
 const DEFAULT_STEP_SECONDS = 1 / 60;
 const MAX_FRAME_SECONDS = 0.25;
 
+let runtimeApiPromise = null;
+
 async function loadPhysicsApi() {
+  if (runtimeApiPromise) return runtimeApiPromise;
+  runtimeApiPromise = (async () => {
   const moduleUrl = new URL("../physics-runtime/_framework/dotnet.js", import.meta.url);
   const { dotnet } = await import(moduleUrl.href);
   const { getAssemblyExports, getConfig, runMain } = await dotnet.create();
@@ -10,10 +14,16 @@ async function loadPhysicsApi() {
   const exports = await getAssemblyExports(config.mainAssemblyName);
   await runMain();
   const api = exports.ModelRailwayPhysicsRuntime;
+  const rendererApi = exports.ModelRailwayRendererRuntime;
   if (!api || typeof api.Advance !== "function" || typeof api.Reset !== "function" || typeof api.GetState !== "function" || typeof api.GetObservation !== "function") {
     throw new Error("The .NET WebAssembly build did not expose ModelRailwayPhysicsRuntime.");
   }
-  return api;
+  if (!rendererApi || typeof rendererApi.RebuildFrame !== "function") {
+    throw new Error("The .NET WebAssembly build did not expose ModelRailwayRendererRuntime.RebuildFrame.");
+  }
+  return { ...api, RebuildFrame: rendererApi.RebuildFrame };
+  })();
+  return runtimeApiPromise;
 }
 
 function measureRoute(points) {
@@ -201,6 +211,11 @@ export async function createPhysicsTrainController({
       return snapshot();
     },
     getState: snapshot,
-    getObservation: () => immutableObservation ? structuredClone(immutableObservation) : null
+    getObservation: () => immutableObservation ? structuredClone(immutableObservation) : null,
+    rebuildFrame(authoredScene, observer) {
+      if (typeof api.RebuildFrame !== "function") throw new Error("The Renderer WebAssembly observer API is unavailable.");
+      if (!observer || !Number.isSafeInteger(observer.observerRevision) || observer.observerRevision <= 0) throw new TypeError("A positive observer revision is required.");
+      return JSON.parse(api.RebuildFrame(JSON.stringify(authoredScene), JSON.stringify(observer)));
+    }
   });
 }
