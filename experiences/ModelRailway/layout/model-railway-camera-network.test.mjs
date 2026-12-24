@@ -10,7 +10,7 @@ function network() {
     cameras: [camera("approach"), camera("bridge"), camera("exit")],
     displays: [
       { displayId: "wall", pose: { position: { x: 2, y: 1.5, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, size: { widthMetres: 1.2, heightMetres: 0.7 }, mode: "sequence", feeds: [feed("approach",0,"approach"), feed("bridge",1,"bridge"), feed("exit",2,"exit")] },
-      { displayId: "monitor-a", pose: { position: { x: 3, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, size: { widthMetres: 0.5, heightMetres: 0.3 }, mode: "grid", feeds: [feed("approach",0,"approach"), feed("bridge",1,"bridge"), feed("exit",2,"exit")] },
+      { displayId: "monitor-a", pose: { position: { x: 3, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, size: { widthMetres: 0.5, heightMetres: 0.3 }, mode: "sequence", feeds: [feed("approach",0,"approach"), feed("bridge",1,"bridge"), feed("exit",2,"exit")] },
       { displayId: "monitor-b", pose: { position: { x: 3.6, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, size: { widthMetres: 0.5, heightMetres: 0.3 }, mode: "single", feeds: [feed("bridge",0,"bridge")] },
     ],
     groups: [{ groupId: "district-wall", displayIds: ["wall","monitor-a"], policy: "shared-sequence" }],
