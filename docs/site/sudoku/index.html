@@ -20,16 +20,16 @@
   <div class="holiday-overture-inner">
     <div class="eyebrow">Experiences Observatory · Logic Puzzles</div>
     <h2 id="holiday-overture-title">Nine symbols. One living pattern.</h2>
-    <p id="holiday-overture-copy" class="holiday-overture-copy">The winter constellation is made from the same nine stable identities that appear in the puzzle. Find each family on the board, then watch its members breathe together.</p>
+    <p id="holiday-overture-copy" class="holiday-overture-copy">Nine holiday symbols. One puzzle. Find the pattern.</p>
     <div id="holiday-constellation" class="holiday-constellation" role="img" aria-label="The nine Christmas symbol identities used by Holiday Sudoku"></div>
-    <p class="holiday-overture-note">This is a silent exhibit overture. It changes no puzzle rules and reveals no solution.</p>
+    <p class="holiday-overture-note">A quiet winter puzzle.</p>
     <div class="holiday-overture-actions"><button type="button" id="begin-holiday">Enter Holiday Sudoku</button><button type="button" class="secondary" id="skip-holiday">Skip to the board</button></div>
   </div>
 </div>
 
 <header class="shell top"><a href="../index.html">✳ EXPERIENCES OBSERVATORY</a><span class="eyebrow">Logic Puzzles / Sudoku</span></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Holiday Sudoku</h1><p>Nine symbols. Nine rows. Nine columns. Nine 3×3 regions. Find the missing relationships—and watch each symbol's family breathe together around the board. Start with the nearest upcoming holiday or choose an evergreen palette.</p><button class="button holiday-replay" id="replay-holiday-overture" type="button">Replay the winter overture</button></section>
+<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Holiday Sudoku</h1><p>Nine symbols. One living pattern. Find what belongs.</p><button class="button holiday-replay" id="replay-holiday-overture" type="button">Replay the winter moment</button></section>
 <div class="layout">
 <section class="board-wrap" aria-label="Sudoku game">
 <div class="legend"><span id="seasonLabel">Recommended seasonal skin</span><span id="selectionLabel">Select a cell, then choose a symbol</span></div>
@@ -45,11 +45,9 @@
 <div class="field"><label>Symbol palette</label><div class="keypad" id="keypad"></div></div>
 <div class="controls"><button class="button" id="pause">Pause symbol cycle</button><button class="button" id="step">Next symbol group</button></div>
 <p class="hint" id="motionLabel">Each symbol group is emphasized for 1.5 seconds. Every matching cell breathes together.</p>
-<h2 style="margin-top:22px">What the motion means</h2>
-<p>The active symbol is a semantic group: all visible instances share one identity. The board changes only its emphasis—not values, candidates, or the solution. Later, this same group model can animate rows, columns, regions, and clue relationships.</p>
-<h2 style="margin-top:22px">The reasoning behind the grid</h2>
-<p>The Experiences C# domain keeps legal candidates, player pencil marks, and solver deductions separate. Its explainable techniques include naked and hidden singles, and its deduction session records immutable before/after board states. The primary board here remains a JavaScript presentation prototype; it does not yet share its player-entry state with the C# domain. The companion WebPage Domain Lab uses the actual C# <code>SudokuPuzzleDefinition</code> and <code>SudokuDeductionSession</code> on a deterministic variant, with each displayed deduction and history entry projected from the domain.</p>
-<div class="controls"><a class="button primary" id="webpage-sudoku-domain-lab" href="./domain/">Open the C# Domain Lab ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs">Inspect the deduction engine ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs">Inspect its tests ↗</a></div>
+<h2 style="margin-top:22px">Behind the puzzle</h2>
+<p class="hint">Want to know how it works?</p>
+<div class="controls"><a class="button" id="webpage-sudoku-domain-lab" href="./domain/">Explore the puzzle logic ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs">Read the deduction engine ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs">See the tests ↗</a></div>
 </aside>
 </div>
 </main>
