@@ -154,14 +154,27 @@ jobs:
         run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
       - name: Publish the immutable Physics observation bridge for the browser
         run: dotnet publish integrations/ModelRailway.BrowserPhysics/TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics.csproj --configuration Release --output docs/site/model-railway/physics-runtime -p:WorkshopUsePhysicsRepositorySource=true -p:WorkshopPhysicsSourceRevision="$WORKSHOP_PHYSICS_SOURCE_REVISION"
-      - name: Build the starter HO scene through Workshop Visualize
+      - name: Stage the published WebAssembly browser payload at its stable URL
+        shell: bash
+        run: |
+          # The WebAssembly SDK publishes static browser assets under wwwroot.
+          # The player imports physics-runtime/_framework/dotnet.js, so flatten
+          # that publish web root without changing the runtime's URL contract.
+          if [ -d docs/site/model-railway/physics-runtime/wwwroot ]; then
+            cp -a docs/site/model-railway/physics-runtime/wwwroot/. docs/site/model-railway/physics-runtime/
+            rm -rf docs/site/model-railway/physics-runtime/wwwroot
+          fi
+          test -f docs/site/model-railway/physics-runtime/_framework/dotnet.js
+      - name: Build the selectable HO scenes through Workshop Visualize
         shell: bash
         run: |
           mkdir -p artifacts docs/site/model-railway/runtime
-          node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs artifacts/model-railway-frame-input.json docs/site/model-railway/railway-manifest.json
-          cp artifacts/model-railway-frame-input.json docs/site/model-railway/render-input.json
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
-          dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json docs/site/model-railway/scene.json docs/site/model-railway/physics-observations.json
+          for layout in oval figure-eight over-under; do
+            node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/railway-manifest-$layout.json" "$layout"
+            cp "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/render-input-$layout.json"
+            dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/scene-$layout.json" "docs/site/model-railway/physics-observations.json"
+          done
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-runtime.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-frame-host.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-observer.mjs docs/site/model-railway/runtime/
@@ -188,32 +201,33 @@ jobs:
 
           railway = root / "model-railway"
           railway_html = (railway / "index.html").read_text(encoding="utf-8")
-          railway_manifest = json.loads((railway / "railway-manifest.json").read_text(encoding="utf-8"))
-          railway_scene = json.loads((railway / "scene.json").read_text(encoding="utf-8"))
-          railway_render_input = json.loads((railway / "render-input.json").read_text(encoding="utf-8"))
-          if railway_render_input.get("schema") != "singularity.model-railway-render-input.v1" or not railway_render_input.get("parts"):
-              raise SystemExit("Model Railway complete Renderer input is missing or invalid.")
           physics_trace = json.loads((railway / "physics-observations.json").read_text(encoding="utf-8"))
-          if railway_manifest.get("schema") != "singularity.model-railway-browser-manifest.v1":
-              raise SystemExit("Model Railway browser manifest has an unsupported schema.")
-          if railway_scene.get("schema") != "visualize.browser-submission.v1":
-              raise SystemExit("Model Railway scene was not exported through Visualize v1.")
           if physics_trace.get("schema") != "singularity.model-railway-physics-observations.v1" or len(physics_trace.get("observations", [])) != 120:
               raise SystemExit("Model Railway Physics source did not produce the expected deterministic 120-step observation trace.")
           if physics_trace.get("solver") != "TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper":
               raise SystemExit("Model Railway Physics trace does not identify the Physics-owned solver.")
-          if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
-              raise SystemExit("Model Railway starter scene is missing its route or rendered parts.")
+          for layout_id in ("oval", "figure-eight", "over-under"):
+              railway_manifest = json.loads((railway / f"railway-manifest-{layout_id}.json").read_text(encoding="utf-8"))
+              railway_scene = json.loads((railway / f"scene-{layout_id}.json").read_text(encoding="utf-8"))
+              railway_render_input = json.loads((railway / f"render-input-{layout_id}.json").read_text(encoding="utf-8"))
+              if railway_render_input.get("schema") != "singularity.model-railway-render-input.v1" or not railway_render_input.get("parts"):
+                  raise SystemExit(f"Model Railway {layout_id} Renderer input is missing or invalid.")
+              if railway_manifest.get("schema") != "singularity.model-railway-browser-manifest.v1" or railway_manifest.get("layoutId") != f"starter-ho-{layout_id}":
+                  raise SystemExit(f"Model Railway {layout_id} manifest has an unsupported schema or layout identity.")
+              if railway_scene.get("schema") != "visualize.browser-submission.v1":
+                  raise SystemExit(f"Model Railway {layout_id} scene was not exported through Visualize v1.")
+              if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
+                  raise SystemExit(f"Model Railway {layout_id} scene is missing its route or rendered parts.")
           for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-frame.mjs"]:
               if not (railway / "runtime" / runtime_file).is_file():
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           wasm_framework = railway / "physics-runtime/_framework"
-          if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.glob("*.wasm")):
+          if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input.json', 'ModelRailwayRendererRuntime']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'ModelRailwayRendererRuntime']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
-          print("Validated exporter-produced Model Railway frame, starter manifest, WebGPU runtime, and player controls.")
+          print("Validated all three exporter-produced Model Railway layouts, Physics trace, WebAssembly runtime, and player controls.")
 
           observatory = (root / "index.html").read_text(encoding="utf-8")
           required_arrival_markers = [
