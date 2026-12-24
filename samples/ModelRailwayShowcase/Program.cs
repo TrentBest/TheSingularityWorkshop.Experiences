@@ -4,7 +4,7 @@ using TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration;
 using TheSingularityWorkshop.Renderer;
 
 if (args.Length < 2)
-    throw new ArgumentException("Usage: ModelRailwayShowcase <render-input.json> <browser-submission.json>");
+    throw new ArgumentException("Usage: ModelRailwayShowcase <render-input.json> <browser-submission.json> [physics-observations.json]");
 
 var input = JsonSerializer.Deserialize<FrameInput>(
     await File.ReadAllTextAsync(args[0]),
@@ -13,26 +13,8 @@ var input = JsonSerializer.Deserialize<FrameInput>(
 if (input.Schema != "singularity.model-railway-render-input.v1")
     throw new InvalidDataException("Unsupported railway render-input schema.");
 
-var parts = input.Parts.Select(part =>
-{
-    if (part.MaterialColorLinear.Length != 4 || part.WorldTransform.Length != 16)
-        throw new InvalidDataException($"Part '{part.PartKey}' has invalid color or transform dimensions.");
-    var color = new Vector4(
-        part.MaterialColorLinear[0], part.MaterialColorLinear[1],
-        part.MaterialColorLinear[2], part.MaterialColorLinear[3]);
-    var transform = new Matrix4x4(
-        part.WorldTransform[0], part.WorldTransform[1], part.WorldTransform[2], part.WorldTransform[3],
-        part.WorldTransform[4], part.WorldTransform[5], part.WorldTransform[6], part.WorldTransform[7],
-        part.WorldTransform[8], part.WorldTransform[9], part.WorldTransform[10], part.WorldTransform[11],
-        part.WorldTransform[12], part.WorldTransform[13], part.WorldTransform[14], part.WorldTransform[15]);
-    return new ModelRailwayVisualPart(
-        part.EntityKey, part.PartKey, part.EntityIdentity, part.PartIdentity,
-        part.SemanticRole, part.GeometryResourceIdentity, part.MaterialResourceIdentity,
-        color, part.Positions, part.Indices, transform, RendererRepresentation.Near);
-}).ToArray();
-
-// Orthographic overhead projection: table X maps to clip X and table Z maps to clip Y.
-// The browser host retains the same view while the train's source-owned poses change.
+// Orthographic overhead observer: table X maps to clip X and table Z maps to clip Y.
+var observerPosition = new Vector3(1.2f, 2f, 0.6f);
 var view = new Matrix4x4(
     1, 0, 0, 0,
     0, 0, -1, 0,
@@ -43,24 +25,77 @@ var projection = new Matrix4x4(
     0, 1.8f, 0, 0,
     0, 0, 0.05f, 0,
     0, 0, 0.4f, 1);
+
+var selectedParts = new List<ModelRailwayVisualPart>();
+var selectedTierCounts = new Dictionary<string, int>(StringComparer.Ordinal)
+{
+    ["near"] = 0, ["mid"] = 0, ["far"] = 0
+};
+var selectedVehicleTiers = new Dictionary<string, string>(StringComparer.Ordinal);
+foreach (var part in input.Parts)
+{
+    if (part.MaterialColorLinear.Length != 4 || part.WorldTransform.Length != 16)
+        throw new InvalidDataException($"Part '{part.PartKey}' has invalid color or transform dimensions.");
+    if (part.DetailTiers is null || part.DetailTiers.Length == 0)
+        throw new InvalidDataException($"Part '{part.PartKey}' has no authored detail-tier membership.");
+
+    var transform = new Matrix4x4(
+        part.WorldTransform[0], part.WorldTransform[1], part.WorldTransform[2], part.WorldTransform[3],
+        part.WorldTransform[4], part.WorldTransform[5], part.WorldTransform[6], part.WorldTransform[7],
+        part.WorldTransform[8], part.WorldTransform[9], part.WorldTransform[10], part.WorldTransform[11],
+        part.WorldTransform[12], part.WorldTransform[13], part.WorldTransform[14], part.WorldTransform[15]);
+
+    RendererRepresentation representation;
+    if (StringComparer.Ordinal.Equals(part.EntityKey, "main-line"))
+    {
+        // Rails and sleepers are structural scene geometry and remain resident at every tier.
+        representation = RendererRepresentation.Near;
+        selectedTierCounts["near"]++;
+    }
+    else
+    {
+        var subjectPosition = new Vector3(
+            part.WorldTransform[12], part.WorldTransform[13], part.WorldTransform[14]);
+        var selection = ModelRailwayObserverDetailSelector.Select(observerPosition, subjectPosition);
+        selectedVehicleTiers[part.EntityKey] = selection.DetailTier;
+        if (!part.DetailTiers.Contains(selection.DetailTier, StringComparer.Ordinal))
+            continue;
+        representation = selection.RendererRepresentation;
+        selectedTierCounts[selection.DetailTier]++;
+    }
+
+    var color = new Vector4(
+        part.MaterialColorLinear[0], part.MaterialColorLinear[1],
+        part.MaterialColorLinear[2], part.MaterialColorLinear[3]);
+    selectedParts.Add(new ModelRailwayVisualPart(
+        part.EntityKey, part.PartKey, part.EntityIdentity, part.PartIdentity,
+        part.SemanticRole, part.GeometryResourceIdentity, part.MaterialResourceIdentity,
+        color, part.Positions, part.Indices, transform, representation));
+}
+if (selectedParts.Count == 0)
+    throw new InvalidDataException("Renderer observer selection produced an empty railway frame.");
+
 var scene = new ModelRailwayVisualScene(
     input.SourceId, input.SourceRevision, input.SourceRevisionId,
     input.CoordinateFrame, input.SpatialUnit,
     input.ObserverId, input.ObserverRevision,
-    new RenderView(new Vector3(1.2f, 2f, 0.6f), view, projection),
-    parts);
+    new RenderView(observerPosition, view, projection),
+    selectedParts);
 var frame = ModelRailwayVisualFrameFactory.Create(scene);
 var outputDirectory = Path.GetDirectoryName(Path.GetFullPath(args[1]));
 if (!string.IsNullOrEmpty(outputDirectory)) Directory.CreateDirectory(outputDirectory);
 await File.WriteAllTextAsync(args[1], frame.BrowserSubmissionJson);
 Console.WriteLine($"MODEL_RAILWAY_VISUALIZE_EXPORT={Path.GetFullPath(args[1])}");
 Console.WriteLine($"SOURCE={frame.RendererFrame.SourceId}@{frame.RendererFrame.SourceRevision}");
+Console.WriteLine($"OBSERVER={frame.RendererFrame.ObserverId}@{frame.RendererFrame.ObserverRevision}");
 Console.WriteLine($"COMMANDS={frame.RendererFrame.Commands.Count}");
+Console.WriteLine($"PARTS_BY_TIER={JsonSerializer.Serialize(selectedTierCounts)}");
+Console.WriteLine($"VEHICLE_TIERS={JsonSerializer.Serialize(selectedVehicleTiers)}");
 Console.WriteLine("BROWSER_SUBMISSION=visualize.browser-submission.v1");
 
 // Exercise the Physics-owned HO motor/wheel solver from the same source build
 // that exports the browser scene. This produces a deterministic evidence trace;
-// it does not yet replace the browser's interactive controller.
+// it does not replace the browser's interactive controller.
 var locomotive = new TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper.LocomotiveDefinition(
     "starter-ho-electric", 0.35d, 0.004d, 12d, 0.012d, 0.012d,
     20d, 0.72d, 0.5d, 0.2d, 0.02d, 0.000002d);
@@ -111,4 +146,5 @@ internal sealed record FrameInput(
 internal sealed record PartInput(
     string EntityKey, string PartKey, ulong EntityIdentity, ulong PartIdentity,
     string SemanticRole, ulong GeometryResourceIdentity, ulong MaterialResourceIdentity,
-    float[] MaterialColorLinear, float[] Positions, uint[] Indices, float[] WorldTransform);
+    float[] MaterialColorLinear, float[] Positions, uint[] Indices, float[] WorldTransform,
+    string[] DetailTiers);

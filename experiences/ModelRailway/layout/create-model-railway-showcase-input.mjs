@@ -30,7 +30,7 @@ const matrix = (pose) => {
 };
 const parts = [];
 let geometryId = 1000;
-function addPart({ entityKey, entityIdentity, partKey, partIdentity, semanticRole, materialKey, positions, indices, worldTransform }) {
+function addPart({ entityKey, entityIdentity, partKey, partIdentity, semanticRole, materialKey, positions, indices, worldTransform, detailTiers }) {
   parts.push({
     entityKey, entityIdentity, partKey, partIdentity, semanticRole,
     geometryResourceIdentity: geometryId++,
@@ -38,22 +38,24 @@ function addPart({ entityKey, entityIdentity, partKey, partIdentity, semanticRol
     materialColorLinear: colors[materialKey],
     positions: [...positions], indices: [...indices],
     worldTransform,
+    detailTiers: [...detailTiers],
   });
 }
 const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+const everyTier = ["near", "mid", "far"];
 addPart({
   entityKey: "main-line", entityIdentity: 10, partKey: "rails", partIdentity: 1,
   semanticRole: "track-rails", materialKey: "track-rail",
   positions: simulation.layout.track.mesh.rails.positions,
   indices: simulation.layout.track.mesh.rails.indices,
-  worldTransform: identity,
+  worldTransform: identity, detailTiers: everyTier,
 });
 addPart({
   entityKey: "main-line", entityIdentity: 10, partKey: "sleepers", partIdentity: 2,
   semanticRole: "track-sleepers", materialKey: "track-sleeper",
   positions: simulation.layout.track.mesh.sleepers.positions,
   indices: simulation.layout.track.mesh.sleepers.indices,
-  worldTransform: identity,
+  worldTransform: identity, detailTiers: everyTier,
 });
 for (const vehicle of initial.vehicles) {
   const consistEntry = simulation.layout.consist.find(item => item.stockId === vehicle.carId);
@@ -66,7 +68,7 @@ for (const vehicle of initial.vehicles) {
       entityKey: vehicle.carId, entityIdentity, partKey: part.partId,
       partIdentity: partIdentity++, semanticRole: part.semanticRole,
       materialKey: part.materialKey, positions: part.positions, indices: part.indices,
-      worldTransform: matrix(vehicle.pose),
+      worldTransform: matrix(vehicle.pose), detailTiers: part.lods,
     });
   }
 }
