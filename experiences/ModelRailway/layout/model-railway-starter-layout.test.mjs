@@ -40,3 +40,28 @@ test("starter layout returns deterministic geometry and stable identities", () =
   assert.equal(first.layoutId, second.layoutId);
   assert.equal(first.consist[0].stockId, "starter-diesel-01");
 });
+
+test("selectable figure-eight preset stays level and compiles both loops", () => {
+  const layout = createStarterRailwayLayout({ layoutId: "figure-eight" });
+  assert.equal(layout.layoutId, "starter-ho-figure-eight");
+  assert.equal(layout.route.length, 192);
+  assert.ok(layout.route.every(point => point.y === 0));
+  assert.ok(layout.track.mesh.rails.indices.length > 0);
+  assert.ok(layout.track.mesh.sleepers.indices.length > 0);
+});
+
+test("over-under preset separates the two figure-eight crossings by elevation", () => {
+  const layout = createStarterRailwayLayout({ layoutId: "over-under" });
+  assert.equal(layout.layoutId, "starter-ho-over-under");
+  assert.ok(layout.track.maximumElevationMetres > 0.11);
+  assert.equal(layout.track.minimumElevationMetres, 0);
+  const upperCrossing = layout.route[0];
+  const lowerCrossing = layout.route[96];
+  assert.ok(Math.hypot(upperCrossing.x - lowerCrossing.x, upperCrossing.z - lowerCrossing.z) < 1e-9);
+  assert.ok(upperCrossing.y > lowerCrossing.y + 0.11);
+  assert.ok(layout.track.mesh.rails.positions.some((value, index) => index % 3 === 1 && value > 0.1));
+});
+
+test("unknown layout presets fail closed", () => {
+  assert.throws(() => createStarterRailwayLayout({ layoutId: "pretend-mountain" }), /Unknown railway layout preset/);
+});
