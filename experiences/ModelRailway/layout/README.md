@@ -49,3 +49,10 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 - `sampleRailwayTrackPath` samples by travelled distance, clamps open paths, and wraps closed paths. This gives train pose, camera placement, and future mesh sweeps a common geometric reference.
 - The path contract is intentionally separate from mesh compilation and physics. The current `createHoTrackMesh` still accepts level centerlines only; the new path contract does not claim that elevated rail geometry is rendered yet.
 - Tests cover graded segments, tangent normalization, closed-loop wrapping, clamping, and invalid/degenerate input.
+
+## Selectable route presets
+
+- `createRailwayLayoutPreset` supplies deterministic `oval`, `figure-eight`, and `over-under` centreline presets with 192 samples by default.
+- `createStarterRailwayLayout({ layoutId })` composes each preset into the same HO track-mesh and three-car consist pipeline; `createStarterRailwaySimulation({ layoutId })` binds the selected route to deterministic train controls.
+- The over-under preset is a continuous figure-eight with two plan-view crossings at distinct elevations (0 m and 0.12 m), joined by graded track. It is parametric demonstration geometry, not a clearance-certified or manufacturer track plan.
+- These presets are now selectable through the domain API. The existing Pages player has not yet gained a visible layout picker; that requires wiring the host UI and rebuilding its Visualize submission for the selected layout.
