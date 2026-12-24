@@ -6,6 +6,7 @@ const camera = cameraId => ({ cameraId, pose: { position: { x: 0, y: 2, z: 0 }, 
 const feed = (cameraId, order, triggerZoneId, triggerKind = "enter") => ({ cameraId, order, triggerZoneId, triggerKind });
 function network() {
   return createRailwayCameraNetwork({
+    schema: "singularity.model-railway-camera-network.v1",
     cameras: [camera("approach"), camera("bridge"), camera("exit")],
     displays: [
       { displayId: "wall", pose: { position: { x: 2, y: 1.5, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, size: { widthMetres: 1.2, heightMetres: 0.7 }, mode: "sequence", feeds: [feed("approach",0,"approach"), feed("bridge",1,"bridge"), feed("exit",2,"exit")] },
@@ -52,6 +53,7 @@ test("duplicate event delivery is idempotent and pause does not advance feeds", 
 
 test("reverse entry can be authored as a distinct transition", () => {
   const value = createRailwayCameraNetwork({
+    schema: "singularity.model-railway-camera-network.v1",
     cameras: [camera("cam-a"),camera("cam-b")],
     displays: [{ displayId: "sequence", pose: { position: { x: 0,y: 1,z: 0 }, normal: { x: 0,y: 0,z: 1 } }, size: { widthMetres: 1,heightMetres: 0.5 }, mode: "sequence", feeds: [feed("cam-a",0,"bridge","enter"),feed("cam-b",1,"bridge","reverse-enter")] }],
     groups: [],
@@ -76,7 +78,7 @@ test("rejects synchronized groups whose displays have divergent trigger sequence
 
 test("rejects malformed camera records with domain validation instead of clone-time errors", () => {
   assert.throws(
-    () => createRailwayCameraNetwork({ cameras: [{ cameraId: "broken" }], displays: [], groups: [] }),
+    () => createRailwayCameraNetwork({ schema: "singularity.model-railway-camera-network.v1", cameras: [{ cameraId: "broken" }], displays: [], groups: [] }),
     error => error instanceof RangeError && error.message.includes("finite 3D vectors"),
   );
 });
