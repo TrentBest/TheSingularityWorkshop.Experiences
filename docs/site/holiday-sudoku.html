@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="A little holiday invitation from the Singularity Workshop: nine symbols, one living pattern, and a playable seasonal Sudoku.">
+<title>A Little Holiday Puzzle · The Singularity Workshop</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#14243a;--line:#354762;--ink:#f1f5ff;--muted:#b2bfd2;--mint:#9de8c6;--gold:#f4d18b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#263954 0,transparent 42rem),var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}.shell{width:min(900px,calc(100% - 36px));margin:auto}header{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff20;font-size:12px;color:var(--muted)}a{color:var(--mint);text-underline-offset:4px}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero{padding:46px 0 22px}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-.065em;margin:12px 0}.hero h1 span{color:var(--mint)}.lead{font-size:clamp(18px,2.4vw,23px);color:#d0dbea;max-width:720px}.poster{display:block;width:100%;height:auto;border:1px solid #6e8ba566;border-radius:18px;box-shadow:0 24px 70px #0006}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}.button{display:inline-block;padding:12px 18px;border-radius:10px;border:1px solid #9de8c688;background:#183b3b;color:#f3fff9;font-weight:800;text-decoration:none}.button.secondary{background:#ffffff08;border-color:#ffffff35;color:var(--muted)}section{padding:28px 0;border-top:1px solid #ffffff20}h2{font-size:25px;letter-spacing:-.03em;margin:0 0 10px}p{color:var(--muted);max-width:760px}.peek{border:1px solid var(--line);border-radius:12px;background:#111a2dcc;padding:16px;margin:18px 0}.peek summary{color:var(--mint);font-weight:750;cursor:pointer}.peek p{margin-bottom:0}.fine{font-size:12px;color:#91a3bb}.footer{padding:26px 0 42px;border-top:1px solid #ffffff20;font-size:12px;color:#91a3bb}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="shell"><a href="./index.html">✳ EXPERIENCES OBSERVATORY</a><span>Seasonal exhibit · Holiday Sudoku</span></header>
+<main class="shell">
+<section class="hero" style="border:0">
+<div class="eyebrow">A small holiday invitation</div>
+<h1>Nine symbols.<br><span>One living pattern.</span></h1>
+<p class="lead">A little pattern-finding, a little seasonal cheer, and room to learn at your own pace.</p>
+<img class="poster" src="./holiday-sudoku-storyboard.svg" alt="Three illustrated scenes: a quiet winter night, nine holiday symbols, and a glowing Sudoku grid.">
+<div class="actions"><a class="button" href="./sudoku/">Play Holiday Sudoku ↗</a><a class="button secondary" href="./index.html#explore">Explore the Observatory</a></div>
+</section>
+<section><h2>A familiar puzzle with a seasonal twist</h2><p>Holiday Sudoku is a playable 9×9 Sudoku. The digits become nine holiday symbol families: gingerbread, snowman, evergreen, candy cane, present, mistletoe, Santa, reindeer, and snowflake. Choose a cell, choose a symbol, and work through the rows, columns, and 3×3 regions.</p><p>The gentle breathing highlight groups matching symbols. It is a visual cue, not a hint or a change to the puzzle rules. Choose a seasonal skin or keep the evergreen palette.</p></section>
+<section><h2>Curiosity can wait until you're ready</h2><p>You do not need to understand the Workshop to play. If you want to peek behind the exhibit, open the details below. If not, the puzzle is the whole invitation.</p>
+<details class="peek"><summary>How the seasonal skin stays separate from the rules</summary><p>The puzzle constraints and the seasonal presentation are separate. Changing the skin changes symbols and colors, not the Sudoku rules. The browser board is an openly labelled playable prototype. A companion C# Domain Lab demonstrates the domain and deduction session separately; the browser board does not yet share its player-entry state with that C# domain.</p><p><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs">Inspect the deduction engine</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs">Inspect its tests</a> · <a href="https://trentbest.github.io/WebPage/">Open the companion Domain Lab</a></p></details>
+</section>
+<section><h2>Happy holidays</h2><p>Whether you solve the whole grid, try a different seasonal skin, or simply stop by to see what we're making, thanks for visiting. We hope you find a little room for curiosity, discovery, and fun.</p><p><strong>Happy holidays from the Singularity Workshop.</strong></p><p class="fine">The article invites you to the game; the game owns its own input and interaction. No embedded frame required.</p></section>
+</main>
+<footer class="shell footer"><a href="./index.html">Back to the Experiences Observatory</a> · A small seasonal exhibit from the Singularity Workshop.</footer>
+</body>
+</html>
