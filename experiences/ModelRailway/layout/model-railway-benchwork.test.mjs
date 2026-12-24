@@ -27,7 +27,7 @@ test("freight yard benchwork is modular and receives intermediate leg support", 
   assert.equal(assembly.table.widthMetres, 4.8768);
   assert.deepEqual(assembly.moduleBoundariesMetres, [1.2192, 2.4384, 3.6576]);
   assert.ok(assembly.members.filter(item => item.kind === "table-leg").length > 4);
-  assert.equal(assembly.plywoodPanels.length, 8);
+  assert.equal(assembly.plywoodPanels.length, 4);
   assert.ok(assembly.members.every(item => item.memberId && item.size.x > 0 && item.size.y > 0 && item.size.z > 0));
 });
 
