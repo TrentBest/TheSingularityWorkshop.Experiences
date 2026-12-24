@@ -36,10 +36,12 @@
            Text="WorkshopPhysicsSourceRevision must be the exact 40-character Physics checkout commit SHA. Capture it with git rev-parse HEAD; mutable branch names are not provenance." />
     <MakeDir Directories="$(IntermediateOutputPath)" />
     <ItemGroup>
-      <_WorkshopPhysicsProvenanceLine Include="namespace TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics;" />
-      <_WorkshopPhysicsProvenanceLine Include="internal static class WorkshopPhysicsBuildProvenance" />
+      <_WorkshopPhysicsProvenanceLine Include="namespace TheSingularityWorkshop.Experiences.ModelRailway.BrowserPhysics" />
       <_WorkshopPhysicsProvenanceLine Include="{" />
-      <_WorkshopPhysicsProvenanceLine Include="    internal const string SourceRevision = &quot;$(WorkshopPhysicsSourceRevision)&quot;;" />
+      <_WorkshopPhysicsProvenanceLine Include="    internal static class WorkshopPhysicsBuildProvenance" />
+      <_WorkshopPhysicsProvenanceLine Include="    {" />
+      <_WorkshopPhysicsProvenanceLine Include="        internal const string SourceRevision = &amp;quot;$(WorkshopPhysicsSourceRevision)&amp;quot;;" />
+      <_WorkshopPhysicsProvenanceLine Include="    }" />
       <_WorkshopPhysicsProvenanceLine Include="}" />
     </ItemGroup>
     <WriteLinesToFile File="$(WorkshopPhysicsProvenanceFile)" Lines="@(_WorkshopPhysicsProvenanceLine)" Overwrite="true" />
