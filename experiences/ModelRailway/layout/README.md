@@ -34,3 +34,11 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 - The Pages player consumes that exporter-produced envelope with the Visualize-owned browser runtime and WebGPU backend. It uses the starter route/controller to update vehicle world transforms and submits each immutable frame through the Visualize browser frame host. This is a real Workshop Visualize WebGPU presentation path, not a CSS/SVG/canvas substitute.
 - Current boundary: the initial geometry and resource snapshots are Renderer/Visualize-exported; train pose updates are deterministic host kinematics submitted through the Visualize backend. A live Renderer observer/evaluation loop and Physics-owned traction, braking, wheel/rail contact, and derailment remain future integration work.
 - Published player entry: [Model Railway — First HO Run](../../docs/site/model-railway/index.html). GitHub Pages URL: `https://trentbest.github.io/TheSingularityWorkshop.Experiences/model-railway/`.
+
+## Camera and in-world display network
+
+- `createRailwayCameraNetwork` validates stable camera, physical display, feed and synchronized display-group identities. Camera/display poses are finite 3D vectors; projection, capture cadence and physical screen dimensions are explicit.
+- Displays support a single feed, ordered sequence, or bounded multi-view grid. Feed references and sequence order are validated before a network is accepted.
+- `createCameraDisplayPlayback` and `advanceCameraDisplayPlayback` provide deterministic, immutable display selection state driven by authored route-zone events. Event IDs make repeated delivery idempotent; enter, exit, reverse-enter and pause are distinct event kinds.
+- This is currently a host-neutral domain contract and deterministic playback state only. It does not yet capture a scene, render camera feeds, or put pixels onto a Visualize display surface. Those are subsequent Renderer/Visualize integration milestones.
+- The initial three-camera bridge/tunnel fixture demonstrates a sequential wall, a multi-view monitor and a synchronized display group. See [camera network architecture](../../../docs/architecture/model-railway-camera-network.md) and [Issue #99](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/99).
