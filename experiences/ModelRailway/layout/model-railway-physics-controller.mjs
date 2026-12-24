@@ -21,7 +21,13 @@ async function loadPhysicsApi() {
   if (!rendererApi || typeof rendererApi.RebuildFrame !== "function") {
     throw new Error("The .NET WebAssembly build did not expose ModelRailwayRendererRuntime.RebuildFrame.");
   }
-  return { ...api, RebuildFrame: rendererApi.RebuildFrame };
+  return {
+    Advance: (...args) => api.Advance(...args),
+    Reset: () => api.Reset(),
+    GetState: () => api.GetState(),
+    GetObservation: () => api.GetObservation(),
+    RebuildFrame: (...args) => rendererApi.RebuildFrame(...args)
+  };
   })();
   return runtimeApiPromise;
 }
