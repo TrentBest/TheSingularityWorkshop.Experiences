@@ -2,11 +2,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createStarterRailwaySimulation } from "./model-railway-starter-layout.mjs";
 
-const [inputPath, manifestPath] = process.argv.slice(2);
+const [inputPath, manifestPath, layoutId = "oval"] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
-  throw new Error("Usage: node create-model-railway-showcase-input.mjs <frame-input.json> <railway-manifest.json>");
+  throw new Error("Usage: node create-model-railway-showcase-input.mjs <frame-input.json> <railway-manifest.json> [oval|figure-eight|over-under]");
 }
-const simulation = createStarterRailwaySimulation();
+const simulation = createStarterRailwaySimulation({ layoutId });
 const initial = simulation.controller.getState();
 const materialIds = new Map([
   ["track-rail", 201], ["track-sleeper", 202],
