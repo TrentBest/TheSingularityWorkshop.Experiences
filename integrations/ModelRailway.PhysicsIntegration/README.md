@@ -26,4 +26,4 @@ The integration uses a project reference to the sibling Physics source checkout;
 
 Run dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj -p:WorkshopUsePhysicsRepositorySource=true.
 
-Set WorkshopPhysicsRoot if the Physics checkout is not located beside the Experiences repository. This is a tested source boundary, not yet a browser/WebGPU runtime invocation. The existing browser player remains explicitly kinematic until a supported host invokes this adapter and streams its observations to the renderer.
+Set WorkshopPhysicsRoot if the Physics checkout is not located beside the Experiences repository. This source adapter is now consumed by the .NET 10 browser WebAssembly host in [ModelRailway.BrowserPhysics](../ModelRailway.BrowserPhysics/README.md). The Pages player sends controller commands to the Physics-owned stepper and maps its integrated distance to Visualize poses; the deterministic 120-step trace remains a separate reproducible evidence artifact.
