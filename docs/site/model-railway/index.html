@@ -47,7 +47,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <main>
 <div class="kicker">The Singularity Workshop · HO scale · First playable build</div>
 <h1>Take the throttle.</h1>
-<p class="intro">A living HO railway prototype in a shared warehouse. Orbit the camera to inspect the table, track and train from a working modeler’s perspective. Choose a route, bring the diesel to life, and watch the consist negotiate the track.</p>
+<p class="intro">A working model railway warehouse. Three separate plywood table installations stand in one open industrial bay: a compact home railroad, a scenic intermediate layout, and a large freight yard. Orbit the camera to inspect the installations, then zoom in on the selected running train.</p>
 <div class="deck">
 <section class="panel" aria-label="Live model railway">
 <canvas id="railway" width="1440" height="810" aria-label="Perspective warehouse view of the HO model railway"></canvas>
@@ -86,7 +86,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <div id="layout-catalog-list" class="layout-catalog-grid" aria-live="polite"></div>
 </details>
 </section>
-<footer><a href="../index.html">Back to the Experiences Observatory</a> · Drag to orbit · Shift-drag or right-drag to pan · wheel to dolly · WASD to move · Q/E to orbit. Three route presets; each loads its own Visualize scene and Physics route.</footer>
+<footer><a href="../index.html">Back to the Experiences Observatory</a> · Drag to orbit · Shift-drag or right-drag to pan · wheel to dolly · WASD to move · Q/E to orbit. Three physical table installations in one warehouse · drag to orbit · Shift/right-drag to pan · wheel to dolly · WASD to move · Q/E to orbit.</footer>
 </main>
 <script type="module">
 import { parseVisualizerBrowserSubmission } from "./runtime/browser-submission.mjs";
@@ -291,10 +291,10 @@ try {
     catalogList.append(article);
   }
   manifest = await manifestResponse.json();
-  observerTargetX = manifest.table.widthMetres / 2;
+  observerTargetX = manifest.warehouse.center.x;
   observerTargetY = manifest.table.heightMetres;
-  observerTargetZ = manifest.table.depthMetres / 2;
-  observerDistance = Math.max(manifest.table.widthMetres, manifest.table.depthMetres) * 1.75;
+  observerTargetZ = manifest.warehouse.center.z;
+  observerDistance = Math.max(manifest.warehouse.widthMetres, manifest.warehouse.depthMetres) * 1.18;
   baseSubmission = parseVisualizerBrowserSubmission(await sceneResponse.text());
   authoredScene = await renderInputResponse.json();
   if (authoredScene.schema !== "singularity.model-railway-render-input.v1" || !Array.isArray(authoredScene.parts)) throw new Error("The complete authored Renderer input failed its schema contract.");
