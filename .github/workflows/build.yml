@@ -29,7 +29,6 @@ jobs:
           - src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
           - src/CastleSiege/TheSingularityWorkshop.Experiences.CastleSiege.csproj
           - src/HistoryMuseum/TheSingularityWorkshop.Experiences.HistoryMuseum.csproj
-          - src/HistoryMuseum.GuiIntegration/TheSingularityWorkshop.Experiences.HistoryMuseum.GuiIntegration.csproj
           - src/DominoStudio/TheSingularityWorkshop.Experiences.DominoStudio.csproj
           - src/VisualArts/TheSingularityWorkshop.Experiences.VisualArts.csproj
           - src/MarbleRun/TheSingularityWorkshop.Experiences.MarbleRun.csproj
