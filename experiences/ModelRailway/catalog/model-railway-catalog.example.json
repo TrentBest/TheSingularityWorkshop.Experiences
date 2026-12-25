@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogueKey": "model-railway",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "itemId": "starter.ho.track.straight-01",
@@ -89,6 +89,272 @@
           "status": "incomplete",
           "sourceIds": [],
           "notes": "Deliberately empty research slot. Do not invent a prototype, builder, horsepower, speed or service history."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.gp40.csx-9704.63540",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Bachmann HO EMD GP40 — CSX #9704 MOW (DCC-ready, 8-pin)",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "63540"
+        }
+      ],
+      "prototype": {
+        "name": "EMD GP40",
+        "classOrDesignation": "GP40",
+        "builder": "Electro-Motive Division",
+        "railwayOrOperator": "CSX livery represented by the model; prototype unit identity not asserted",
+        "country": "United States",
+        "servicePeriod": "GP40 production began in the late 1960s",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-63540-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann EMD GP40 — CSX #9704 (MOW), model 63540",
+          "uri": "https://shop.bachmanntrains.com/index.php?cPath=&main_page=product_info&products_id=8448",
+          "publishedOn": null,
+          "retrievedOn": "2026-12-24",
+          "supports": [
+            "Bachmann model number 63540 and UPC 022899635408",
+            "HO 1:87 scale",
+            "8-pin DCC decoder socket",
+            "model dimensions 8.5 × 1.5 × 2 inches",
+            "retail package dimensions 10 × 1.75 × 3.5 inches",
+            "all-wheel drive, die-cast frame, directional headlights and E-Z Mate Mark II couplers",
+            "manufacturer summary of the EMD GP40 prototype"
+          ],
+          "limitations": [
+            "Manufacturer product listing is the source for this specific model; product availability and displayed retail price can change.",
+            "The product page does not establish current physical inventory in Singularity Hobby Shop.",
+            "No Economy virtual-currency offer or stock quantity is implied.",
+            "Retail packaging artwork is not reproduced; the in-world package is a clearly identified visualization proxy."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-ho-63540",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63540-product-page"
+          ],
+          "notes": "Manufacturer-listed scale."
+        },
+        {
+          "claimId": "sku-63540",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "63540",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63540-product-page"
+          ],
+          "notes": "Bachmann model number."
+        },
+        {
+          "claimId": "upc-63540",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899635408",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63540-product-page"
+          ],
+          "notes": "Manufacturer-listed UPC."
+        },
+        {
+          "claimId": "model-dimensions-63540",
+          "subject": "scale-model",
+          "property": "productDimensions",
+          "value": {
+            "length": 8.5,
+            "width": 1.5,
+            "height": 2
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63540-product-page"
+          ],
+          "notes": "Manufacturer-listed product dimensions; not package dimensions."
+        },
+        {
+          "claimId": "package-dimensions-63540",
+          "subject": "scale-model",
+          "property": "retailPackageDimensions",
+          "value": {
+            "length": 10,
+            "width": 1.75,
+            "height": 3.5
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63540-product-page"
+          ],
+          "notes": "Manufacturer-listed retail package dimensions. Use as the outer display-box envelope."
+        },
+        {
+          "claimId": "decoder-63540",
+          "subject": "scale-model",
+          "property": "dccDecoderInterface",
+          "value": "factory-installed 8-pin socket; decoder not included",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63540-product-page"
+          ],
+          "notes": "DCC-ready product variant."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.gp40.union-pacific-652.63538",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Bachmann HO EMD GP40 — Union Pacific #652 (DCC-ready, 21-pin)",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "63538"
+        }
+      ],
+      "prototype": {
+        "name": "EMD GP40",
+        "classOrDesignation": "GP40",
+        "builder": "Electro-Motive Division",
+        "railwayOrOperator": "Union Pacific livery represented by the model; prototype unit identity not asserted",
+        "country": "United States",
+        "servicePeriod": "GP40 production began in the late 1960s",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-63538-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann EMD GP40 — Union Pacific #652, model 63538",
+          "uri": "https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=8977",
+          "publishedOn": null,
+          "retrievedOn": "2026-12-24",
+          "supports": [
+            "Bachmann model number 63538 and UPC 022899635385",
+            "HO 1:87 scale",
+            "21-pin DCC decoder socket",
+            "model dimensions 8.5 × 1.5 × 2 inches",
+            "retail package dimensions 10 × 1.75 × 3.5 inches",
+            "all-wheel drive, die-cast frame, directional headlights and E-Z Mate Mark II couplers",
+            "manufacturer summary of the EMD GP40 prototype"
+          ],
+          "limitations": [
+            "Manufacturer product listing is the source for this specific model; product availability and displayed retail price can change.",
+            "The product page does not establish current physical inventory in Singularity Hobby Shop.",
+            "No Economy virtual-currency offer or stock quantity is implied.",
+            "Retail packaging artwork is not reproduced; the in-world package is a clearly identified visualization proxy."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-ho-63538",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63538-product-page"
+          ],
+          "notes": "Manufacturer-listed scale."
+        },
+        {
+          "claimId": "sku-63538",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "63538",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63538-product-page"
+          ],
+          "notes": "Bachmann model number."
+        },
+        {
+          "claimId": "upc-63538",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899635385",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63538-product-page"
+          ],
+          "notes": "Manufacturer-listed UPC."
+        },
+        {
+          "claimId": "model-dimensions-63538",
+          "subject": "scale-model",
+          "property": "productDimensions",
+          "value": {
+            "length": 8.5,
+            "width": 1.5,
+            "height": 2
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63538-product-page"
+          ],
+          "notes": "Manufacturer-listed product dimensions; not package dimensions."
+        },
+        {
+          "claimId": "package-dimensions-63538",
+          "subject": "scale-model",
+          "property": "retailPackageDimensions",
+          "value": {
+            "length": 10,
+            "width": 1.75,
+            "height": 3.5
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63538-product-page"
+          ],
+          "notes": "Manufacturer-listed retail package dimensions. Use as the outer display-box envelope."
+        },
+        {
+          "claimId": "decoder-63538",
+          "subject": "scale-model",
+          "property": "dccDecoderInterface",
+          "value": "factory-installed 21-pin socket; decoder not included",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63538-product-page"
+          ],
+          "notes": "DCC-ready product variant."
         }
       ],
       "simulationProfile": null
