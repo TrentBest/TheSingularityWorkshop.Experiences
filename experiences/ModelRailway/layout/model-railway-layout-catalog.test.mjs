@@ -23,6 +23,27 @@ test("every design is built from one or more physical plywood table modules",()=
   assert.ok(catalog.plans.some(plan=>plan.modules.length===4));
 });
 
+test("all 24 designs have bounded schematic track centerlines and industry sites",()=>{
+  const catalog=createModelRailwayLayoutCatalog();
+  const trackIds=new Set();
+  for(const plan of catalog.plans) {
+    assert.ok(plan.trackTopology.tracks.length>=3);
+    for(const track of plan.trackTopology.tracks) {
+      assert.ok(track.trackId);
+      assert.ok(track.points.length>=2);
+      for(const point of track.points) {
+        assert.ok(point.x>=0 && point.x<=plan.footprint.widthMetres);
+        assert.ok(point.z>=0 && point.z<=plan.footprint.depthMetres);
+        assert.ok(Number.isFinite(point.y));
+      }
+    }
+    assert.equal(plan.industrySites.length,plan.industries.length);
+    assert.ok(plan.industrySites.every(site=>site.positionMetres.x>=0 && site.positionMetres.x<=plan.footprint.widthMetres && site.positionMetres.z>=0 && site.positionMetres.z<=plan.footprint.depthMetres));
+    trackIds.add(plan.trackTopology.tracks.map(track=>track.trackId).join("|"));
+  }
+  assert.ok(trackIds.size>=8);
+});
+
 test("catalogue stress batch spans freight operations and distinct scenic terrain",()=>{
   const catalog=createModelRailwayLayoutCatalog();
   assert.equal(new Set(catalog.plans.map(plan=>plan.operatingConcept.operationId)).size,8);
