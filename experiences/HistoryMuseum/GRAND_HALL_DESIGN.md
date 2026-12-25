@@ -81,6 +81,8 @@ A podium is an authored exhibit-control object, not merely a screen mesh. Each p
 
 The GUI tree is not baked into a screenshot or treated as an uninteractive texture. A world-space surface is the manifestation of GUI semantics on a host-owned physical target. The host owns hit testing, focus, capture, cancellation, authorization, and command routing.
 
+The first adapter seam is implemented in `src/HistoryMuseum.GuiIntegration/MuseumGuiWorldSurfaceBinding.cs`. It preserves the Museum's `SurfaceKey` and `TargetKey`, requires the host to provide the GUI content-root identity and full world-surface placement, and delegates exact-root/unique-target membership proof to GUI's `GuiWorldSurfaceTargetBinding.TryCreate`. The adapter can produce a `GuiInteractionIntent` carrying those validated identities. It deliberately does not claim that a physical hit occurred, that the current host tree revision is still active, or that the visitor is authorized. The host remains responsible for those checks and all physical placement conversion.
+
 ### Initial podium catalogue
 
 #### A. Welcome / Museum Guide
