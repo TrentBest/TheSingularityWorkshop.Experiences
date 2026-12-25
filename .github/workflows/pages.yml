@@ -169,6 +169,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts docs/site/model-railway/runtime
+          node --input-type=module -e 'import { writeFile } from "node:fs/promises"; import { createModelRailwayLayoutCatalog, validateModelRailwayLayoutCatalog } from "./experiences/ModelRailway/layout/model-railway-layout-catalog.mjs"; const catalog = createModelRailwayLayoutCatalog(); const validation = validateModelRailwayLayoutCatalog(catalog); if (!validation.valid) throw new Error(validation.errors.join("\\n")); await writeFile("docs/site/model-railway/layout-catalog.json", JSON.stringify(catalog, null, 2) + "\\n");'
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           for layout in oval figure-eight over-under; do
             node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/railway-manifest-$layout.json" "$layout"
@@ -215,6 +216,11 @@ jobs:
               raise SystemExit(f"Model Railway Physics trace must contain 120 observations; received {actual_count}.")
           if physics_trace.get("solver") != "TheSingularityWorkshop.Physics.Mechanics.HoElectricTrainStepper":
               raise SystemExit("Model Railway Physics trace does not identify the Physics-owned solver.")
+          layout_catalog = json.loads((railway / "layout-catalog.json").read_text(encoding="utf-8"))
+          if layout_catalog.get("schema") != "singularity.model-railway-layout-catalog.v1" or len(layout_catalog.get("plans", [])) < 24:
+              raise SystemExit("Model Railway warehouse layout catalogue must contain at least 24 validated original design studies.")
+          if len({plan.get("layoutId") for plan in layout_catalog["plans"]}) != len(layout_catalog["plans"]):
+              raise SystemExit("Model Railway layout catalogue contains duplicate identities.")
           for layout_id in ("oval", "figure-eight", "over-under"):
               railway_manifest = json.loads((railway / f"railway-manifest-{layout_id}.json").read_text(encoding="utf-8"))
               railway_scene = json.loads((railway / f"scene-{layout_id}.json").read_text(encoding="utf-8"))
