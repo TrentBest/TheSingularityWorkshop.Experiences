@@ -24,7 +24,7 @@ public sealed record GrandHallDefinition(
             new MuseumPoint2(20, 1.5),
             new MuseumPoint2(20, 7),
             [
-                Podium("welcome", MuseumPodiumKind.WelcomeGuide, "museum", 20, 10,
+                Podium("welcome", MuseumPodiumKind.WelcomeGuide, null, 20, 10,
                     ("museum.destination.select", "museum.navigation", MuseumActionValueKind.ExperienceKey),
                     ("museum.orientation.show", "museum.orientation", MuseumActionValueKind.None),
                     ("museum.return-to-hall", "museum.navigation", MuseumActionValueKind.None)),
@@ -32,11 +32,11 @@ public sealed record GrandHallDefinition(
                     ("castle-siege.view.select", "castle-siege.views", MuseumActionValueKind.ViewKey),
                     ("castle-siege.evidence.filter", "castle-siege.provenance", MuseumActionValueKind.EvidenceClass),
                     ("castle-siege.source.inspect", "castle-siege.provenance", MuseumActionValueKind.SourceKey)),
-                Podium("exhibit-view", MuseumPodiumKind.ExhibitView, "selected-exhibit", 20, 19,
+                Podium("exhibit-view", MuseumPodiumKind.ExhibitView, null, 20, 19,
                     ("exhibit.viewpoint.select", "exhibit.observer", MuseumActionValueKind.ViewKey),
                     ("exhibit.layer.visibility.set", "exhibit.layers", MuseumActionValueKind.Boolean),
                     ("exhibit.view.reset", "exhibit.observer", MuseumActionValueKind.None)),
-                Podium("curator-provenance", MuseumPodiumKind.CuratorProvenance, "museum-content", 33, 19,
+                Podium("curator-provenance", MuseumPodiumKind.CuratorProvenance, null, 33, 19,
                     ("museum.content-revision.inspect", "museum.provenance", MuseumActionValueKind.None),
                     ("museum.claim-source.inspect", "museum.provenance", MuseumActionValueKind.SourceKey),
                     ("museum.evidence-class.filter", "museum.provenance", MuseumActionValueKind.EvidenceClass))
@@ -97,7 +97,7 @@ public sealed record GrandHallDefinition(
     }
 
     private static MuseumPodiumDefinition Podium(
-        string key, MuseumPodiumKind kind, string relatedExperienceKey, double x, double z,
+        string key, MuseumPodiumKind kind, string? relatedExperienceKey, double x, double z,
         params (string Key, string Capability, MuseumActionValueKind ValueKind)[] actions)
     {
         var target = $"museum.podium.{key}";
@@ -172,7 +172,7 @@ public sealed record MuseumPodiumDefinition(
     public void Validate()
     {
         MuseumGuiSurfaceDefinition.RequireIdentity(PodiumKey, "Podium");
-        MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey, "Podium Experience relationship");
+        if (Kind == MuseumPodiumKind.Exhibit)\n            MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey ?? string.Empty, "Podium Experience relationship");\n        else if (RelatedExperienceKey is not null)\n            MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey, "Optional podium Experience relationship");
         if (!Enum.IsDefined(Kind))
             throw new InvalidOperationException($"Podium '{PodiumKey}' has an unknown kind.");
         if (Anchor is null || !double.IsFinite(Anchor.XMetres) || !double.IsFinite(Anchor.ZMetres))
