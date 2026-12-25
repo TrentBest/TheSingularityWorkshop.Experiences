@@ -249,6 +249,10 @@ try {
   ]);
   if (!manifestResponse.ok || !sceneResponse.ok || !renderInputResponse.ok || !physicsResponse.ok) throw new Error("The selected generated railway scene, complete Renderer input, or Physics evidence is missing from this Pages build.");
   manifest = await manifestResponse.json();
+  observerTargetX = manifest.table.widthMetres / 2;
+  observerTargetY = manifest.table.heightMetres;
+  observerTargetZ = manifest.table.depthMetres / 2;
+  observerDistance = Math.max(manifest.table.widthMetres, manifest.table.depthMetres) * 1.75;
   baseSubmission = parseVisualizerBrowserSubmission(await sceneResponse.text());
   authoredScene = await renderInputResponse.json();
   if (authoredScene.schema !== "singularity.model-railway-render-input.v1" || !Array.isArray(authoredScene.parts)) throw new Error("The complete authored Renderer input failed its schema contract.");
