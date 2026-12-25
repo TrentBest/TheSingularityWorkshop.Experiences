@@ -23,20 +23,19 @@ test("livestock can be loaded at a pen and delivered into a stockyard inventory"
   assert.equal(loaded.cars.find(car => car.carId === "stock-car-01").loads[0].quantity, 5);
   assert.equal(loaded.locations.find(location => location.locationId === "farm-loading-pen").inventory.livestock, 3);
   assert.throws(() => freight.unload({ eventId: "unload-pigs-too-early", carId: "stock-car-01", locationId: "farm-loading-pen", cargoType: "livestock", quantity: 5 }), /does not receive/);
-  // The host moves the car to the receiving siding before the unloading event.
-  const moved = createRailwayFreightOperations({
-    locations: [{ locationId: "stockyard", inboundCargoTypes: ["livestock"] }],
-    cars: [{ carId: "stock-car-01", carType: "stock-car", capacityUnits: 6, locationId: "stockyard" }]
-  });
-  assert.equal(moved.getState().cars[0].loads.length, 0);
+  freight.moveCar({ eventId: "move-stock-car-001", carId: "stock-car-01", fromLocationId: "farm-loading-pen", toLocationId: "stockyard" });
+  const delivered = freight.unload({ eventId: "unload-pigs-001", carId: "stock-car-01", locationId: "stockyard", cargoType: "livestock", quantity: 5 });
+  assert.equal(delivered.cars.find(car => car.carId === "stock-car-01").loads.length, 0);
+  assert.equal(delivered.locations.find(location => location.locationId === "stockyard").inventory.livestock, 5);
 });
 
 test("milk crates move through a compatible reefer and into a receiving dairy", () => {
   const freight = yard();
   freight.load({ eventId: "milk-load-1", carId: "reefer-01", locationId: "dairy-platform", cargoType: "milk-crates", quantity: 8 });
-  const state = freight.getState();
-  assert.equal(state.cars.find(car => car.carId === "reefer-01").loads[0].quantity, 8);
-  assert.equal(state.locations.find(location => location.locationId === "dairy-platform").inventory["milk-crates"], 4);
+  freight.moveCar({ eventId: "milk-move-1", carId: "reefer-01", fromLocationId: "dairy-platform", toLocationId: "city-dairy" });
+  const state = freight.unload({ eventId: "milk-unload-1", carId: "reefer-01", locationId: "city-dairy", cargoType: "milk-crates", quantity: 8 });
+  assert.equal(state.cars.find(car => car.carId === "reefer-01").loads.length, 0);
+  assert.equal(state.locations.find(location => location.locationId === "city-dairy").inventory["milk-crates"], 8);
 });
 
 test("freight handling rejects incompatible cars, over-capacity loads, and missing inventory", () => {
@@ -53,6 +52,7 @@ test("freight transfer events are idempotent and preserve their audit identity",
   const second = freight.load(command);
   assert.deepEqual(second, first);
   assert.equal(freight.getState().events.length, 1);
+  assert.throws(() => freight.load({ ...command, quantity: 3 }), /cannot be reused/);
   assert.equal(freight.getState().locations.find(location => location.locationId === "farm-loading-pen").inventory.livestock, 6);
 });
 
