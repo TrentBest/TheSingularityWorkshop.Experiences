@@ -57,6 +57,7 @@ test("Physics-distance stop crossings drive a complete livestock pickup and deli
 
 test("freight transfer requires a currently active arrival and cannot use another stop's inventory", () => {
   const operating = session();
+  operating.advance(0);
   assert.throws(() => operating.load({
     arrivalEventId: "not-an-arrival",
     eventId: "load-without-arrival",
