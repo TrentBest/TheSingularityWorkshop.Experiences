@@ -22,7 +22,7 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 
 ## First-playable milestone
 
-- `createStarterRailwayLayout` authors the first fixed HO oval on a 2.4 m × 1.2 m table, with a closed centreline, explicit 16.5 mm gauge, parametric rail/sleeper mesh, and a three-vehicle starter consist.
+- `createStarterRailwayLayout` fits the authored HO oval, figure-eight, and over-under routes to three physically distinct plywood table presets: compact home, intermediate scenic, and large freight-yard footprint. Each table carries its own benchwork assembly and Renderer geometry.
 - The browser player now uses `createPhysicsTrainController`, a fixed-step adapter over the Physics-owned `HoElectricTrainStepper` compiled to .NET 10 WebAssembly. Start, throttle, stop, and reversal are controller commands; the browser cannot assign train speed or position.
 - Stop and reversal apply bounded braking through Physics. The Physics route distance remains unwrapped and authoritative; the adapter samples that distance on the authored closed route only to create presentation poses.
 - The older `createTrainController` remains a deterministic kinematic fixture/test helper for layout composition. It is not the deployed browser motion authority.
@@ -56,4 +56,13 @@ The first geometry tests use synthetic fixtures solely to prove the contract. Th
 - `createRailwayLayoutPreset` supplies deterministic `oval`, `figure-eight`, and `over-under` centreline presets with 192 samples by default.
 - `createStarterRailwayLayout({ layoutId })` composes each preset into the same HO track-mesh and three-car consist pipeline; `createStarterRailwaySimulation({ layoutId })` binds the selected route to deterministic train controls.
 - The over-under preset is a continuous figure-eight with two plan-view crossings at distinct elevations (0 m and 0.12 m), joined by graded track. It is parametric demonstration geometry, not a clearance-certified or manufacturer track plan.
-- These presets are now selectable through the domain API. The existing Pages player has not yet gained a visible layout picker; that requires wiring the host UI and rebuilding its Visualize submission for the selected layout.
+- These presets are selectable through the Pages player. The player now uses an orbiting perspective camera: drag to orbit, Shift/right-drag to pan, wheel to dolly, WASD/arrows to move, and Q/E to orbit. The camera is framed from the selected table's physical dimensions.
+
+
+## Warehouse presentation and freight handling foundation
+
+- The showcase exporter now places each table assembly inside an open industrial warehouse bay with a concrete floor, steel columns, roof girders, and a rear cladding wall. These are ordinary authored Renderer parts with stable identities and near/mid/far detail tiers; they are not a separate rendering engine.
+- The perspective camera targets the selected physical table rather than the fixed overhead observer. The plan-view camera is no longer the only presentation.
+- `createRailwayFreightOperations` introduces a deterministic, auditable freight-transfer contract for livestock, milk crates, lumber, coal, and containers. It models compatible stock cars, reefers, boxcars, flatcars, and hoppers; source inventory; car capacity; physical siding location; loading; car movement between locations; unloading; and idempotent event IDs.
+- The freight domain contract is groundwork only: the current browser train has not yet been connected to freight stops, physical cargo meshes, loading chutes, or an end-to-end operating session. That integration is part of [Issue #108](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/108).
+- Warehouse proportions and benchwork lumber/plywood values are visualization assumptions, not structural engineering certification or manufacturer-specific building specifications.
