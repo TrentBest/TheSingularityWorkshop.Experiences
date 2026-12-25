@@ -2,17 +2,50 @@ import { createHoTrackMesh } from "./model-railway-track-mesh.mjs";
 import { createHoRollingStockMesh } from "./model-railway-rolling-stock-mesh.mjs";
 import { createTrainController } from "./model-railway-train-controller.mjs";
 import { createRailwayLayoutPreset } from "./model-railway-layout-presets.mjs";
+import { listRailwayTablePresets } from "./model-railway-benchwork.mjs";
+
+const TABLE_FOR_LAYOUT = Object.freeze({
+  oval: "home-compact",
+  "figure-eight": "intermediate-scenic",
+  "over-under": "freight-yard",
+});
 
 /**
- * Authored first-playable HO oval. Coordinates are model-space metres on a
- * 2.4 m × 1.2 m hobby table. The loop is deliberately simple and closed:
- * one main line, no switches, sidings, or player editor in milestone one.
+ * Authored HO route fitted to one of three physically distinct benchwork installations.
+ * The route is scaled uniformly to preserve geometry and keep a 100 mm edge margin.
  */
-export function createStarterRailwayLayout({ layoutId = "oval" } = {}) {
-  const table = Object.freeze({ widthMetres: 2.4, depthMetres: 1.2 });
+export function createStarterRailwayLayout({ layoutId = "oval", tableId = TABLE_FOR_LAYOUT[layoutId] } = {}) {
+  const tablePreset = listRailwayTablePresets().find(item => item.tableId === tableId);
+  if (!tablePreset) throw new RangeError("Unknown railway table preset: " + tableId);
+  const table = Object.freeze({
+    tableId: tablePreset.tableId,
+    name: tablePreset.name,
+    widthMetres: tablePreset.widthMetres,
+    depthMetres: tablePreset.depthMetres,
+    heightMetres: tablePreset.heightMetres,
+    operatingRole: tablePreset.operatingRole,
+  });
   const preset = createRailwayLayoutPreset(layoutId);
-  const route = preset.points;
-  const closedCenterline = preset.closedCenterline;
+  const sourcePoints = preset.points;
+  const minX = Math.min(...sourcePoints.map(point => point.x));
+  const maxX = Math.max(...sourcePoints.map(point => point.x));
+  const minZ = Math.min(...sourcePoints.map(point => point.z));
+  const maxZ = Math.max(...sourcePoints.map(point => point.z));
+  const sourceWidth = maxX - minX;
+  const sourceDepth = maxZ - minZ;
+  const scale = Math.min(
+    (table.widthMetres - 0.2) / sourceWidth,
+    (table.depthMetres - 0.2) / sourceDepth,
+  );
+  if (!Number.isFinite(scale) || scale <= 0) throw new RangeError("The selected table is too small for the HO route.");
+  const centerX = table.widthMetres / 2;
+  const centerZ = table.depthMetres / 2;
+  const route = Object.freeze(sourcePoints.map(point => Object.freeze({
+    x: centerX + (point.x - (minX + maxX) / 2) * scale,
+    y: point.y,
+    z: centerZ + (point.z - (minZ + maxZ) / 2) * scale,
+  })));
+  const closedCenterline = Object.freeze([...route, route[0]]);
   const trackMesh = createHoTrackMesh({
     centerline: closedCenterline,
     gaugeMetres: 0.0165,
@@ -26,7 +59,7 @@ export function createStarterRailwayLayout({ layoutId = "oval" } = {}) {
   return Object.freeze({
     schema: "singularity.model-railway-starter-layout.v1",
     layoutId: "starter-ho-" + preset.layoutId,
-    revision: 1,
+    revision: 2,
     scaleId: "HO",
     spatialUnit: "metres",
     table,
@@ -44,13 +77,13 @@ export function createStarterRailwayLayout({ layoutId = "oval" } = {}) {
       Object.freeze({ stockId: "starter-boxcar-01", kind: "freight-car", distanceBehindMetres: 0.16 }),
       Object.freeze({ stockId: "starter-caboose-01", kind: "freight-car", distanceBehindMetres: 0.32 }),
     ]),
-    evidenceClass: "authored-parametric-first-playable-layout-not-manufacturer-track-plan",
+    evidenceClass: "authored-parametric-ho-route-fitted-to-physical-table-not-a-manufacturer-track-plan",
   });
 }
 
-/** Composes the authored oval, semantic rolling-stock meshes, and player controls. */
-export function createStarterRailwaySimulation({ layoutId = "oval" } = {}) {
-  const layout = createStarterRailwayLayout({ layoutId });
+/** Composes the authored layout, semantic rolling-stock meshes, and player controls. */
+export function createStarterRailwaySimulation({ layoutId = "oval", tableId = TABLE_FOR_LAYOUT[layoutId] } = {}) {
+  const layout = createStarterRailwayLayout({ layoutId, tableId });
   const rollingStock = layout.consist.map(vehicle => createHoRollingStockMesh({
     stockId: vehicle.stockId,
     kind: vehicle.kind,
