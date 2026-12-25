@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "catalogueKey": "model-railway-retail-presentation",
+  "revision": 1,
+  "currencyAuthority": "Economy",
+  "pricePolicy": "No price is assigned here. Retail observations from manufacturer websites are not fictional Economy prices.",
+  "stockPolicy": "No stock quantity is assigned here. Physical shelf presence is a scene placement, not inventory evidence.",
+  "packagingPolicy": "Package geometry is sourced where dimensions are published. Artwork and window treatment are visualization proxies, not counterfeit reproductions or claims of manufacturer-authored packaging.",
+  "displayProducts": [
+    {
+      "itemId": "bachmann.ho.gp40.csx-9704.63540",
+      "displayId": "box.bachmann.63540",
+      "shelfId": "locomotive-wall.ho.dcc-ready",
+      "presentation": {
+        "packageForm": "retail-display-box",
+        "outerDimensionsInches": {
+          "length": 10,
+          "width": 1.75,
+          "height": 3.5
+        },
+        "productEnvelopeInches": {
+          "length": 8.5,
+          "width": 1.5,
+          "height": 2
+        },
+        "windowTreatment": "clear-front-window-proxy",
+        "frontLabel": {
+          "manufacturer": "Bachmann",
+          "family": "EMD GP40",
+          "roadName": "CSX",
+          "roadNumber": "9704",
+          "variant": "MOW",
+          "scale": "HO 1:87",
+          "modelNumber": "63540",
+          "dcc": "8-pin DCC-ready"
+        },
+        "artworkStatus": "Workshop visualization proxy; not original package artwork",
+        "rotationDegrees": 0,
+        "placement": "locomotive-wall.ho.dcc-ready.slot-01"
+      }
+    },
+    {
+      "itemId": "bachmann.ho.gp40.union-pacific-652.63538",
+      "displayId": "box.bachmann.63538",
+      "shelfId": "locomotive-wall.ho.dcc-ready",
+      "presentation": {
+        "packageForm": "retail-display-box",
+        "outerDimensionsInches": {
+          "length": 10,
+          "width": 1.75,
+          "height": 3.5
+        },
+        "productEnvelopeInches": {
+          "length": 8.5,
+          "width": 1.5,
+          "height": 2
+        },
+        "windowTreatment": "clear-front-window-proxy",
+        "frontLabel": {
+          "manufacturer": "Bachmann",
+          "family": "EMD GP40",
+          "roadName": "Union Pacific",
+          "roadNumber": "652",
+          "scale": "HO 1:87",
+          "modelNumber": "63538",
+          "dcc": "21-pin DCC-ready"
+        },
+        "artworkStatus": "Workshop visualization proxy; not original package artwork",
+        "rotationDegrees": 0,
+        "placement": "locomotive-wall.ho.dcc-ready.slot-02"
+      }
+    }
+  ],
+  "shelfFamilies": [
+    {
+      "shelfId": "locomotive-wall.ho.dcc-ready",
+      "department": "Locomotives",
+      "scale": "HO",
+      "displayMode": "boxed-locomotives",
+      "slots": 8,
+      "initiallyPopulated": 2,
+      "expansionPolicy": "Populate only with catalogue item identities; never infer stock from empty display slots."
+    },
+    {
+      "shelfId": "rolling-stock.freight",
+      "department": "Freight cars",
+      "scale": "HO",
+      "displayMode": "individual-boxed-cars",
+      "slots": 24,
+      "initiallyPopulated": 0,
+      "expansionPolicy": "Await sourced model identities and scale-compatible product geometry."
+    },
+    {
+      "shelfId": "track-wall.ho",
+      "department": "Track and turnouts",
+      "scale": "HO",
+      "displayMode": "hanging-track-packages",
+      "slots": 18,
+      "initiallyPopulated": 0,
+      "expansionPolicy": "Separate track system, radius, turnout geometry and electrical compatibility."
+    }
+  ],
+  "economyIntegration": {
+    "shopIdentity": "pending-economy-shop-id",
+    "productIdentity": "Economy CommerceItemId mapping required",
+    "variantIdentity": "Economy CommerceVariant identity required",
+    "offer": "not configured",
+    "stock": "not configured",
+    "simulatedPurchase": "not connected",
+    "notes": "This presentation catalogue intentionally does not mint Economy identities, offers, balances, stock, receipts or purchases."
+  }
+}
