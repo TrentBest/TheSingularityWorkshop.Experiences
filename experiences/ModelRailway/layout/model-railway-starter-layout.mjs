@@ -14,9 +14,12 @@ const TABLE_FOR_LAYOUT = Object.freeze({
  * Authored HO route fitted to one of three physically distinct benchwork installations.
  * The route is scaled uniformly to preserve geometry and keep a 100 mm edge margin.
  */
-export function createStarterRailwayLayout({ layoutId = "oval", tableId = TABLE_FOR_LAYOUT[layoutId] } = {}) {
-  const tablePreset = listRailwayTablePresets().find(item => item.tableId === tableId);
-  if (!tablePreset) throw new RangeError("Unknown railway table preset: " + tableId);
+export function createStarterRailwayLayout({ layoutId = "oval", tableId } = {}) {
+  // Validate the route identity before deriving its default physical table.
+  const preset = createRailwayLayoutPreset(layoutId);
+  const selectedTableId = tableId ?? TABLE_FOR_LAYOUT[layoutId];
+  const tablePreset = listRailwayTablePresets().find(item => item.tableId === selectedTableId);
+  if (!tablePreset) throw new RangeError("Unknown railway table preset: " + selectedTableId);
   const table = Object.freeze({
     tableId: tablePreset.tableId,
     name: tablePreset.name,
@@ -25,7 +28,6 @@ export function createStarterRailwayLayout({ layoutId = "oval", tableId = TABLE_
     heightMetres: tablePreset.heightMetres,
     operatingRole: tablePreset.operatingRole,
   });
-  const preset = createRailwayLayoutPreset(layoutId);
   const sourcePoints = preset.points;
   const minX = Math.min(...sourcePoints.map(point => point.x));
   const maxX = Math.max(...sourcePoints.map(point => point.x));
@@ -41,9 +43,9 @@ export function createStarterRailwayLayout({ layoutId = "oval", tableId = TABLE_
   const centerX = table.widthMetres / 2;
   const centerZ = table.depthMetres / 2;
   const route = Object.freeze(sourcePoints.map(point => Object.freeze({
-    x: centerX + (point.x - (minX + maxX) / 2) * scale,
+    x: Math.max(0.1, Math.min(table.widthMetres - 0.1, centerX + (point.x - (minX + maxX) / 2) * scale)),
     y: point.y,
-    z: centerZ + (point.z - (minZ + maxZ) / 2) * scale,
+    z: Math.max(0.1, Math.min(table.depthMetres - 0.1, centerZ + (point.z - (minZ + maxZ) / 2) * scale)),
   })));
   const closedCenterline = Object.freeze([...route, route[0]]);
   const trackMesh = createHoTrackMesh({
