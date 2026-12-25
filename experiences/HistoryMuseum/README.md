@@ -32,6 +32,8 @@ The visitor arrives inside the room at human scale, looks and walks freely, appr
 
 See [Grand Hall spatial and podium design](GRAND_HALL_DESIGN.md) for the room envelope, spatial layout, podium contracts, visitor loop, cross-repository ownership, and first executable acceptance slice. This is an authored design contract; it does not claim that the room or its runtime is already implemented.
 
+The Experiences-owned domain seed now lives in `src/HistoryMuseum/GrandHallDefinition.cs` and is exercised by `tests/HistoryMuseum.Tests`. It validates the 40 × 28 × 6 m minimum envelope, local-metre placement and approach clearances, distinct podium/surface/action identities, and target ownership. Initial podium actions are deliberately marked `DeclaredNotExecutable`: the catalogue does not pretend that GUI surfaces, host dispatch, or exhibit state transitions are live before their owning repositories integrate them.
+
 ## First vertical slice
 
 1. Establish a museum destination with an exhibit index and a clear “enter booth / return to museum” journey.
