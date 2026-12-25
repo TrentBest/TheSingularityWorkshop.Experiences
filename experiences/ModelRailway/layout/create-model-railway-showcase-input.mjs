@@ -4,11 +4,11 @@ import { createStarterRailwaySimulation } from "./model-railway-starter-layout.m
 import { createRailwayBenchworkAssembly } from "./model-railway-benchwork.mjs";
 import { createRailwayBenchworkRenderParts } from "./model-railway-benchwork-render.mjs";
 
-const [inputPath, manifestPath, layoutId = "oval", tableId = "intermediate-scenic"] = process.argv.slice(2);
+const [inputPath, manifestPath, layoutId = "oval", tableId = layoutId === "oval" ? "home-compact" : layoutId === "figure-eight" ? "intermediate-scenic" : "freight-yard"] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
   throw new Error("Usage: node create-model-railway-showcase-input.mjs <frame-input.json> <railway-manifest.json> [oval|figure-eight|over-under] [home-compact|intermediate-scenic|freight-yard]");
 }
-const simulation = createStarterRailwaySimulation({ layoutId });
+const simulation = createStarterRailwaySimulation({ layoutId, tableId });
 const benchwork = createRailwayBenchworkAssembly(tableId);
 const initial = simulation.controller.getState();
 const materialIds = new Map([
