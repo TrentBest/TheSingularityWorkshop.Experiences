@@ -33,6 +33,53 @@ function freeze(value) {
   return value;
 }
 
+function topologyPaths(topology,width,depth) {
+  const paths=[];
+  const point=(x,z)=>({x:x*width,y:0,z:z*depth});
+  const add=(trackId,role,coordinates,{closed=false}={})=>paths.push({trackId,role,closed,points:coordinates.map(([x,z])=>point(x,z))});
+  const line=(trackId,role,coordinates)=>add(trackId,role,coordinates);
+  const ellipse=(trackId,role,cx,cz,rx,rz)=>add(trackId,role,Array.from({length:64},(_,i)=>{const a=i/64*Math.PI*2;return[cx+rx*Math.cos(a),cz+rz*Math.sin(a)];}),{closed:true});
+  if(topology==="branch-and-loop"){
+    ellipse("main-loop","mainline",0.5,0.5,0.41,0.35);
+    line("farm-branch","industry-branch",[[0.5,0.15],[0.5,0.3],[0.66,0.3],[0.78,0.22]]);
+    line("dairy-siding","industry-siding",[[0.5,0.5],[0.31,0.5],[0.2,0.42]]);
+  }else if(topology==="mountain-branch-switchback"){
+    line("valley-main","mainline",[[0.08,0.78],[0.32,0.78],[0.55,0.72],[0.92,0.72]]);
+    line("mine-switchback-a","switchback-lead",[[0.2,0.78],[0.2,0.56],[0.72,0.56]]);
+    line("mine-switchback-b","switchback-lead",[[0.72,0.56],[0.72,0.36],[0.3,0.36]]);
+    line("ore-tip","industry-siding",[[0.3,0.36],[0.16,0.22]]);
+  }else if(topology==="logging-branch-and-mill"){
+    ellipse("mill-loop","mainline",0.5,0.56,0.41,0.3);
+    line("logging-branch","branchline",[[0.12,0.56],[0.12,0.3],[0.35,0.22],[0.72,0.22]]);
+    line("lumber-loading-track","industry-siding",[[0.5,0.56],[0.5,0.78],[0.82,0.78]]);
+  }else if(topology==="dockside-ladder-and-runaround"){
+    for(let i=0;i<5;i++)line("dock-track-"+(i+1),"port-track",[[0.1,0.18+i*0.15],[0.9,0.18+i*0.15]]);
+    line("west-ladder","turnout-ladder",[[0.1,0.18],[0.2,0.33],[0.1,0.48],[0.2,0.63],[0.1,0.78]]);
+    line("east-runaround","runaround",[[0.78,0.18],[0.88,0.33],[0.78,0.48],[0.88,0.63],[0.78,0.78]]);
+  }else if(topology==="arrival-ladder-classification-departure"){
+    line("arrival-track","arrival-track",[[0.08,0.16],[0.92,0.16]]);
+    for(let i=0;i<4;i++)line("classification-"+(i+1),"classification-track",[[0.2,0.3+i*0.13],[0.88,0.3+i*0.13]]);
+    line("departure-track","departure-track",[[0.08,0.84],[0.92,0.84]]);
+    line("yard-ladder","turnout-ladder",[[0.08,0.16],[0.18,0.3],[0.08,0.43],[0.18,0.56],[0.08,0.69],[0.18,0.84]]);
+    line("switching-lead","switching-lead",[[0.18,0.84],[0.35,0.92],[0.72,0.92]]);
+  }else if(topology==="point-to-point-industrial-spurs"){
+    line("district-main","mainline",[[0.08,0.5],[0.92,0.5]]);
+    for(let i=0;i<4;i++){const x=0.22+i*0.19,z=i%2===0?0.2:0.8;line("customer-spur-"+(i+1),"industry-siding",[[x,0.5],[x,z],[Math.min(0.92,x+0.13),z]]);}
+    line("runaround","runaround",[[0.42,0.5],[0.48,0.34],[0.74,0.34],[0.8,0.5]]);
+  }else if(topology==="junction-loop-with-staging"){
+    ellipse("junction-loop","mainline",0.5,0.54,0.39,0.32);
+    line("branchline","branchline",[[0.5,0.22],[0.5,0.1],[0.84,0.1]]);
+    line("staging-track","staging-track",[[0.12,0.82],[0.88,0.82]]);
+    line("interchange-siding","interchange-track",[[0.5,0.54],[0.72,0.68],[0.88,0.68]]);
+  }else if(topology==="branch-loop-with-elevator-sidings"){
+    ellipse("grain-loop","mainline",0.5,0.5,0.4,0.34);
+    line("elevator-track-a","industry-siding",[[0.24,0.5],[0.24,0.22],[0.82,0.22]]);
+    line("elevator-track-b","industry-siding",[[0.4,0.5],[0.4,0.34],[0.82,0.34]]);
+    line("grain-dump-track","industry-siding",[[0.6,0.5],[0.6,0.72],[0.86,0.72]]);
+  }else throw new RangeError("Unsupported railway topology: "+topology);
+  return paths;
+}
+
 function modulesFor(layoutId, count) {
   const columns = count === 1 ? 1 : count === 2 ? 2 : 2;
   const rows = Math.ceil(count / columns);
@@ -74,6 +121,8 @@ export function createModelRailwayLayoutCatalog() {
       provenance:{kind:"original-workshop-design",researchSourceIds:RESEARCH_SOURCES.map(source=>source.sourceId),statement:"Original operating concept and module specification; research sources are inspiration and taxonomy references, not copied track plans."},
       footprint:{moduleCount:count,columns,rows,widthMetres:columns*MODULE.widthMetres,depthMetres:rows*MODULE.depthMetres,deckHeightMetres:MODULE.deckHeightMetres,moduleStandard:MODULE},
       modules,
+      trackTopology:{schema:"singularity.model-railway-track-topology.v1",geometryStatus:"schematic-centerlines-awaiting-track-asset-compilation",tracks:topologyPaths(operation.topology,columns*MODULE.widthMetres,rows*MODULE.depthMetres)},
+      industrySites:operation.industries.map((industry,index)=>({industryId:layoutId+".industry-"+String(index+1).padStart(2,"0"),kind:industry,positionMetres:{x:(0.18+(index%3)*0.3)*columns*MODULE.widthMetres,y:0,z:(0.24+Math.floor(index/3)*0.24)*rows*MODULE.depthMetres}})),
       operatingConcept:{operationId:operation.id,label:operation.label,mode:operation.operation,topology:operation.topology,story:operation.story},
       scenery:{landscapeId:landscape.id,label:landscape.label,terrain:landscape.terrain,tags:landscape.sceneryTags},
       industries:[...operation.industries],
@@ -103,6 +152,11 @@ export function validateModelRailwayLayoutCatalog(catalog) {
     if(!plan.modules?.length || plan.footprint.moduleCount!==plan.modules.length) errors.push(plan.layoutId+": physical module count mismatch.");
     if(plan.modules?.some(module=>module.widthMetres!==MODULE.widthMetres || module.depthMetres!==MODULE.depthMetres || !Number.isFinite(module.originMetres.x) || !Number.isFinite(module.originMetres.z))) errors.push(plan.layoutId+": invalid plywood module geometry.");
     if(!plan.industries?.length || !plan.cargo?.length || !plan.operatingConcept?.topology) errors.push(plan.layoutId+": freight operations identity is incomplete.");
+    if(plan.trackTopology?.schema!=="singularity.model-railway-track-topology.v1" || !plan.trackTopology.tracks?.length) errors.push(plan.layoutId+": track topology geometry is missing.");
+    for(const track of plan.trackTopology?.tracks??[]) {
+      if(!track.trackId || !Array.isArray(track.points) || track.points.length<2 || track.points.some(point=>![point.x,point.y,point.z].every(Number.isFinite) || point.x<0 || point.z<0 || point.x>plan.footprint.widthMetres || point.z>plan.footprint.depthMetres)) errors.push(plan.layoutId+": invalid or out-of-bounds track geometry.");
+    }
+    if(plan.industrySites?.length!==plan.industries?.length) errors.push(plan.layoutId+": industry sites do not match the industry list.");
     if(!plan.scenery?.terrain || !plan.scenery?.tags?.length) errors.push(plan.layoutId+": scenery identity is incomplete.");
     if(!plan.provenance?.researchSourceIds?.length || plan.provenance.kind!=="original-workshop-design") errors.push(plan.layoutId+": provenance is incomplete.");
   }
