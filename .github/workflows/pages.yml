@@ -145,7 +145,8 @@ jobs:
         shell: bash
         run: |
           node --check experiences/ModelRailway/layout/model-railway-physics-controller.mjs
-          node --test experiences/ModelRailway/layout/model-railway-physics-controller.test.mjs
+          node --check experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs
+          node --test experiences/ModelRailway/layout/model-railway-physics-controller.test.mjs experiences/ModelRailway/layout/model-railway-stop-dispatcher.test.mjs
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -193,6 +194,7 @@ jobs:
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-physics-controller.mjs docs/site/model-railway/runtime/
+          cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-frame.mjs docs/site/model-railway/runtime/
       - name: Validate site files, local links, and browser scripts
         shell: bash
@@ -244,7 +246,7 @@ jobs:
                   raise SystemExit(f"Model Railway {layout_id} scene was not exported through Visualize v1.")
               if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
                   raise SystemExit(f"Model Railway {layout_id} scene is missing its route or rendered parts.")
-          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-frame.mjs"]:
+          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-stop-dispatcher.mjs", "model-railway-frame.mjs"]:
               if not (railway / "runtime" / runtime_file).is_file():
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           wasm_framework = railway / "physics-runtime/_framework"
