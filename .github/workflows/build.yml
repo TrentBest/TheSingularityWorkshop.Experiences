@@ -28,6 +28,7 @@ jobs:
           - src/Games.CasinoLedger/TheSingularityWorkshop.Games.CasinoLedger.csproj
           - src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
           - src/CastleSiege/TheSingularityWorkshop.Experiences.CastleSiege.csproj
+          - src/HistoryMuseum/TheSingularityWorkshop.Experiences.HistoryMuseum.csproj
           - src/DominoStudio/TheSingularityWorkshop.Experiences.DominoStudio.csproj
           - src/VisualArts/TheSingularityWorkshop.Experiences.VisualArts.csproj
           - src/MarbleRun/TheSingularityWorkshop.Experiences.MarbleRun.csproj
@@ -348,6 +349,18 @@ jobs:
         run: dotnet restore tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj
       - name: Run Capsule Clinic rules and deterministic-loop tests
         run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release --no-restore
+
+  test-history-museum:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore History Museum domain tests
+        run: dotnet restore tests/HistoryMuseum.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.Tests.csproj
+      - name: Run Grand Hall spatial and podium contract tests
+        run: dotnet test tests/HistoryMuseum.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.Tests.csproj --configuration Release --no-restore
 
   test-castle-siege:
     runs-on: ubuntu-24.04
