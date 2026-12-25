@@ -34,6 +34,8 @@ See [Grand Hall spatial and podium design](GRAND_HALL_DESIGN.md) for the room en
 
 The Experiences-owned domain seed now lives in `src/HistoryMuseum/GrandHallDefinition.cs` and is exercised by `tests/HistoryMuseum.Tests`. It validates the 40 × 28 × 6 m minimum envelope, local-metre placement and approach clearances, distinct podium/surface/action identities, and target ownership. Initial podium actions are deliberately marked `DeclaredNotExecutable`: the catalogue does not pretend that GUI surfaces, host dispatch, or exhibit state transitions are live before their owning repositories integrate them.
 
+A first cross-repository adapter now lives in `src/HistoryMuseum.GuiIntegration`. It maps each Museum-owned surface/target identity onto GUI's existing `GuiWorldSurface` and `GuiWorldSurfaceTargetBinding` contracts. The host must provide actual 3D placement, orientation, coordinate space, and panel dimensions; the adapter does not infer these from the Museum's 2D room layout. Tests run against the GUI repository's `development` source. This proves semantic-tree membership only—not physical hit testing, host authorization, executable actions, or a walkable room.
+
 ## First vertical slice
 
 1. Establish a museum destination with an exhibit index and a clear “enter booth / return to museum” journey.
