@@ -1,17 +1,21 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createStarterRailwaySimulation } from "./model-railway-starter-layout.mjs";
+import { createRailwayBenchworkAssembly } from "./model-railway-benchwork.mjs";
+import { createRailwayBenchworkRenderParts } from "./model-railway-benchwork-render.mjs";
 
-const [inputPath, manifestPath, layoutId = "oval"] = process.argv.slice(2);
+const [inputPath, manifestPath, layoutId = "oval", tableId = "intermediate-scenic"] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
-  throw new Error("Usage: node create-model-railway-showcase-input.mjs <frame-input.json> <railway-manifest.json> [oval|figure-eight|over-under]");
+  throw new Error("Usage: node create-model-railway-showcase-input.mjs <frame-input.json> <railway-manifest.json> [oval|figure-eight|over-under] [home-compact|intermediate-scenic|freight-yard]");
 }
 const simulation = createStarterRailwaySimulation({ layoutId });
+const benchwork = createRailwayBenchworkAssembly(tableId);
 const initial = simulation.controller.getState();
 const materialIds = new Map([
   ["track-rail", 201], ["track-sleeper", 202],
   ["painted-metal", 203], ["dark-metal", 204], ["roof-finish", 205],
   ["glass", 206], ["steel", 207], ["emissive-lens", 208],
+  ["benchwork-lumber", 209], ["benchwork-plywood", 210],
 ]);
 const colors = {
   "track-rail": [0.62, 0.69, 0.75, 1],
@@ -22,6 +26,8 @@ const colors = {
   "glass": [0.12, 0.48, 0.62, 1],
   "steel": [0.48, 0.53, 0.58, 1],
   "emissive-lens": [1, 0.78, 0.32, 1],
+  "benchwork-lumber": [0.42, 0.25, 0.12, 1],
+  "benchwork-plywood": [0.56, 0.37, 0.19, 1],
 };
 const matrix = (pose) => {
   const angle = pose.headingRadians + Math.PI / 2;
@@ -57,6 +63,9 @@ addPart({
   indices: simulation.layout.track.mesh.sleepers.indices,
   worldTransform: identity, detailTiers: everyTier,
 });
+for (const part of createRailwayBenchworkRenderParts(benchwork)) {
+  addPart(part);
+}
 for (const vehicle of initial.vehicles) {
   const consistEntry = simulation.layout.consist.find(item => item.stockId === vehicle.carId);
   if (!consistEntry) throw new Error("Vehicle is missing from the authored consist: " + vehicle.carId);
@@ -87,7 +96,15 @@ const manifest = {
   schema: "singularity.model-railway-browser-manifest.v1",
   layoutId: simulation.layout.layoutId,
   scaleId: simulation.layout.scaleId,
-  table: simulation.layout.table,
+  table: { ...simulation.layout.table, ...benchwork.table },
+  benchwork: {
+    schema: benchwork.schema,
+    tableId: benchwork.table.tableId,
+    framingMemberCount: benchwork.members.length,
+    plywoodPanelCount: benchwork.plywoodPanels.length,
+    moduleBoundariesMetres: benchwork.moduleBoundariesMetres,
+    evidenceClass: benchwork.evidenceClass,
+  },
   route: simulation.layout.route,
   consist: simulation.layout.consist.map((item, index) => ({ ...item, entityIdentity: 1000 + index })),
   trainId: initial.trainId,
@@ -100,11 +117,13 @@ const manifest = {
     parameterMaturity: "Illustrative",
     evidenceClass: "Physics-owned-HoElectricTrainStepper-via-dotnet-webassembly"
   },
-  evidenceClass: "renderer-exported-geometry-with-Physics-integrated-longitudinal-motion",
+  evidenceClass: "renderer-exported-geometry-with-Physics-integrated-longitudinal-motion-and-parametric-benchwork",
 };
 await mkdir(dirname(resolve(inputPath)), { recursive: true });
 await mkdir(dirname(resolve(manifestPath)), { recursive: true });
 await writeFile(inputPath, JSON.stringify(input));
 await writeFile(manifestPath, JSON.stringify(manifest));
 console.log("MODEL_RAILWAY_INPUT_PARTS=" + parts.length);
+console.log("MODEL_RAILWAY_BENCHWORK_MEMBERS=" + benchwork.members.length);
+console.log("MODEL_RAILWAY_PLYWOOD_PANELS=" + benchwork.plywoodPanels.length);
 console.log("MODEL_RAILWAY_ROUTE_POINTS=" + manifest.route.length);
