@@ -40,12 +40,12 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <main>
 <div class="kicker">The Singularity Workshop · HO scale · First playable build</div>
 <h1>Take the throttle.</h1>
-<p class="intro">A living HO railway prototype. Choose a route, bring the diesel to life, and watch the consist negotiate the track. Each route is independently authored, exported through Workshop Visualize, and paired with the Physics-owned train controller.</p>
+<p class="intro">A living HO railway prototype in a shared warehouse. Orbit the camera to inspect the table, track and train from a working modeler’s perspective. Choose a route, bring the diesel to life, and watch the consist negotiate the track.</p>
 <div class="deck">
 <section class="panel" aria-label="Live model railway">
-<canvas id="railway" width="1440" height="810" aria-label="Live overhead view of the HO model railway"></canvas>
+<canvas id="railway" width="1440" height="810" aria-label="Perspective warehouse view of the HO model railway"></canvas>
 <div id="status" role="status" aria-live="polite">Preparing the authored HO layout and Visualize WebGPU runtime…</div>
-<p class="note">The track and vehicle meshes are exported through the Workshop Renderer / Visualize bridge. Player throttle, braking, and direction commands now advance the Physics-owned HO electric train stepper in .NET WebAssembly. Visualize maps Physics-integrated route distance onto the authored track; it never assigns train position. The Physics bench below remains a separate reproducible 120-step source-evidence trace.</p>
+<p class="note">The track, benchwork and vehicle meshes are exported through the Workshop Renderer / Visualize bridge. Player throttle, braking, and direction commands now advance the Physics-owned HO electric train stepper in .NET WebAssembly. Visualize maps Physics-integrated route distance onto the authored track; it never assigns train position. The Physics bench below remains a separate reproducible 120-step source-evidence trace.</p>
 </section>
 <aside class="panel instrument" aria-label="Locomotive controls">
 <h2>Railway controls</h2>
@@ -72,7 +72,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 </div>
 </aside>
 </div>
-<footer><a href="../index.html">Back to the Experiences Observatory</a> · Three generated route presets · each selection loads its own Visualize scene and Physics route.</footer>
+<footer><a href="../index.html">Back to the Experiences Observatory</a> · Drag to orbit · Shift-drag or right-drag to pan · wheel to dolly · WASD to move · Q/E to orbit. Three route presets; each loads its own Visualize scene and Physics route.</footer>
 </main>
 <script type="module">
 import { parseVisualizerBrowserSubmission } from "./runtime/browser-submission.mjs";
@@ -110,9 +110,12 @@ let manifest = null;
 let baseSubmission = null;
 let authoredScene = null;
 let observerRevision = 1;
-let observerX = 1.2;
-let observerZ = 0.6;
-let observerZoom = 1;
+let observerTargetX = 1.2;
+let observerTargetY = 0.78;
+let observerTargetZ = 0.6;
+let observerYaw = Math.PI * 0.22;
+let observerPitch = Math.PI * 0.27;
+let observerDistance = 4.8;
 let observerDirty = false;
 let lastTimestamp = 0;
 let frameInFlight = false;
@@ -127,13 +130,41 @@ function updateControls(state) {
   document.getElementById("reverse").disabled = false;
 }
 
+function normalize3(v) {
+  const length = Math.hypot(v[0], v[1], v[2]) || 1;
+  return v.map(value => value / length);
+}
+function cross3(a, b) {
+  return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+}
+function dot3(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
 function makeObserverSample() {
-  return {
-    observerRevision: ++observerRevision,
-    position: [observerX, 2, observerZ],
-    view: [1,0,0,0, 0,0,-1,0, 0,1,0,0, -observerX,-observerZ,2,1],
-    projection: [0.95*observerZoom,0,0,0, 0,1.8*observerZoom,0,0, 0,0,0.05,0, 0,0,0.4,1]
-  };
+  const horizontal = Math.cos(observerPitch);
+  const position = [
+    observerTargetX + observerDistance * horizontal * Math.sin(observerYaw),
+    observerTargetY + observerDistance * Math.sin(observerPitch),
+    observerTargetZ + observerDistance * horizontal * Math.cos(observerYaw)
+  ];
+  const forward = normalize3([observerTargetX-position[0], observerTargetY-position[1], observerTargetZ-position[2]]);
+  const right = normalize3(cross3(forward, [0,1,0]));
+  const up = normalize3(cross3(right, forward));
+  const back = forward.map(value => -value);
+  const view = [
+    right[0],up[0],back[0],0,
+    right[1],up[1],back[1],0,
+    right[2],up[2],back[2],0,
+    -dot3(right,position),-dot3(up,position),-dot3(back,position),1
+  ];
+  const aspect = Math.max(0.1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
+  const f = 1 / Math.tan(Math.PI / 7.2);
+  const near = 0.05, far = 100;
+  const projection = [
+    f/aspect,0,0,0,
+    0,f,0,0,
+    0,0,far/(near-far),-1,
+    0,0,(near*far)/(near-far),0
+  ];
+  return { observerRevision: ++observerRevision, position, view, projection };
 }
 
 async function rebuildObserverFrame() {
@@ -247,12 +278,7 @@ try {
     gradeRadians: manifest.physics?.gradeRadians ?? 0
   });
   await runtime.initialize();
-  const initialFrame = controller.rebuildFrame(authoredScene, {
-    observerRevision: ++observerRevision,
-    position: [observerX, 2, observerZ],
-    view: [1,0,0,0, 0,0,-1,0, 0,1,0,0, -observerX,-observerZ,2,1],
-    projection: [0.95,0,0,0, 0,1.8,0,0, 0,0,0.05,0, 0,0,0.4,1]
-  });
+  const initialFrame = controller.rebuildFrame(authoredScene, makeObserverSample());
   if (!initialFrame || initialFrame.schema !== "singularity.model-railway-observer-frame.v1") throw new Error("Renderer did not produce the initial live observer frame.");
   baseSubmission = parseVisualizerBrowserSubmission(JSON.parse(initialFrame.browserSubmissionJson));
   for (const button of buttons) button.disabled = false;
@@ -289,35 +315,45 @@ throttle.addEventListener("input", () => {
   renderCurrent();
 });
 let dragPointer = null;
+canvas.addEventListener("contextmenu", event => event.preventDefault());
 canvas.addEventListener("pointerdown", event => {
-  dragPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  dragPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, pan: event.button === 2 || event.shiftKey };
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener("pointermove", event => {
   if (!dragPointer || dragPointer.id !== event.pointerId) return;
   const dx = event.clientX - dragPointer.x, dy = event.clientY - dragPointer.y;
   dragPointer.x = event.clientX; dragPointer.y = event.clientY;
-  observerX -= dx * 0.006 / observerZoom;
-  observerZ += dy * 0.006 / observerZoom;
+  if (dragPointer.pan) {
+    const pan = observerDistance * 0.0018;
+    observerTargetX -= dx * pan * Math.cos(observerYaw);
+    observerTargetZ += dx * pan * Math.sin(observerYaw);
+    observerTargetY += dy * pan;
+  } else {
+    observerYaw -= dx * 0.008;
+    observerPitch = Math.max(0.12, Math.min(1.25, observerPitch + dy * 0.006));
+  }
   void rebuildObserverFrame();
 });
 canvas.addEventListener("pointerup", event => { if (dragPointer?.id === event.pointerId) dragPointer = null; });
 canvas.addEventListener("pointercancel", () => { dragPointer = null; });
 canvas.addEventListener("wheel", event => {
   event.preventDefault();
-  observerZoom = Math.max(0.45, Math.min(2.5, observerZoom * (event.deltaY < 0 ? 1.08 : 1 / 1.08)));
+  observerDistance = Math.max(1.1, Math.min(30, observerDistance * (event.deltaY < 0 ? 0.9 : 1.1)));
   void rebuildObserverFrame();
 }, { passive: false });
 window.addEventListener("keydown", event => {
   const key = event.key.toLowerCase();
-  const step = 0.12 / observerZoom;
+  const step = observerDistance * 0.025;
   let moved = true;
-  if (key === "arrowleft" || key === "a") observerX -= step;
-  else if (key === "arrowright" || key === "d") observerX += step;
-  else if (key === "arrowup" || key === "w") observerZ -= step;
-  else if (key === "arrowdown" || key === "s") observerZ += step;
+  if (key === "arrowleft" || key === "a") observerTargetX -= step;
+  else if (key === "arrowright" || key === "d") observerTargetX += step;
+  else if (key === "arrowup" || key === "w") observerTargetZ -= step;
+  else if (key === "arrowdown" || key === "s") observerTargetZ += step;
+  else if (key === "q") observerYaw -= 0.08;
+  else if (key === "e") observerYaw += 0.08;
   else moved = false;
-  if (moved && !["input","textarea"].includes(document.activeElement?.tagName?.toLowerCase())) {
+  if (moved && !["input","textarea","select"].includes(document.activeElement?.tagName?.toLowerCase())) {
     event.preventDefault();
     void rebuildObserverFrame();
   }
