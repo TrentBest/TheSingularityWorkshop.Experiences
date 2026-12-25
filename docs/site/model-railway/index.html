@@ -82,7 +82,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <section class="panel layout-catalog" aria-label="Warehouse layout catalogue">
 <details id="layout-catalog-details">
 <summary><span id="layout-catalog-count">24</span> named warehouse railroad studies · expand catalogue</summary>
-<p class="intro">Original Workshop design studies informed by public track-plan archives. Each identity includes physical plywood modules, a railroad operating purpose, industries, freight types, and a terrain theme. These are design briefs—not falsely labeled finished track geometry.</p>
+<p class="intro">Original Workshop designs informed by public track-plan archives. Each identity includes plywood table modules, authored schematic track centerlines, a railroad operating purpose, industries, freight types, and a terrain theme. These centerlines still need detailed turnout, radius, rail-mesh, and grade validation before they become finished track scenes.</p>
 <div id="layout-catalog-list" class="layout-catalog-grid" aria-live="polite"></div>
 </details>
 </section>
@@ -276,8 +276,8 @@ try {
     const purpose = document.createElement("p");
     purpose.textContent = plan.operatingConcept.story;
     const footprint = document.createElement("p");
-    footprint.textContent = plan.footprint.moduleCount + " plywood module(s) · " +
-      plan.footprint.widthMetres.toFixed(2) + " × " + plan.footprint.depthMetres.toFixed(2) + " m · " + plan.scaleId;
+    footprint.textContent = plan.footprint.moduleCount + " plywood table(s) · " +
+      plan.footprint.widthMetres.toFixed(2) + " × " + plan.footprint.depthMetres.toFixed(2) + " m · " + plan.trackTopology.tracks.length + " schematic tracks · " + plan.scaleId;
     const industries = document.createElement("p");
     industries.textContent = "Industries: " + plan.industries.join(", ");
     const freight = document.createElement("p");
