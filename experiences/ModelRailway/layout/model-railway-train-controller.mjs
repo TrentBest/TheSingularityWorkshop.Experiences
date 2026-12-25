@@ -84,6 +84,8 @@ export function createTrainController({
     direction,
     speedMetresPerSecond: signedSpeed === 0 ? 0 : signedSpeed,
     routeLengthMetres: measured.totalLength,
+    // Public head position lets the freight host detect deterministic industry-stop crossings.
+    headDistanceMetres: distanceMetres,
     vehicles: cars.map(car => {
       const pose = sampleRoute(measured, distanceMetres - car.distanceBehindMetres * direction);
       if (direction < 0) pose.headingRadians = ((pose.headingRadians + Math.PI) % (Math.PI * 2));
