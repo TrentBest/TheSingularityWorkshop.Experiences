@@ -109,6 +109,19 @@ jobs:
       - name: Run semantic contract tests
         run: dotnet test tests/Contracts.Tests/TheSingularityWorkshop.Experiences.Contracts.Tests.csproj --configuration Release --no-restore
 
+  # The authored History Museum spatial envelope and podium identities remain host-neutral.
+  test-history-museum:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore History Museum contract tests
+        run: dotnet restore tests/HistoryMuseum.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.Tests.csproj
+      - name: Run History Museum spatial and podium contract tests
+        run: dotnet test tests/HistoryMuseum.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.Tests.csproj --configuration Release --no-restore
+
   # Portable Academy casting contracts are tested without a host or device SDK.
   test-elemental-weaving:
     runs-on: ubuntu-24.04
