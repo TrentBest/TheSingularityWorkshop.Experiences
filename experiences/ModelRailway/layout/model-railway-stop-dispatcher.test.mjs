@@ -29,7 +29,7 @@ test("detects crossings over the route seam and assigns a new lap identity", () 
   assert.equal(arrivals[0].routeDistanceMetres, 12);
 });
 
-test("reverse travel detects stops in reverse order, including negative route cycles", () => {
+test("reverse travel detects every stop in reverse order across route cycles", () => {
   const stops = createRailwayStopDispatcher({
     routeLengthMetres: 10,
     stops: [
@@ -39,9 +39,9 @@ test("reverse travel detects stops in reverse order, including negative route cy
   });
   stops.advance(12);
   const arrivals = stops.advance(1);
-  assert.deepEqual(arrivals.map(item => item.stopId), ["farm"]);
-  assert.equal(arrivals[0].direction, -1);
-  assert.equal(arrivals[0].cycleIndex, 0);
+  assert.deepEqual(arrivals.map(item => item.stopId), ["dairy", "farm"]);
+  assert.deepEqual(arrivals.map(item => item.direction), [-1, -1]);
+  assert.deepEqual(arrivals.map(item => item.cycleIndex), [0, 0]);
 });
 
 test("arrival remains active until one explicit departure and cannot depart twice", () => {
