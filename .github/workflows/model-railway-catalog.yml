@@ -62,6 +62,12 @@ jobs:
         run: |
           node --check experiences/ModelRailway/layout/model-railway-scene-snapshot.mjs
           node --check experiences/ModelRailway/layout/model-railway-track-assets.mjs
+      - name: Check freight operations syntax
+        run: node --check experiences/ModelRailway/layout/model-railway-freight-operations.mjs
+      - name: Test visible freight loading, movement, and unloading contracts
+        run: node --test experiences/ModelRailway/layout/model-railway-freight-operations.test.mjs
+      - name: Check complete warehouse scene exporter syntax
+        run: node --check experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs
       - name: Test the complete railway layout and first-playable train controls
         run: node --test experiences/ModelRailway/catalog/*.test.mjs experiences/ModelRailway/layout/*.test.mjs
       - name: Checkout Visualize source
@@ -110,6 +116,17 @@ jobs:
         run: |
           mkdir -p artifacts
           node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs artifacts/model-railway-frame-input.json artifacts/railway-manifest.json
+          python3 - <<'PY'
+          import json
+          with open("artifacts/model-railway-frame-input.json", encoding="utf-8") as stream:
+              frame = json.load(stream)
+          roles = {part.get("semanticRole") for part in frame.get("parts", [])}
+          required = {"warehouse-floor", "warehouse-steel-column", "warehouse-roof-girder", "benchwork-plywood-deck", "benchwork-leg"}
+          missing = sorted(required - roles)
+          if missing:
+              raise SystemExit(f"Warehouse/table scene is missing physical geometry roles: {missing}")
+          print(f"Validated open warehouse scene with {len(frame['parts'])} physical and rolling-stock parts.")
+          PY
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json artifacts/model-railway-scene.json
           python3 - <<'PY'
