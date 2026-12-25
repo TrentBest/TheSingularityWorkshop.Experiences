@@ -120,12 +120,19 @@ jobs:
           import json
           with open("artifacts/model-railway-frame-input.json", encoding="utf-8") as stream:
               frame = json.load(stream)
+          with open("artifacts/railway-manifest.json", encoding="utf-8") as stream:
+              manifest = json.load(stream)
           roles = {part.get("semanticRole") for part in frame.get("parts", [])}
           required = {"warehouse-floor", "warehouse-steel-column", "warehouse-roof-girder", "benchwork-plywood-deck", "benchwork-leg"}
           missing = sorted(required - roles)
           if missing:
               raise SystemExit(f"Warehouse/table scene is missing physical geometry roles: {missing}")
-          print(f"Validated open warehouse scene with {len(frame['parts'])} physical and rolling-stock parts.")
+          installations = manifest.get("warehouse", {}).get("installations", [])
+          if len(installations) != 3 or len({item.get("tableId") for item in installations}) != 3:
+              raise SystemExit("Warehouse must contain three distinct physical table installations.")
+          if sum(bool(item.get("active")) for item in installations) != 1:
+              raise SystemExit("Warehouse must identify exactly one active railway installation.")
+          print(f"Validated {len(installations)} physical warehouse tables with {len(frame['parts'])} rendered parts.")
           PY
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json artifacts/model-railway-scene.json
