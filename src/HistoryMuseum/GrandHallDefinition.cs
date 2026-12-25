@@ -162,7 +162,7 @@ public sealed record MuseumPodiumActionDefinition(
 public sealed record MuseumPodiumDefinition(
     string PodiumKey,
     MuseumPodiumKind Kind,
-    string RelatedExperienceKey,
+    string? RelatedExperienceKey,
     MuseumPoint2 Anchor,
     MuseumFootprint Footprint,
     double ApproachClearanceMetres,
@@ -172,7 +172,10 @@ public sealed record MuseumPodiumDefinition(
     public void Validate()
     {
         MuseumGuiSurfaceDefinition.RequireIdentity(PodiumKey, "Podium");
-        if (Kind == MuseumPodiumKind.Exhibit)\n            MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey ?? string.Empty, "Podium Experience relationship");\n        else if (RelatedExperienceKey is not null)\n            MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey, "Optional podium Experience relationship");
+        if (Kind == MuseumPodiumKind.Exhibit)
+            MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey ?? string.Empty, "Podium Experience relationship");
+        else if (RelatedExperienceKey is not null)
+            MuseumGuiSurfaceDefinition.RequireIdentity(RelatedExperienceKey, "Optional podium Experience relationship");
         if (!Enum.IsDefined(Kind))
             throw new InvalidOperationException($"Podium '{PodiumKey}' has an unknown kind.");
         if (Anchor is null || !double.IsFinite(Anchor.XMetres) || !double.IsFinite(Anchor.ZMetres))
