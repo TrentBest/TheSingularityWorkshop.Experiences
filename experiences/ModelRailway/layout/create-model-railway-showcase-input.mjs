@@ -106,6 +106,7 @@ const manifestInstallations=[];
 for(let index=0;index<installations.length;index++){
   const installation=installations[index];
   const entityBase=1000+index*100;
+  installation.entityBase=entityBase;
   const origin=installation.origin;
   const current=installation.simulation;
   const state=current.controller.getState();
@@ -191,7 +192,7 @@ const manifest={
     moduleBoundariesMetres:benchwork.moduleBoundariesMetres,evidenceClass:benchwork.evidenceClass
   },
   route:simulation.layout.route.map(point=>({...point,x:point.x+activeOrigin.x,z:point.z+activeOrigin.z})),
-  consist:simulation.layout.consist.map((item,index)=>({...item,entityIdentity:1010+index})),
+  consist:simulation.layout.consist.map((item,index)=>({...item,entityIdentity:activeInstallation.entityBase+10+index})),
   trainId:initial.trainId,
   physics:{
     fixedStepSeconds:1/60,supplyVoltageVolts:12,supplyCurrentLimitAmperes:0.5,gradeRadians:0,
