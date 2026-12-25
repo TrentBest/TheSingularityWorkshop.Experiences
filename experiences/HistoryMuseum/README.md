@@ -24,6 +24,14 @@ The first planned booth is **Castle Sieges**. It connects historical context to 
 
 The museum is an Experience, not a new engine, global knowledge database, physics solver, or composition host. The host composes capabilities; it does not decide whether a historical claim is true.
 
+## Grand Hall — the first inhabitable room
+
+The museum's first spatial destination is the **Grand Hall**, designed as a genuinely walkable first-person environment rather than a web gallery with a 3D backdrop. Its initial architectural target is 40 m wide × 28 m deep × 6 m clear interior height: a large open floor, a monumental double-height ceiling, long sightlines, and freestanding exhibit podiums.
+
+The visitor arrives inside the room at human scale, looks and walks freely, approaches podiums, and operates the museum through live GUI controls attached to those physical objects. GUI is the museum's control system, not a separate editor or decorative overlay.
+
+See [Grand Hall spatial and podium design](GRAND_HALL_DESIGN.md) for the room envelope, spatial layout, podium contracts, visitor loop, cross-repository ownership, and first executable acceptance slice. This is an authored design contract; it does not claim that the room or its runtime is already implemented.
+
 ## First vertical slice
 
 1. Establish a museum destination with an exhibit index and a clear “enter booth / return to museum” journey.
