@@ -229,6 +229,11 @@ jobs:
                   raise SystemExit(f"Model Railway {layout_id} Renderer input is missing or invalid.")
               if railway_manifest.get("schema") != "singularity.model-railway-browser-manifest.v1" or railway_manifest.get("layoutId") != f"starter-ho-{layout_id}":
                   raise SystemExit(f"Model Railway {layout_id} manifest has an unsupported schema or layout identity.")
+              installations = railway_manifest.get("warehouse", {}).get("installations", [])
+              if len(installations) != 3 or len({item.get("tableId") for item in installations}) != 3:
+                  raise SystemExit(f"Model Railway {layout_id} warehouse does not contain three distinct physical table installations.")
+              if sum(bool(item.get("active")) for item in installations) != 1:
+                  raise SystemExit(f"Model Railway {layout_id} warehouse must have exactly one active table.")
               if railway_scene.get("schema") != "visualize.browser-submission.v1":
                   raise SystemExit(f"Model Railway {layout_id} scene was not exported through Visualize v1.")
               if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
