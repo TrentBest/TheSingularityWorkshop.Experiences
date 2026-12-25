@@ -34,6 +34,12 @@ jobs:
           repository: TrentBest/FSM_API
           ref: development
           path: FSM_API
+      - name: Check out GUI development source for Museum world surfaces
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.GUI
+          ref: development
+          path: TheSingularityWorkshop.GUI
       - name: Check out Physics development source
         uses: actions/checkout@v4
         with:
@@ -55,11 +61,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore
-        run: dotnet restore TheSingularityWorkshop.Experiences.sln -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet restore TheSingularityWorkshop.Experiences.sln -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true
       - name: Build
-        run: dotnet build TheSingularityWorkshop.Experiences.sln --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet build TheSingularityWorkshop.Experiences.sln --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true
       - name: Test
-        run: dotnet test TheSingularityWorkshop.Experiences.sln --configuration Release --no-build -p:WorkshopUseFsmApiRepositorySource=true --logger "console;verbosity=normal"
+        run: dotnet test TheSingularityWorkshop.Experiences.sln --configuration Release --no-build -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true --logger "console;verbosity=normal"
 
   verify-site:
     name: Verify the visitor-facing site
