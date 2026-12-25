@@ -11,6 +11,7 @@ test("starter train is parked until the player starts it", () => {
   const train = createTrainController({ route: oval });
   assert.equal(train.getState().running, false);
   assert.equal(train.getState().vehicles.length, 3);
+  assert.equal(train.getState().headDistanceMetres, 0);
   train.advance(0.25);
   assert.equal(train.getState().speedMetresPerSecond, 0);
 });
@@ -22,6 +23,8 @@ test("throttle accelerates the locomotive and all cars follow at stable spacing"
   const before = train.getState();
   const after = train.advance(0.25);
   assert.ok(after.speedMetresPerSecond > 0);
+  assert.ok(after.headDistanceMetres > before.headDistanceMetres);
+  assert.ok(after.headDistanceMetres < after.routeLengthMetres);
   assert.ok(after.vehicles[0].pose.distanceMetres > before.vehicles[0].pose.distanceMetres);
   assert.equal(after.vehicles[1].distanceBehindMetres, 0.16);
   assert.equal(after.vehicles[2].distanceBehindMetres, 0.32);
