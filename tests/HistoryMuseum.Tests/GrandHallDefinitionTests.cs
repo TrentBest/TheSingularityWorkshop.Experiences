@@ -17,6 +17,8 @@ public sealed class GrandHallDefinitionTests
         Assert.Contains(room.Podiums, item => item.Kind == MuseumPodiumKind.WelcomeGuide);
         Assert.Contains(room.Podiums, item => item.RelatedExperienceKey == GrandHallDefinition.CastleSiegeExperienceKey);
         Assert.Contains(room.Podiums, item => item.Kind == MuseumPodiumKind.ExhibitView);
+        Assert.All(room.Podiums.Where(item => item.Kind != MuseumPodiumKind.Exhibit),
+            item => Assert.Null(item.RelatedExperienceKey));
     }
 
     [Fact]
