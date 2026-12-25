@@ -29,6 +29,7 @@ jobs:
           - src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj
           - src/CastleSiege/TheSingularityWorkshop.Experiences.CastleSiege.csproj
           - src/HistoryMuseum/TheSingularityWorkshop.Experiences.HistoryMuseum.csproj
+          - src/HistoryMuseum.GuiIntegration/TheSingularityWorkshop.Experiences.HistoryMuseum.GuiIntegration.csproj
           - src/DominoStudio/TheSingularityWorkshop.Experiences.DominoStudio.csproj
           - src/VisualArts/TheSingularityWorkshop.Experiences.VisualArts.csproj
           - src/MarbleRun/TheSingularityWorkshop.Experiences.MarbleRun.csproj
@@ -121,6 +122,25 @@ jobs:
         run: dotnet restore tests/HistoryMuseum.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.Tests.csproj
       - name: Run History Museum spatial and podium contract tests
         run: dotnet test tests/HistoryMuseum.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.Tests.csproj --configuration Release --no-restore
+
+  # The Museum maps its stable podium identities onto GUI's existing semantic world-surface contracts.
+  test-history-museum-gui-integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check out GUI development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.GUI
+          ref: development
+          path: TheSingularityWorkshop.GUI
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore Museum GUI integration tests against GUI source
+        run: dotnet restore tests/HistoryMuseum.GuiIntegration.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.GuiIntegration.Tests.csproj -p:WorkshopUseRepositorySources=true
+      - name: Run Museum podium-to-GUI binding tests
+        run: dotnet test tests/HistoryMuseum.GuiIntegration.Tests/TheSingularityWorkshop.Experiences.HistoryMuseum.GuiIntegration.Tests.csproj --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
 
   # Portable Academy casting contracts are tested without a host or device SDK.
   test-elemental-weaving:
