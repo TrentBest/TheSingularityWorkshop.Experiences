@@ -1,13 +1,13 @@
 const CARGO = Object.freeze({
   livestock: Object.freeze({ cargoType: "livestock", unitName: "head", label: "Livestock" }),
-  milk-crates: Object.freeze({ cargoType: "milk-crates", unitName: "crate", label: "Milk crates" }),
+  "milk-crates": Object.freeze({ cargoType: "milk-crates", unitName: "crate", label: "Milk crates" }),
   lumber: Object.freeze({ cargoType: "lumber", unitName: "bundle", label: "Lumber" }),
   coal: Object.freeze({ cargoType: "coal", unitName: "tonne", label: "Coal" }),
   containers: Object.freeze({ cargoType: "containers", unitName: "container", label: "Shipping containers" }),
 });
 
 const CAR_TYPES = Object.freeze({
-  stock-car: Object.freeze(["livestock"]),
+  "stock-car": Object.freeze(["livestock"]),
   boxcar: Object.freeze(["milk-crates", "lumber"]),
   flatcar: Object.freeze(["lumber", "containers"]),
   hopper: Object.freeze(["coal"]),
@@ -67,7 +67,13 @@ export function createRailwayFreightOperations({ locations = [], cars = [] } = {
   });
   function transfer({ eventId, action, carId, locationId, cargoType, quantity }) {
     if (typeof eventId !== "string" || !eventId.trim()) throw new TypeError("A stable freight event ID is required.");
-    if (eventResults.has(eventId)) return eventResults.get(eventId);
+    if (eventResults.has(eventId)) {
+      const prior = eventResults.get(eventId);
+      if (prior.command !== JSON.stringify({ action, carId, locationId, cargoType, quantity })) {
+        throw new RangeError("A freight event ID cannot be reused for a different command.");
+      }
+      return prior.result;
+    }
     if (!["load", "unload"].includes(action) || !finitePositive(quantity) || !CARGO[cargoType]) {
       throw new RangeError("Freight transfer action, cargo type, or quantity is invalid.");
     }
@@ -96,13 +102,32 @@ export function createRailwayFreightOperations({ locations = [], cars = [] } = {
     const event = freeze({ eventId, action, carId, locationId, cargoType, quantity, unitName: CARGO[cargoType].unitName });
     events.push(event);
     const result = snapshot();
-    eventResults.set(eventId, result);
+    eventResults.set(eventId, { command: JSON.stringify({ action, carId, locationId, cargoType, quantity }), result });
+    return result;
+  }
+  function moveCar({ eventId, carId, fromLocationId, toLocationId }) {
+    if (typeof eventId !== "string" || !eventId.trim()) throw new TypeError("A stable freight event ID is required.");
+    const command = JSON.stringify({ action: "move", carId, fromLocationId, toLocationId });
+    if (eventResults.has(eventId)) {
+      const prior = eventResults.get(eventId);
+      if (prior.command !== command) throw new RangeError("A freight event ID cannot be reused for a different command.");
+      return prior.result;
+    }
+    const car = carState.get(carId);
+    if (!car || car.locationId !== fromLocationId || !locationState.has(toLocationId)) {
+      throw new RangeError("Freight car movement must start at its current location and end at an existing location.");
+    }
+    car.locationId = toLocationId;
+    events.push(freeze({ eventId, action: "move", carId, fromLocationId, toLocationId }));
+    const result = snapshot();
+    eventResults.set(eventId, { command, result });
     return result;
   }
   return Object.freeze({
     getState: snapshot,
     load: command => transfer({ ...command, action: "load" }),
     unload: command => transfer({ ...command, action: "unload" }),
+    moveCar,
   });
 }
 
