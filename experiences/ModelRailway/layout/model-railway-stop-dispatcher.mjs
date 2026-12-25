@@ -69,9 +69,12 @@ export function createRailwayStopDispatcher({ routeLengthMetres, stops = [], tra
       }
       if (!forward) cycles.reverse();
       for (const cycleIndex of cycles) {
-        const crossingDistance = cycleIndex * routeLengthMetres + stop.distanceMetres;
+        // Math.ceil can produce negative zero for reverse crossings at cycle zero.
+        // Canonicalize it so event identities and serialized observations stay stable.
+        const stableCycleIndex = cycleIndex === 0 ? 0 : cycleIndex;
+        const crossingDistance = stableCycleIndex * routeLengthMetres + stop.distanceMetres;
         const direction = forward ? 1 : -1;
-        const eventId = trainId + ":" + stop.stopId + ":" + cycleIndex + ":" + direction;
+        const eventId = trainId + ":" + stop.stopId + ":" + stableCycleIndex + ":" + direction;
         if (completed.has(eventId) || activeVisits.has(eventId)) continue;
         const event = Object.freeze({
           eventId,
@@ -80,7 +83,7 @@ export function createRailwayStopDispatcher({ routeLengthMetres, stops = [], tra
           stopId: stop.stopId,
           stopName: stop.name,
           locationId: stop.locationId,
-          cycleIndex,
+          cycleIndex: stableCycleIndex,
           direction,
           routeDistanceMetres: crossingDistance
         });
