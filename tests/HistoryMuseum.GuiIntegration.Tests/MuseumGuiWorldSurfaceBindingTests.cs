@@ -12,7 +12,7 @@ public sealed class MuseumGuiWorldSurfaceBindingTests
         new("history-museum.grand-hall.host-world", 20d, 1.4d, 7d);
 
     private static MuseumGuiSurfaceDefinition Surface() =>
-        GrandHallDefinition.Create().Podiums
+        GrandHallDefinition.CreateInitial().Podiums
             .Single(item => item.PodiumKey == "castle-sieges")
             .Surfaces.Single();
 
