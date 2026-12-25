@@ -1,4 +1,5 @@
 using TheSingularityWorkshop.Experiences.HistoryMuseum;
+using Xunit;
 
 namespace TheSingularityWorkshop.Experiences.HistoryMuseum.Tests;
 
