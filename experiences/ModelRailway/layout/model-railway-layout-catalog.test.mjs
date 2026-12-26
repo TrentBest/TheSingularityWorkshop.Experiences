@@ -44,6 +44,21 @@ test("all 24 designs have bounded schematic track centerlines and industry sites
   assert.ok(trackIds.size>=8);
 });
 
+test("each landscape gets its own reproducible track geometry and aligned industry placement",()=>{
+  const catalog=createModelRailwayLayoutCatalog();
+  const signatures=catalog.plans.map(plan=>JSON.stringify(plan.trackTopology.tracks));
+  assert.equal(new Set(signatures).size,24,"all 24 plan records must carry distinct track centerline geometry");
+  for(const plan of catalog.plans) {
+    const transform=plan.scenery.landscapeId==="cascade-foothills"?"identity"
+      :plan.scenery.landscapeId==="high-plains"?"mirror-x":"mirror-z";
+    assert.equal(plan.trackTopology.variantTransform,transform);
+    for(const site of plan.industrySites) {
+      assert.ok(site.positionMetres.x>=0 && site.positionMetres.x<=plan.footprint.widthMetres);
+      assert.ok(site.positionMetres.z>=0 && site.positionMetres.z<=plan.footprint.depthMetres);
+    }
+  }
+});
+
 test("catalogue stress batch spans freight operations and distinct scenic terrain",()=>{
   const catalog=createModelRailwayLayoutCatalog();
   assert.equal(new Set(catalog.plans.map(plan=>plan.operatingConcept.operationId)).size,8);
