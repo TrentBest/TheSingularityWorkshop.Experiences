@@ -149,13 +149,33 @@ jobs:
           node --check experiences/ModelRailway/layout/model-railway-freight-session.mjs
           node --test experiences/ModelRailway/layout/model-railway-physics-controller.test.mjs experiences/ModelRailway/layout/model-railway-stop-dispatcher.test.mjs experiences/ModelRailway/layout/model-railway-freight-session.test.mjs
           python3 - <<'PY'
+          from html.parser import HTMLParser
           from pathlib import Path
-          import re
+
+          class ModuleScriptExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_module = False
+                  self.parts = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script" and dict(attrs).get("type") == "module":
+                      self.in_module = True
+
+              def handle_data(self, data):
+                  if self.in_module:
+                      self.parts.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.in_module:
+                      self.in_module = False
+
           page = Path("docs/site/model-railway/index.html").read_text(encoding="utf-8")
-          match = re.search(r'<script type="module">(.*?)</script>', page, re.S)
-          if not match:
+          extractor = ModuleScriptExtractor()
+          extractor.feed(page)
+          if not extractor.parts:
               raise SystemExit("Model Railway browser module script is missing.")
-          Path("/tmp/model-railway-page.mjs").write_text(match.group(1), encoding="utf-8")
+          Path("/tmp/model-railway-page.mjs").write_text("\\n".join(extractor.parts), encoding="utf-8")
           PY
           node --check /tmp/model-railway-page.mjs
       - name: Verify the Physics-owned HO train observation bridge
