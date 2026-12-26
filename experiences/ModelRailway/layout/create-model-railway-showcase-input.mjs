@@ -61,9 +61,28 @@ const colors = {
 };
 const parts=[];
 let geometryId=1000;
+// Entity IDs are host-owned, but each semantic source entity must have exactly one
+// numeric identity across the complete warehouse scene. Resolve IDs by entity key
+// here so newly added installations/parts cannot accidentally alias another entity.
+const entityIdentityByKey = new Map();
+const entityKeyByIdentity = new Map();
+let nextEntityIdentity = 100000;
+function resolveEntityIdentity(entityKey, preferredIdentity) {
+  const existing = entityIdentityByKey.get(entityKey);
+  if (existing !== undefined) return existing;
+  let identity = preferredIdentity;
+  if (entityKeyByIdentity.has(identity) && entityKeyByIdentity.get(identity) !== entityKey) {
+    while (entityKeyByIdentity.has(nextEntityIdentity)) nextEntityIdentity++;
+    identity = nextEntityIdentity++;
+  }
+  entityIdentityByKey.set(entityKey, identity);
+  entityKeyByIdentity.set(identity, entityKey);
+  return identity;
+}
 function addPart({entityKey,entityIdentity,partKey,partIdentity,semanticRole,materialKey,positions,indices,worldTransform,detailTiers}){
+  const resolvedEntityIdentity = resolveEntityIdentity(entityKey, entityIdentity);
   parts.push({
-    entityKey,entityIdentity,partKey,partIdentity,semanticRole,
+    entityKey,entityIdentity:resolvedEntityIdentity,partKey,partIdentity,semanticRole,
     geometryResourceIdentity:geometryId++,
     materialResourceIdentity:materialIds.get(materialKey),
     materialColorLinear:colors[materialKey],
