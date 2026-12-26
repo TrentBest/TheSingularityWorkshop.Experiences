@@ -99,6 +99,18 @@ public sealed class AuthoredContentDiscoveryCatalogTests
     }
 
     [Fact]
+    public void ContinuationIsInvalidatedWhenAuthoredMetadataChanges()
+    {
+        var original = new AuthoredContentDiscoveryCatalog([Document("alpha"), Document("bravo")]);
+        var revised = new AuthoredContentDiscoveryCatalog(
+            [Document("alpha") with { Maturity = "implemented" }, Document("bravo")]);
+        var firstPage = original.Search(new AuthoredContentSearchRequest(PageSize: 1));
+
+        Assert.Throws<ArgumentException>(() => revised.Search(new AuthoredContentSearchRequest(
+            PageSize: 1, ContinuationToken: firstPage.ContinuationToken)));
+    }
+
+    [Fact]
     public void VisibilityIsExplicitAndRestrictedContentIsNotReturnedByDefault()
     {
         var catalog = new AuthoredContentDiscoveryCatalog(
