@@ -27,7 +27,7 @@ export function createRailwayFreightPlan({
   for (let index = 0; index < route.length; index++) {
     const current = route[index];
     const next = route[(index + 1) % route.length];
-    routeLengthMetres += Math.hypot(next.x - current.x, next.z - current.z);
+    routeLengthMetres += Math.hypot(next.x - current.x, (next.y ?? 0) - (current.y ?? 0), next.z - current.z);
   }
   if (!finite(routeLengthMetres) || routeLengthMetres <= 0) {
     throw new RangeError("The authored route must have a positive finite closed-loop length.");
