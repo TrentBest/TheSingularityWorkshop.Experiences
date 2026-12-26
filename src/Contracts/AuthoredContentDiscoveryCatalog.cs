@@ -47,7 +47,7 @@ public sealed record AuthoredContentDocument
             throw new ArgumentException("Content must contain 1–1,000,000 UTF-8 bytes.");
         if (!IsRevision(SourceRevision))
             throw new ArgumentException("Source revision must be a 40- or 64-character hexadecimal commit identity.");
-        if (Visibility is < AuthoredContentVisibility.Public or > AuthoredContentVisibility.Private)
+        if (!Enum.IsDefined(Visibility))
             throw new ArgumentException("Content visibility is invalid.");
         if (SourcePath.StartsWith("/", StringComparison.Ordinal) ||
             SourcePath.Contains('\\') ||
@@ -154,7 +154,7 @@ public sealed class AuthoredContentDiscoveryCatalog
             throw new ArgumentOutOfRangeException(nameof(request), $"Page size must be between 1 and {MaximumPageSize}.");
         if (request.Query?.Length > 256)
             throw new ArgumentException("Query cannot exceed 256 characters.", nameof(request));
-        if (request.MaximumVisibility is < AuthoredContentVisibility.Public or > AuthoredContentVisibility.Private)
+        if (!Enum.IsDefined(request.MaximumVisibility))
             throw new ArgumentOutOfRangeException(nameof(request), "Visibility scope is invalid.");
 
         var query = (request.Query ?? string.Empty).Trim();
@@ -167,7 +167,7 @@ public sealed class AuthoredContentDiscoveryCatalog
         foreach (var document in _documents)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (document.Visibility > request.MaximumVisibility)
+            if ((int)document.Visibility > (int)request.MaximumVisibility)
                 continue;
             if (Matches(document, query))
                 matches.Add(document);
@@ -201,14 +201,14 @@ public sealed class AuthoredContentDiscoveryCatalog
             throw new ArgumentException("Content ID is required.", nameof(contentId));
         if (string.IsNullOrWhiteSpace(sourceRevision))
             throw new ArgumentException("Exact source revision is required.", nameof(sourceRevision));
-        if (maximumVisibility is < AuthoredContentVisibility.Public or > AuthoredContentVisibility.Private)
+        if (!Enum.IsDefined(maximumVisibility))
             throw new ArgumentOutOfRangeException(nameof(maximumVisibility));
 
         var document = _documents.FirstOrDefault(item =>
             string.Equals(item.ContentId, contentId, StringComparison.Ordinal));
         if (document is null)
             return new(AuthoredContentRetrievalStatus.NotFound, contentId, sourceRevision);
-        if (document.Visibility > maximumVisibility)
+        if ((int)document.Visibility > (int)maximumVisibility)
             return new(AuthoredContentRetrievalStatus.VisibilityDenied, contentId, sourceRevision);
         if (!string.Equals(document.SourceRevision, sourceRevision, StringComparison.OrdinalIgnoreCase))
             return new(AuthoredContentRetrievalStatus.RevisionUnavailable, contentId, sourceRevision);
