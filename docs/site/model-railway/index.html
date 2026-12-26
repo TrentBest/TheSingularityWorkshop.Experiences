@@ -70,6 +70,16 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 </div>
 <button id="reverse" type="button" disabled>Reverse direction</button>
 <div class="gauge"><div class="readout"><span>Consist</span><span>HO</span></div><strong>1 + 2</strong><div class="note">Diesel · boxcar · caboose</div></div>
+<div class="gauge freight-controls" aria-label="Freight loading controls">
+<div class="readout"><span>Freight operating session</span><span>LIVE</span></div>
+<strong id="freight-stop">Between stops</strong>
+<div class="readout"><span>Boxcar cargo</span><strong id="freight-cargo">Empty</strong></div>
+<div class="readout"><span>Mill inventory</span><span id="freight-inventory">8 bundles</span></div>
+<div class="control-row"><button id="freight-load" type="button" disabled>Load lumber</button><button id="freight-unload" type="button" disabled>Unload lumber</button></div>
+<button id="freight-depart" type="button" disabled>Depart stop</button>
+<div class="note">Stops are authored main-line operating markers. Physical sidings, loading machinery, and rendered cargo are not yet built.</div>
+<div class="note" id="freight-status" aria-live="polite">Awaiting the first Physics-distance stop arrival.</div>
+</div>
 <div class="gauge" id="physics-bench" aria-live="polite">
 <div class="readout"><span>Physics bench</span><span id="physics-step">LOADING</span></div>
 <strong id="physics-distance">— m</strong>
@@ -96,6 +106,8 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 import { parseVisualizerBrowserSubmission } from "./runtime/browser-submission.mjs";
 import { createVisualizerBrowserRuntime } from "./runtime/browser-runtime.mjs";
 import { createPhysicsTrainController } from "./runtime/model-railway-physics-controller.mjs";
+import { createRailwayFreightSession } from "./runtime/model-railway-freight-session.mjs";
+import { createRailwayFreightPlan } from "./runtime/model-railway-freight-plan.mjs";
 import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
 
 const layoutIds = ["oval", "figure-eight", "over-under"];
@@ -125,6 +137,10 @@ runtime.observeSize();
 
 let controller = null;
 let manifest = null;
+let freightPlan = null;
+let freightSession = null;
+let activeFreightArrivalId = null;
+let freightTransferSequence = 0;
 let baseSubmission = null;
 let authoredScene = null;
 let observerRevision = 1;
@@ -146,6 +162,44 @@ function updateControls(state) {
   document.getElementById("start").disabled = state.running;
   document.getElementById("stop").disabled = !state.running;
   document.getElementById("reverse").disabled = false;
+}
+
+function updateFreightControls() {
+  if (!freightSession || !freightPlan) return;
+  const state = freightSession.getState();
+  const visit = state.stops.activeVisits.find(item => item.eventId === activeFreightArrivalId) ?? null;
+  const car = state.freight.cars.find(item => item.carId === freightPlan.transfer.carId);
+  const loaded = car?.loads.find(item => item.cargoType === freightPlan.transfer.cargoType)?.quantity ?? 0;
+  const mill = state.freight.locations.find(item => item.locationId === "timber-mill");
+  const destination = state.freight.locations.find(item => item.locationId === "building-supply");
+  document.getElementById("freight-stop").textContent = visit?.stopName ?? "Between stops";
+  document.getElementById("freight-cargo").textContent = loaded
+    ? loaded + " lumber bundles" : "Empty";
+  document.getElementById("freight-inventory").textContent =
+    (mill?.inventory.lumber ?? 0) + " bundles";
+  document.getElementById("freight-load").disabled =
+    !visit || visit.locationId !== "timber-mill" || loaded > 0
+    || (mill?.inventory.lumber ?? 0) < freightPlan.transfer.quantity;
+  document.getElementById("freight-unload").disabled =
+    !visit || visit.locationId !== "building-supply" || loaded < freightPlan.transfer.quantity;
+  document.getElementById("freight-depart").disabled = !visit;
+  const delivered = destination?.inventory.lumber ?? 0;
+  if (delivered > 0) {
+    document.getElementById("freight-status").textContent =
+      "Delivered " + delivered + " lumber bundles to building supply.";
+  }
+}
+
+function advanceFreight(state) {
+  if (!freightSession || !Number.isFinite(state.distanceMetres)) return;
+  const update = freightSession.advance(state.distanceMetres);
+  for (const arrival of update.arrivals) {
+    if (activeFreightArrivalId) freightSession.depart(activeFreightArrivalId);
+    activeFreightArrivalId = arrival.eventId;
+    document.getElementById("freight-status").textContent =
+      "Arrived: " + arrival.stopName + ". Handle freight, then depart.";
+  }
+  updateFreightControls();
 }
 
 function normalize3(v) {
@@ -238,6 +292,7 @@ async function tick(timestamp) {
   lastTimestamp = timestamp;
   try {
     const state = controller.advance(delta);
+    advanceFreight(state);
     await draw(state);
   } catch (error) {
     status.textContent = "Frame failed: " + (error?.message ?? String(error));
@@ -322,6 +377,10 @@ try {
   document.getElementById("physics-provenance").textContent =
     physicsTrace.parameterMaturity + " · " + physicsTrace.parameterSetId + " · Physics source solver";
   if (manifest.schema !== "singularity.model-railway-browser-manifest.v1" || manifest.layoutId !== "starter-ho-" + layoutId) throw new Error("Unsupported or mismatched railway layout manifest.");
+  const freightCar = manifest.consist.find(item => item.kind === "freight-car");
+  if (!freightCar) throw new Error("The active railway manifest has no freight car for the operating session.");
+  freightPlan = createRailwayFreightPlan({ route: manifest.route, trainId: manifest.trainId, carId: freightCar.stockId });
+  freightSession = createRailwayFreightSession(freightPlan);
   controller = await createPhysicsTrainController({
     route: manifest.route,
     trainId: manifest.trainId,
@@ -338,6 +397,7 @@ try {
   if (!initialFrame || initialFrame.schema !== "singularity.model-railway-observer-frame.v1") throw new Error("Renderer did not produce the initial live observer frame.");
   baseSubmission = parseVisualizerBrowserSubmission(JSON.parse(initialFrame.browserSubmissionJson));
   for (const button of buttons) button.disabled = false;
+  updateFreightControls();
   await draw(controller.getState());
   status.textContent += "\\nRenderer observer " + initialFrame.observerRevision + " · live detail selection enabled";
   active = true;
@@ -358,6 +418,41 @@ document.getElementById("stop").addEventListener("click", () => {
   const state = controller.stop();
   updateControls(state);
   renderCurrent();
+});
+document.getElementById("freight-load").addEventListener("click", () => {
+  if (!freightSession || !activeFreightArrivalId) return;
+  try {
+    freightSession.load({
+      arrivalEventId: activeFreightArrivalId,
+      eventId: manifest.trainId + ":lumber-load:" + (++freightTransferSequence),
+      ...freightPlan.transfer
+    });
+    document.getElementById("freight-status").textContent = "Loaded lumber into the boxcar.";
+    updateFreightControls();
+  } catch (error) {
+    document.getElementById("freight-status").textContent = "Load rejected: " + (error?.message ?? String(error));
+  }
+});
+document.getElementById("freight-unload").addEventListener("click", () => {
+  if (!freightSession || !activeFreightArrivalId) return;
+  try {
+    freightSession.unload({
+      arrivalEventId: activeFreightArrivalId,
+      eventId: manifest.trainId + ":lumber-unload:" + (++freightTransferSequence),
+      ...freightPlan.transfer
+    });
+    document.getElementById("freight-status").textContent = "Unloaded lumber into building-supply inventory.";
+    updateFreightControls();
+  } catch (error) {
+    document.getElementById("freight-status").textContent = "Unload rejected: " + (error?.message ?? String(error));
+  }
+});
+document.getElementById("freight-depart").addEventListener("click", () => {
+  if (!freightSession || !activeFreightArrivalId) return;
+  freightSession.depart(activeFreightArrivalId);
+  activeFreightArrivalId = null;
+  document.getElementById("freight-status").textContent = "Departed the operating marker.";
+  updateFreightControls();
 });
 document.getElementById("reverse").addEventListener("click", () => {
   if (!controller) return;
