@@ -12,7 +12,7 @@ The contract is deliberately separate from Experience/capability discovery. Cont
 
 - A source snapshot is capped at 10,000 documents; search is bounded to 1–50 results per page and a 256-character query.
 - Search returns metadata and a concise excerpt, never the complete document.
-- Every result carries stable content ID, kind, owner, source path, Git commit revision, maturity, visibility, and authored supersession/relationship IDs.
+- Every result carries stable content ID, kind, owner, source path, Git commit revision, SHA-256 content digest, maturity, visibility, and authored supersession/relationship IDs.
 - Continuation tokens are opaque, query-bound, and source-snapshot-bound. The snapshot digest covers source revisions, content digests, and authored metadata; a token from another query or changed snapshot is rejected.
 - Complete content is retrieved only by stable content ID plus the exact source revision returned by discovery.
 - A missing ID returns `NotFound`; a stale/unavailable revision returns `RevisionUnavailable`; neither path substitutes current content.
