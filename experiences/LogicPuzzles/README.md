@@ -2,18 +2,18 @@
 
 **A living collection of puzzles that teaches players to see structure.**
 
-Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**: a playable 9×9 board using nine stable semantic symbol identities, seasonal symbol packs, and synchronized group emphasis.
+Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Christmas Sudoku**: a playable 9×9 board using nine stable semantic symbol identities, seasonal symbol packs, and synchronized group emphasis.
 
 ## Try it
 
 Open the [Holiday Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
 
-The Holiday Sudoku page has its own silent exhibit overture: the nine Christmas symbol identities assemble into a 3×3 constellation before the player enters the board. Enter, Skip, Escape, and Replay are available; visitors who prefer reduced motion go directly to the puzzle. This is a game-specific introduction beneath the repository-wide Observatory arrival, not a competing root scene.
+The Christmas Sudoku page has its own silent exhibit overture: the nine Christmas symbol identities assemble into a 3×3 constellation before the player enters the board. Enter, Skip, Escape, and Replay are available; visitors who prefer reduced motion go directly to the puzzle. This is a game-specific introduction beneath the repository-wide Observatory arrival, not a competing root scene.
 
 The prototype includes:
 - Randomized Sudoku variants generated from a known-unique template using row/column band and symbol permutations; givens remain immutable.
 - Nine symbol identities mapped to seasonal emoji artwork, with the same Christmas identity set driving the exhibit overture.
-- A nearest-upcoming-holiday recommendation, the next local-calendar date displayed for each holiday skin, and a manual skin override. The selected skin remains active for the current game.
+- Christmas is the starting skin, with evergreen and the other seasonal packs available as manual overrides. The next local-calendar date is displayed for each holiday skin. The selected skin remains active for the current game.
 - A tested calendar module at `docs/site/sudoku/seasonal-calendar.mjs`; its Node tests cover upcoming-date rollover, local-calendar selection, Thanksgiving, Evergreen, and unknown skin identities.
 - Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
 - A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
@@ -33,7 +33,7 @@ Persistent notes are currently a C# domain capability only; the browser has not 
 
 Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation.
 
-| Identity | Initial Christmas symbol |
+| Identity | Christmas symbol |
 |---|---|
 | gingerbread | Gingerbread person |
 | snowman | Snowman |
