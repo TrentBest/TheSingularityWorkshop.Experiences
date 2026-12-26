@@ -181,7 +181,7 @@ public sealed class AuthoredContentDiscoveryCatalog
             throw new ArgumentOutOfRangeException(nameof(request), "Visibility scope is invalid.");
 
         var query = (request.Query ?? string.Empty).Trim();
-        var queryHash = Digest($"{query.ToUpperInvariant()}\0{request.MaximumVisibility}\0{request.PageSize}");
+        var queryHash = Digest($"{_snapshotRevision}\0{query.ToUpperInvariant()}\0{request.MaximumVisibility}\0{request.PageSize}");
         var offset = request.ContinuationToken is null
             ? 0
             : DecodeContinuation(request.ContinuationToken, queryHash);
