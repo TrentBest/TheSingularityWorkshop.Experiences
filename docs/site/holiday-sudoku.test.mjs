@@ -45,8 +45,8 @@ test("Sudoku keeps its board primary and moves technical detail behind links", (
   assert.ok(puzzle.includes("<title>Christmas Sudoku"));
   assert.ok(puzzle.includes("<h1>Christmas Sudoku</h1>"));
   assert.ok(puzzle.includes('skin="christmas"'));
-  assert.ok(puzzle.includes('skin="christmas";
-  skinSelect.value=skin;'));
+  assert.ok(puzzle.includes('skin="christmas";'));
+  assert.ok(puzzle.includes("skinSelect.value=skin;"));
   assert.match(puzzle, /Explore the puzzle logic/);
   assert.doesNotMatch(puzzle, /The reasoning behind the grid|The active symbol is a semantic group|The Experiences C# domain keeps legal candidates/);
 });
