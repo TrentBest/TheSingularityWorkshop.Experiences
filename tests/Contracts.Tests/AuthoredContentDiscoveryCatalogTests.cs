@@ -125,7 +125,7 @@ public sealed class AuthoredContentDiscoveryCatalogTests
         var allowed = catalog.Retrieve("restricted", RevisionA, AuthoredContentVisibility.Restricted);
 
         Assert.Equal("public", Assert.Single(publicPage.Items).ContentId);
-        Assert.Equal("restricted", Assert.Single(restrictedPage.Items).ContentId);
+        Assert.Equal(new[] { "public", "restricted" }, restrictedPage.Items.Select(item => item.ContentId));
         Assert.Equal(AuthoredContentRetrievalStatus.VisibilityDenied, denied.Status);
         Assert.Equal(AuthoredContentRetrievalStatus.Found, allowed.Status);
     }
