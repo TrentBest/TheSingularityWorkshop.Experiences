@@ -46,7 +46,7 @@ foreach (var part in input.Parts)
         part.WorldTransform[12], part.WorldTransform[13], part.WorldTransform[14], part.WorldTransform[15]);
 
     RendererRepresentation representation;
-    if (StringComparer.Ordinal.Equals(part.EntityKey, "main-line"))
+    if (part.EntityKey.StartsWith("main-line-", StringComparison.Ordinal))
     {
         // Rails and sleepers are structural scene geometry and remain resident at every tier.
         representation = RendererRepresentation.Near;
