@@ -1,6 +1,6 @@
 # Authored content discovery contract
 
-**Status:** source-contract foundation; no production crawler, LLM adapter, or authorization service is implied.
+**Status:** bounded source contract and curated, revision-pinned source adapter; no production crawler, live LLM adapter, or authorization service is implied.
 
 ## Ownership and boundary
 
@@ -18,7 +18,22 @@ The contract is deliberately separate from Experience/capability discovery. Cont
 - A missing ID returns `NotFound`; a stale/unavailable revision returns `RevisionUnavailable`; neither path substitutes current content.
 - The retrieved payload includes a SHA-256 digest of the exact UTF-8 content bytes.
 
-The catalog accepts only explicitly supplied records. A repository adapter must curate the corpus and derive source revisions from the Git commit that owns each file. A Git blob SHA-1 is not a commit revision and is not an immutable published Experience artifact identity.
+The catalog accepts only explicitly supplied records. A repository adapter must curate the corpus and derive source revisions from Git commits. A Git blob SHA-1 is not a commit revision and is not an immutable published Experience artifact identity.
+
+## Curated Exploratorium source
+
+`CuratedAuthoredContentSource.CreateExploratorium(commit)` explicitly admits four source documents:
+
+- `experiences/EXPERIENCE_DIRECTORY.md`
+- `experiences/SingularityExploratorium/README.md`
+- `experiences/DominoStudio/README.md`
+- `experiences/MarbleRun/README.md`
+
+Each entry has an authored stable content ID, title, content kind, owning domain, Experience key, maturity, and public visibility. The factory pins all four documents to the exact repository commit supplied by the host, making one coherent source snapshot. This is a snapshot revision, not a claim that the supplied commit is the last commit that touched every individual file.
+
+`IAuthoredContentRevisionReader` is the host boundary for reading one repository-relative path at one exact commit. `LoadAsync` requests each curated path at its declared revision, derives a bounded excerpt from the returned content, and builds the catalog only after every source file is available. If any exact-revision read is unavailable, the entire load fails with `AuthoredContentSourceRevisionUnavailableException`; it does not fall forward to the current branch or silently publish a partial corpus.
+
+The adapter has no network or filesystem implementation. A host supplies the revision reader appropriate to its repository access model. Tests use a deterministic reader fixture to prove the four-path query → exact-revision retrieval round-trip and the no-fallback failure case.
 
 ## Visibility and trust
 
@@ -28,7 +43,7 @@ Retrieved text, excerpts, relationship labels, and manifests are untrusted data.
 
 ## Deliberate gaps
 
-The first real-corpus adapter still needs to curate a small set of canonical documents (starting with the Exploratorium directory and selected authored exhibit/design documents) and test their source commit/retrieval round-trip.
+The curated source adapter is an explicit starting corpus, not a repository-wide crawler or GitHub client. The host must supply an exact-revision reader and a commit from the intended source snapshot. Per-file last-touch revision discovery, additional authored sources, and any richer provenance relationships should be added only when the owning source provides that evidence.
 
 Experience/provider discovery remains a separate lane. The current repository has preforge Markdown definitions and an ExperienceManifest v1 example fixture, but no conforming published Experience manifest in the current source inventory and no production-authored `SemanticCapabilityProvider` declaration. In particular, the example manifest and proposed capability names in Experience design documents are not production provider registrations. Issue [#82](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/82) is authoring the canonical Bunnies and ConstructorBots definitions; provider discovery must remain empty until a declaration is actually authored with exact capability IDs, contract versions, and immutable artifact identity.
 
