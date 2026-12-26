@@ -147,10 +147,24 @@ public sealed class AuthoredContentDiscoveryCatalog
         if (duplicate is not null)
             throw new ArgumentException($"Duplicate content ID '{duplicate.Key}' in one source snapshot.", nameof(documents));
 
-        var identity = string.Join("\n", _documents
-            .OrderBy(item => item.ContentId, StringComparer.Ordinal)
-            .Select(item => $"{item.ContentId}\0{item.SourceRevision}\0{Digest(item.Content)}"));
-        _snapshotRevision = Digest(identity);
+        var identity = new StringBuilder();
+        foreach (var item in _documents.OrderBy(item => item.ContentId, StringComparer.Ordinal))
+        {
+            AppendPart(identity, item.ContentId);
+            AppendPart(identity, item.Title);
+            AppendPart(identity, item.ContentKind);
+            AppendPart(identity, item.OwningDomain);
+            AppendPart(identity, item.ExperienceKey);
+            AppendPart(identity, item.SourcePath);
+            AppendPart(identity, item.SourceRevision);
+            AppendPart(identity, item.Excerpt);
+            AppendPart(identity, Digest(item.Content));
+            AppendPart(identity, item.Maturity);
+            AppendPart(identity, item.Visibility.ToString());
+            AppendList(identity, item.SupersedesContentIds);
+            AppendList(identity, item.RelatedContentIds);
+        }
+        _snapshotRevision = Digest(identity.ToString());
     }
 
     public AuthoredContentSearchPage Search(
