@@ -23,15 +23,15 @@ flowchart TD
 
 An Experience defines what is being experienced; WebApp, AnyApp, and VR are different manifestations of that shared experience—not separate definitions of it.
 
-### Featured: Holiday Sudoku — Experiences Observatory
+### Featured: Christmas Sudoku — Experiences Observatory
 
-[Play Holiday Sudoku](docs/site/sudoku/index.html) · [Logic Puzzles domain contract](src/LogicPuzzles/README.md) · [FSM_API semantic-group adapter](src/LogicPuzzles.FsmApi/README.md)
+[Play Christmas Sudoku](docs/site/sudoku/index.html) · [Logic Puzzles domain contract](src/LogicPuzzles/README.md) · [FSM_API semantic-group adapter](src/LogicPuzzles.FsmApi/README.md)
 
-Holiday Sudoku is the first featured browser manifestation of the Logic Puzzles Experience. The primary static browser board still owns its local player-entry and presentation behavior; it is not yet bound to the C# `SudokuGame` session. The companion [C# Domain Lab](https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuDomainLab.razor), hosted by WebPage at `/experiences/observatory/sudoku/domain/`, consumes this repository's LogicPuzzles source project and presents a deterministic variant, explainable single-step deductions, and immutable history from `SudokuDeductionSession`. This is a real browser-to-C# domain integration, but it is not yet one shared session with the primary board. The C# project remains the host-independent source for validated puzzle definitions, Sudoku-preserving variants, uniqueness checks, player-entry rules, derived candidates, independent pencil marks, and explainable naked/hidden-single deductions with explicit apply/preview history.
+Christmas Sudoku is the first featured browser manifestation of the Logic Puzzles Experience. The primary static browser board still owns its local player-entry and presentation behavior; it is not yet bound to the C# `SudokuGame` session. The companion [C# Domain Lab](https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuDomainLab.razor), hosted by WebPage at `/experiences/observatory/sudoku/domain/`, consumes this repository's LogicPuzzles source project and presents a deterministic variant, explainable single-step deductions, and immutable history from `SudokuDeductionSession`. This is a real browser-to-C# domain integration, but it is not yet one shared session with the primary board. The C# project remains the host-independent source for validated puzzle definitions, Sudoku-preserving variants, uniqueness checks, player-entry rules, derived candidates, independent pencil marks, and explainable naked/hidden-single deductions with explicit apply/preview history.
 
 The optional FSM_API adapter projects the nine-symbol semantic-group cycle into an integer-backed state machine. It does not own puzzle rules, browser timing, or rendering. The primary Observatory board's animated grouping cue remains browser-local; the companion C# Domain Lab currently exercises the deduction session, not the FSM_API adapter. Passing domain or adapter tests must not be presented as proof that the primary board invokes those implementations.
 
-The boundary and remaining integration work are tracked in [the WebPage Holiday Sudoku showcase contract](https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md).
+The boundary and remaining integration work are tracked in [the WebPage Christmas Sudoku showcase contract](https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md).
 
 ## Workshop visitor journey and structural drift
 
