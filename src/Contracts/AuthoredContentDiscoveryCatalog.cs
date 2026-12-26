@@ -84,6 +84,7 @@ public sealed record AuthoredContentSearchHit(
     string? ExperienceKey,
     string SourcePath,
     string SourceRevision,
+    string ContentSha256,
     string Excerpt,
     string Maturity,
     AuthoredContentVisibility Visibility,
@@ -242,7 +243,7 @@ public sealed class AuthoredContentDiscoveryCatalog
 
     private static AuthoredContentSearchHit ToHit(AuthoredContentDocument item) =>
         new(item.ContentId, item.Title, item.ContentKind, item.OwningDomain, item.ExperienceKey,
-            item.SourcePath, item.SourceRevision, item.Excerpt, item.Maturity, item.Visibility,
+            item.SourcePath, item.SourceRevision, Digest(item.Content), item.Excerpt, item.Maturity, item.Visibility,
             item.SupersedesContentIds.ToArray(), item.RelatedContentIds.ToArray());
 
     private int DecodeContinuation(string token, string queryHash)
