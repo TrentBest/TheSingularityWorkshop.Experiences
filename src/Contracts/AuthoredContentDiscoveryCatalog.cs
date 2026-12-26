@@ -41,7 +41,7 @@ public sealed record AuthoredContentDocument
         Require(Maturity, nameof(Maturity), 80);
         if (ExperienceKey is not null)
             Require(ExperienceKey, nameof(ExperienceKey), 160);
-        if (string.IsNullOrWhiteSpace(Excerpt) || Excerpt.Length > 1200)
+        if (Excerpt is null || string.IsNullOrWhiteSpace(Excerpt) || Excerpt.Length > 1200)
             throw new ArgumentException("Excerpt must contain 1–1200 characters.");
         if (Content is null || string.IsNullOrWhiteSpace(Content) || Encoding.UTF8.GetByteCount(Content) > 1_000_000)
             throw new ArgumentException("Content must contain 1–1,000,000 UTF-8 bytes.");
@@ -67,7 +67,7 @@ public sealed record AuthoredContentDocument
     }
 
     private static bool IsRevision(string value) =>
-        value is not null && value.Length is 40 or 64 && value.All(Uri.IsHexDigit);
+        value is not null && (value.Length is 40 or 64) && value.All(Uri.IsHexDigit);
 }
 
 public sealed record AuthoredContentSearchRequest(
@@ -273,6 +273,19 @@ public sealed class AuthoredContentDiscoveryCatalog
 
     private static string Base64UrlEncode(byte[] value) =>
         Convert.ToBase64String(value).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+
+    private static void AppendPart(StringBuilder builder, string? value)
+    {
+        var part = value ?? string.Empty;
+        builder.Append(part.Length).Append(':').Append(part);
+    }
+
+    private static void AppendList(StringBuilder builder, IReadOnlyList<string> values)
+    {
+        builder.Append(values.Count).Append(':');
+        foreach (var value in values.OrderBy(item => item, StringComparer.Ordinal))
+            AppendPart(builder, value);
+    }
 
     private static string Digest(string value) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
