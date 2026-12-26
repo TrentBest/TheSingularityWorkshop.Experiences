@@ -176,7 +176,7 @@ jobs:
           extractor.feed(page)
           if not extractor.parts:
               raise SystemExit("Model Railway browser module script is missing.")
-          Path("/tmp/model-railway-page.mjs").write_text("\\n".join(extractor.parts), encoding="utf-8")
+          Path("/tmp/model-railway-page.mjs").write_text("\n".join(extractor.parts), encoding="utf-8")
           PY
           node --check /tmp/model-railway-page.mjs
       - name: Verify the Physics-owned HO train observation bridge
