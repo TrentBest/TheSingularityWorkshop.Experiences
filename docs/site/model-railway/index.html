@@ -75,6 +75,10 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <strong id="physics-distance">— m</strong>
 <div class="readout"><span>Physics speed</span><span id="physics-speed">— m/s</span></div>
 <div class="readout"><span>Wheel slip</span><strong id="physics-slip">—</strong></div>
+<div class="readout"><span>Motor current</span><strong id="physics-current">— A</strong></div>
+<div class="readout"><span>Actual tractive force</span><strong id="physics-traction">— N</strong></div>
+<div class="readout"><span>Adhesion headroom</span><strong id="physics-adhesion">— N</strong></div>
+<div class="readout"><span>Energy consumed</span><strong id="physics-energy">— J</strong></div>
 <div class="note" id="physics-provenance">Loading Physics-owned observation trace…</div>
 </div>
 </aside>
@@ -309,6 +313,12 @@ try {
   document.getElementById("physics-distance").textContent = finalPhysics.state.distanceMetres.toFixed(4) + " m";
   document.getElementById("physics-speed").textContent = finalPhysics.state.speedMetresPerSecond.toFixed(4) + " m/s";
   document.getElementById("physics-slip").textContent = finalPhysics.isWheelSlipping ? "YES" : "NO";
+  document.getElementById("physics-current").textContent = finalPhysics.supplyCurrentAmperes.toFixed(3) + " A";
+  document.getElementById("physics-traction").textContent = finalPhysics.actualTractiveForceNewtons.toFixed(3) + " N";
+  document.getElementById("physics-adhesion").textContent =
+    (finalPhysics.adhesionLimitNewtons - Math.abs(finalPhysics.actualTractiveForceNewtons)).toFixed(3) + " N";
+  document.getElementById("physics-energy").textContent =
+    finalPhysics.state.electricalEnergyConsumedJoules.toFixed(4) + " J";
   document.getElementById("physics-provenance").textContent =
     physicsTrace.parameterMaturity + " · " + physicsTrace.parameterSetId + " · Physics source solver";
   if (manifest.schema !== "singularity.model-railway-browser-manifest.v1" || manifest.layoutId !== "starter-ho-" + layoutId) throw new Error("Unsupported or mismatched railway layout manifest.");
