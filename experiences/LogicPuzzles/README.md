@@ -6,7 +6,7 @@ Logic Puzzles is an Experience family in the Experiences Observatory. Its first 
 
 ## Try it
 
-Open the [Holiday Sudoku prototype](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
+Open the [Christmas Sudoku experience](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
 
 The Christmas Sudoku page has its own silent exhibit overture: the nine Christmas symbol identities assemble into a 3×3 constellation before the player enters the board. Enter, Skip, Escape, and Replay are available; visitors who prefer reduced motion go directly to the puzzle. This is a game-specific introduction beneath the repository-wide Observatory arrival, not a competing root scene.
 
