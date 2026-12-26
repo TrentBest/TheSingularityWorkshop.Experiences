@@ -39,6 +39,7 @@ public sealed class AuthoredContentDiscoveryCatalogTests
         var hit = Assert.Single(page.Items);
         Assert.Equal("foundry", hit.ContentId);
         Assert.Equal(RevisionA, hit.SourceRevision);
+        Assert.Matches("^[a-f0-9]{64}$", hit.ContentSha256);
         Assert.Equal("Short excerpt for foundry.", hit.Excerpt);
         Assert.DoesNotContain("Complete authored content", hit.Excerpt);
         Assert.Null(page.ContinuationToken);
