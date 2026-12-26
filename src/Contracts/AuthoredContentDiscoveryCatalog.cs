@@ -43,7 +43,7 @@ public sealed record AuthoredContentDocument
             Require(ExperienceKey, nameof(ExperienceKey), 160);
         if (string.IsNullOrWhiteSpace(Excerpt) || Excerpt.Length > 1200)
             throw new ArgumentException("Excerpt must contain 1–1200 characters.");
-        if (string.IsNullOrWhiteSpace(Content) || Encoding.UTF8.GetByteCount(Content) > 1_000_000)
+        if (Content is null || string.IsNullOrWhiteSpace(Content) || Encoding.UTF8.GetByteCount(Content) > 1_000_000)
             throw new ArgumentException("Content must contain 1–1,000,000 UTF-8 bytes.");
         if (!IsRevision(SourceRevision))
             throw new ArgumentException("Source revision must be a 40- or 64-character hexadecimal commit identity.");
@@ -61,13 +61,13 @@ public sealed record AuthoredContentDocument
 
     private static void Require(string value, string name, int maximum)
     {
-        if (string.IsNullOrWhiteSpace(value) || value.Length > maximum ||
+        if (value is null || string.IsNullOrWhiteSpace(value) || value.Length > maximum ||
             !string.Equals(value, value.Trim(), StringComparison.Ordinal) || value.Any(char.IsControl))
             throw new ArgumentException($"{name} must be non-empty, trimmed, and no longer than {maximum} characters.");
     }
 
     private static bool IsRevision(string value) =>
-        value.Length is 40 or 64 && value.All(Uri.IsHexDigit);
+        value is not null && value.Length is 40 or 64 && value.All(Uri.IsHexDigit);
 }
 
 public sealed record AuthoredContentSearchRequest(
@@ -119,13 +119,21 @@ public sealed record AuthoredContentRetrievalResult(
 public sealed class AuthoredContentDiscoveryCatalog
 {
     public const int MaximumPageSize = 50;
+    public const int MaximumCorpusDocuments = 10_000;
     private readonly AuthoredContentDocument[] _documents;
     private readonly string _snapshotRevision;
 
     public AuthoredContentDiscoveryCatalog(IEnumerable<AuthoredContentDocument> documents)
     {
         ArgumentNullException.ThrowIfNull(documents);
-        _documents = documents.ToArray();
+        var suppliedDocuments = documents.ToArray();
+        if (suppliedDocuments.Length > MaximumCorpusDocuments)
+            throw new ArgumentException($"A source snapshot cannot exceed {MaximumCorpusDocuments} documents.", nameof(documents));
+        _documents = suppliedDocuments.Select(document => document is null ? null! : document with
+        {
+            SupersedesContentIds = document.SupersedesContentIds?.ToArray() ?? null!,
+            RelatedContentIds = document.RelatedContentIds?.ToArray() ?? null!
+        }).ToArray();
         foreach (var document in _documents)
         {
             if (document is null)
