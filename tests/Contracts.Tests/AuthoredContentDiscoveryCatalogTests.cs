@@ -117,6 +117,7 @@ public sealed class AuthoredContentDiscoveryCatalogTests
         var catalog = new AuthoredContentDiscoveryCatalog(
             [Document("public"), Document("restricted", visibility: AuthoredContentVisibility.Restricted)]);
 
+        Assert.Equal(AuthoredContentVisibility.Public, new AuthoredContentSearchRequest().MaximumVisibility);
         var publicPage = catalog.Search(new AuthoredContentSearchRequest());
         var restrictedPage = catalog.Search(new AuthoredContentSearchRequest(
             MaximumVisibility: AuthoredContentVisibility.Restricted));
