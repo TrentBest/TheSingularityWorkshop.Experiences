@@ -81,7 +81,7 @@ public sealed class AuthoredContentDiscoveryCatalogTests
         var second = catalog.Search(new AuthoredContentSearchRequest(
             PageSize: 2, ContinuationToken: first.ContinuationToken));
 
-        Assert.Equal(["alpha", "bravo"], first.Items.Select(item => item.ContentId));
+        Assert.Equal(new[] { "alpha", "bravo" }, first.Items.Select(item => item.ContentId));
         Assert.Equal("charlie", Assert.Single(second.Items).ContentId);
         Assert.Null(second.ContinuationToken);
         Assert.Throws<ArgumentException>(() => catalog.Search(new AuthoredContentSearchRequest(
