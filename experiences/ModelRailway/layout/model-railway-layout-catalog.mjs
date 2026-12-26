@@ -83,6 +83,19 @@ function topologyPaths(topology,width,depth) {
   return paths;
 }
 
+function landscapeVariantPoint(point, landscapeId, width, depth) {
+  // Keep each landscape's industry sites attached to its own original track geometry.
+  if (landscapeId === "high-plains") return { ...point, x: width - point.x };
+  if (landscapeId === "industrial-riverfront") return { ...point, z: depth - point.z };
+  return { ...point };
+}
+
+function landscapeVariantTransform(landscapeId) {
+  if (landscapeId === "high-plains") return "mirror-x";
+  if (landscapeId === "industrial-riverfront") return "mirror-z";
+  return "identity";
+}
+
 function modulesFor(layoutId, count) {
   const columns = count === 1 ? 1 : count === 2 ? 2 : 2;
   const rows = Math.ceil(count / columns);
@@ -124,8 +137,8 @@ export function createModelRailwayLayoutCatalog() {
       provenance:{kind:"original-workshop-design",researchSourceIds:RESEARCH_SOURCES.map(source=>source.sourceId),statement:"Original operating concept and module specification; research sources are inspiration and taxonomy references, not copied track plans."},
       footprint:{moduleCount:count,columns,rows,widthMetres:columns*MODULE.widthMetres,depthMetres:rows*MODULE.depthMetres,deckHeightMetres:MODULE.deckHeightMetres,moduleStandard:MODULE},
       modules,
-      trackTopology:{schema:"singularity.model-railway-track-topology.v1",geometryStatus:"schematic-centerlines-awaiting-track-asset-compilation",tracks:topologyPaths(operation.topology,columns*MODULE.widthMetres,rows*MODULE.depthMetres)},
-      industrySites:operation.industries.map((industry,index)=>({industryId:layoutId+".industry-"+String(index+1).padStart(2,"0"),kind:industry,positionMetres:{x:(0.18+(index%3)*0.3)*columns*MODULE.widthMetres,y:0,z:(0.24+Math.floor(index/3)*0.24)*rows*MODULE.depthMetres}})),
+      trackTopology:{schema:"singularity.model-railway-track-topology.v1",geometryStatus:"schematic-centerlines-awaiting-track-asset-compilation",variantTransform:landscapeVariantTransform(landscape.id),tracks:topologyPaths(operation.topology,columns*MODULE.widthMetres,rows*MODULE.depthMetres).map(track=>({...track,points:track.points.map(point=>landscapeVariantPoint(point,landscape.id,columns*MODULE.widthMetres,rows*MODULE.depthMetres))}))},
+      industrySites:operation.industries.map((industry,index)=>({industryId:layoutId+".industry-"+String(index+1).padStart(2,"0"),kind:industry,positionMetres:landscapeVariantPoint({x:(0.18+(index%3)*0.3)*columns*MODULE.widthMetres,y:0,z:(0.24+Math.floor(index/3)*0.24)*rows*MODULE.depthMetres},landscape.id,columns*MODULE.widthMetres,rows*MODULE.depthMetres)})),
       operatingConcept:{operationId:operation.id,label:operation.label,mode:operation.operation,topology:operation.topology,story:operation.story},
       scenery:{landscapeId:landscape.id,label:landscape.label,terrain:landscape.terrain,tags:landscape.sceneryTags},
       industries:[...operation.industries],
