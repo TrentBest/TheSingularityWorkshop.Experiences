@@ -33,7 +33,7 @@ Each entry has an authored stable content ID, title, content kind, owning domain
 
 `IAuthoredContentRevisionReader` is the host boundary for reading one repository-relative path at one exact commit. `LoadAsync` requests each curated path at its declared revision, derives a bounded excerpt from the returned content, and builds the catalog only after every source file is available. If any exact-revision read is unavailable, the entire load fails with `AuthoredContentSourceRevisionUnavailableException`; it does not fall forward to the current branch or silently publish a partial corpus.
 
-The adapter has no network or filesystem implementation. A host supplies the revision reader appropriate to its repository access model. Tests use a deterministic reader fixture to prove the four-path query → exact-revision retrieval round-trip and the no-fallback failure case.
+The Experiences adapter has no network or filesystem implementation. AnyApp now supplies the host-side `GitHubRawAuthoredContentRevisionReader`, which implements `IAuthoredContentRevisionReader` for this public repository at exact commit SHAs. It validates repository-relative paths, streams at most 1 MiB, rejects invalid UTF-8, and propagates HTTP failures/cancellation. AnyApp's tests use deterministic HTTP fixtures to prove the curated four-path source → bounded query → exact-revision retrieval round-trip; this is not a live production endpoint or LLM tool. See [AnyApp's host adapter guide](https://github.com/TrentBest/AnyApp/blob/development/docs/AUTHORED_CONTENT_DISCOVERY.md).
 
 ## Visibility and trust
 
@@ -43,7 +43,7 @@ Retrieved text, excerpts, relationship labels, and manifests are untrusted data.
 
 ## Deliberate gaps
 
-The curated source adapter is an explicit starting corpus, not a repository-wide crawler or GitHub client. The host must supply an exact-revision reader and a commit from the intended source snapshot. Per-file last-touch revision discovery, additional authored sources, and any richer provenance relationships should be added only when the owning source provides that evidence.
+The curated source adapter is an explicit starting corpus, not a repository-wide crawler or GitHub client. AnyApp's current reader is limited to this public repository, and the caller must supply the exact commit from the intended source snapshot; it does not resolve private content or choose a moving branch. Per-file last-touch revision discovery, additional authored sources, and any richer provenance relationships should be added only when the owning source provides that evidence.
 
 Experience/provider discovery remains a separate lane. The current repository has preforge Markdown definitions and an ExperienceManifest v1 example fixture, but no conforming published Experience manifest in the current source inventory and no production-authored `SemanticCapabilityProvider` declaration. In particular, the example manifest and proposed capability names in Experience design documents are not production provider registrations. Issue [#82](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/82) is authoring the canonical Bunnies and ConstructorBots definitions; provider discovery must remain empty until a declaration is actually authored with exact capability IDs, contract versions, and immutable artifact identity.
 
