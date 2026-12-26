@@ -213,7 +213,7 @@ const manifest={
     moduleBoundariesMetres:benchwork.moduleBoundariesMetres,evidenceClass:benchwork.evidenceClass
   },
   route:simulation.layout.route.map(point=>({...point,x:point.x+activeOrigin.x,z:point.z+activeOrigin.z})),
-  consist:simulation.layout.consist.map(item=>{const entityIdentity=entityIdentityByKey.get(activeInstallation.layoutId+"."+item.carId);if(entityIdentity===undefined)throw new Error("Consist car has no exported semantic entity identity: "+item.carId);return {...item,entityIdentity};}),
+  consist:simulation.layout.consist.map(item=>{const entityIdentity=entityIdentityByKey.get(activeInstallation.layoutId+"."+item.stockId);if(entityIdentity===undefined)throw new Error("Consist car has no exported semantic entity identity: "+item.carId);return {...item,entityIdentity};}),
   trainId:initial.trainId,
   physics:{
     fixedStepSeconds:1/60,supplyVoltageVolts:12,supplyCurrentLimitAmperes:0.5,gradeRadians:0,
