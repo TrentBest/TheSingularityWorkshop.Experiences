@@ -198,7 +198,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts docs/site/model-railway/runtime
-          node --input-type=module -e 'import { writeFile } from "node:fs/promises"; import { createModelRailwayLayoutCatalog, validateModelRailwayLayoutCatalog } from "./experiences/ModelRailway/layout/model-railway-layout-catalog.mjs"; const catalog = createModelRailwayLayoutCatalog(); const validation = validateModelRailwayLayoutCatalog(catalog); if (!validation.valid) throw new Error(validation.errors.join("\\n")); await writeFile("docs/site/model-railway/layout-catalog.json", JSON.stringify(catalog, null, 2) + "\\n");'
+          node --input-type=module -e 'import { writeFile } from "node:fs/promises"; import { createModelRailwayLayoutCatalog, validateModelRailwayLayoutCatalog } from "./experiences/ModelRailway/layout/model-railway-layout-catalog.mjs"; const catalog = createModelRailwayLayoutCatalog(); const validation = validateModelRailwayLayoutCatalog(catalog); if (!validation.valid) throw new Error(validation.errors.join("\n")); await writeFile("docs/site/model-railway/layout-catalog.json", JSON.stringify(catalog, null, 2) + "\n");'
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           for layout in oval figure-eight over-under; do
             node experiences/ModelRailway/layout/create-model-railway-showcase-input.mjs "artifacts/model-railway-frame-input-$layout.json" "docs/site/model-railway/railway-manifest-$layout.json" "$layout"
