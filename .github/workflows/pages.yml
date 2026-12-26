@@ -34,6 +34,12 @@ jobs:
           repository: TrentBest/FSM_API
           ref: development
           path: FSM_API
+      - name: Check out MicroBundleDomain development source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: TheSingularityWorkshop.MicroBundleDomain
       - name: Check out GUI development source for Museum world surfaces
         uses: actions/checkout@v4
         with:
