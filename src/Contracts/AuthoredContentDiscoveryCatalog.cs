@@ -74,7 +74,14 @@ public sealed record AuthoredContentSearchRequest(
     string? Query = null,
     int PageSize = 10,
     string? ContinuationToken = null,
-    AuthoredContentVisibility MaximumVisibility = AuthoredContentVisibility.Public);
+    AuthoredContentVisibility MaximumVisibility = AuthoredContentVisibility.Public)
+{
+    // Make the safe default explicit even for call sites that use target-typed new().
+    public AuthoredContentSearchRequest()
+        : this(null, 10, null, AuthoredContentVisibility.Public)
+    {
+    }
+}
 
 public sealed record AuthoredContentSearchHit(
     string ContentId,
