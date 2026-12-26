@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRailwayFreightPlan } from "./model-railway-freight-plan.mjs";
+import { createRailwayFreightSession } from "./model-railway-freight-session.mjs";
 
 const square = [
   { x: 0, z: 0 }, { x: 10, z: 0 }, { x: 10, z: 10 }, { x: 0, z: 10 }
@@ -26,4 +27,28 @@ test("freight plan is deterministic for an identical manifest route", () => {
     createRailwayFreightPlan({ route: square, trainId: "train-01" }),
     createRailwayFreightPlan({ route: square, trainId: "train-01" })
   );
+});
+
+test("route-derived freight plan drives a complete timber pickup and delivery", () => {
+  const plan = createRailwayFreightPlan({ route: square, trainId: "manifest-train" });
+  const session = createRailwayFreightSession(plan);
+  assert.deepEqual(session.advance(0).arrivals, []);
+  const pickup = session.advance(plan.routeLengthMetres * 0.25).arrivals[0];
+  assert.equal(pickup.locationId, "timber-mill");
+  const loaded = session.load({
+    arrivalEventId: pickup.eventId,
+    eventId: "manifest-train:lumber-load:1",
+    ...plan.transfer
+  });
+  assert.equal(loaded.cars[0].loads[0].quantity, plan.transfer.quantity);
+  session.depart(pickup.eventId);
+  const delivery = session.advance(plan.routeLengthMetres * 0.7).arrivals[0];
+  assert.equal(delivery.locationId, "building-supply");
+  const unloaded = session.unload({
+    arrivalEventId: delivery.eventId,
+    eventId: "manifest-train:lumber-unload:2",
+    ...plan.transfer
+  });
+  assert.equal(unloaded.cars[0].loads.length, 0);
+  assert.equal(unloaded.locations.find(item => item.locationId === "building-supply").inventory.lumber, plan.transfer.quantity);
 });
