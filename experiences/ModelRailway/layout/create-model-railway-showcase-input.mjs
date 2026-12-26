@@ -124,7 +124,9 @@ for(let index=0;index<installations.length;index++){
     worldTransform:translated([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],origin),detailTiers:everyTier
   });
   for(const part of createRailwayBenchworkRenderParts(installation.benchwork)){
-    addPart({...part,worldTransform:translated(part.worldTransform,origin)});
+    // Each physical table owns one stable semantic benchwork entity. The renderer
+    // rejects reuse of one numeric entity identity for multiple source entities.
+    addPart({...part,entityIdentity:entityBase+1,worldTransform:translated(part.worldTransform,origin)});
   }
   for(let vehicleIndex=0;vehicleIndex<state.vehicles.length;vehicleIndex++){
     const vehicle=state.vehicles[vehicleIndex];
