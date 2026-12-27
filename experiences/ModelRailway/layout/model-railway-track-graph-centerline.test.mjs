@@ -47,6 +47,22 @@ function fixture(rotationRadians = 0) {
   return { layout, route, geometryBindings };
 }
 
+test("rejects a zero-step route instead of emitting an unusable empty centreline", () => {
+  const { layout } = fixture();
+  const emptyRoute = {
+    schema: "singularity.model-railway-track-graph-route.v1",
+    layoutRevision: layout.revision,
+    startPlacementId: "a",
+    startEntryPortId: "west",
+    destinationPlacementId: "a",
+    steps: [],
+  };
+  assert.throws(
+    () => compileTrackGraphRouteCenterline(layout, emptyRoute, []),
+    /at least one traversed track edge/,
+  );
+});
+
 test("compiles a graph edge into world-space authored centreline points", () => {
   const { layout, route, geometryBindings } = fixture();
   const compiled = compileTrackGraphRouteCenterline(layout, route, geometryBindings);
