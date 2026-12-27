@@ -141,6 +141,7 @@ function addInstallationBox(installation,partKey,role,materialKey,center,size,pa
 }
 
 const manifestInstallations=[];
+const manifestFreightVisuals=[];
 for(let index=0;index<installations.length;index++){
   const installation=installations[index];
   const entityBase=1000+index*100;
@@ -181,6 +182,34 @@ for(let index=0;index<installations.length;index++){
       });
     }
   }
+  // Four independently addressable lumber bundles are authored as Renderer geometry.
+  // The live freight snapshot controls their transforms; empty cars keep them hidden.
+  if(installation.active){
+    const freightCar=state.vehicles.find(vehicle=>vehicle.carId==="starter-boxcar-01");
+    if(!freightCar)throw new Error("The active consist is missing its freight flatcar.");
+    for(let bundleIndex=0;bundleIndex<4;bundleIndex++){
+      const geometry=box({x:0.048,y:0.008,z:0.013});
+      const entityIdentity=entityBase+70+bundleIndex;
+      const localPosition={
+        x:bundleIndex%2===0?-0.026:0.026,
+        y:0.029,
+        z:bundleIndex<2?-0.0065:0.0065
+      };
+      addPart({
+        entityKey:"freight-cargo:"+installation.layoutId+":"+freightCar.carId+":lumber:"+bundleIndex,
+        entityIdentity,partKey:"lumber-bundle",partIdentity:1,
+        semanticRole:"freight-cargo-lumber",materialKey:"benchwork-lumber",
+        positions:geometry.positions,indices:geometry.indices,
+        worldTransform:[1,0,0,0,0,1,0,0,0,0,1,0,0,-10,0,1],
+        detailTiers:["near","mid"]
+      });
+      manifestFreightVisuals.push({
+        carId:freightCar.carId,entityIdentity,bundleIndex,localPosition,
+        cargoType:"lumber",unitName:"bundle"
+      });
+    }
+  }
+
   // A walk-up control console is physically attached to the visitor-facing edge
   // of every table. These are authored Renderer parts; the host binds their
   // semantic controls to FSM_UserIO and the Physics controller at runtime.
@@ -413,6 +442,7 @@ const manifest={
     moduleBoundariesMetres:benchwork.moduleBoundariesMetres,evidenceClass:benchwork.evidenceClass
   },
   route:simulation.layout.route.map(point=>({...point,x:point.x+activeOrigin.x,z:point.z+activeOrigin.z})),
+  freightVisuals:manifestFreightVisuals,
   consist:simulation.layout.consist.map(item=>{const entityIdentity=entityIdentityByKey.get(activeInstallation.layoutId+"."+item.stockId);if(entityIdentity===undefined)throw new Error("Consist car has no exported semantic entity identity: "+item.carId);return {...item,entityIdentity};}),
   trainId:initial.trainId,
   physics:{
