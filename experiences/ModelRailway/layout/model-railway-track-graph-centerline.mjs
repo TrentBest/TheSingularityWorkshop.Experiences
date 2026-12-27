@@ -1,5 +1,7 @@
 import { validateTrackLayout } from "./model-railway-layout.mjs";
 
+import { validateTrackLayout } from "./model-railway-layout.mjs";
+
 const finite = Number.isFinite;
 const distance3 = (a, b) => Math.hypot(
   a.x - b.x,
@@ -28,6 +30,8 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
   if (!graphRoute || graphRoute.schema !== "singularity.model-railway-track-graph-route.v1"
     || !Array.isArray(graphRoute.steps)) throw new TypeError("A validated track graph route is required.");
   if (graphRoute.layoutRevision !== layout.revision) throw new RangeError("Track graph route is stale for this layout revision.");
+  const layoutValidation = validateTrackLayout(layout);
+  if (!layoutValidation.valid) throw new RangeError("Cannot compile geometry for an invalid track layout.");
   if (!Array.isArray(geometryBindings)) throw new TypeError("Track geometry bindings must be an array.");
   if (!finite(endpointToleranceMetres) || endpointToleranceMetres <= 0) {
     throw new RangeError("Endpoint tolerance must be a finite positive distance.");
@@ -95,6 +99,11 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
     const entryPort = placement.definition.ports.find(port => port.id === step.entryPortId);
     const exitPort = placement.definition.ports.find(port => port.id === step.exitPortId);
     if (!entryPort || !exitPort) throw new RangeError("Graph route references an unknown piece connector.");
+    const connectedExit = layoutValidation.connections.get(step.fromPlacementId + "/" + step.exitPortId);
+    const expectedNext = step.toPlacementId + "/" + step.nextEntryPortId;
+    if (connectedExit !== expectedNext) {
+      throw new RangeError("Graph route exit does not match the physical layout connector graph.");
+    }
 
     const candidates = bindings.get(step.fromPlacementId) ?? [];
     const match = candidates.find(route =>
