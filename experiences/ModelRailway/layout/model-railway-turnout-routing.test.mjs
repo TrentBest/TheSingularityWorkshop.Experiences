@@ -4,6 +4,8 @@ import {
   createTurnoutDefinition,
   createTurnoutState,
   setTurnoutPosition,
+  reserveTurnoutForTrain,
+  releaseTurnoutFromTrain,
   resolveTurnoutTransition,
 } from "./model-railway-turnout-routing.mjs";
 
@@ -65,4 +67,34 @@ test("unknown entry ports and malformed states fail closed", () => {
   const state = createTurnoutState(definition);
   assert.throws(() => resolveTurnoutTransition(state, "platform"), /does not belong/);
   assert.throws(() => resolveTurnoutTransition(null, "approach"), /state is required/);
+});
+
+
+test("turnout reservations lock route changes and authorize only the owning train", () => {
+  const initial = createTurnoutState(definition);
+  const reserved = reserveTurnoutForTrain(initial, "freight-01", { expectedRevision: 1 });
+  assert.equal(reserved.revision, 2);
+  assert.deepEqual(reserved.occupancy, { trainId: "freight-01" });
+  assert.equal(reserveTurnoutForTrain(reserved, "freight-01"), reserved);
+  assert.throws(() => reserveTurnoutForTrain(reserved, "passenger-02"), /another train/);
+  assert.throws(() => setTurnoutPosition(reserved, "diverging"), /occupied by a train/);
+  assert.throws(() => resolveTurnoutTransition(reserved, "approach"), /reserved by another train/);
+  assert.equal(resolveTurnoutTransition(reserved, "approach", { trainId: "freight-01" }).exitPortId, "mainline");
+  assert.throws(() => resolveTurnoutTransition(reserved, "approach", { trainId: "passenger-02" }), /reserved by another train/);
+  assert.throws(() => releaseTurnoutFromTrain(reserved, "passenger-02"), /reserving train/);
+  const released = releaseTurnoutFromTrain(reserved, "freight-01", { expectedRevision: 2 });
+  assert.equal(released.revision, 3);
+  assert.equal(released.occupancy, null);
+  assert.equal(setTurnoutPosition(released, "diverging").position, "diverging");
+  assert.equal(initial.occupancy, null);
+});
+
+test("turnout reservation and release reject stale revisions and preserve idempotence", () => {
+  const state = createTurnoutState(definition());
+  assert.throws(() => reserveTurnoutForTrain(state, "freight-01", { expectedRevision: 0 }), /stale/);
+  const reserved = reserveTurnoutForTrain(state, "freight-01");
+  assert.throws(() => releaseTurnoutFromTrain(reserved, "freight-01", { expectedRevision: 1 }), /stale/);
+  const released = releaseTurnoutFromTrain(reserved, "freight-01");
+  assert.equal(releaseTurnoutFromTrain(released, "freight-01"), released);
+  assert.throws(() => reserveTurnoutForTrain(state, " "), /non-empty string/);
 });
