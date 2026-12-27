@@ -36,7 +36,7 @@ test("HO curve samples a true constant-radius arc and places its exit tangent", 
   const endpoint = piece.centerline.at(-1);
   assert.ok(Math.abs(endpoint.x + 0.4572 * (1 - Math.cos(Math.PI / 6))) < 1e-12);
   assert.ok(Math.abs(endpoint.z - 0.4572 * Math.sin(Math.PI / 6)) < 1e-12);
-  assert.ok(Math.abs(piece.definition.ports[1].headingRadians + Math.PI / 6) < 1e-12);
+  assert.ok(Math.abs(piece.definition.ports[1].headingRadians - (2 * Math.PI - Math.PI / 6)) < 1e-12);
   for (const point of piece.centerline) {
     const radialDistance = Math.hypot(point.x + 0.4572, point.z);
     assert.ok(Math.abs(radialDistance - 0.4572) < 1e-12);
