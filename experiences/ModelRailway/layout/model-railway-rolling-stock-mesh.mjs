@@ -64,11 +64,14 @@ export function createHoRollingStockMesh({
   gaugeMetres = 0.0165,
   axleInsetMetres = 0.022,
   windowCount = 4,
+  freightCarStyle = "boxcar",
 }) {
   if (typeof stockId !== "string" || !/^[a-z0-9][a-z0-9._-]+$/.test(stockId)) {
     throw new TypeError("Stock identity must be a stable normalized slug.");
   }
   if (!["locomotive","freight-car","passenger-car"].includes(kind)) throw new RangeError("Unsupported rolling-stock kind.");
+  if (!["boxcar", "flatcar"].includes(freightCarStyle)) throw new RangeError("Unsupported freight-car style.");
+  if (kind !== "freight-car" && freightCarStyle !== "boxcar") throw new RangeError("Freight-car style applies only to freight cars.");
   for (const [value,name] of [
     [lengthMetres,"Length"],[widthMetres,"Width"],[heightMetres,"Height"],
     [wheelRadiusMetres,"Wheel radius"],[wheelThicknessMetres,"Wheel thickness"],
@@ -87,8 +90,18 @@ export function createHoRollingStockMesh({
   const bodyCenterY=bodyBottom+bodyHeight/2;
   const parts=[];
   addPart(parts,"underframe","underframe","dark-metal",["near","mid"],g=>appendBox(g,{x:0,y:bodyBottom,z:0},[lengthMetres*0.82,heightMetres*0.12,widthMetres*0.82]));
-  addPart(parts,"body-shell","car-body","painted-metal",["near","mid","far"],g=>appendBox(g,{x:0,y:bodyCenterY,z:0},[lengthMetres*0.94,bodyHeight,widthMetres*0.94]));
-  addPart(parts,"roof","roof","roof-finish",["near","mid","far"],g=>appendBox(g,{x:0,y:bodyBottom+bodyHeight+heightMetres*0.025,z:0},[lengthMetres*0.96,heightMetres*0.05,widthMetres*0.96]));
+  if (kind === "freight-car" && freightCarStyle === "flatcar") {
+    addPart(parts,"deck","freight-deck","benchwork-lumber",["near","mid","far"],g=>{
+      for(let index=0;index<5;index++) appendBox(g,{x:0,y:bodyBottom+heightMetres*0.12,z:-halfW*0.72+index*(widthMetres*0.36)},[lengthMetres*0.94,heightMetres*0.12,widthMetres*0.19]);
+    });
+    addPart(parts,"stake-pockets","freight-stake-pocket","dark-metal",["near","mid"],g=>{
+      for(const x of [-halfL*0.34,0,halfL*0.34]) for(const side of [-1,1])
+        appendBox(g,{x,y:bodyBottom+heightMetres*0.18,z:side*halfW*0.86},[lengthMetres*0.035,heightMetres*0.35,heightMetres*0.09]);
+    });
+  } else {
+    addPart(parts,"body-shell","car-body","painted-metal",["near","mid","far"],g=>appendBox(g,{x:0,y:bodyCenterY,z:0},[lengthMetres*0.94,bodyHeight,widthMetres*0.94]));
+    addPart(parts,"roof","roof","roof-finish",["near","mid","far"],g=>appendBox(g,{x:0,y:bodyBottom+bodyHeight+heightMetres*0.025,z:0},[lengthMetres*0.96,heightMetres*0.05,widthMetres*0.96]));
+  }
   if (kind==="locomotive") {
     addPart(parts,"cab","locomotive-cab","painted-metal",["near","mid","far"],g=>{
       appendBox(g,{x:halfL*0.53,y:bodyCenterY+bodyHeight*0.47,z:0},[lengthMetres*0.28,bodyHeight*0.9,widthMetres*0.92]);
@@ -109,11 +122,13 @@ export function createHoRollingStockMesh({
       }
     });
   }
-  addPart(parts,"doors","door","painted-metal",["near"],g=>{
-    for(const x of [-halfL*0.66,halfL*0.66]) for(const side of [-1,1]) {
-      appendBox(g,{x,y:bodyCenterY,z:side*halfW*0.952},[lengthMetres*0.1,bodyHeight*0.72,heightMetres*0.014]);
-    }
-  });
+  if (!(kind === "freight-car" && freightCarStyle === "flatcar")) {
+    addPart(parts,"doors","door","painted-metal",["near"],g=>{
+      for(const x of [-halfL*0.66,halfL*0.66]) for(const side of [-1,1]) {
+        appendBox(g,{x,y:bodyCenterY,z:side*halfW*0.952},[lengthMetres*0.1,bodyHeight*0.72,heightMetres*0.014]);
+      }
+    });
+  }
   addPart(parts,"bogies","bogie-frame","dark-metal",["near","mid"],g=>{
     for(const x of [-halfL+axleInsetMetres,halfL-axleInsetMetres])
       appendBox(g,{x,y:wheelY,z:0},[lengthMetres*0.22,wheelRadiusMetres*0.8,gaugeMetres+wheelThicknessMetres*2]);
@@ -129,7 +144,7 @@ export function createHoRollingStockMesh({
   for(const part of parts) for(const tier of part.lods) tiers[tier].push(part.partId);
   return Object.freeze({
     schema:"singularity.model-railway-rolling-stock-mesh.v1",
-    stockId,kind,representationScale:"HO",coordinateFrame:"rolling-stock-local",spatialUnit:"metres",
+    stockId,kind,freightCarStyle:kind === "freight-car" ? freightCarStyle : null,representationScale:"HO",coordinateFrame:"rolling-stock-local",spatialUnit:"metres",
     dimensions:Object.freeze({lengthMetres,widthMetres,heightMetres,gaugeMetres,wheelRadiusMetres}),
     parts:Object.freeze(parts),
     detailTiers:Object.freeze(Object.fromEntries(Object.entries(tiers).map(([key,value])=>[key,Object.freeze(value)]))),
