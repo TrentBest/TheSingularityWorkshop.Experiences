@@ -1,8 +1,9 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createStarterRailwaySimulation } from "./model-railway-starter-layout.mjs";
 import { createRailwayBenchworkAssembly } from "./model-railway-benchwork.mjs";
 import { createRailwayBenchworkRenderParts } from "./model-railway-benchwork-render.mjs";
+import { createRailwayRetailDisplayParts } from "./model-railway-retail-display.mjs";
 
 const [inputPath, manifestPath, selectedLayoutId = "oval", selectedTableId] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
@@ -43,6 +44,7 @@ const materialIds = new Map([
   ["glass", 206], ["steel", 207], ["emissive-lens", 208],
   ["benchwork-lumber", 209], ["benchwork-plywood", 210],
   ["warehouse-concrete", 211], ["warehouse-steel", 212], ["warehouse-cladding", 213],
+  ["retail-box-cardboard", 214], ["retail-csx-blue", 215], ["retail-up-yellow", 216], ["retail-box-label", 217],
 ]);
 const colors = {
   "track-rail": [0.62, 0.69, 0.75, 1],
@@ -58,6 +60,10 @@ const colors = {
   "warehouse-concrete": [0.24, 0.28, 0.3, 1],
   "warehouse-steel": [0.18, 0.23, 0.27, 1],
   "warehouse-cladding": [0.3, 0.36, 0.39, 1],
+  "retail-box-cardboard": [0.11, 0.14, 0.18, 1],
+  "retail-csx-blue": [0.035, 0.16, 0.39, 1],
+  "retail-up-yellow": [0.86, 0.66, 0.12, 1],
+  "retail-box-label": [0.86, 0.85, 0.78, 1],
 };
 const parts=[];
 let geometryId=1000;
@@ -283,6 +289,24 @@ addShopFacadeBox("shop-fascia-left","hobby-shop-facade-frame","painted-metal",
 addShopFacadeBox("shop-fascia-right","hobby-shop-facade-frame","painted-metal",
   {x:warehouse.widthMetres-0.38,y:2.0,z:shopWallZ-0.16},{x:0.12,y:2.7,z:0.18});
 
+// Compile real, sourced HO package envelopes into inspectable display geometry.
+// This is a visual shelf presentation only; Economy still owns all commercial state.
+const [retailCatalogueText, retailPresentationText] = await Promise.all([
+  readFile(new URL("../catalog/model-railway-catalog.example.json", import.meta.url), "utf8"),
+  readFile(new URL("../catalog/model-railway-retail-presentation.v1.json", import.meta.url), "utf8")
+]);
+const retailDisplayScene = createRailwayRetailDisplayParts({
+  catalogue: JSON.parse(retailCatalogueText),
+  presentation: JSON.parse(retailPresentationText),
+  shopWallZ,
+  shopBayCount,
+  shopUsableWidth,
+  entryBayIndex: Math.floor(shopBayCount / 2),
+  shelfTopY: 0.94,
+  packageCenterZ: shopWallZ - 0.32
+});
+for (const retailPart of retailDisplayScene.parts) addPart(retailPart);
+
 const activeOrigin=activeInstallation.origin;
 const input={
   schema:"singularity.model-railway-render-input.v1",
@@ -309,7 +333,10 @@ const manifest={
     entryPositionMetres:{x:bayCenterX,y:0,z:shopWallZ},
     displayBayCount:shopBayCount,
     facadePartCount:shopFacadeParts.length,
-    decorationSurface:"shop-sign-band-and-display-bays",
+    retailDisplayPartCount:retailDisplayScene.parts.length,
+    retailDisplayCount:retailDisplayScene.displayCount,
+    retailDisplays:retailDisplayScene.displays,
+    decorationSurface:"shop-sign-band-and-sourced-boxed-locomotive-displays",
     inventoryIntegration:"consume-Economy-owned-shop-catalogue-and-asset-identities;no-local-duplicate-inventory"
   },
   controllers:{
@@ -333,7 +360,7 @@ const manifest={
     parameterSetId:"illustrative-ho-electric-v1",parameterMaturity:"Illustrative",
     evidenceClass:"Physics-owned-HoElectricTrainStepper-via-dotnet-webassembly"
   },
-  evidenceClass:"three-physical-railway-installations-with-mounted-controller-geometry;full-width-Economy-owned-Hobby-Shop-facade-boundary;active-train-uses-Physics-integrated-motion;Renderer-exports-warehouse-geometry"
+  evidenceClass:"three-physical-railway-installations-with-mounted-controller-geometry;full-width-Economy-owned-Hobby-Shop-facade-with-sourced-retail-package-proxies;active-train-uses-Physics-integrated-motion;Renderer-exports-warehouse-geometry"
 };
 await mkdir(dirname(resolve(inputPath)),{recursive:true});
 await mkdir(dirname(resolve(manifestPath)),{recursive:true});
