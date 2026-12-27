@@ -76,7 +76,7 @@ export function createStarterRailwayLayout({ layoutId = "oval", tableId } = {}) 
     }),
     consist: Object.freeze([
       Object.freeze({ stockId: "starter-diesel-01", kind: "locomotive", distanceBehindMetres: 0 }),
-      Object.freeze({ stockId: "starter-boxcar-01", kind: "freight-car", distanceBehindMetres: 0.16 }),
+      Object.freeze({ stockId: "starter-boxcar-01", kind: "freight-car", freightCarStyle: "flatcar", distanceBehindMetres: 0.16 }),
       Object.freeze({ stockId: "starter-caboose-01", kind: "freight-car", distanceBehindMetres: 0.32 }),
     ]),
     evidenceClass: "authored-parametric-ho-route-fitted-to-physical-table-not-a-manufacturer-track-plan",
@@ -93,6 +93,7 @@ export function createStarterRailwaySimulation({ layoutId = "oval", tableId = TA
     widthMetres: 0.035,
     heightMetres: vehicle.kind === "locomotive" ? 0.052 : 0.045,
     windowCount: vehicle.kind === "locomotive" ? 2 : 0,
+    freightCarStyle: vehicle.freightCarStyle ?? "boxcar",
   }));
   const controller = createTrainController({
     route: layout.route,
