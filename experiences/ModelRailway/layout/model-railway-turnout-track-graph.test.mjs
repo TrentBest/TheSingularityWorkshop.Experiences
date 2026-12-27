@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createTrackPieceDefinition, createTrackLayout } from "./model-railway-layout.mjs";
 import { createTurnoutDefinition, createTurnoutState, reserveTurnoutForTrain } from "./model-railway-turnout-routing.mjs";
-import { resolveTrackGraphStep } from "./model-railway-turnout-track-graph.mjs";
+import { resolveTrackGraphStep, resolveTrackGraphRoute } from "./model-railway-turnout-track-graph.mjs";
 
 const straightTrack = createTrackPieceDefinition({
   partId: "ho-straight-test",
@@ -144,4 +144,57 @@ test("track graph rejects disconnected entries and unknown placements", () => {
     placementId: "missing",
     entryPortId: "left",
   }), /does not exist/);
+});
+
+
+test("route planner follows connected ordinary track and the selected straight turnout route", () => {
+  const layout = makeLayout();
+  const state = createTurnoutState(turnoutDefinition, { position: "straight" });
+  const route = resolveTrackGraphRoute(layout, binding(state), {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "mainline-track",
+  });
+  assert.equal(route.steps.length, 2);
+  assert.deepEqual(route.steps.map(step => step.toPlacementId), ["turnout", "mainline-track"]);
+  assert.equal(route.steps[1].turnoutTransition.selectedPosition, "straight");
+  assert.equal(route.layoutRevision, layout.revision);
+});
+
+test("route planner follows a diverging turnout and refuses a destination on the unselected branch", () => {
+  const layout = makeLayout();
+  const state = createTurnoutState(turnoutDefinition, { position: "diverging" });
+  const route = resolveTrackGraphRoute(layout, binding(state), {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "yard-lead-track",
+  });
+  assert.equal(route.steps.length, 2);
+  assert.equal(route.steps[1].toPlacementId, "yard-lead-track");
+  assert.throws(() => resolveTrackGraphRoute(layout, binding(state), {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "mainline-track",
+  }), /not connected/);
+});
+
+test("route planner validates endpoints and stops cyclic or overlong paths", () => {
+  const layout = makeLayout();
+  const state = createTurnoutState(turnoutDefinition);
+  assert.throws(() => resolveTrackGraphRoute(layout, binding(state), {
+    startPlacementId: "missing",
+    startEntryPortId: "left",
+    destinationPlacementId: "mainline-track",
+  }), /start placement does not exist/);
+  assert.throws(() => resolveTrackGraphRoute(layout, binding(state), {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "missing",
+  }), /destination placement does not exist/);
+  assert.throws(() => resolveTrackGraphRoute(layout, binding(state), {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "mainline-track",
+    maxSteps: 1,
+  }), /step limit/);
 });
