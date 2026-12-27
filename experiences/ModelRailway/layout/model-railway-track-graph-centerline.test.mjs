@@ -15,7 +15,7 @@ const straight = createTrackPieceDefinition({
 
 function fixture(rotationRadians = 0) {
   const layout = createTrackLayout({
-    scaleId: "HO", tableWidth: 4, tableDepth: 2,
+    scaleId: "HO", tableWidth: 4, tableDepth: 3,
     placements: [
       { placementId: "a", definition: straight, position: { x: 1, z: 1 }, rotationRadians },
       { placementId: "b", definition: straight, position: {
@@ -28,6 +28,7 @@ function fixture(rotationRadians = 0) {
     schema: "singularity.model-railway-track-graph-route.v1",
     layoutRevision: layout.revision,
     startPlacementId: "a",
+    startEntryPortId: "west",
     destinationPlacementId: "b",
     trainId: "freight-01",
     steps: [{
@@ -62,8 +63,7 @@ test("reverses authored geometry when traversing a piece from the opposite conne
   const { layout, route, geometryBindings } = fixture();
   const reversedRoute = {
     ...route,
-    startPlacementId: "b",
-    destinationPlacementId: "a",
+    startEntryPortId: "east",
     steps: [{
       fromPlacementId: "a", entryPortId: "east", exitPortId: "west",
       toPlacementId: "b", nextEntryPortId: "east",
