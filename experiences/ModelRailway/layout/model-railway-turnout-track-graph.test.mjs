@@ -198,3 +198,32 @@ test("route planner validates endpoints and stops cyclic or overlong paths", () 
     maxSteps: 1,
   }), /step limit/);
 });
+
+
+test("zero-step routes still validate the physical layout, entry connector, and turnout bindings", () => {
+  const layout = makeLayout();
+  const samePlacement = resolveTrackGraphRoute(layout, [], {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "approach-track",
+  });
+  assert.equal(samePlacement.steps.length, 0);
+
+  assert.throws(() => resolveTrackGraphRoute(layout, [], {
+    startPlacementId: "approach-source-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "approach-source-track",
+  }), /start entry port is not connected/);
+
+  assert.throws(() => resolveTrackGraphRoute(layout, null, {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "approach-track",
+  }), /Turnout bindings must be an array/);
+
+  assert.throws(() => resolveTrackGraphRoute({ ...layout, tableWidth: 0 }, [], {
+    startPlacementId: "approach-track",
+    startEntryPortId: "left",
+    destinationPlacementId: "approach-track",
+  }), /Track layout is invalid/);
+});
