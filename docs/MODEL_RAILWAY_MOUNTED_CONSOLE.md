@@ -12,13 +12,13 @@ The warehouse scene now has an initial browser-host interaction path for the phy
   - transport toggle starts the consist at the current throttle or invokes the controller's braking stop;
   - throttle decrease/increase adjusts the existing throttle slider in five-point increments;
   - direction reverse requests the opposite direction through the Physics controller.
-- Projection, WebGPU clip-depth rejection, nearest-control selection, and hit-radius behavior have deterministic Node tests in `experiences/ModelRailway/layout/model-railway-console-pointer.test.mjs`.
+- Projection, WebGPU clip-depth rejection, nearest-control selection, and hit-radius behavior have deterministic Node tests in `experiences/ModelRailway/layout/model-railway-console-pointer.test.mjs`. Semantic intent validation and the resolved start/stop, throttle, and direction commands are covered by `experiences/ModelRailway/layout/model-railway-console-browser-adapter.test.mjs`.
 
 ## Deliberate boundary
 
 This is canvas pointer picking against authored in-world geometry. It is not yet a first-person walk-up interaction: the current browser camera is an orbit/pan/dolly observer, not an avatar with physical proximity.
 
-The browser creates a plain, versioned semantic envelope as a host-local adapter value. It does **not** construct or impersonate the .NET `FSM_UserIO` types, invoke a .NET `SemanticInteraction` dispatcher, or claim a package-level runtime binding. The experience host currently validates the small allow-list and applies commands to its Physics-owned controller.
+The browser adapter creates a plain, versioned semantic envelope and a deterministic host command. It does **not** construct or impersonate the .NET `FSM_UserIO` types, invoke a .NET `SemanticInteraction` dispatcher, or claim a package-level runtime binding. The experience host validates the authored control/intent pair and applies the resolved command to its Physics-owned controller.
 
 The production host integration still owns:
 
