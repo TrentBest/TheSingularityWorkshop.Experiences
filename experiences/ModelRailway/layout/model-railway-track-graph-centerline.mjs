@@ -83,6 +83,26 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
     bindings.set(binding.placementId, binding.routes);
   }
 
+  if (graphRoute.steps.length) {
+    const firstStep = graphRoute.steps[0];
+    if (firstStep.fromPlacementId !== graphRoute.startPlacementId
+      || firstStep.entryPortId !== graphRoute.startEntryPortId) {
+      throw new RangeError("Graph route steps do not begin at the declared start connector.");
+    }
+    for (let index = 1; index < graphRoute.steps.length; index++) {
+      const previous = graphRoute.steps[index - 1];
+      const current = graphRoute.steps[index];
+      if (previous.toPlacementId !== current.fromPlacementId
+        || previous.nextEntryPortId !== current.entryPortId) {
+        throw new RangeError("Graph route steps are not connector-contiguous.");
+      }
+    }
+    const lastStep = graphRoute.steps.at(-1);
+    if (lastStep.toPlacementId !== graphRoute.destinationPlacementId) {
+      throw new RangeError("Graph route does not terminate at its declared destination.");
+    }
+  }
+
   const placements = new Map(layout.placements.map(placement => [placement.placementId, placement]));
   const points = [];
   const segments = [];
