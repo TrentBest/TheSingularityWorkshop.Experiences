@@ -73,11 +73,11 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <div class="gauge freight-controls" aria-label="Freight loading controls">
 <div class="readout"><span>Freight operating session</span><span>LIVE</span></div>
 <strong id="freight-stop">Between stops</strong>
-<div class="readout"><span>Boxcar cargo</span><strong id="freight-cargo">Empty</strong></div>
+<div class="readout"><span>Flatcar cargo</span><strong id="freight-cargo">Empty</strong></div>
 <div class="readout"><span>Mill inventory</span><span id="freight-inventory">8 bundles</span></div>
 <div class="control-row"><button id="freight-load" type="button" disabled>Load lumber</button><button id="freight-unload" type="button" disabled>Unload lumber</button></div>
 <button id="freight-depart" type="button" disabled>Depart stop</button>
-<div class="note">Stops are authored main-line operating markers. Physical sidings, loading machinery, and rendered cargo are not yet built.</div>
+<div class="note">Stops are authored main-line operating markers. Lumber bundles now appear on the open flatcar when loaded; physical sidings and loading machinery remain future work.</div>
 <div class="note" id="freight-status" aria-live="polite">Awaiting the first Physics-distance stop arrival.</div>
 </div>
 <div class="gauge" id="physics-bench" aria-live="polite">
@@ -272,7 +272,7 @@ async function rebuildObserverFrame() {
 }
 
 function makeFrame(state) {
-  return createTrainVisualFrame({ baseSubmission, manifest, state, parseSubmission: parseVisualizerBrowserSubmission });
+  return createTrainVisualFrame({ baseSubmission, manifest, state, freightState: freightSession?.getState().freight ?? null, parseSubmission: parseVisualizerBrowserSubmission });
 }
 
 async function draw(state) {
@@ -475,7 +475,7 @@ document.getElementById("freight-load").addEventListener("click", () => {
       eventId: manifest.trainId + ":lumber-load:" + (++freightTransferSequence),
       ...freightPlan.transfer
     });
-    document.getElementById("freight-status").textContent = "Loaded lumber into the boxcar.";
+    document.getElementById("freight-status").textContent = "Loaded lumber onto the flatcar.";
     updateFreightControls();
   } catch (error) {
     document.getElementById("freight-status").textContent = "Load rejected: " + (error?.message ?? String(error));
