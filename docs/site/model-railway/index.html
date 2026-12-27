@@ -110,6 +110,7 @@ import { createRailwayFreightSession } from "./runtime/model-railway-freight-ses
 import { createRailwayFreightPlan } from "./runtime/model-railway-freight-plan.mjs";
 import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
 import { pickMountedConsoleControl } from "./runtime/model-railway-console-pointer.mjs";
+import { createMountedConsoleInteraction } from "./runtime/model-railway-console-browser-adapter.mjs";
 
 const layoutIds = ["oval", "figure-eight", "over-under"];
 const layoutPicker = document.getElementById("layout-picker");
@@ -323,59 +324,42 @@ function applyMountedConsoleControl(control) {
   const mount = manifest?.warehouse?.installations?.find(item => item.active)?.controllerMount;
   if (!mount?.controls?.some(item => item.controlId === control.controlId)) return;
 
-  // Browser source adapter -> source-neutral semantic envelope. This plain
-  // browser value is not a .NET FSM_UserIO object. The host validates the
-  // allow-listed intent and applies the resulting command to its Physics owner.
-  const interaction = {
-    schema: "singularity.model-railway.browser-semantic-interaction.v1",
-    semanticIntent: { name: control.intentName },
-    interactionContext: {
-      correlationId: "railway-console-pointer:" + (++consoleInteractionSequence),
-      sessionId: manifest.trainId,
-      participantId: "local-browser-operator"
-    },
-    semanticPayload: {
-      controlId: control.controlId,
-      sourceAdapter: "canvas-pointer",
-      action: control.action
-    }
-  };
-  const allowedIntents = new Set([
-    "railway.transport.toggle", "railway.throttle.set", "railway.direction.reverse"
-  ]);
-  if (!allowedIntents.has(interaction.semanticIntent.name)) {
-    status.textContent = "Console input rejected: unsupported semantic intent.";
+  const resolved = createMountedConsoleInteraction({
+    control,
+    sessionId: manifest.trainId,
+    correlationId: "railway-console-pointer:" + (++consoleInteractionSequence),
+    running: controller.getState().running,
+    direction: controller.getState().direction,
+    throttlePercent: Number(throttle.value)
+  });
+  if (!resolved) {
+    status.textContent = "Console input rejected: unsupported control or semantic intent.";
     return;
   }
 
-  switch (interaction.semanticPayload.controlId) {
-    case "transport-toggle":
-      interaction.semanticPayload.running = !controller.getState().running;
-      if (!interaction.semanticPayload.running) controller.stop();
-      else {
-        controller.start();
-        controller.setThrottle(Number(throttle.value) / 100);
-      }
+  const { interaction, command } = resolved;
+  switch (command.type) {
+    case "start":
+      controller.start();
+      controller.setThrottle(command.throttle);
       break;
-    case "throttle-decrease":
-    case "throttle-increase": {
-      const delta = interaction.semanticPayload.controlId === "throttle-increase" ? 5 : -5;
-      throttle.value = String(Math.max(0, Math.min(100, Number(throttle.value) + delta)));
+    case "stop":
+      controller.stop();
+      break;
+    case "set-throttle":
+      throttle.value = String(Math.round(command.value * 100));
       throttleValue.textContent = throttle.value + "%";
-      interaction.semanticPayload.value = Number(throttle.value) / 100;
-      controller.setThrottle(interaction.semanticPayload.value);
+      controller.setThrottle(command.value);
       break;
-    }
-    case "direction-reverse":
-      interaction.semanticPayload.direction = controller.getState().direction > 0 ? -1 : 1;
-      controller.setDirection(interaction.semanticPayload.direction);
+    case "set-direction":
+      controller.setDirection(command.direction);
       break;
     default:
-      status.textContent = "Console input rejected: unknown physical control.";
+      status.textContent = "Console input rejected: unsupported host command.";
       return;
   }
   void renderCurrent().then(() => {
-    status.textContent += "\nMounted console · " + interaction.semanticIntent.name
+    status.textContent += "\\nMounted console · " + interaction.semanticIntent.name
       + " · " + interaction.semanticPayload.controlId;
   });
 }
