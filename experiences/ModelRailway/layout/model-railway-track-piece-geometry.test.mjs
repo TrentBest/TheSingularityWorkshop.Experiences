@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createTrackLayout } from "./model-railway-layout.mjs";
+import { compileTrackGraphRouteCenterline } from "./model-railway-track-graph-centerline.mjs";
 import {
   createHoCurvedTrackPiece,
   createHoStraightTrackPiece,
@@ -68,4 +70,56 @@ test("HO piece geometry rejects invalid dimensions, sweeps, and identities", () 
   }), /15-degree/);
   assert.throws(() => createHoStraightTrackPiece({ partId: " ", lengthMetres: 0.1 }), /identity/);
   assert.throws(() => createHoStraightTrackPiece({ partId: "bad", scaleId: "N", lengthMetres: 0.1 }), /HO track only/);
+});
+
+test("authored straight and curved pieces compile through a physically connected graph route", () => {
+  const feeder = createHoStraightTrackPiece({ partId: "feeder-piece", lengthMetres: 0.2 });
+  const approach = createHoStraightTrackPiece({ partId: "approach-piece", lengthMetres: 0.2 });
+  const curve = createHoCurvedTrackPiece({
+    partId: "curve-piece", radiusMetres: 0.4572, sweepRadians: Math.PI / 6, handedness: -1,
+  });
+  const destination = createHoStraightTrackPiece({ partId: "destination-piece", lengthMetres: 0.2 });
+  const curveOrigin = { x: 1, z: 1.2 };
+  const curveExit = curve.centerline.at(-1);
+  const destinationOrigin = { x: curveOrigin.x + curveExit.x, z: curveOrigin.z + curveExit.z };
+  const layout = createTrackLayout({
+    scaleId: "HO", tableWidth: 3, tableDepth: 3,
+    placements: [
+      { placementId: "feeder", definition: feeder.definition, position: { x: 1, z: 0.8 }, rotationRadians: 0 },
+      { placementId: "approach", definition: approach.definition, position: { x: 1, z: 1 }, rotationRadians: 0 },
+      { placementId: "curve", definition: curve.definition, position: curveOrigin, rotationRadians: 0 },
+      { placementId: "destination", definition: destination.definition, position: destinationOrigin, rotationRadians: -Math.PI / 6 },
+    ],
+  });
+  const graphRoute = {
+    schema: "singularity.model-railway-track-graph-route.v1",
+    layoutRevision: layout.revision,
+    startPlacementId: "approach",
+    startEntryPortId: "entry",
+    destinationPlacementId: "destination",
+    trainId: "freight-test-01",
+    steps: [
+      {
+        layoutRevision: layout.revision,
+        fromPlacementId: "approach", entryPortId: "entry", exitPortId: "exit",
+        toPlacementId: "curve", nextEntryPortId: "entry",
+      },
+      {
+        layoutRevision: layout.revision,
+        fromPlacementId: "curve", entryPortId: "entry", exitPortId: "exit",
+        toPlacementId: "destination", nextEntryPortId: "entry",
+      },
+    ],
+  };
+  const geometryBindings = [
+    { placementId: "approach", routes: approach.geometryBinding.routes },
+    { placementId: "curve", routes: curve.geometryBinding.routes },
+  ];
+  const compiled = compileTrackGraphRouteCenterline(layout, graphRoute, geometryBindings);
+  assert.equal(compiled.closed, false);
+  assert.equal(compiled.segments.length, 2);
+  assert.equal(compiled.segments[1].placementId, "curve");
+  assert.ok(compiled.points.length > 8);
+  assert.ok(compiled.points.some(point => point.x < 1));
+  assert.deepEqual(compiled.terminalConnector, { placementId: "destination", portId: "entry" });
 });
