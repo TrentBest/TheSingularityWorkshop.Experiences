@@ -13,6 +13,7 @@ test("freight plan binds stable operating markers to the closed manifest route",
   assert.equal(plan.routeLengthMetres, 40);
   assert.deepEqual(plan.stops.map(stop => stop.distanceMetres), [8, 26]);
   assert.equal(plan.cars[0].locationId, "departure-yard");
+  assert.equal(plan.cars[0].carType, "flatcar");
   assert.equal(plan.locations.find(item => item.locationId === "timber-mill").inventory.lumber, 8);
   assert.equal(plan.operatingPointKind, "authored-mainline-marker-no-siding-geometry");
 });
