@@ -39,9 +39,17 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
   if (typeof graphRoute.startPlacementId !== "string" || typeof graphRoute.destinationPlacementId !== "string") {
     throw new TypeError("Graph route endpoints must identify track placements.");
   }
-  if (!layout.placements.some(item => item.placementId === graphRoute.startPlacementId)
-    || !layout.placements.some(item => item.placementId === graphRoute.destinationPlacementId)) {
+  const startPlacement = layout.placements.find(item => item.placementId === graphRoute.startPlacementId);
+  const destinationPlacement = layout.placements.find(item => item.placementId === graphRoute.destinationPlacementId);
+  if (!startPlacement || !destinationPlacement) {
     throw new RangeError("Graph route endpoints must exist in the current layout.");
+  }
+  if (typeof graphRoute.startEntryPortId !== "string"
+    || !startPlacement.definition.ports.some(port => port.id === graphRoute.startEntryPortId)) {
+    throw new RangeError("Graph route start connector must belong to its start placement.");
+  }
+  if (!layoutValidation.connections.has(graphRoute.startPlacementId + "/" + graphRoute.startEntryPortId)) {
+    throw new RangeError("Graph route start connector is not connected to another track placement.");
   }
   if (!graphRoute.steps.length && graphRoute.startPlacementId !== graphRoute.destinationPlacementId) {
     throw new RangeError("An empty graph route must start and end on the same placement.");
