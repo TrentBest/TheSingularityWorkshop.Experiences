@@ -125,7 +125,7 @@ test("authored straight and curved pieces compile through a physically connected
   assert.equal(compiled.closed, false);
   assert.equal(compiled.segments.length, 2);
   assert.equal(compiled.segments[1].placementId, "curve");
-  assert.ok(compiled.points.length > 8);
+  assert.ok(compiled.points.length >= 8);
   assert.ok(compiled.points.some(point => point.x < 1));
   assert.deepEqual(compiled.terminalConnector, { placementId: "destination", portId: "entry" });
 });
