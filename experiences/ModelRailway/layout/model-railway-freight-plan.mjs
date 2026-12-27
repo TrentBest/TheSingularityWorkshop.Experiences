@@ -59,7 +59,7 @@ export function createRailwayFreightPlan({
       Object.freeze({ locationId: "building-supply", name: "Building supply", kind: "industry", inventory: {}, outboundCargoTypes: [], inboundCargoTypes: ["lumber"] })
     ]),
     cars: Object.freeze([
-      Object.freeze({ carId, carType: "boxcar", capacityUnits, locationId: "departure-yard" })
+      Object.freeze({ carId, carType: "flatcar", capacityUnits, locationId: "departure-yard" })
     ]),
     transfer: Object.freeze({ carId, cargoType: "lumber", quantity: cargoQuantity, unitName: "bundle" })
   });
