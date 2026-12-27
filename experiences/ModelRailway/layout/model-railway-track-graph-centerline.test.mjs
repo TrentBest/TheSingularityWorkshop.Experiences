@@ -62,17 +62,15 @@ test("compiles a graph edge into world-space authored centreline points", () => 
 
 test("reverses authored geometry when traversing a piece from the opposite connector", () => {
   const { layout, route, geometryBindings } = fixture();
-  const reversedRoute = {
-    ...route,
-    startEntryPortId: "east",
-    steps: [{
-      layoutRevision: layout.revision,
-      fromPlacementId: "a", entryPortId: "east", exitPortId: "west",
-      toPlacementId: "b", nextEntryPortId: "east",
+  const reversedGeometry = [{
+    placementId: "a",
+    routes: [{
+      fromPortId: "east", toPortId: "west",
+      points: [{ x: 0.5, z: 0 }, { x: 0, z: 0 }, { x: -0.5, z: 0 }],
     }],
-  };
-  const compiled = compileTrackGraphRouteCenterline(layout, reversedRoute, geometryBindings);
-  assert.deepEqual(compiled.points.map(point => point.x), [1.5, 1, 0.5]);
+  }];
+  const compiled = compileTrackGraphRouteCenterline(layout, route, reversedGeometry);
+  assert.deepEqual(compiled.points.map(point => point.x), [0.5, 1, 1.5]);
   assert.equal(compiled.segments[0].reversed, true);
 });
 
