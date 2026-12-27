@@ -132,7 +132,21 @@ jobs:
               raise SystemExit("Warehouse must contain three distinct physical table installations.")
           if sum(bool(item.get("active")) for item in installations) != 1:
               raise SystemExit("Warehouse must identify exactly one active railway installation.")
-          print(f"Validated {len(installations)} physical warehouse tables with {len(frame['parts'])} rendered parts.")
+          shop = manifest.get("hobbyShopFacade", {})
+          displays = shop.get("retailDisplays", [])
+          if shop.get("retailDisplayCount") != 2 or len(displays) != 2:
+              raise SystemExit("Hobby Shop must export the two sourced HO locomotive display packages.")
+          rendered_entities = {part.get("entityKey") for part in frame.get("parts", [])}
+          for display in displays:
+              if display.get("entityKey") not in rendered_entities:
+                  raise SystemExit(f"Retail display has no Renderer geometry: {display.get('displayId')}")
+              if display.get("economyCommercialState") != "not-configured":
+                  raise SystemExit("Retail display must not invent Economy commercial state.")
+              if "price" in display or "stock" in display:
+                  raise SystemExit("Retail presentation must not duplicate Economy price or stock authority.")
+          if not any(part.get("semanticRole") == "hobby-shop-product-model" for part in frame.get("parts", [])):
+              raise SystemExit("Hobby Shop retail package proxies must contain visible locomotive geometry.")
+          print(f"Validated {len(installations)} physical warehouse tables, {len(displays)} sourced retail displays, and {len(frame['parts'])} rendered parts.")
           PY
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json artifacts/model-railway-scene.json
