@@ -109,6 +109,7 @@ import { createPhysicsTrainController } from "./runtime/model-railway-physics-co
 import { createRailwayFreightSession } from "./runtime/model-railway-freight-session.mjs";
 import { createRailwayFreightPlan } from "./runtime/model-railway-freight-plan.mjs";
 import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
+import { pickMountedConsoleControl } from "./runtime/model-railway-console-pointer.mjs";
 
 const layoutIds = ["oval", "figure-eight", "over-under"];
 const layoutPicker = document.getElementById("layout-picker");
@@ -316,6 +317,66 @@ async function renderCurrent() {
   }
 }
 
+let consoleInteractionSequence = 0;
+function applyMountedConsoleControl(control) {
+  if (!controller || !control) return;
+  const mount = manifest?.warehouse?.installations?.find(item => item.active)?.controllerMount;
+  if (!mount?.controls?.some(item => item.controlId === control.controlId)) return;
+
+  // Browser source adapter -> source-neutral semantic envelope. This plain
+  // browser value is not a .NET FSM_UserIO object. The host validates the
+  // allow-listed intent and applies the resulting command to its Physics owner.
+  const interaction = {
+    schema: "singularity.model-railway.browser-semantic-interaction.v1",
+    semanticIntent: { name: control.intentName },
+    interactionContext: {
+      correlationId: "railway-console-pointer:" + (++consoleInteractionSequence),
+      sessionId: manifest.trainId,
+      participantId: "local-browser-operator"
+    },
+    semanticPayload: {
+      controlId: control.controlId,
+      sourceAdapter: "canvas-pointer",
+      action: control.action
+    }
+  };
+  const allowedIntents = new Set([
+    "railway.transport.toggle", "railway.throttle.set", "railway.direction.reverse"
+  ]);
+  if (!allowedIntents.has(interaction.semanticIntent.name)) {
+    status.textContent = "Console input rejected: unsupported semantic intent.";
+    return;
+  }
+
+  switch (interaction.semanticPayload.controlId) {
+    case "transport-toggle":
+      if (controller.getState().running) controller.stop();
+      else {
+        controller.start();
+        controller.setThrottle(Number(throttle.value) / 100);
+      }
+      break;
+    case "throttle-decrease":
+    case "throttle-increase": {
+      const delta = interaction.semanticPayload.controlId === "throttle-increase" ? 5 : -5;
+      throttle.value = String(Math.max(0, Math.min(100, Number(throttle.value) + delta)));
+      throttleValue.textContent = throttle.value + "%";
+      controller.setThrottle(Number(throttle.value) / 100);
+      break;
+    }
+    case "direction-reverse":
+      controller.setDirection(controller.getState().direction > 0 ? -1 : 1);
+      break;
+    default:
+      status.textContent = "Console input rejected: unknown physical control.";
+      return;
+  }
+  void renderCurrent().then(() => {
+    status.textContent += "\nMounted console · " + interaction.semanticIntent.name
+      + " · " + interaction.semanticPayload.controlId;
+  });
+}
+
 try {
   const [manifestResponse, sceneResponse, renderInputResponse, physicsResponse, catalogResponse] = await Promise.all([
     fetch("./railway-manifest-" + layoutId + ".json"), fetch("./scene-" + layoutId + ".json"), fetch("./render-input-" + layoutId + ".json"), fetch("./physics-observations.json"), fetch("./layout-catalog.json")
@@ -468,12 +529,17 @@ throttle.addEventListener("input", () => {
 let dragPointer = null;
 canvas.addEventListener("contextmenu", event => event.preventDefault());
 canvas.addEventListener("pointerdown", event => {
-  dragPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, pan: event.button === 2 || event.shiftKey };
+  dragPointer = {
+    id: event.pointerId, x: event.clientX, y: event.clientY,
+    startX: event.clientX, startY: event.clientY, moved: false,
+    button: event.button, pan: event.button === 2 || event.shiftKey
+  };
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener("pointermove", event => {
   if (!dragPointer || dragPointer.id !== event.pointerId) return;
   const dx = event.clientX - dragPointer.x, dy = event.clientY - dragPointer.y;
+  if (Math.hypot(event.clientX - dragPointer.startX, event.clientY - dragPointer.startY) > 5) dragPointer.moved = true;
   dragPointer.x = event.clientX; dragPointer.y = event.clientY;
   if (dragPointer.pan) {
     const pan = observerDistance * 0.0018;
@@ -486,7 +552,22 @@ canvas.addEventListener("pointermove", event => {
   }
   void rebuildObserverFrame();
 });
-canvas.addEventListener("pointerup", event => { if (dragPointer?.id === event.pointerId) dragPointer = null; });
+canvas.addEventListener("pointerup", event => {
+  if (dragPointer?.id !== event.pointerId) return;
+  const completed = dragPointer;
+  dragPointer = null;
+  if (completed.moved || completed.button !== 0 || !manifest || !controller) return;
+  const activeMount = manifest.warehouse.installations.find(item => item.active)?.controllerMount;
+  const bounds = canvas.getBoundingClientRect();
+  const picked = pickMountedConsoleControl({
+    camera: makeObserverSample(),
+    mount: activeMount,
+    pointer: { x: event.clientX - bounds.left, y: event.clientY - bounds.top },
+    viewport: { width: bounds.width, height: bounds.height },
+    hitRadiusPixels: 30
+  });
+  if (picked) applyMountedConsoleControl(picked.control);
+});
 canvas.addEventListener("pointercancel", () => { dragPointer = null; });
 canvas.addEventListener("wheel", event => {
   event.preventDefault();
