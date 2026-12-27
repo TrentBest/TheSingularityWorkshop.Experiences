@@ -26,28 +26,33 @@ public sealed record GrandHallSpatialLayout(
         var room = definition ?? GrandHallDefinition.CreateInitial();
         room.Validate();
 
+        var width = room.WidthMetres;
+        var depth = room.DepthMetres;
+        var height = room.ClearHeightMetres;
+        var centerX = width / 2d;
+        var centerZ = depth / 2d;
         var placements = new List<MuseumSpatialPlacement>
         {
             Placement("architecture.floor", MuseumSpatialElementKind.Floor,
-                20, -0.1, 14, 40, 0.2, 28, "history-museum.material.floor-stone"),
+                centerX, -0.1, centerZ, width, 0.2, depth, "history-museum.material.floor-stone"),
             Placement("architecture.ceiling", MuseumSpatialElementKind.Ceiling,
-                20, 6.1, 14, 40, 0.2, 28, "history-museum.material.ceiling"),
+                centerX, height + 0.1, centerZ, width, 0.2, depth, "history-museum.material.ceiling"),
             Placement("architecture.wall.south", MuseumSpatialElementKind.Wall,
-                20, 3, -0.1, 40, 6, 0.2, "history-museum.material.limestone"),
+                centerX, height / 2d, -0.1, width, height, 0.2, "history-museum.material.limestone"),
             Placement("architecture.wall.north", MuseumSpatialElementKind.Wall,
-                20, 3, 28.1, 40, 6, 0.2, "history-museum.material.limestone"),
+                centerX, height / 2d, depth + 0.1, width, height, 0.2, "history-museum.material.limestone"),
             Placement("architecture.wall.west", MuseumSpatialElementKind.Wall,
-                -0.1, 3, 14, 0.2, 6, 28, "history-museum.material.limestone"),
+                -0.1, height / 2d, centerZ, 0.2, height, depth, "history-museum.material.limestone"),
             Placement("architecture.wall.east", MuseumSpatialElementKind.Wall,
-                40.1, 3, 14, 0.2, 6, 28, "history-museum.material.limestone"),
+                width + 0.1, height / 2d, centerZ, 0.2, height, depth, "history-museum.material.limestone"),
             Placement("architecture.column.south-west", MuseumSpatialElementKind.Column,
-                2, 3, 2, 0.6, 6, 0.6, "history-museum.material.structure"),
+                2, height / 2d, 2, 0.6, height, 0.6, "history-museum.material.structure"),
             Placement("architecture.column.south-east", MuseumSpatialElementKind.Column,
-                38, 3, 2, 0.6, 6, 0.6, "history-museum.material.structure"),
+                width - 2, height / 2d, 2, 0.6, height, 0.6, "history-museum.material.structure"),
             Placement("architecture.column.north-west", MuseumSpatialElementKind.Column,
-                2, 3, 26, 0.6, 6, 0.6, "history-museum.material.structure"),
+                2, height / 2d, depth - 2, 0.6, height, 0.6, "history-museum.material.structure"),
             Placement("architecture.column.north-east", MuseumSpatialElementKind.Column,
-                38, 3, 26, 0.6, 6, 0.6, "history-museum.material.structure")
+                width - 2, height / 2d, depth - 2, 0.6, height, 0.6, "history-museum.material.structure")
         };
 
         placements.AddRange(room.Podiums.Select(podium => Placement(
