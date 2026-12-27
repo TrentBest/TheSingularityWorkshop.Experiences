@@ -121,6 +121,18 @@ function addWarehouseBox(partKey,role,materialKey,center,size){
   });
 }
 
+function addInstallationBox(installation,partKey,role,materialKey,center,size,partIdentity){
+  const geometry=box(size);
+  addPart({
+    entityKey:"railway-installation:"+installation.layoutId,
+    entityIdentity:installation.entityBase+40,
+    partKey,partIdentity,semanticRole:role,materialKey,
+    positions:geometry.positions,indices:geometry.indices,
+    worldTransform:[1,0,0,0,0,1,0,0,0,0,1,0,center.x,center.y,center.z,1],
+    detailTiers:everyTier
+  });
+}
+
 const manifestInstallations=[];
 for(let index=0;index<installations.length;index++){
   const installation=installations[index];
@@ -162,6 +174,21 @@ for(let index=0;index<installations.length;index++){
       });
     }
   }
+  // A walk-up control console is physically attached to the visitor-facing edge
+  // of every table. These are authored Renderer parts; the host binds their
+  // semantic controls to FSM_UserIO and the Physics controller at runtime.
+  const consoleX=origin.x+current.layout.table.widthMetres/2;
+  const consoleZ=origin.z-0.42;
+  addInstallationBox(installation,"controller-pedestal","railway-controller-mount","painted-metal",
+    {x:consoleX,y:0.53,z:consoleZ},{x:0.46,y:0.92,z:0.42},1);
+  addInstallationBox(installation,"controller-console-body","railway-controller-console","dark-metal",
+    {x:consoleX,y:1.02,z:consoleZ},{x:0.72,y:0.24,z:0.5},2);
+  addInstallationBox(installation,"controller-console-face","railway-controller-face","glass",
+    {x:consoleX,y:1.16,z:consoleZ-0.015},{x:0.64,y:0.045,z:0.38},3);
+  for(const [buttonIndex,materialKey] of ["emissive-lens","painted-metal","steel"].entries()){
+    addInstallationBox(installation,"controller-control-"+buttonIndex,"railway-controller-control",materialKey,
+      {x:consoleX-0.22+buttonIndex*0.22,y:1.205,z:consoleZ-0.02},{x:0.11,y:0.055,z:0.11},4+buttonIndex);
+  }
   manifestInstallations.push({
     layoutId:current.layout.layoutId,
     displayName:installation.layoutId==="oval"?"Compact home railroad":installation.layoutId==="figure-eight"?"Intermediate scenic railroad":"Freight yard railroad",
@@ -169,7 +196,17 @@ for(let index=0;index<installations.length;index++){
     originMetres:origin,
     widthMetres:current.layout.table.widthMetres,
     depthMetres:current.layout.table.depthMetres,
-    active:installation.active
+    active:installation.active,
+    controllerMount:{
+      controllerId:"railway-console:"+installation.layoutId,
+      entityKey:"railway-installation:"+installation.layoutId,
+      positionMetres:{x:consoleX,y:1.2,z:consoleZ},
+      facing:"toward-warehouse-walkway",
+      attachedTo:"benchwork-front-edge",
+      interactionSurface:"in-world-mounted-console",
+      semanticIntents:["railway.throttle.set","railway.transport.start","railway.transport.stop","railway.direction.reverse","railway.layout.inspect"],
+      interactionBoundary:"host-adapter-emits-FSM_UserIO-SemanticInteraction;host-validates-and-applies-Physics-controller-command"
+    }
   });
 }
 const bayCenterX=warehouse.widthMetres/2;
@@ -189,6 +226,51 @@ addWarehouseBox("warehouse:front-girder","warehouse-roof-girder","warehouse-stee
 addWarehouseBox("warehouse:rear-cladding","warehouse-rear-wall","warehouse-cladding",
   {x:bayCenterX,y:warehouse.heightMetres/2-0.25,z:warehouse.depthMetres-0.18},{x:warehouse.widthMetres,y:warehouse.heightMetres-0.5,z:0.12});
 
+// Full-width Singularity Hobby Shop frontage on the wall shared with the warehouse.
+// Economy remains the source of truth for stock, parts and catalogue content.
+const shopWallZ=warehouse.depthMetres-0.095;
+const shopFacadeParts=[];
+let shopPart=1;
+function addShopFacadeBox(key,role,materialKey,center,size){
+  const geometry=box(size);
+  addPart({
+    entityKey:"singularity-hobby-shop-facade",entityIdentity:6,
+    partKey:key,partIdentity:shopPart++,semanticRole:role,materialKey,
+    positions:geometry.positions,indices:geometry.indices,
+    worldTransform:[1,0,0,0,0,1,0,0,0,0,1,0,center.x,center.y,center.z,1],
+    detailTiers:everyTier
+  });
+  shopFacadeParts.push(key);
+}
+addShopFacadeBox("shop-sign-band","hobby-shop-signage","painted-metal",
+  {x:bayCenterX,y:warehouse.heightMetres-0.9,z:shopWallZ},{x:warehouse.widthMetres-0.5,y:0.72,z:0.18});
+addShopFacadeBox("shop-display-base","hobby-shop-display-plinth","dark-metal",
+  {x:bayCenterX,y:0.55,z:shopWallZ-0.015},{x:warehouse.widthMetres-0.7,y:0.55,z:0.16});
+const shopBayCount= Math.max(3,Math.floor((warehouse.widthMetres-2)/2.2));
+const shopUsableWidth=warehouse.widthMetres-1.2;
+const shopBayWidth=shopUsableWidth/shopBayCount;
+for(let bay=0;bay<shopBayCount;bay++){
+  const x=0.6+shopBayWidth*(bay+0.5);
+  const isEntry=bay===Math.floor(shopBayCount/2);
+  if(isEntry){
+    addShopFacadeBox("shop-entry-door-"+bay,"hobby-shop-entry-door","dark-metal",
+      {x,y:1.72,z:shopWallZ-0.11},{x:1.0,y:2.34,z:0.10});
+    addShopFacadeBox("shop-entry-glass-"+bay,"hobby-shop-entry-glazing","glass",
+      {x,y:1.78,z:shopWallZ-0.17},{x:0.76,y:1.72,z:0.035});
+  }else{
+    addShopFacadeBox("shop-display-window-"+bay,"hobby-shop-display-window","glass",
+      {x,y:1.92,z:shopWallZ-0.12},{x:shopBayWidth-0.16,y:2.12,z:0.045});
+    addShopFacadeBox("shop-display-sill-"+bay,"hobby-shop-display-sill","painted-metal",
+      {x,y:0.82,z:shopWallZ-0.15},{x:shopBayWidth-0.12,y:0.12,z:0.16});
+  }
+  addShopFacadeBox("shop-mullion-"+bay,"hobby-shop-facade-frame","painted-metal",
+    {x:0.6+shopBayWidth*(bay+1),y:1.9,z:shopWallZ-0.16},{x:0.075,y:2.3,z:0.14});
+}
+addShopFacadeBox("shop-fascia-left","hobby-shop-facade-frame","painted-metal",
+  {x:0.38,y:2.0,z:shopWallZ-0.16},{x:0.12,y:2.7,z:0.18});
+addShopFacadeBox("shop-fascia-right","hobby-shop-facade-frame","painted-metal",
+  {x:warehouse.widthMetres-0.38,y:2.0,z:shopWallZ-0.16},{x:0.12,y:2.7,z:0.18});
+
 const activeOrigin=activeInstallation.origin;
 const input={
   schema:"singularity.model-railway-render-input.v1",
@@ -207,6 +289,25 @@ const manifest={
   scaleId:simulation.layout.scaleId,
   table:{...simulation.layout.table,...benchwork.table,originMetres:activeOrigin},
   warehouse:{schema:"singularity.model-railway-warehouse.v1",...warehouse,center:{x:bayCenterX,y:0.9,z:bayCenterZ},installationCount:manifestInstallations.length,installations:manifestInstallations},
+  hobbyShopFacade:{
+    schema:"singularity.model-railway-hobby-shop-facade.v1",
+    owner:"Economy",
+    wall:"full-rear-warehouse-wall",
+    sharedBoundary:"Experiences-renders-facade-and-entry;Economy-owns-stock-parts-and-catalogue",
+    entryPositionMetres:{x:bayCenterX,y:0,z:shopWallZ},
+    displayBayCount:shopBayCount,
+    facadePartCount:shopFacadeParts.length,
+    decorationSurface:"shop-sign-band-and-display-bays",
+    inventoryIntegration:"consume-Economy-owned-shop-catalogue-and-asset-identities;no-local-duplicate-inventory"
+  },
+  controllers:{
+    schema:"singularity.model-railway-mounted-controllers.v1",
+    inputOwner:"FSM_UserIO-semantic-value-carriers",
+    sourceAdapterOwner:"experience-host",
+    executionOwner:"experience-host-and-Physics-controller",
+    mounts:manifestInstallations.map(item=>item.controllerMount),
+    cameraGestures:"host-local-and-separate-from-train-operation"
+  },
   benchwork:{
     schema:benchwork.schema,tableId:benchwork.table.tableId,
     framingMemberCount:benchwork.members.length,plywoodPanelCount:benchwork.plywoodPanels.length,
@@ -220,7 +321,7 @@ const manifest={
     parameterSetId:"illustrative-ho-electric-v1",parameterMaturity:"Illustrative",
     evidenceClass:"Physics-owned-HoElectricTrainStepper-via-dotnet-webassembly"
   },
-  evidenceClass:"three-physical-railway-installations-in-one-warehouse;active-train-uses-Physics-integrated-motion;Renderer-exports-benchwork-and-warehouse-geometry"
+  evidenceClass:"three-physical-railway-installations-with-mounted-controller-geometry;full-width-Economy-owned-Hobby-Shop-facade-boundary;active-train-uses-Physics-integrated-motion;Renderer-exports-warehouse-geometry"
 };
 await mkdir(dirname(resolve(inputPath)),{recursive:true});
 await mkdir(dirname(resolve(manifestPath)),{recursive:true});
