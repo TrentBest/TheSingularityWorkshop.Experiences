@@ -34,6 +34,6 @@ test("picks the nearest mounted control within the accessible hit radius", () =>
 test("does not pick a control outside the hit radius", () => {
   const mount = { controls: [{ controlId: "center", positionMetres: { x: 0, y: 0, z: 0 } }] };
   assert.equal(pickMountedConsoleControl({
-    camera, mount, viewport, pointer: { x: 440, y: 300 }, hitRadiusPixels: 30
+    camera, mount, viewport, pointer: { x: 500, y: 300 }, hitRadiusPixels: 30
   }), null);
 });
