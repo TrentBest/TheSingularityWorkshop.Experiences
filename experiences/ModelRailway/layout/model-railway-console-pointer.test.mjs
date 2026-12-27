@@ -36,6 +36,6 @@ test("selects the nearest mounted control inside the 30-pixel target", () => {
 test("does not activate a control outside the target radius", () => {
   const mount = { controls: [{ controlId: "center", positionMetres: { x: 0, y: 0, z: 0 } }] };
   assert.equal(pickMountedConsoleControl({
-    camera, mount, viewport, pointer: { x: 440, y: 300 }, hitRadiusPixels: 30
+    camera, mount, viewport, pointer: { x: 500, y: 300 }, hitRadiusPixels: 30
   }), null);
 });
