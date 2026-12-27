@@ -64,3 +64,10 @@ test("Observatory root hands visitors to the canonical Azure front door", () => 
   assert.match(entry, /<meta http-equiv="refresh" content="0; url=https:\/\/lemon-ground-09f542010\.1\.azurestaticapps\.net\/">/);
   assert.match(entry, /Continue to The Singularity Workshop — the canonical Azure front door/);
 });
+
+test("Coder Legion proof article stays short and links directly to the playable game", () => {
+  const article = readFileSync(resolve(site, "holiday-sudoku-coder-legion.md"), "utf8");
+  assert.match(article, /I built a little Christmas Sudoku as a tiny proof/);
+  assert.match(article, /\*\*\[Check it out: play Christmas Sudoku\]\(https:\/\/trentbest\.github\.io\/TheSingularityWorkshop\.Experiences\/sudoku\/\)\*\*/);
+  assert.ok(article.trim().split(/\s+/).length < 60);
+});
