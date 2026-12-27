@@ -63,6 +63,12 @@ test("HO piece geometry rejects invalid dimensions, sweeps, and identities", () 
     partId: "bad", radiusMetres: 0.5, sweepRadians: 0,
   }), /Curve sweep/);
   assert.throws(() => createHoCurvedTrackPiece({
+    partId: "bad", radiusMetres: 0.5, sweepRadians: -Math.PI / 4,
+  }), /positive/);
+  assert.throws(() => createHoCurvedTrackPiece({
+    partId: "bad", radiusMetres: 0.5, sweepRadians: Math.PI, maximumSegmentRadians: 0.000001,
+  }), /unsafe number/);
+  assert.throws(() => createHoCurvedTrackPiece({
     partId: "bad", radiusMetres: 0.5, sweepRadians: Math.PI / 4, handedness: 0,
   }), /handedness/);
   assert.throws(() => createHoCurvedTrackPiece({
