@@ -4,6 +4,7 @@ import { createStarterRailwaySimulation } from "./model-railway-starter-layout.m
 import { createRailwayBenchworkAssembly } from "./model-railway-benchwork.mjs";
 import { createRailwayBenchworkRenderParts } from "./model-railway-benchwork-render.mjs";
 import { createRailwayRetailDisplayParts } from "./model-railway-retail-display.mjs";
+import { createHoTurnoutMesh } from "./model-railway-turnout-mesh.mjs";
 
 const [inputPath, manifestPath, selectedLayoutId = "oval", selectedTableId] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
@@ -201,6 +202,64 @@ for(let index=0;index<installations.length;index++){
     addInstallationBox(installation,"controller-control-"+control.controlId,"railway-controller-control",control.materialKey,
       {x:consoleX+control.xOffset,y:1.205,z:consoleZ-0.02},{x:0.105,y:0.055,z:0.105},4+buttonIndex);
   }
+
+  // A floor-mounted, walk-up turnout demonstrator makes the three-leg rail
+  // geometry visible in the warehouse while the mainline controller remains
+  // deliberately independent. It is not yet a connected siding or route choice.
+  let turnoutDemonstrator = null;
+  if(installation.layoutId==="over-under"){
+    const turnoutOrigin={
+      x:origin.x+current.layout.table.widthMetres/2-0.275,
+      y:0.13,
+      z:origin.z-0.82
+    };
+    const turnout=createHoTurnoutMesh({
+      approachCenterline:[{x:0,z:0},{x:0.2,z:0}],
+      straightCenterline:[{x:0.2,z:0},{x:0.55,z:0}],
+      divergingCenterline:[{x:0.2,z:0},{x:0.38,z:0.04},{x:0.55,z:0.14}],
+      gaugeMetres:0.0165,railHeadWidthMetres:0.0012,railHeightMetres:0.002,
+      tieLengthMetres:0.034,tieWidthMetres:0.0032,tieHeightMetres:0.002,
+      tieSpacingMetres:0.018
+    });
+    const displayBase=box({x:0.82,y:0.12,z:0.34});
+    addPart({
+      entityKey:"turnout-display-base:"+installation.layoutId,
+      entityIdentity:entityBase+51,partKey:"display-plinth",partIdentity:1,
+      semanticRole:"railway-turnout-demonstrator-base",materialKey:"benchwork-plywood",
+      positions:displayBase.positions,indices:displayBase.indices,
+      worldTransform:[1,0,0,0,0,1,0,0,0,0,1,0,
+        turnoutOrigin.x+0.275,0.06,turnoutOrigin.z+0.07,1],
+      detailTiers:everyTier
+    });
+    const turnoutIdentity=entityBase+50;
+    let turnoutPartIdentity=1;
+    for(const leg of turnout.legs){
+      for(const [partName,mesh,materialKey,role] of [
+        ["rails",leg.mesh.rails,"track-rail","railway-turnout-rails"],
+        ["sleepers",leg.mesh.sleepers,"track-sleeper","railway-turnout-sleepers"]
+      ]){
+        addPart({
+          entityKey:"turnout-demonstrator:"+installation.layoutId,
+          entityIdentity:turnoutIdentity,
+          partKey:leg.role+"-"+partName,partIdentity:turnoutPartIdentity++,
+          semanticRole:role,materialKey,
+          positions:mesh.positions,indices:mesh.indices,
+          worldTransform:translated([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],turnoutOrigin),
+          detailTiers:everyTier
+        });
+      }
+    }
+    turnoutDemonstrator={
+      entityKey:"turnout-demonstrator:"+installation.layoutId,
+      geometrySchema:turnout.schema,
+      legRoles:turnout.legs.map(leg=>leg.role),
+      gaugeMetres:turnout.gaugeMetres,
+      routeSeparationMetres:turnout.routeSeparationMetres,
+      placement:"freestanding-warehouse-floor-display-in-front-of-freight-yard",
+      operatingStatus:"static-geometry-only-not-connected-to-train-routing",
+      evidenceClass:turnout.evidenceClass
+    };
+  }
   manifestInstallations.push({
     layoutId:current.layout.layoutId,
     displayName:installation.layoutId==="oval"?"Compact home railroad":installation.layoutId==="figure-eight"?"Intermediate scenic railroad":"Freight yard railroad",
@@ -209,6 +268,7 @@ for(let index=0;index<installations.length;index++){
     widthMetres:current.layout.table.widthMetres,
     depthMetres:current.layout.table.depthMetres,
     active:installation.active,
+    turnoutDemonstrator,
     controllerMount:{
       controllerId:"railway-console:"+installation.layoutId,
       entityKey:"railway-installation:"+installation.layoutId,
