@@ -131,3 +131,31 @@ test("scale mismatch and incompatible connector headings are rejected", () => {
   };
   assert.ok(validateTrackLayout(invalid).errors.some(error => error.message.includes("incompatible heading")));
 });
+
+
+test("layout accepts a three-port turnout node without misclassifying it as a closed loop", () => {
+  const turnout = createTrackPieceDefinition({
+    partId: "research.ho.three-port-turnout",
+    scaleId: "HO",
+    ports: [
+      { id: "approach", x: 0, z: 0.15, headingRadians: Math.PI },
+      { id: "straight", x: 1, z: 0.15, headingRadians: 0 },
+      { id: "diverging", x: 0.9, z: 0.3, headingRadians: Math.PI / 4 },
+    ],
+    bounds: { minX: 0, minZ: 0, maxX: 1, maxZ: 0.3 },
+  });
+  const layout = createTrackLayout({
+    scaleId: "HO", tableWidth: 2, tableDepth: 1,
+    placements: [{
+      placementId: "yard-turnout",
+      definition: turnout,
+      position: { x: 0.5, z: 0.3 },
+      rotationRadians: 0,
+    }],
+  });
+  const validation = validateTrackLayout(layout);
+  assert.equal(validation.valid, true);
+  assert.equal(validation.totalPortCount, 3);
+  assert.equal(validation.connectedPortCount, 0);
+  assert.equal(isSingleClosedLoop(layout), false);
+});
