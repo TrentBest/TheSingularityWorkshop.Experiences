@@ -106,21 +106,6 @@ export function validateTrackLayout(layout, { snapTolerance = 0.002, headingTole
       errors.push({ path, message: "Track piece extends beyond the table boundary." });
     }
   }
-  // Use transformed piece envelopes as a conservative first clearance test.
-  // Exact curved-rail separation can replace this without changing the layout contract.
-  for (let i = 0; i < worldBounds.length; i++) {
-    for (let j = i + 1; j < worldBounds.length; j++) {
-      const a = worldBounds[i], b = worldBounds[j];
-      const overlapX = Math.min(a.bounds.maxX, b.bounds.maxX) - Math.max(a.bounds.minX, b.bounds.minX);
-      const overlapZ = Math.min(a.bounds.maxZ, b.bounds.maxZ) - Math.max(a.bounds.minZ, b.bounds.minZ);
-      if (overlapX > snapTolerance && overlapZ > snapTolerance) {
-        errors.push({
-          path: a.placementId,
-          message: `Track envelope overlaps placement '${b.placementId}'; clearance is not satisfied.`,
-        });
-      }
-    }
-  }
   const ports = layout.placements.flatMap(getWorldPorts);
   const connections = new Map();
   const paired = new Set();
@@ -139,6 +124,30 @@ export function validateTrackLayout(layout, { snapTolerance = 0.002, headingTole
       }
       paired.add(keyA); paired.add(keyB);
       connections.set(keyA, keyB); connections.set(keyB, keyA);
+    }
+  }
+  // Bounding envelopes necessarily overlap at a joined connector (especially
+  // where a turnout's broad envelope meets each branch). Keep rejecting unrelated
+  // overlaps; only directly connected placement pairs receive this coarse-envelope
+  // exemption. Exact rail-to-rail clearance remains a later geometry-level check.
+  const connectedPlacementPairs = new Set();
+  for (const [from, to] of connections) {
+    const a = from.slice(0, from.lastIndexOf("/"));
+    const b = to.slice(0, to.lastIndexOf("/"));
+    connectedPlacementPairs.add([a, b].sort().join("|"));
+  }
+  for (let i = 0; i < worldBounds.length; i++) {
+    for (let j = i + 1; j < worldBounds.length; j++) {
+      const a = worldBounds[i], b = worldBounds[j];
+      if (connectedPlacementPairs.has([a.placementId, b.placementId].sort().join("|"))) continue;
+      const overlapX = Math.min(a.bounds.maxX, b.bounds.maxX) - Math.max(a.bounds.minX, b.bounds.minX);
+      const overlapZ = Math.min(a.bounds.maxZ, b.bounds.maxZ) - Math.max(a.bounds.minZ, b.bounds.minZ);
+      if (overlapX > snapTolerance && overlapZ > snapTolerance) {
+        errors.push({
+          path: a.placementId,
+          message: `Track envelope overlaps placement '${b.placementId}'; clearance is not satisfied.`,
+        });
+      }
     }
   }
   return { valid: errors.length === 0, errors, connectedPortCount: paired.size, totalPortCount: ports.length, connections };
