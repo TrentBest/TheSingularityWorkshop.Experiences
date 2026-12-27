@@ -43,4 +43,6 @@ The default endpoint tolerance is 2 mm in model-space metres and can be overridd
 
 The result uses schema `singularity.model-railway-track-graph-centerline.v1`. It includes world-space `points`, per-piece segment ranges, layout revision, train identity, and the terminal destination connector.
 
+A zero-step graph route is not a traversable path and is rejected rather than emitting an empty centreline. Route planning may still use a zero-step result to represent an already-reached destination; it must not be promoted into a Physics path.
+
 The output is intentionally `closed: false`. It ends at the destination connector and is not looped back to its start. The existing browser Physics controller currently consumes a closed centreline and wraps rendered vehicle poses, so this compiler output must **not** be passed to that controller yet. The next integration must add open-route Physics semantics, safe end-of-track braking, and occupancy/reservation release only after the complete consist clears each protected turnout.
