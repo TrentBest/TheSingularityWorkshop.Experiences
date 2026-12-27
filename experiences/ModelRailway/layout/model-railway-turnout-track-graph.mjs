@@ -109,3 +109,86 @@ export function resolveTrackGraphStep(layout, turnoutBindings, {
     turnoutTransition,
   });
 }
+
+
+/**
+ * Follows the currently aligned physical graph from a start connector to a
+ * destination placement. Switch positions are treated as authoritative; this
+ * planner does not throw switches or silently reroute around an interlocking.
+ */
+export function resolveTrackGraphRoute(layout, turnoutBindings, {
+  startPlacementId,
+  startEntryPortId,
+  destinationPlacementId,
+  trainId,
+  maxSteps,
+} = {}) {
+  requireId(startPlacementId, "Route start placement identity");
+  requireId(startEntryPortId, "Route start entry port identity");
+  requireId(destinationPlacementId, "Route destination placement identity");
+  if (!layout || !Array.isArray(layout.placements)) {
+    throw new TypeError("A track layout snapshot is required.");
+  }
+  const destination = layout.placements.find(item => item.placementId === destinationPlacementId);
+  if (!destination) throw new RangeError("Route destination placement does not exist.");
+  const start = layout.placements.find(item => item.placementId === startPlacementId);
+  if (!start) throw new RangeError("Route start placement does not exist.");
+  const stepLimit = maxSteps ?? layout.placements.reduce(
+    (count, item) => count + item.definition.ports.length,
+    0,
+  );
+  if (!Number.isSafeInteger(stepLimit) || stepLimit < 1) {
+    throw new RangeError("Route step limit must be a positive safe integer.");
+  }
+
+  let currentPlacementId = startPlacementId;
+  let currentEntryPortId = startEntryPortId;
+  const visited = new Set();
+  const steps = [];
+
+  if (currentPlacementId === destinationPlacementId) {
+    return Object.freeze({
+      schema: "singularity.model-railway-track-graph-route.v1",
+      layoutRevision: layout.revision,
+      startPlacementId,
+      startEntryPortId,
+      destinationPlacementId,
+      trainId: trainId ?? null,
+      steps: Object.freeze(steps),
+      visitedStates: Object.freeze([]),
+    });
+  }
+
+  while (steps.length < stepLimit) {
+    const stateKey = `${currentPlacementId}/${currentEntryPortId}`;
+    if (visited.has(stateKey)) {
+      throw new RangeError("Selected track graph route enters a cycle before reaching its destination.");
+    }
+    visited.add(stateKey);
+
+    const step = resolveTrackGraphStep(layout, turnoutBindings, {
+      placementId: currentPlacementId,
+      entryPortId: currentEntryPortId,
+      trainId,
+    });
+    steps.push(step);
+
+    if (step.toPlacementId === destinationPlacementId) {
+      return Object.freeze({
+        schema: "singularity.model-railway-track-graph-route.v1",
+        layoutRevision: layout.revision,
+        startPlacementId,
+        startEntryPortId,
+        destinationPlacementId,
+        trainId: trainId ?? null,
+        steps: Object.freeze(steps),
+        visitedStates: Object.freeze([...visited]),
+      });
+    }
+
+    currentPlacementId = step.toPlacementId;
+    currentEntryPortId = step.nextEntryPortId;
+  }
+
+  throw new RangeError("Selected track graph route exceeded its step limit before reaching the destination.");
+}
