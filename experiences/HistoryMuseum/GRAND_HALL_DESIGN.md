@@ -166,6 +166,18 @@ This station reads provenance from the owning content/artifact contracts. It doe
 
 Contributions should be made in their owning repositories and linked back to the museum issue. The museum consumes these capabilities; it does not clone them.
 
+
+
+## 5A. First authored 3D placement schedule
+
+The initial architectural blockout is now represented by `GrandHallSpatialLayout.CreateInitial()` in `src/HistoryMuseum/GrandHallSpatialLayout.cs`. This is a source-owned placement schedule, not a general-purpose scene graph. Each placement carries a stable object identity, semantic architectural role, local center, positive dimensions, yaw, and a logical `ContentKey`. It deliberately contains no camera, draw commands, renderer resource IDs, mesh data, GUI runtime, or host policy.
+
+The first schedule includes the 40 m × 28 m floor and ceiling planes, four enclosing walls, four perimeter columns, and one physical podium placement for every podium in `GrandHallDefinition`. The podium centers and X/Z footprints are derived from the authored room definition, so the layout does not fork podium identity or position. The initial podium blockout height is 1.2 m. The stable source identity is `history-museum.grand-hall`, revision 1, in `history-museum.grand-hall.local-right-handed-y-up` metres.
+
+The `ContentKey` values are logical references only; they do not assert that corresponding mesh/material assets have been authored, packaged, or resolved. The next consumer adapter must map this source into the existing Renderer-owned scene input and Visualize-owned manifestation contracts, preserve stable entity/resource provenance, and fail closed when required content is unavailable. Do not silently equate `GrandHallSpatialLayout`, Renderer `RenderSceneSnapshot`, and Visualize `VisualizerSceneSnapshot`: they have different owners and purposes.
+
+Tests in `tests/HistoryMuseum.Tests/GrandHallSpatialLayoutTests.cs` cover stable source metadata, the 40 × 28 × 6 m envelope, architectural placements, podium identity/anchor/footprint preservation, and rejection of missing, duplicate, malformed, or incomplete content. This proves authored placement data only—not a running walkable room, resolved meshes, GPU output, or executable podium controls.
+
 ## 6. First executable vertical slice
 
 The first proof is deliberately narrow:
