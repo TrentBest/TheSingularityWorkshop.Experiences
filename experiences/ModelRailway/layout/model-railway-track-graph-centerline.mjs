@@ -30,6 +30,49 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
   if (!finite(endpointToleranceMetres) || endpointToleranceMetres <= 0) {
     throw new RangeError("Endpoint tolerance must be a finite positive distance.");
   }
+  const layoutValidation = validateTrackLayout(layout);
+  if (!layoutValidation.valid) {
+    throw new RangeError("Track layout is invalid: " + layoutValidation.errors.map(error => error.message).join(" "));
+  }
+  if (typeof graphRoute.startPlacementId !== "string" || typeof graphRoute.destinationPlacementId !== "string") {
+    throw new TypeError("Graph route endpoints must identify track placements.");
+  }
+  if (!layout.placements.some(item => item.placementId === graphRoute.startPlacementId)
+    || !layout.placements.some(item => item.placementId === graphRoute.destinationPlacementId)) {
+    throw new RangeError("Graph route endpoints must exist in the current layout.");
+  }
+  if (!graphRoute.steps.length && graphRoute.startPlacementId !== graphRoute.destinationPlacementId) {
+    throw new RangeError("An empty graph route must start and end on the same placement.");
+  }
+  for (const [index, step] of graphRoute.steps.entries()) {
+    if (!step || step.layoutRevision !== layout.revision) {
+      throw new RangeError("Graph route contains a missing or stale step.");
+    }
+    const placement = layout.placements.find(item => item.placementId === step.fromPlacementId);
+    if (!placement || !placement.definition.ports.some(port => port.id === step.entryPortId)
+      || !placement.definition.ports.some(port => port.id === step.exitPortId)) {
+      throw new RangeError("Graph route step references an unknown placement connector.");
+    }
+    if (index === 0 && (step.fromPlacementId !== graphRoute.startPlacementId
+      || step.entryPortId !== graphRoute.startEntryPortId)) {
+      throw new RangeError("First graph step does not match the declared route start.");
+    }
+    if (index > 0) {
+      const previous = graphRoute.steps[index - 1];
+      if (step.fromPlacementId !== previous.toPlacementId
+        || step.entryPortId !== previous.nextEntryPortId) {
+        throw new RangeError("Graph route steps are not continuous.");
+      }
+    }
+    const connectedKey = layoutValidation.connections.get(step.fromPlacementId + "/" + step.exitPortId);
+    if (connectedKey !== step.toPlacementId + "/" + step.nextEntryPortId) {
+      throw new RangeError("Graph route step does not follow a physical track connector.");
+    }
+  }
+  if (graphRoute.steps.length
+    && graphRoute.steps.at(-1).toPlacementId !== graphRoute.destinationPlacementId) {
+    throw new RangeError("Final graph step does not reach the declared route destination.");
+  }
 
   const bindings = new Map();
   for (const binding of geometryBindings) {
