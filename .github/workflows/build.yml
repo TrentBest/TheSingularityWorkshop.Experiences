@@ -596,11 +596,11 @@ jobs:
 
       - name: Restore source graph
         working-directory: Experiences
-        run: dotnet restore "${{ matrix.project }}" -p:WorkshopUseRepositorySources=true
+        run: dotnet restore "${{ matrix.project }}" -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
       - name: Build source graph
         working-directory: Experiences
-        run: dotnet build "${{ matrix.project }}" --configuration Release --no-restore -p:WorkshopUseRepositorySources=true
+        run: dotnet build "${{ matrix.project }}" --configuration Release --no-restore -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
   source-integration-tests:
     runs-on: ubuntu-24.04
@@ -649,23 +649,23 @@ jobs:
 
       - name: Test Moniker.Motion.Wave against source graph
         working-directory: Experiences
-        run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/Moniker.Motion.Wave.Tests/TheSingularityWorkshop.Experiences.Moniker.Motion.Wave.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
       - name: Test Drone Construction MicroBundles against source graph
         working-directory: Experiences
-        run: dotnet test tests/DroneConstruction.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/DroneConstruction.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
       - name: Test propeller-driven quadrotor physics against Workshop Physics source
         working-directory: Experiences
-        run: dotnet test tests/DroneConstruction.Physics.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/DroneConstruction.Physics.Tests/TheSingularityWorkshop.Experiences.DroneConstruction.Physics.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
       - name: Test Castle Siege against source graph
         working-directory: Experiences
-        run: dotnet test tests/CastleSiege.Tests/TheSingularityWorkshop.Experiences.CastleSiege.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/CastleSiege.Tests/TheSingularityWorkshop.Experiences.CastleSiege.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
       - name: Test Capsule Clinic semantic GUI adapter against source graph
         working-directory: Experiences
-        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+        run: dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:WorkshopSourceRoot="${{ github.workspace }}"
 
 
   # Drone Construction contracts stay deterministic and independent of any renderer or Unity runtime.
