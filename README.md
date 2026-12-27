@@ -37,7 +37,7 @@ The boundary and remaining integration work are tracked in [the WebPage Christma
 
 [Open the Model Railway warehouse](docs/site/model-railway/index.html) · [Mounted console interaction boundary](docs/MODEL_RAILWAY_MOUNTED_CONSOLE.md)
 
-Three physical HO table installations share one warehouse scene. The selected table's authored console controls can now be picked in the rendered scene and mapped by the browser host to its Physics-owned train controller. This is a first pointer-driven interaction slice—not yet avatar proximity, a walk-up VR interaction, or a .NET FSM_UserIO runtime dispatch. The host boundary and remaining work are explicit in the interaction contract.
+Three physical HO table installations share one warehouse scene. The selected table's authored console controls can now be picked in the rendered scene and mapped by the browser host to its Physics-owned train controller. This is a first pointer-driven interaction slice—not yet avatar proximity, a walk-up VR interaction, or a .NET FSM_UserIO runtime dispatch. The host boundary and remaining work are explicit in the interaction contract. A static three-leg HO turnout demonstrator is now exported into the warehouse scene; its common approach, straight route, and diverging route are real rail/sleeper meshes, but it is deliberately not connected to train routing yet. See the [turnout geometry milestone and remaining operating work](docs/MODEL_RAILWAY_TURNOUT_GEOMETRY.md).
 
 ## Workshop visitor journey and structural drift
 
