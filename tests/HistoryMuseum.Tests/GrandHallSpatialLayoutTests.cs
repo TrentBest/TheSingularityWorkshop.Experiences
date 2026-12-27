@@ -51,6 +51,27 @@ public sealed class GrandHallSpatialLayoutTests
         }
     }
 
+
+    [Fact]
+    public void InitialLayoutDerivesArchitecturalEnvelopeFromExpandedAuthoredRoom()
+    {
+        var room = GrandHallDefinition.CreateInitial() with
+        {
+            WidthMetres = 44,
+            DepthMetres = 30,
+            ClearHeightMetres = 7
+        };
+        var layout = GrandHallSpatialLayout.CreateInitial(room);
+
+        var floor = Assert.Single(layout.Placements.Where(item => item.ObjectKey == "architecture.floor"));
+        var ceiling = Assert.Single(layout.Placements.Where(item => item.ObjectKey == "architecture.ceiling"));
+        Assert.Equal(44, floor.Size.WidthMetres);
+        Assert.Equal(30, floor.Size.DepthMetres);
+        Assert.Equal(7, ceiling.Center.YMetres - ceiling.Size.HeightMetres / 2d);
+        Assert.Equal(42, Assert.Single(layout.Placements.Where(item => item.ObjectKey == "architecture.column.south-east")).Center.XMetres);
+        Assert.Equal(28, Assert.Single(layout.Placements.Where(item => item.ObjectKey == "architecture.column.north-east")).Center.ZMetres);
+    }
+
     [Fact]
     public void ValidationRejectsMissingArchitectureDuplicateObjectsAndMissingPodiums()
     {
