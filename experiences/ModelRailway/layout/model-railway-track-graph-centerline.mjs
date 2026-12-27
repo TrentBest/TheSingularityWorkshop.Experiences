@@ -1,5 +1,3 @@
-import { getWorldPorts } from "./model-railway-layout.mjs";
-
 const finite = Number.isFinite;
 const distance3 = (a, b) => Math.hypot(
   a.x - b.x,
@@ -11,11 +9,6 @@ const rotate = (point, angle) => ({
   y: point.y ?? 0,
   z: point.x * Math.sin(angle) + point.z * Math.cos(angle),
 });
-const requireId = (value, label) => {
-  if (typeof value !== "string" || !value.trim()) throw new TypeError(label + " is required.");
-  return value;
-};
-
 /**
  * Compiles a topology route into an authored world-space centreline.
  *
