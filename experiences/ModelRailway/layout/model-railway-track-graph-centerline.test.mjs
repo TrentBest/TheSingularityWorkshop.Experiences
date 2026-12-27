@@ -32,6 +32,7 @@ function fixture(rotationRadians = 0) {
     destinationPlacementId: "b",
     trainId: "freight-01",
     steps: [{
+      layoutRevision: layout.revision,
       fromPlacementId: "a", entryPortId: "west", exitPortId: "east",
       toPlacementId: "b", nextEntryPortId: "west",
     }],
