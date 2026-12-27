@@ -1,7 +1,6 @@
 import { createTrackPieceDefinition } from "./model-railway-layout.mjs";
 
 const finite = Number.isFinite;
-const TAU = Math.PI * 2;
 const DEFAULT_CURVE_SEGMENT_RADIANS = Math.PI / 36;
 const DEFAULT_ENVELOPE_MARGIN_METRES = 0.02;
 
@@ -111,15 +110,18 @@ export function createHoCurvedTrackPiece({
   positive(radiusMetres, "Curve radius");
   positive(maximumSegmentRadians, "Maximum curve segment angle");
   positive(envelopeMarginMetres, "Envelope margin");
-  if (!finite(sweepRadians) || Math.abs(sweepRadians) <= 1e-6 || Math.abs(sweepRadians) > Math.PI) {
-    throw new RangeError("Curve sweep must be finite, non-zero, and no greater than 180 degrees.");
+  if (!finite(sweepRadians) || sweepRadians <= 1e-6 || sweepRadians > Math.PI) {
+    throw new RangeError("Curve sweep must be positive, finite, and no greater than 180 degrees.");
   }
   if (handedness !== -1 && handedness !== 1) throw new RangeError("Curve handedness must be -1 (left) or 1 (right).");
   if (maximumSegmentRadians > Math.PI / 12) {
     throw new RangeError("Curve sampling cannot exceed a 15-degree segment.");
   }
-  const magnitude = Math.abs(sweepRadians);
+  const magnitude = sweepRadians;
   const segments = Math.ceil(magnitude / maximumSegmentRadians);
+  if (!Number.isSafeInteger(segments) || segments > 10_000) {
+    throw new RangeError("Curve sampling would generate an unsafe number of centreline points.");
+  }
   const points = Array.from({ length: segments + 1 }, (_, index) => {
     const angle = magnitude * index / segments;
     return {
