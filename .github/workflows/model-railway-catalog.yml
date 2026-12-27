@@ -146,7 +146,16 @@ jobs:
                   raise SystemExit("Retail presentation must not duplicate Economy price or stock authority.")
           if not any(part.get("semanticRole") == "hobby-shop-product-model" for part in frame.get("parts", [])):
               raise SystemExit("Hobby Shop retail package proxies must contain visible locomotive geometry.")
-          print(f"Validated {len(installations)} physical warehouse tables, {len(displays)} sourced retail displays, and {len(frame['parts'])} rendered parts.")
+          freight_visuals = manifest.get("freightVisuals", [])
+          freight_roles = [part for part in frame.get("parts", []) if part.get("semanticRole") == "freight-cargo-lumber"]
+          freight_cars = [item for item in manifest.get("consist", []) if item.get("freightCarStyle") == "flatcar"]
+          if len(freight_visuals) != 4 or len(freight_roles) != 4:
+              raise SystemExit("The live freight scene must export four individually addressable lumber-bundle meshes.")
+          if len(freight_cars) != 1 or any(item.get("cargoType") != "lumber" for item in freight_visuals):
+              raise SystemExit("Lumber cargo visuals must bind only to the authored open flatcar.")
+          if len({item.get("entityIdentity") for item in freight_visuals}) != 4:
+              raise SystemExit("Each lumber bundle must have a unique Renderer entity identity.")
+          print(f"Validated {len(installations)} physical warehouse tables, {len(displays)} sourced retail displays, four freight bundle meshes, and {len(frame['parts'])} rendered parts.")
           PY
           dotnet restore samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj
           dotnet run --project samples/ModelRailwayShowcase/ModelRailwayShowcase.csproj --configuration Release --no-restore -- artifacts/model-railway-frame-input.json artifacts/model-railway-scene.json
