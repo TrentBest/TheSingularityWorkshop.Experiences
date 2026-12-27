@@ -26,7 +26,8 @@ test("starter simulation composes visible rolling-stock assets with player contr
   assert.equal(simulation.rollingStock.length, 3);
   assert.equal(simulation.rollingStock[0].kind, "locomotive");
   assert.ok(simulation.rollingStock[0].parts.some(part => part.semanticRole === "locomotive-cab"));
-  assert.ok(simulation.rollingStock[1].parts.some(part => part.semanticRole === "car-body"));
+  assert.ok(simulation.rollingStock[1].parts.some(part => part.semanticRole === "freight-deck"));
+  assert.ok(!simulation.rollingStock[1].parts.some(part => part.semanticRole === "car-body"));
   assert.equal(simulation.controller.getState().running, false);
   simulation.controller.start();
   simulation.controller.setThrottle(1);
