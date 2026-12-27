@@ -350,7 +350,8 @@ function applyMountedConsoleControl(control) {
 
   switch (interaction.semanticPayload.controlId) {
     case "transport-toggle":
-      if (controller.getState().running) controller.stop();
+      interaction.semanticPayload.running = !controller.getState().running;
+      if (!interaction.semanticPayload.running) controller.stop();
       else {
         controller.start();
         controller.setThrottle(Number(throttle.value) / 100);
@@ -361,11 +362,13 @@ function applyMountedConsoleControl(control) {
       const delta = interaction.semanticPayload.controlId === "throttle-increase" ? 5 : -5;
       throttle.value = String(Math.max(0, Math.min(100, Number(throttle.value) + delta)));
       throttleValue.textContent = throttle.value + "%";
-      controller.setThrottle(Number(throttle.value) / 100);
+      interaction.semanticPayload.value = Number(throttle.value) / 100;
+      controller.setThrottle(interaction.semanticPayload.value);
       break;
     }
     case "direction-reverse":
-      controller.setDirection(controller.getState().direction > 0 ? -1 : 1);
+      interaction.semanticPayload.direction = controller.getState().direction > 0 ? -1 : 1;
+      controller.setDirection(interaction.semanticPayload.direction);
       break;
     default:
       status.textContent = "Console input rejected: unknown physical control.";
