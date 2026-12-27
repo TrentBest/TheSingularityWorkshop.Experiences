@@ -126,3 +126,11 @@ test("rejects graph steps that do not follow connector-contiguous route order", 
     steps: [{ ...route.steps[0], fromPlacementId: "b" }],
   }, geometryBindings), /do not begin/);
 });
+
+test("requires every compiled graph edge to match the physical layout connection", () => {
+  const { layout, route, geometryBindings } = fixture();
+  assert.throws(() => compileTrackGraphRouteCenterline(layout, {
+    ...route,
+    steps: [{ ...route.steps[0], nextEntryPortId: "east" }],
+  }, geometryBindings), /physical layout connector graph/);
+});
