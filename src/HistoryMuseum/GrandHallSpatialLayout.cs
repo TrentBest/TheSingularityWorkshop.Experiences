@@ -69,7 +69,7 @@ public sealed record GrandHallSpatialLayout(
 
         var layout = new GrandHallSpatialLayout(
             StableSceneIdentity,
-            revision: 1,
+            Revision: 1,
             StableCoordinateFrame,
             StableSpatialUnit,
             Array.AsReadOnly(placements.ToArray()));
