@@ -79,9 +79,9 @@ test("compiles a graph edge into world-space authored centreline points", () => 
   assert.equal(compiled.schema, "singularity.model-railway-track-graph-centerline.v1");
   assert.equal(compiled.closed, false);
   assert.deepEqual(compiled.points, [
-    { x: 0.5, y: 0, z: 1 },
     { x: 1, y: 0, z: 1 },
     { x: 1.5, y: 0, z: 1 },
+    { x: 2, y: 0, z: 1 },
   ]);
   assert.deepEqual(compiled.terminalConnector, { placementId: "b", portId: "west" });
   assert.equal(compiled.segments[0].placementId, "a");
@@ -97,7 +97,7 @@ test("reverses authored geometry when traversing a piece from the opposite conne
     }],
   }];
   const compiled = compileTrackGraphRouteCenterline(layout, route, reversedGeometry);
-  assert.deepEqual(compiled.points.map(point => point.x), [0.5, 1, 1.5]);
+  assert.deepEqual(compiled.points.map(point => point.x), [1, 1.5, 2]);
   assert.equal(compiled.segments[0].reversed, true);
 });
 
@@ -105,8 +105,8 @@ test("rotates local centreline geometry with its physical placement", () => {
   const { layout, route, geometryBindings } = fixture(Math.PI / 2);
   const compiled = compileTrackGraphRouteCenterline(layout, route, geometryBindings);
   assert.ok(Math.abs(compiled.points[0].x - 1) < 1e-9);
-  assert.ok(Math.abs(compiled.points[0].z - 0.5) < 1e-9);
-  assert.ok(Math.abs(compiled.points.at(-1).z - 1.5) < 1e-9);
+  assert.ok(Math.abs(compiled.points[0].z - 1) < 1e-9);
+  assert.ok(Math.abs(compiled.points.at(-1).z - 2) < 1e-9);
 });
 
 test("fails closed for stale routes, missing geometry, and connector mismatch", () => {
