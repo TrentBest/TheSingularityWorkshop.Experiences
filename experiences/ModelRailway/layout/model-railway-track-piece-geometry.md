@@ -14,7 +14,7 @@ The path runs from local origin along +Z. Its entry port faces outward opposite 
 
 ## Constant-radius curve
 
-`createHoCurvedTrackPiece({ partId, radiusMetres, sweepRadians, handedness })` authors an arc from a +Z entry tangent. The default handedness is -1 (left); +1 mirrors the curve to the right. The curve is sampled at no more than five-degree angular intervals by default. The endpoint connector heading is the actual exit tangent, not the chord heading.
+`createHoCurvedTrackPiece({ partId, radiusMetres, sweepRadians, handedness })` authors an arc from a +Z entry tangent. The default handedness is -1 (left); +1 mirrors the curve to the right. The sweep is a positive angle; handedness selects the side of the curve. The curve is sampled at no more than five-degree angular intervals by default, with a hard 10,000-point safety bound. The endpoint connector heading is the actual exit tangent, not the chord heading.
 
 A 0.4572 m radius (18 in) and 30-degree sweep are example design parameters, not a claim about any manufacturer's sectional-track product.
 
