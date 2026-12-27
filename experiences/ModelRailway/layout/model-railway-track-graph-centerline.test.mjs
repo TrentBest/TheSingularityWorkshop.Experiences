@@ -108,3 +108,19 @@ test("rejects duplicate geometry bindings and malformed centreline points", () =
   }];
   assert.throws(() => compileTrackGraphRouteCenterline(layout, route, malformed), /finite/);
 });
+
+test("rejects graph steps that do not follow connector-contiguous route order", () => {
+  const { layout, route, geometryBindings } = fixture();
+  const disconnected = {
+    ...route,
+    steps: [
+      route.steps[0],
+      { ...route.steps[0], fromPlacementId: "b", entryPortId: "east" },
+    ],
+  };
+  assert.throws(() => compileTrackGraphRouteCenterline(layout, disconnected, geometryBindings), /not connector-contiguous/);
+  assert.throws(() => compileTrackGraphRouteCenterline(layout, {
+    ...route,
+    steps: [{ ...route.steps[0], fromPlacementId: "b" }],
+  }, geometryBindings), /do not begin/);
+});
