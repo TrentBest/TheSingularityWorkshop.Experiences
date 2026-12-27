@@ -1,3 +1,4 @@
+// Included by the Model Railway workflow's layout/*.test.mjs validation glob.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createTrackPieceDefinition, createTrackLayout } from "./model-railway-layout.mjs";
