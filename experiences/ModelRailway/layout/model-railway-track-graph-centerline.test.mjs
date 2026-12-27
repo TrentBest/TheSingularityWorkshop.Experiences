@@ -157,5 +157,5 @@ test("requires every compiled graph edge to match the physical layout connection
   assert.throws(() => compileTrackGraphRouteCenterline(layout, {
     ...route,
     steps: [{ ...route.steps[0], nextEntryPortId: "east" }],
-  }, geometryBindings), /physical layout connector graph/);
+  }, geometryBindings), /physical track connector/);
 });
