@@ -29,7 +29,7 @@ export function projectWorldPoint(camera, point, viewport) {
   const x = clip[0] / w;
   const y = clip[1] / w;
   const z = clip[2] / w;
-  if (![x, y, z].every(Number.isFinite) || z < -1 || z > 1) return null;
+  if (![x, y, z].every(Number.isFinite) || z < 0 || z > 1) return null;
   return {
     x: (x * 0.5 + 0.5) * viewport.width,
     y: (1 - (y * 0.5 + 0.5)) * viewport.height,
