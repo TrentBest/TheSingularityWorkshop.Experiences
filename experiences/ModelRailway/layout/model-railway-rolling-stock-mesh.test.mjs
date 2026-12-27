@@ -58,3 +58,13 @@ test("invalid identities, dimensions, kinds and window counts fail closed",()=>{
   assert.throws(()=>createHoRollingStockMesh({...dimensions,windowCount:65}),/Window count/);
   assert.throws(()=>createHoRollingStockMesh({...dimensions,widthMetres:0.01}),/wheel clearance/);
 });
+
+test("open flatcar exposes a deck and stake pockets instead of an enclosed body",()=>{
+  const stock=createHoRollingStockMesh({...dimensions,freightCarStyle:"flatcar"});
+  assert.equal(stock.freightCarStyle,"flatcar");
+  assert.ok(stock.parts.some(part=>part.partId==="deck"));
+  assert.ok(stock.parts.some(part=>part.partId==="stake-pockets"));
+  assert.ok(!stock.parts.some(part=>part.partId==="body-shell"));
+  assert.ok(!stock.parts.some(part=>part.partId==="roof"));
+  assert.ok(!stock.parts.some(part=>part.partId==="doors"));
+});
