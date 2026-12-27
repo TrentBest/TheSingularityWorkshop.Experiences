@@ -159,3 +159,53 @@ test("layout accepts a three-port turnout node without misclassifying it as a cl
   assert.equal(validation.connectedPortCount, 0);
   assert.equal(isSingleClosedLoop(layout), false);
 });
+
+test("a three-port turnout connects approach, straight, and diverging track without hiding unrelated collisions", () => {
+  const turnout = createTrackPieceDefinition({
+    partId: "research.ho.connected-turnout", scaleId: "HO",
+    ports: [
+      { id: "approach", x: 0, z: 0.15, headingRadians: Math.PI },
+      { id: "straight", x: 1, z: 0.15, headingRadians: 0 },
+      { id: "diverging", x: 0.9, z: 0.3, headingRadians: Math.PI / 4 },
+    ],
+    bounds: { minX: 0, minZ: 0, maxX: 1, maxZ: 0.3 },
+  });
+  const rail = createTrackPieceDefinition({
+    partId: "research.ho.branch-rail", scaleId: "HO",
+    ports: [
+      { id: "entry", x: 0, z: 0, headingRadians: Math.PI },
+      { id: "exit", x: 0.6, z: 0, headingRadians: 0 },
+    ],
+    bounds: { minX: 0, minZ: -0.04, maxX: 0.6, maxZ: 0.04 },
+  });
+  const initial = createTrackLayout({
+    scaleId: "HO", tableWidth: 5, tableDepth: 3,
+    placements: [{ placementId: "turnout", definition: turnout, position: { x: 2, z: 1 }, rotationRadians: 0 }],
+  });
+  let layout = initial;
+  for (const [placementId, targetPortId, candidatePortId] of [
+    ["approach-track", "approach", "exit"],
+    ["straight-track", "straight", "entry"],
+    ["diverging-track", "diverging", "entry"],
+  ]) {
+    const proposal = proposeSnapPlacement(layout, rail, {
+      placementId, targetPlacementId: "turnout", targetPortId, candidatePortId,
+    });
+    assert.equal(proposal.valid, true, proposal.errors.map(error => error.message).join("; "));
+    layout = commitTrackPlacement(layout, proposal);
+  }
+  const validation = validateTrackLayout(layout);
+  assert.equal(validation.valid, true);
+  assert.equal(validation.connectedPortCount, 6);
+  assert.equal(validation.totalPortCount, 9);
+  assert.equal(isSingleClosedLoop(layout), false);
+
+  const unrelatedOverlap = {
+    ...layout,
+    placements: [...layout.placements, {
+      placementId: "unrelated-overlap", definition: rail,
+      position: { x: 2.2, z: 1.1 }, rotationRadians: 0,
+    }],
+  };
+  assert.ok(validateTrackLayout(unrelatedOverlap).errors.some(error => error.message.includes("envelope overlaps")));
+});
