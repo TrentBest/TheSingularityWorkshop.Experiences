@@ -34,6 +34,7 @@ const turnoutDefinition = createTurnoutDefinition({
 
 function makeLayout({ includeStraight = true, includeDiverging = true } = {}) {
   const placements = [
+    { placementId: "approach-source-track", definition: straightTrack, position: { x: 1, z: 3 }, rotationRadians: 0 },
     { placementId: "approach-track", definition: straightTrack, position: { x: 2, z: 3 }, rotationRadians: 0 },
     { placementId: "turnout", definition: turnoutTrack, position: { x: 3, z: 3 }, rotationRadians: 0 },
   ];
@@ -127,7 +128,7 @@ test("three-port track pieces require a turnout binding and ordinary pieces pass
   }), /explicit turnout-state binding/);
   const pass = resolveTrackGraphStep(layout, [], {
     placementId: "approach-track",
-    entryPortId: "right",
+    entryPortId: "left",
   });
   assert.equal(pass.toPlacementId, "turnout");
   assert.equal(pass.nextEntryPortId, "approach");
@@ -136,7 +137,7 @@ test("three-port track pieces require a turnout binding and ordinary pieces pass
 test("track graph rejects disconnected entries and unknown placements", () => {
   const layout = makeLayout();
   assert.throws(() => resolveTrackGraphStep(layout, [], {
-    placementId: "approach-track",
+    placementId: "approach-source-track",
     entryPortId: "left",
   }), /not connected/);
   assert.throws(() => resolveTrackGraphStep(layout, [], {
