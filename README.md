@@ -33,6 +33,12 @@ The optional FSM_API adapter projects the nine-symbol semantic-group cycle into 
 
 The boundary and remaining integration work are tracked in [the WebPage Christmas Sudoku showcase contract](https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md).
 
+### Featured: Model Railway — warehouse and mounted operator console
+
+[Open the Model Railway warehouse](docs/site/model-railway/index.html) · [Mounted console interaction boundary](docs/MODEL_RAILWAY_MOUNTED_CONSOLE.md)
+
+Three physical HO table installations share one warehouse scene. The selected table's authored console controls can now be picked in the rendered scene and mapped by the browser host to its Physics-owned train controller. This is a first pointer-driven interaction slice—not yet avatar proximity, a walk-up VR interaction, or a .NET FSM_UserIO runtime dispatch. The host boundary and remaining work are explicit in the interaction contract.
+
 ## Workshop visitor journey and structural drift
 
 The canonical [Visitor Passport and Structural Drift contract](docs/VISITOR_PASSPORT_AND_STRUCTURAL_DRIFT.md) defines a visitor-controlled local journey signal that can let independently authored Experiences develop subtle, coherent traces of one another without creating a global tracking system or changing their baseline worlds. Its implementation is tracked in [issue #87](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/87).
