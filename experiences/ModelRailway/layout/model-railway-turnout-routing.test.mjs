@@ -90,7 +90,7 @@ test("turnout reservations lock route changes and authorize only the owning trai
 });
 
 test("turnout reservation and release reject stale revisions and preserve idempotence", () => {
-  const state = createTurnoutState(definition());
+  const state = createTurnoutState(definition);
   assert.throws(() => reserveTurnoutForTrain(state, "freight-01", { expectedRevision: 0 }), /stale/);
   const reserved = reserveTurnoutForTrain(state, "freight-01");
   assert.throws(() => releaseTurnoutFromTrain(reserved, "freight-01", { expectedRevision: 1 }), /stale/);
