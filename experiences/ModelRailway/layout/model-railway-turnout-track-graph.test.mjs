@@ -20,7 +20,7 @@ const turnoutTrack = createTrackPieceDefinition({
   ports: [
     { id: "approach", x: -0.5, z: 0, headingRadians: Math.PI },
     { id: "straight", x: 0.5, z: 0, headingRadians: 0 },
-    { id: "diverging", x: 0.5, z: 0.5, headingRadians: Math.PI / 4 },
+    { id: "diverging", x: 0, z: 0.5, headingRadians: Math.PI / 2 },
   ],
   bounds: { minX: -0.5, minZ: -0.5, maxX: 0.5, maxZ: 0.5 },
 });
@@ -46,12 +46,11 @@ function makeLayout({ includeStraight = true, includeDiverging = true } = {}) {
     });
   }
   if (includeDiverging) {
-    const halfDiagonal = Math.SQRT1_2 * 0.5;
     placements.push({
       placementId: "yard-lead-track",
       definition: straightTrack,
-      position: { x: 3.5 + halfDiagonal, z: 3.5 + halfDiagonal },
-      rotationRadians: Math.PI / 4,
+      position: { x: 3, z: 4 },
+      rotationRadians: Math.PI / 2,
     });
   }
   return createTrackLayout({
