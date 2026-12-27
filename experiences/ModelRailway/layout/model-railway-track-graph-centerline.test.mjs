@@ -18,10 +18,20 @@ function fixture(rotationRadians = 0) {
   const layout = createTrackLayout({
     scaleId: "HO", tableWidth: 4, tableDepth: 3,
     placements: [
-      { placementId: "a", definition: straight, position: { x: 1, z: 1 }, rotationRadians },
+      // The graph route enters "a" through its west connector. A real
+      // connected predecessor is required by the centreline compiler even
+      // though this test compiles only the a-to-b traversal.
+      { placementId: "approach", definition: straight, position: {
+        x: rotationRadians === 0 ? 0.5 : 1,
+        z: rotationRadians === 0 ? 1 : 0.5,
+      }, rotationRadians },
+      { placementId: "a", definition: straight, position: {
+        x: rotationRadians === 0 ? 1.5 : 1,
+        z: rotationRadians === 0 ? 1 : 1.5,
+      }, rotationRadians },
       { placementId: "b", definition: straight, position: {
-        x: rotationRadians === 0 ? 2 : 1,
-        z: rotationRadians === 0 ? 1 : 2,
+        x: rotationRadians === 0 ? 2.5 : 1,
+        z: rotationRadians === 0 ? 1 : 2.5,
       }, rotationRadians },
     ],
   });
