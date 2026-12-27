@@ -129,10 +129,22 @@ export function resolveTrackGraphRoute(layout, turnoutBindings, {
   if (!layout || !Array.isArray(layout.placements)) {
     throw new TypeError("A track layout snapshot is required.");
   }
+  if (!Array.isArray(turnoutBindings)) {
+    throw new TypeError("Turnout bindings must be an array.");
+  }
+  const validation = validateTrackLayout(layout);
+  if (!validation.valid) {
+    throw new RangeError(`Track layout is invalid: ${validation.errors.map(error => error.message).join(" ")}`);
+  }
   const destination = layout.placements.find(item => item.placementId === destinationPlacementId);
   if (!destination) throw new RangeError("Route destination placement does not exist.");
   const start = layout.placements.find(item => item.placementId === startPlacementId);
   if (!start) throw new RangeError("Route start placement does not exist.");
+  const startEntry = start.definition.ports.find(port => port.id === startEntryPortId);
+  if (!startEntry) throw new RangeError("Entry port does not belong to the route start placement.");
+  if (!validation.connections.has(`${startPlacementId}/${startEntryPortId}`)) {
+    throw new RangeError("Route start entry port is not connected to another track placement.");
+  }
   const stepLimit = maxSteps ?? layout.placements.reduce(
     (count, item) => count + item.definition.ports.length,
     0,
