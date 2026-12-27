@@ -66,6 +66,7 @@ test("reverses authored geometry when traversing a piece from the opposite conne
     ...route,
     startEntryPortId: "east",
     steps: [{
+      layoutRevision: layout.revision,
       fromPlacementId: "a", entryPortId: "east", exitPortId: "west",
       toPlacementId: "b", nextEntryPortId: "east",
     }],
