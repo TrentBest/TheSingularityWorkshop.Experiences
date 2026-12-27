@@ -1,7 +1,5 @@
 import { validateTrackLayout } from "./model-railway-layout.mjs";
 
-import { validateTrackLayout } from "./model-railway-layout.mjs";
-
 const finite = Number.isFinite;
 const distance3 = (a, b) => Math.hypot(
   a.x - b.x,
@@ -30,8 +28,6 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
   if (!graphRoute || graphRoute.schema !== "singularity.model-railway-track-graph-route.v1"
     || !Array.isArray(graphRoute.steps)) throw new TypeError("A validated track graph route is required.");
   if (graphRoute.layoutRevision !== layout.revision) throw new RangeError("Track graph route is stale for this layout revision.");
-  const layoutValidation = validateTrackLayout(layout);
-  if (!layoutValidation.valid) throw new RangeError("Cannot compile geometry for an invalid track layout.");
   if (!Array.isArray(geometryBindings)) throw new TypeError("Track geometry bindings must be an array.");
   if (!finite(endpointToleranceMetres) || endpointToleranceMetres <= 0) {
     throw new RangeError("Endpoint tolerance must be a finite positive distance.");
