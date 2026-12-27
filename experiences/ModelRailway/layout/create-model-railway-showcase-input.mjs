@@ -228,7 +228,7 @@ addWarehouseBox("warehouse:rear-cladding","warehouse-rear-wall","warehouse-cladd
 
 // Full-width Singularity Hobby Shop frontage on the wall shared with the warehouse.
 // Economy remains the source of truth for stock, parts and catalogue content.
-const shopWallZ=warehouse.depthMetres-0.095;
+const shopWallZ=warehouse.depthMetres-0.27; // interior-facing side of the rear wall
 const shopFacadeParts=[];
 let shopPart=1;
 function addShopFacadeBox(key,role,materialKey,center,size){
