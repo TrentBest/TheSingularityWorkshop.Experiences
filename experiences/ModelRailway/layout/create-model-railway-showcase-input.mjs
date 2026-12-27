@@ -210,7 +210,7 @@ for(let index=0;index<installations.length;index++){
   if(installation.layoutId==="over-under"){
     const turnoutOrigin={
       x:origin.x+current.layout.table.widthMetres/2-0.275,
-      y:0.13,
+      y:0.121,
       z:origin.z-0.82
     };
     const turnout=createHoTurnoutMesh({
