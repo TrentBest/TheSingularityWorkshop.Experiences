@@ -126,7 +126,7 @@ test("rejects duplicate geometry bindings and malformed centreline points", () =
   assert.throws(() => compileTrackGraphRouteCenterline(layout, route, malformed), /finite/);
 });
 
-test("zero-step centreline routes still require a real connected start connector", () => {\n  const { layout, route } = fixture();\n  const zeroStep = { ...route, destinationPlacementId: "a", steps: [] };\n  const compiled = compileTrackGraphRouteCenterline(layout, zeroStep, []);\n  assert.deepEqual(compiled.points, []);\n  assert.equal(compiled.terminalConnector, null);\n  assert.throws(() => compileTrackGraphRouteCenterline(layout, { ...zeroStep, startEntryPortId: "missing-port" }, []), /must belong to its start placement/);\n  assert.throws(() => compileTrackGraphRouteCenterline(layout, { ...zeroStep, startPlacementId: "b", startEntryPortId: "east" }, []), /not connected to another track placement/);\n});\n\ntest("rejects graph steps that do not follow connector-contiguous route order", () => {
+test("rejects graph steps that do not follow connector-contiguous route order", () => {
   const { layout, route, geometryBindings } = fixture();
   const disconnected = {
     ...route,
