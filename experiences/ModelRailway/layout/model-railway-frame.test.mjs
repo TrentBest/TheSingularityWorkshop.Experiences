@@ -54,3 +54,28 @@ test("preserves train elevation in the Visualize world transform", () => {
   const frame = createTrainVisualFrame({ baseSubmission: base, manifest, state: gradedState });
   assert.equal(frame.commands[0].worldTransform[13], 0.42);
 });
+
+test("freight snapshots reveal only loaded lumber bundles on the moving flatcar",()=>{
+  const freightManifest={
+    ...manifest,
+    freightVisuals:[
+      {carId:"boxcar-01",entityIdentity:201,bundleIndex:0,localPosition:{x:-0.02,y:0.03,z:0}},
+      {carId:"boxcar-01",entityIdentity:202,bundleIndex:1,localPosition:{x:0.02,y:0.03,z:0}},
+      {carId:"boxcar-01",entityIdentity:203,bundleIndex:2,localPosition:{x:-0.02,y:0.03,z:0.01}},
+      {carId:"boxcar-01",entityIdentity:204,bundleIndex:3,localPosition:{x:0.02,y:0.03,z:0.01}}
+    ]
+  };
+  const submission={
+    ...base,
+    commands:[...base.commands,...[201,202,203,204].map(entityId=>({entityId,worldTransform:Array(16).fill(0)}))]
+  };
+  const freightState={cars:[{carId:"boxcar-01",loads:[{cargoType:"lumber",quantity:2}]}]};
+  const frame=createTrainVisualFrame({baseSubmission:submission,manifest:freightManifest,state,freightState});
+  const cargo=frame.commands.filter(command=>command.entityId>=201);
+  assert.equal(cargo.length,4);
+  assert.ok(cargo[0].worldTransform[13]>0);
+  assert.ok(cargo[1].worldTransform[13]>0);
+  assert.equal(cargo[2].worldTransform[13],-10);
+  assert.equal(cargo[3].worldTransform[13],-10);
+  assert.equal(submission.commands.find(command=>command.entityId===201).worldTransform[13],0);
+});
