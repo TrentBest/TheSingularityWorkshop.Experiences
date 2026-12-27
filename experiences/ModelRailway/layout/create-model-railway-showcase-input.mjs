@@ -185,9 +185,15 @@ for(let index=0;index<installations.length;index++){
     {x:consoleX,y:1.02,z:consoleZ},{x:0.72,y:0.24,z:0.5},2);
   addInstallationBox(installation,"controller-console-face","railway-controller-face","glass",
     {x:consoleX,y:1.16,z:consoleZ-0.015},{x:0.64,y:0.045,z:0.38},3);
-  for(const [buttonIndex,materialKey] of ["emissive-lens","painted-metal","steel"].entries()){
-    addInstallationBox(installation,"controller-control-"+buttonIndex,"railway-controller-control",materialKey,
-      {x:consoleX-0.22+buttonIndex*0.22,y:1.205,z:consoleZ-0.02},{x:0.11,y:0.055,z:0.11},4+buttonIndex);
+  const consoleControls=[
+    {controlId:"transport-toggle",action:"transport-toggle",intentName:"railway.transport.toggle",xOffset:-0.27,materialKey:"emissive-lens"},
+    {controlId:"throttle-decrease",action:"throttle-decrease",intentName:"railway.throttle.set",xOffset:-0.09,materialKey:"painted-metal"},
+    {controlId:"throttle-increase",action:"throttle-increase",intentName:"railway.throttle.set",xOffset:0.09,materialKey:"painted-metal"},
+    {controlId:"direction-reverse",action:"direction-reverse",intentName:"railway.direction.reverse",xOffset:0.27,materialKey:"steel"}
+  ];
+  for(const [buttonIndex,control] of consoleControls.entries()){
+    addInstallationBox(installation,"controller-control-"+control.controlId,"railway-controller-control",control.materialKey,
+      {x:consoleX+control.xOffset,y:1.205,z:consoleZ-0.02},{x:0.105,y:0.055,z:0.105},4+buttonIndex);
   }
   manifestInstallations.push({
     layoutId:current.layout.layoutId,
@@ -204,8 +210,14 @@ for(let index=0;index<installations.length;index++){
       facing:"toward-warehouse-walkway",
       attachedTo:"benchwork-front-edge",
       interactionSurface:"in-world-mounted-console",
-      semanticIntents:["railway.throttle.set","railway.transport.start","railway.transport.stop","railway.direction.reverse","railway.layout.inspect"],
-      interactionBoundary:"host-adapter-emits-FSM_UserIO-SemanticInteraction;host-validates-and-applies-Physics-controller-command"
+      semanticIntents:["railway.throttle.set","railway.transport.toggle","railway.direction.reverse","railway.layout.inspect"],
+      controls:consoleControls.map(control=>({
+        controlId:control.controlId,
+        action:control.action,
+        intentName:control.intentName,
+        positionMetres:{x:consoleX+control.xOffset,y:1.205,z:consoleZ-0.02}
+      })),
+      interactionBoundary:"experience-host-maps-physical-console-control-to-FSM_UserIO-SemanticInteraction;host-validates-and-applies-Physics-controller-command"
     }
   });
 }
