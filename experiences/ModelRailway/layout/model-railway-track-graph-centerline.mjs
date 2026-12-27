@@ -54,6 +54,9 @@ export function compileTrackGraphRouteCenterline(layout, graphRoute, geometryBin
   if (!graphRoute.steps.length && graphRoute.startPlacementId !== graphRoute.destinationPlacementId) {
     throw new RangeError("An empty graph route must start and end on the same placement.");
   }
+  if (!graphRoute.steps.length) {
+    throw new RangeError("A graph centreline requires at least one traversed track edge.");
+  }
   for (const [index, step] of graphRoute.steps.entries()) {
     if (!step || step.layoutRevision !== layout.revision) {
       throw new RangeError("Graph route contains a missing or stale step.");
