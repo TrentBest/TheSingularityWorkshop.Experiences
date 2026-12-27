@@ -512,7 +512,7 @@ jobs:
         with:
           repository: TrentBest/TheSingularityWorkshop.Physics
           ref: development
-          path: Experiences/TheSingularityWorkshop.Physics
+          path: Experiences/PhysicsSource
       - name: Checkout FSM_API source
         uses: actions/checkout@v7
         with:
