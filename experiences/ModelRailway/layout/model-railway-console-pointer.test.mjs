@@ -15,6 +15,7 @@ test("projects a world-space control center into canvas-local pixels", () => {
 });
 
 test("rejects controls outside the clip volume and invalid viewports", () => {
+  assert.equal(projectWorldPoint(camera, { x: 0, y: 0, z: -0.1 }, viewport), null);
   assert.equal(projectWorldPoint(camera, { x: 0, y: 0, z: 1.1 }, viewport), null);
   assert.equal(projectWorldPoint(camera, { x: 0, y: 0, z: 0 }, { width: 0, height: 600 }), null);
 });
