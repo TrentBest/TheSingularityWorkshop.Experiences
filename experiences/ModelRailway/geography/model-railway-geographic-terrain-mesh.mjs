@@ -98,6 +98,18 @@ export function createGeographicTerrainReliefMesh({
 
   const sourceSpanX = (width - 1) * grid.cellWidth;
   const sourceSpanZ = (height - 1) * grid.cellHeight;
+  const expectedSampleBounds = {
+    minX: grid.originX,
+    minY: grid.originY,
+    maxX: grid.originX + sourceSpanX,
+    maxY: grid.originY + sourceSpanZ
+  };
+  for (const key of ["minX", "minY", "maxX", "maxY"]) {
+    if (!finite(grid.sampleBounds?.[key])
+      || Math.abs(grid.sampleBounds[key] - expectedSampleBounds[key]) > 1e-6) {
+      throw new Error("Terrain source sample bounds do not match its cell-centre geometry.");
+    }
+  }
   const usableWidth = widthMetres - (edgeMarginMetres * 2);
   const usableDepth = depthMetres - (edgeMarginMetres * 2);
   if (usableWidth <= 0 || usableDepth <= 0) {
@@ -143,6 +155,8 @@ export function createGeographicTerrainReliefMesh({
     sourceRasterSha256: heightFieldSource.source?.rasterSha256 ?? null,
     sourceDataSha256: grid.dataSha256,
     sourceDimensions: { width, height },
+    sourceSampleBounds: expectedSampleBounds,
+    sourceOriginIsCellCentre: grid.originIsCellCentre,
     sourceCoordinateFrameId: grid.coordinateFrameId,
     horizontalUnit: grid.linearUnit,
     verticalUnit: grid.verticalUnit,
