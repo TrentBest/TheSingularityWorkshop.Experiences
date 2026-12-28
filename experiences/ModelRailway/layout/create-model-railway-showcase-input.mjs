@@ -15,6 +15,20 @@ const defaults = [
   { layoutId:"figure-eight", tableId:"intermediate-scenic" },
   { layoutId:"over-under", tableId:"freight-yard" },
 ];
+const geographicPlan = JSON.parse(await readFile(
+  new URL("../geography/sacramento-ogden-corridor.v1.json", import.meta.url),
+  "utf8"
+));
+if (geographicPlan.schema !== "singularity.model-railway-geographic-corridor.v1") {
+  throw new Error("The Sacramento–Ogden geographic corridor manifest has an unsupported schema.");
+}
+const geographicAssignments = new Map(
+  geographicPlan.tableAssignments.map(assignment => [assignment.tableId, assignment])
+);
+if (geographicAssignments.size !== defaults.length
+  || defaults.some(item => !geographicAssignments.has(item.tableId))) {
+  throw new Error("Every physical railway table must have exactly one Sacramento–Ogden route-window assignment.");
+}
 const selected = defaults.find(item=>item.layoutId===selectedLayoutId);
 if(!selected) throw new RangeError("Unknown selected railway layout: "+selectedLayoutId);
 const installations = defaults.map(item=>({
@@ -30,6 +44,18 @@ let cursorX=2;
 for(const installation of installations){
   const benchwork=createRailwayBenchworkAssembly(installation.tableId);
   installation.simulation=createStarterRailwaySimulation({layoutId:installation.layoutId,tableId:installation.tableId});
+  const geographicAssignment = geographicAssignments.get(installation.tableId);
+  installation.geographicRouteWindow = {
+    corridorId: geographicPlan.corridorId,
+    segmentId: geographicAssignment.segmentId,
+    routeMeasureStartKm: geographicAssignment.routeMeasureStartKm,
+    routeMeasureEndKm: geographicAssignment.routeMeasureEndKm,
+    region: geographicAssignment.region,
+    purpose: geographicAssignment.purpose,
+    coordinateFrameId: geographicAssignment.coordinateFrameId ?? null,
+    terrainTileId: geographicAssignment.terrainTileId ?? null,
+    trackGeometryBindingStatus: "pending-source-centreline-to-local-layout-transform"
+  };
   installation.benchwork=benchwork;
   installation.origin={x:cursorX,y:0,z:(warehouse.depthMetres-benchwork.table.depthMetres)/2};
   cursorX+=benchwork.table.widthMetres+gapMetres;
@@ -293,6 +319,7 @@ for(let index=0;index<installations.length;index++){
     layoutId:current.layout.layoutId,
     displayName:installation.layoutId==="oval"?"Compact home railroad":installation.layoutId==="figure-eight"?"Intermediate scenic railroad":"Freight yard railroad",
     tableId:installation.tableId,
+    geographicRouteWindow: installation.geographicRouteWindow,
     originMetres:origin,
     widthMetres:current.layout.table.widthMetres,
     depthMetres:current.layout.table.depthMetres,
