@@ -236,6 +236,7 @@ jobs:
           mkdir -p docs/site/model-railway/geography
           cp experiences/ModelRailway/geography/sacramento-ogden-corridor.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/geography/donner-summit-route-segment.v1.json docs/site/model-railway/geography/
+          cp TheSingularityWorkshop.Physics/samples/DonnerSummitTerrain/donner-summit-heightfield.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-session.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-plan.mjs docs/site/model-railway/runtime/
@@ -295,12 +296,17 @@ jobs:
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           corridor_plan = json.loads((railway / "geography/sacramento-ogden-corridor.v1.json").read_text(encoding="utf-8"))
           overlay = json.loads((railway / "geography/donner-summit-route-segment.v1.json").read_text(encoding="utf-8"))
+          heightfield = json.loads((railway / "geography/donner-summit-heightfield.v1.json").read_text(encoding="utf-8"))
           if corridor_plan.get("segments", [{}])[0].get("terrainOverlay", {}).get("artifact") != "donner-summit-route-segment.v1.json":
               raise SystemExit("The Sacramento–Ogden corridor plan does not reference the Donner route overlay.")
           if overlay.get("coordinateReferenceSystem") != "EPSG:26910" or overlay.get("terrainTileId") != "donner-summit-3dep-dem":
               raise SystemExit("The projected Donner route overlay does not match the Physics DEM horizontal frame.")
           if overlay.get("trackEdgeCount") != 4 or overlay.get("clippedVertexCount") != 78:
               raise SystemExit("The projected Donner route overlay is missing its four-edge, 78-vertex evidence.")
+          if heightfield.get("heightField", {}).get("coordinateFrameId") != overlay.get("coordinateReferenceSystem"):
+              raise SystemExit("The Donner route overlay and Physics heightfield do not share a horizontal coordinate frame.")
+          if heightfield.get("heightField", {}).get("sampleBounds") != overlay.get("terrainBounds"):
+              raise SystemExit("The Donner route overlay is not clipped to the Physics heightfield sample-centre domain.")
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
