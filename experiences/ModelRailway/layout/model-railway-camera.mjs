@@ -76,6 +76,7 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
   minZ = 0.05,
   maxZ = 1.17,
   lookSensitivity = 0.0022,
+  obstacles = [],
 } = {}) {
   if (!camera || !Array.isArray(camera.position) || camera.position.length !== 3
     || !camera.position.every(finite)
@@ -83,7 +84,11 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
     || !input || !finite(deltaSeconds) || deltaSeconds < 0 || deltaSeconds > 0.25
     || !finite(walkSpeedMetresPerSecond) || walkSpeedMetresPerSecond <= 0
     || ![minX, maxX, minZ, maxZ, lookSensitivity].every(finite)
-    || minX >= maxX || minZ >= maxZ || lookSensitivity <= 0) {
+    || minX >= maxX || minZ >= maxZ || lookSensitivity <= 0
+    || !Array.isArray(obstacles)
+    || obstacles.some(rect => !rect
+      || ![rect.minX, rect.maxX, rect.minZ, rect.maxZ].every(finite)
+      || rect.minX >= rect.maxX || rect.minZ >= rect.maxZ)) {
     throw new TypeError("First-person movement inputs or bounds are invalid.");
   }
   const lookX = input.lookX ?? 0;
@@ -94,21 +99,30 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
   const magnitude = Math.hypot(forwardInput, rightInput) || 1;
   const yaw = camera.yawRadians;
   const distance = walkSpeedMetresPerSecond * deltaSeconds;
-  const x = camera.position[0] + (
+  const proposedX = Math.max(minX, Math.min(maxX, camera.position[0] + (
     (Math.sin(yaw) * forwardInput + Math.cos(yaw) * rightInput) / magnitude
-  ) * distance;
-  const z = camera.position[2] + (
+  ) * distance));
+  const proposedZ = Math.max(minZ, Math.min(maxZ, camera.position[2] + (
     (-Math.cos(yaw) * forwardInput + Math.sin(yaw) * rightInput) / magnitude
-  ) * distance;
+  ) * distance));
+  const isBlocked = (x, z) => obstacles.some(rect =>
+    x >= rect.minX && x <= rect.maxX && z >= rect.minZ && z <= rect.maxZ
+  );
+  const resolvedX = isBlocked(proposedX, camera.position[2])
+    ? camera.position[0]
+    : proposedX;
+  const resolvedZ = isBlocked(resolvedX, proposedZ)
+    ? camera.position[2]
+    : proposedZ;
   const pitch = Math.max(
     -1.35,
     Math.min(1.35, camera.pitchRadians - lookY * lookSensitivity),
   );
   return {
     position: [
-      Math.max(minX, Math.min(maxX, x)),
+      resolvedX,
       camera.position[1],
-      Math.max(minZ, Math.min(maxZ, z)),
+      resolvedZ,
     ],
     yawRadians: yaw - lookX * lookSensitivity,
     pitchRadians: pitch,
