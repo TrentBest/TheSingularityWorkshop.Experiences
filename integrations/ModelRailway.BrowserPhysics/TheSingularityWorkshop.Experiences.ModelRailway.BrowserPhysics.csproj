@@ -24,6 +24,8 @@
     <ProjectReference Include="$(WorkshopPhysicsProject)" />
     <Compile Include="../ModelRailway.PhysicsIntegration/ModelRailwayPhysicsObservationFactory.cs" Link="ModelRailwayPhysicsObservationFactory.cs" />
     <Compile Include="$(WorkshopPhysicsProvenanceFile)" />
+    <ProjectReference Include="../ModelRailway.PhysicsIntegration/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.csproj"
+                      AdditionalProperties="WorkshopUsePhysicsRepositorySource=true;WorkshopPhysicsRoot=$(WorkshopPhysicsRoot)" />
     <ProjectReference Include="../ModelRailway.VisualizeIntegration/TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration.csproj"
                       AdditionalProperties="WorkshopVisualizeRoot=$(WorkshopVisualizeRoot);WorkshopPhysicsRoot=$(WorkshopPhysicsRoot)" />
   </ItemGroup>
