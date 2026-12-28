@@ -38,9 +38,9 @@ export function createGeographicTerrainReliefMesh({
   }
   if (grid.coordinateFrameId !== "EPSG:26910"
     || grid.linearUnit !== "metre"
-    || typeof grid.verticalUnit !== "string"
-    || typeof grid.verticalDatum !== "string"
-    || typeof grid.positiveVerticalDirection !== "string") {
+    || typeof grid.verticalUnit !== "string" || !grid.verticalUnit.trim()
+    || typeof grid.verticalDatum !== "string" || !grid.verticalDatum.trim()
+    || typeof grid.positiveVerticalDirection !== "string" || !grid.positiveVerticalDirection.trim()) {
     throw new TypeError("Terrain coordinate and unit provenance must be explicit.");
   }
   for (const [value, name] of [
@@ -91,6 +91,7 @@ export function createGeographicTerrainReliefMesh({
     maximumElevation = Math.max(maximumElevation, value);
   }
   if (!(maximumElevation > minimumElevation)
+    || !finite(grid.minimumElevation) || !finite(grid.maximumElevation)
     || Math.abs(minimumElevation - grid.minimumElevation) > 1e-3
     || Math.abs(maximumElevation - grid.maximumElevation) > 1e-3) {
     throw new Error("Terrain source elevation range does not match its manifest.");
