@@ -81,3 +81,19 @@ The browser now invokes the Physics `TerrainPolylineDraper` against the Donner 3
 FSM_REST coordination:
 - [Issue #24](https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/issues/24) now tracks Sacramento–Ogden as a second geospatial proving corridor and the TNM product-discovery handoff.
 - [Issue #13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/issues/13) now has the concrete bounded GeoTIFF/LAZ streaming requirement. The current string-bodied REST response remains inappropriate for raster and point-cloud payloads.
+
+
+## Source route windows now compile into the three physical tables
+
+FSM_REST now commits the complete FRA route geometry to `data/rail/sacramento-ogden-up-freight-candidate.v1.json` (340 edges, 341 connected nodes, 14,551 source vertices, 1,098.986 km). The optional UP-rights terminal extension and projected Donner segment remain separate data files.
+
+`sacramento-ogden-table-windows.mjs` extracts each physical table's route-measure interval from the full FRA geometry, interpolates the interval endpoints, projects the WGS84 window into a local equirectangular reference frame, and fits it into that table's physical footprint with an explicit geographic compression ratio. The generated scene manifest retains both source coordinates and local points, plus transform parameters and the non-survey-grade evidence class.
+
+The Renderer scene now contains one colored geographic reference ribbon on each of the three tables:
+- Sacramento/Roseville: amber;
+- Donner Summit: cyan;
+- Ogden/Lakeside: gold.
+
+These are compressed route-reference overlays, not HO-scale rails, not replacements for the authored local track plan, and not survey-grade railhead geometry. Their purpose is to put the real route shape onto the actual physical table instances in the first-person warehouse experience while preserving the scale transform and evidence limitations. The route-window compiler has offline tests for interpolation, bounds, repeated vertices, connected graph checks and distinct table assignments. Both the catalogue integrity workflow and Pages workflow assert that all three table ribbons are rendered.
+
+The next step is to use the Donner heightfield to create the terrain surface resource under the Donner route ribbon, then establish the rail-profile/grade/clearance contract before treating any geographic reference as playable track.
