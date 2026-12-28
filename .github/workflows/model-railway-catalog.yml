@@ -143,6 +143,25 @@ jobs:
               raise SystemExit("Warehouse must contain three distinct physical table installations.")
           if sum(bool(item.get("active")) for item in installations) != 1:
               raise SystemExit("Warehouse must identify exactly one active railway installation.")
+          expected_table_ids = {"home-compact", "intermediate-scenic", "freight-yard"}
+          if {item.get("tableId") for item in installations} != expected_table_ids:
+              raise SystemExit("Warehouse must bind the three physical tables to the Sacramento–Ogden route windows.")
+          route_ribbons = [part for part in frame.get("parts", []) if part.get("semanticRole") == "geographic-route-window-reference"]
+          if len(route_ribbons) != 3:
+              raise SystemExit("Each Sacramento–Ogden table must render one geographic route reference ribbon.")
+          route_entities = {part.get("entityKey") for part in route_ribbons}
+          for installation in installations:
+              window = installation.get("geographicRouteWindow", {})
+              expected_entity = "geographic-route-window:" + installation["tableId"]
+              if expected_entity not in route_entities:
+                  raise SystemExit(f"Table {installation['tableId']} has no rendered geographic route ribbon.")
+              if len(window.get("localPoints", [])) < 2 or window.get("sourcePointCount", 0) < 2:
+                  raise SystemExit(f"Table {installation['tableId']} has no compiled geographic route points.")
+              if window.get("trackGeometryBindingStatus", "").find("reference-ribbon-ready") < 0:
+                  raise SystemExit(f"Table {installation['tableId']} has no explicit route geometry status.")
+              transform = window.get("localEquirectangularTransform", {})
+              if transform.get("geographicMetresPerTableMetre", 0) < 1000:
+                  raise SystemExit(f"Table {installation['tableId']} is missing its explicit geographic compression ratio.")
           shop = manifest.get("hobbyShopFacade", {})
           displays = shop.get("retailDisplays", [])
           if shop.get("retailDisplayCount") != 2 or len(displays) != 2:
