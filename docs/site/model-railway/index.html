@@ -772,37 +772,9 @@ try {
     catalogList.append(article);
   }
   manifest = await manifestResponse.json();
-  const warehouse = manifest.warehouse;
-  const terrainDisplay = manifest.geographicTerrainDisplay;
-  if (!warehouse || !Array.isArray(warehouse.installations) || !terrainDisplay?.displayPositionMetres || !terrainDisplay?.panelSizeMetres) {
-    throw new Error("The warehouse FPS navigation bounds or Donner terrain display placement are missing.");
-  }
-  const tableObstacles = warehouse.installations.map(installation => ({
-    minX: installation.originMetres.x - 0.18,
-    maxX: installation.originMetres.x + installation.widthMetres + 0.18,
-    minZ: installation.originMetres.z - 0.18,
-    maxZ: installation.originMetres.z + installation.depthMetres + 0.18
-  }));
-  const display = terrainDisplay.displayPositionMetres;
-  const panel = terrainDisplay.panelSizeMetres;
-  const terrainDisplayObstacle = {
-    minX: display.x - (panel.width / 2) - 0.18,
-    maxX: display.x + (panel.width / 2) + 0.18,
-    minZ: display.z - (panel.depth / 2) - 0.18,
-    maxZ: display.z + (panel.depth / 2) + 0.18
-  };
-  firstPersonCameraBounds = {
-    minX: 0.25,
-    maxX: warehouse.widthMetres - 0.25,
-    minZ: 0.25,
-    maxZ: warehouse.depthMetres - 0.25,
-    obstacles: [...tableObstacles, terrainDisplayObstacle]
-  };
-  firstPersonCamera = {
-    position: [display.x, 1.65, Math.max(0.25, display.z - (panel.depth / 2) - 0.55)],
-    yawRadians: Math.PI,
-    pitchRadians: -0.12
-  };
+  const fpsNavigation = createWarehouseFirstPersonNavigation(manifest);
+  firstPersonCameraBounds = fpsNavigation.bounds;
+  firstPersonCamera = fpsNavigation.camera;
   observerTargetX = manifest.warehouse.center.x;
   observerTargetY = manifest.table.heightMetres;
   observerTargetZ = manifest.warehouse.center.z;
