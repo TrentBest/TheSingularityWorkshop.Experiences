@@ -134,7 +134,7 @@ import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
 import { pickMountedConsoleControl } from "./runtime/model-railway-console-pointer.mjs";
 import { createMountedConsoleInteraction } from "./runtime/model-railway-console-browser-adapter.mjs";
 import { advanceFirstPersonCamera, createCabCameraSample, createFirstPersonCameraSample } from "./runtime/model-railway-camera.mjs";
-import { validateGeographicCorridorPlan, getGeographicTableAssignments } from "./runtime/sacramento-ogden-corridor.mjs";
+import { validateGeographicCorridorPlan, getGeographicTableAssignments, validateDonnerRouteSegment } from "./runtime/sacramento-ogden-corridor.mjs";
 
 const layoutIds = ["oval", "figure-eight", "over-under"];
 const layoutPicker = document.getElementById("layout-picker");
@@ -255,10 +255,13 @@ async function loadCorridorPlan() {
     const response = await fetch("./geography/sacramento-ogden-corridor.v1.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Corridor manifest request failed (${response.status}).`);
     const plan = validateGeographicCorridorPlan(await response.json());
+    const overlayResponse = await fetch("./geography/donner-summit-route-segment.v1.json", { cache: "no-store" });
+    if (!overlayResponse.ok) throw new Error(`Donner route overlay request failed (${overlayResponse.status}).`);
+    const overlay = validateDonnerRouteSegment(await overlayResponse.json());
     const segment = plan.segments[0];
     const assignments = getGeographicTableAssignments(plan);
     status.textContent = `${segment.name} · ${segment.geometryLengthKm.toFixed(1)} km candidate · ${segment.nodeCount} nodes / ${segment.edgeCount} edges`;
-    summary.textContent = `FRA North American Rail Network · RROWNER1=UP candidate filter · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner Summit is ${segment.via[0].distanceToRouteKm.toFixed(2)} km from the candidate path. This is infrastructure geometry, not dispatch/timetable proof or a finished track centerline.`;
+    summary.textContent = `FRA North American Rail Network · UP primary-owner candidate · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner overlay: ${overlay.trackEdgeCount} source edges, ${overlay.clippedVertexCount} vertices and ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km clipped to the 3DEP tile in EPSG:26910. It is infrastructure reference geometry, not a surveyed track centerline; terrain surface binding is pending.`;
     assignmentsHost.replaceChildren();
     for (const assignment of assignments) {
       const card = document.createElement("article");
@@ -273,15 +276,22 @@ async function loadCorridorPlan() {
       range.textContent = `Route window: ${assignment.routeMeasureStartKm.toFixed(0)}–${assignment.routeMeasureEndKm.toFixed(1)} km`;
       const state = document.createElement("small");
       state.textContent = assignment.sceneBindingStatus;
-      card.append(heading, region, purpose, range, state);
+      const frame = document.createElement("small");
+      frame.textContent = `${assignment.coordinateFrameId ?? "local frame pending"} · ${assignment.routeOverlayStatus ?? "route overlay pending"}`;
+      card.append(heading, region, purpose, range, state, frame);
       assignmentsHost.append(card);
     }
     const sourceLink = document.createElement("a");
     sourceLink.href = plan.source.workflowRunUrl;
     sourceLink.target = "_blank";
     sourceLink.rel = "noopener";
-    sourceLink.textContent = "Open the FRA source-geometry workflow evidence";
-    linksHost.replaceChildren(sourceLink);
+    sourceLink.textContent = "Open the full Sacramento–Ogden source-geometry workflow";
+    const overlayLink = document.createElement("a");
+    overlayLink.href = "./geography/donner-summit-route-segment.v1.json";
+    overlayLink.target = "_blank";
+    overlayLink.rel = "noopener";
+    overlayLink.textContent = "Open the projected Donner route overlay";
+    linksHost.replaceChildren(sourceLink, overlayLink);
   } catch (error) {
     status.textContent = "Geographic corridor manifest unavailable.";
     summary.textContent = error?.message ?? String(error);
