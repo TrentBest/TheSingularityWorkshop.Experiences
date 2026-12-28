@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createPhysicsTrainController } from "./model-railway-physics-controller.mjs";
+import { createPhysicsTrainController, drapeTerrainRouteWithPhysics } from "./model-railway-physics-controller.mjs";
 
 const route = [
   { x: 0, z: 0 }, { x: 2, z: 0 }, { x: 2, z: 1 }, { x: 0, z: 1 }
@@ -174,3 +174,50 @@ test("Renderer observer rebuilds use the authored scene and do not mutate Physic
   assert.deepEqual(received.observer, observer);
   assert.equal(controller.getState().distanceMetres, 0);
 });
+
+test("Physics terrain draping receives the source heightfield and projected route", async () => {
+  const heightField = { schema: "physics.terrain-heightfield-source-sample.v1", tileId: "donner-summit-3dep-dem" };
+  const routeSegment = { schema: "fsm-rest.model-railway-projected-route-segment.v1", coordinateReferenceSystem: "EPSG:26910" };
+  const expected = {
+    schema: "experiences.model-railway-terrain-draped-route.v1",
+    coordinateReferenceSystem: "EPSG:26910",
+    verticalDatumVerified: false,
+    sampledVertexCount: 142
+  };
+  let invocation;
+  const physicsApi = {
+    DrapeTerrainRoute(...args) {
+      invocation = args;
+      return JSON.stringify(expected);
+    }
+  };
+
+  const result = await drapeTerrainRouteWithPhysics({
+    heightField,
+    routeSegment,
+    physicsApi
+  });
+
+  assert.deepEqual(result, expected);
+  assert.deepEqual(JSON.parse(invocation[0]), heightField);
+  assert.deepEqual(JSON.parse(invocation[1]), routeSegment);
+  assert.equal(invocation[2], 0.5);
+});
+
+test("Physics terrain draping rejects missing source data and non-finite offsets", async () => {
+  const physicsApi = { DrapeTerrainRoute: () => "{}" };
+  await assert.rejects(
+    drapeTerrainRouteWithPhysics({ routeSegment: {}, physicsApi }),
+    /heightfield and projected route segment are required/
+  );
+  await assert.rejects(
+    drapeTerrainRouteWithPhysics({
+      heightField: {},
+      routeSegment: {},
+      surfaceOffset: Number.NaN,
+      physicsApi
+    }),
+    /surface offset must be finite/
+  );
+});
+
