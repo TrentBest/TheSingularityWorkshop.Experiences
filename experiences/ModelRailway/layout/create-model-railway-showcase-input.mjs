@@ -5,6 +5,7 @@ import { createRailwayBenchworkAssembly } from "./model-railway-benchwork.mjs";
 import { createRailwayBenchworkRenderParts } from "./model-railway-benchwork-render.mjs";
 import { createRailwayRetailDisplayParts } from "./model-railway-retail-display.mjs";
 import { createHoTurnoutMesh } from "./model-railway-turnout-mesh.mjs";
+import { compileSacramentoOgdenTableWindows } from "../geography/sacramento-ogden-table-windows.mjs";
 
 const [inputPath, manifestPath, selectedLayoutId = "oval", selectedTableId] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
@@ -24,6 +25,17 @@ if (geographicPlan.schema !== "singularity.model-railway-geographic-corridor.v1"
 }
 const geographicAssignments = new Map(
   geographicPlan.tableAssignments.map(assignment => [assignment.tableId, assignment])
+);
+const sourceRoute = JSON.parse(await readFile(
+  new URL("../../../../TheSingularityWorkshop.FSM_REST/data/rail/sacramento-ogden-up-freight-candidate.v1.json", import.meta.url),
+  "utf8"
+));
+const geographicWindows = compileSacramentoOgdenTableWindows({
+  route: sourceRoute,
+  corridorPlan: geographicPlan
+});
+const geographicWindowsByTableId = new Map(
+  geographicWindows.windows.map(window => [window.tableId, window])
 );
 if (geographicAssignments.size !== defaults.length
   || defaults.some(item => !geographicAssignments.has(item.tableId))) {
@@ -55,16 +67,16 @@ for(const installation of installations){
   const benchwork=createRailwayBenchworkAssembly(installation.tableId);
   installation.simulation=createStarterRailwaySimulation({layoutId:installation.layoutId,tableId:installation.tableId});
   const geographicAssignment = geographicAssignments.get(installation.tableId);
+  const geographicWindow = geographicWindowsByTableId.get(installation.tableId);
+  if (!geographicWindow) {
+    throw new Error("No compiled FRA geographic route window exists for " + installation.tableId + ".");
+  }
   installation.geographicRouteWindow = {
     corridorId: geographicPlan.corridorId,
     segmentId: geographicAssignment.segmentId,
-    routeMeasureStartKm: geographicAssignment.routeMeasureStartKm,
-    routeMeasureEndKm: geographicAssignment.routeMeasureEndKm,
-    region: geographicAssignment.region,
-    purpose: geographicAssignment.purpose,
     coordinateFrameId: geographicAssignment.coordinateFrameId ?? null,
     terrainTileId: geographicAssignment.terrainTileId ?? null,
-    trackGeometryBindingStatus: "pending-source-centreline-to-local-layout-transform"
+    ...geographicWindow
   };
   installation.benchwork=benchwork;
   installation.origin={x:cursorX,y:0,z:(warehouse.depthMetres-benchwork.table.depthMetres)/2};
