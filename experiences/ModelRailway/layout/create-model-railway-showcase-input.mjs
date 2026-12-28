@@ -6,6 +6,7 @@ import { createRailwayBenchworkRenderParts } from "./model-railway-benchwork-ren
 import { createRailwayRetailDisplayParts } from "./model-railway-retail-display.mjs";
 import { createHoTurnoutMesh } from "./model-railway-turnout-mesh.mjs";
 import { compileSacramentoOgdenTableWindows } from "../geography/sacramento-ogden-table-windows.mjs";
+import { createGeographicTerrainReliefMesh } from "../geography/model-railway-geographic-terrain-mesh.mjs";
 
 const [inputPath, manifestPath, selectedLayoutId = "oval", selectedTableId] = process.argv.slice(2);
 if (!inputPath || !manifestPath) {
@@ -37,6 +38,19 @@ const geographicWindows = compileSacramentoOgdenTableWindows({
 const geographicWindowsByTableId = new Map(
   geographicWindows.windows.map(window => [window.tableId, window])
 );
+const sourceTerrain = JSON.parse(await readFile(
+  new URL("../../../../TheSingularityWorkshop.FSM_REST/data/terrain/donner-summit-heightfield.v2.json", import.meta.url),
+  "utf8"
+));
+const geographicTerrainMesh = createGeographicTerrainReliefMesh({
+  heightFieldSource: sourceTerrain,
+  widthMetres: 1.25,
+  depthMetres: 1.25,
+  displayReliefHeightMetres: 0.18,
+  sampleStep: 4,
+  edgeMarginMetres: 0.04,
+  baseOffsetMetres: 0.004
+});
 if (geographicAssignments.size !== defaults.length
   || defaults.some(item => !geographicAssignments.has(item.tableId))) {
   throw new Error("Every physical railway table must have exactly one Sacramento–Ogden route-window assignment.");
@@ -95,6 +109,7 @@ const materialIds = new Map([
   ["warehouse-concrete", 211], ["warehouse-steel", 212], ["warehouse-cladding", 213],
   ["retail-box-cardboard", 214], ["retail-csx-blue", 215], ["retail-up-yellow", 216], ["retail-box-label", 217],
   ["route-sacramento", 218], ["route-donner", 219], ["route-ogden", 220],
+  ["geographic-terrain-surface", 221],
 ]);
 const colors = {
   "track-rail": [0.62, 0.69, 0.75, 1],
@@ -117,6 +132,7 @@ const colors = {
   "route-sacramento": [0.95, 0.45, 0.12, 1],
   "route-donner": [0.25, 0.85, 0.84, 1],
   "route-ogden": [0.88, 0.75, 0.35, 1],
+  "geographic-terrain-surface": [0.28, 0.38, 0.28, 1],
 };
 const parts=[];
 let geometryId=1000;
@@ -428,6 +444,48 @@ const bayCenterX=warehouse.widthMetres/2;
 const bayCenterZ=warehouse.depthMetres/2;
 addWarehouseBox("warehouse:concrete-floor","warehouse-floor","warehouse-concrete",
   {x:bayCenterX,y:-0.08,z:bayCenterZ},{x:warehouse.widthMetres,y:0.16,z:warehouse.depthMetres});
+const donnerInstallation=installations.find(item=>item.tableId==="intermediate-scenic");
+if(!donnerInstallation) throw new Error("The Donner Summit geographic table installation is missing.");
+const terrainDisplayCenter={
+  x:donnerInstallation.origin.x+(donnerInstallation.benchwork.table.widthMetres/2),
+  z:1.7
+};
+addWarehouseBox("geographic-terrain-display:pedestal","geographic-terrain-display-pedestal","warehouse-steel",
+  {x:terrainDisplayCenter.x,y:0.42,z:terrainDisplayCenter.z},{x:0.42,y:0.8,z:0.42});
+addWarehouseBox("geographic-terrain-display:baseboard","geographic-terrain-display-baseboard","benchwork-plywood",
+  {x:terrainDisplayCenter.x,y:0.86,z:terrainDisplayCenter.z},{x:1.25,y:0.08,z:1.25});
+addPart({
+  entityKey:"geographic-terrain-display:donner-summit",
+  entityIdentity:6,
+  partKey:"source-backed-3dep-relief-surface",
+  partIdentity:1,
+  semanticRole:"geographic-terrain-surface",
+  materialKey:"geographic-terrain-surface",
+  positions:geographicTerrainMesh.positions,
+  indices:geographicTerrainMesh.indices,
+  worldTransform:[1,0,0,0,0,1,0,0,0,0,1,0,terrainDisplayCenter.x,0.9,terrainDisplayCenter.z,1],
+  detailTiers:everyTier
+});
+const geographicTerrainDisplay={
+  entityKey:"geographic-terrain-display:donner-summit",
+  entityIdentity:6,
+  sourceTileId:geographicTerrainMesh.tileId,
+  sourceRasterSha256:geographicTerrainMesh.sourceRasterSha256,
+  sourceDataSha256:geographicTerrainMesh.sourceDataSha256,
+  sourceDimensions:geographicTerrainMesh.sourceDimensions,
+  sourceCoordinateFrameId:geographicTerrainMesh.sourceCoordinateFrameId,
+  horizontalUnit:geographicTerrainMesh.horizontalUnit,
+  verticalUnit:geographicTerrainMesh.verticalUnit,
+  verticalDatum:geographicTerrainMesh.verticalDatum,
+  positiveVerticalDirection:geographicTerrainMesh.positiveVerticalDirection,
+  sourceElevationRange:geographicTerrainMesh.sourceElevationRange,
+  displayTransform:geographicTerrainMesh.displayTransform,
+  horizontalTransform:geographicTerrainMesh.horizontalTransform,
+  decimation:geographicTerrainMesh.decimation,
+  displayPositionMetres:{x:terrainDisplayCenter.x,y:0.9,z:terrainDisplayCenter.z},
+  panelSizeMetres:{width:1.25,depth:1.25},
+  evidenceClass:"source-backed-3dep-topographic-relief-preview-display-only-not-survey-grade"
+};
 const columnXs=[0.35,warehouse.widthMetres-0.35];
 const columnZs=[0.35,warehouse.depthMetres-0.35];
 for(const x of columnXs)for(const z of columnZs){
@@ -522,6 +580,7 @@ const manifest={
   scaleId:simulation.layout.scaleId,
   table:{...simulation.layout.table,...benchwork.table,originMetres:activeOrigin},
   warehouse:{schema:"singularity.model-railway-warehouse.v1",...warehouse,center:{x:bayCenterX,y:0.9,z:bayCenterZ},installationCount:manifestInstallations.length,installations:manifestInstallations},
+  geographicTerrainDisplay,
   hobbyShopFacade:{
     schema:"singularity.model-railway-hobby-shop-facade.v1",
     owner:"Economy",
