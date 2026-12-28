@@ -17,6 +17,7 @@ export function validateGeographicCorridorPlan(plan) {
       || !segment.start || !segment.end
       || !finite(segment.start.longitude) || !finite(segment.start.latitude)
       || !finite(segment.end.longitude) || !finite(segment.end.latitude)
+      || !finite(segment.start.snapDistanceKm) || !finite(segment.end.snapDistanceKm)
       || !Number.isSafeInteger(segment.nodeCount) || !Number.isSafeInteger(segment.edgeCount)
       || segment.nodeCount !== segment.edgeCount + 1
       || !finite(segment.networkLengthKm) || segment.networkLengthKm <= 0
