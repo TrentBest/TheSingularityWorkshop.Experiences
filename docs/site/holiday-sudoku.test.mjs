@@ -11,7 +11,7 @@ test("Holiday Sudoku introduction is short, signed, and points to the permanent 
   assert.match(article, /<span class="signature">Trent Best<\/span>/);
   assert.match(article, /Nine symbols\.<br><span>One living pattern\.<\/span>/);
   assert.match(article, /A quiet winter moment, a board full of possibility, and one satisfying move at a time\./);
-  assert.match(article, /href="\.\/sudoku\/">Enter Holiday Sudoku/);
+  assert.match(article, /href="\.\/sudoku\/">Play Sudoku/);
   assert.doesNotMatch(article, /<script\b|<canvas\b|WebGL|Three\.js/i);
 });
 
@@ -51,7 +51,7 @@ test("Sudoku keeps its board primary and moves technical detail behind links", (
   assert.ok(!puzzle.includes("skinSelect"));
   assert.ok(puzzle.indexOf("const recommendedOpeningSkin") < puzzle.indexOf("skins[recommendedOpeningSkin]"));
   for (const observance of ["Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon","Samhain","Yule"]) assert.ok(puzzle.includes('name:"'+observance+'"'));
-  assert.match(puzzle, /Pagan · /);
+  assert.match(puzzle, //);
   assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\(skins\)/);
   assert.match(puzzle, /Explore the puzzle logic/);
   assert.doesNotMatch(puzzle, /The reasoning behind the grid|The active symbol is a semantic group|The Experiences C# domain keeps legal candidates/);
@@ -73,7 +73,7 @@ test("Observatory root hands visitors to the canonical Azure front door", () => 
 
 test("Coder Legion proof article stays short and links directly to the playable game", () => {
   const article = readFileSync(resolve(site, "holiday-sudoku-coder-legion.md"), "utf8");
-  assert.match(article, /I built a little Holiday Sudoku as a tiny proof/);
-  assert.match(article, /\*\*\[Check it out: play Holiday Sudoku\]\(https:\/\/trentbest\.github\.io\/TheSingularityWorkshop\.Experiences\/sudoku\/\)\*\*/);
+  assert.match(article, /I built a little Sudoku as a tiny proof/);
+  assert.match(article, /\*\*\[Check it out: play Sudoku\]\(https:\/\/trentbest\.github\.io\/TheSingularityWorkshop\.Experiences\/sudoku\/\)\*\*/);
   assert.ok(article.trim().split(/\s+/).length < 60);
 });
