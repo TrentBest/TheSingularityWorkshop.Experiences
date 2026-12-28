@@ -97,3 +97,18 @@ The Renderer scene now contains one colored geographic reference ribbon on each 
 These are compressed route-reference overlays, not HO-scale rails, not replacements for the authored local track plan, and not survey-grade railhead geometry. Their purpose is to put the real route shape onto the actual physical table instances in the first-person warehouse experience while preserving the scale transform and evidence limitations. The route-window compiler has offline tests for interpolation, bounds, repeated vertices, connected graph checks and distinct table assignments. Both the catalogue integrity workflow and Pages workflow assert that all three table ribbons are rendered.
 
 The next step is to use the Donner heightfield to create the terrain surface resource under the Donner route ribbon, then establish the rail-profile/grade/clearance contract before treating any geographic reference as playable track.
+
+
+## Donner 3DEP relief is now a walk-up FPS scene object
+
+The Model Railway scene exporter now decodes the committed FSM_REST Float32 heightfield, verifies both compressed and uncompressed SHA-256 digests, and creates a decimated Renderer mesh for a physical walk-up topographic relief display in the warehouse. The panel is placed in the front aisle aligned with the Donner table installation. It is not a fourth railway table.
+
+The render mesh uses a 4× sample step from the 512×550 source grid (edge samples are retained), producing a 129×139 surface grid with 17,931 vertices and 35,328 triangles. The display footprint is 1.25×1.25 m. Horizontal coordinates are uniformly fitted to the panel; the original source elevation values are retained in provenance. Because vertical unit and datum are unknown, the renderer normalizes the source elevation range to a 0.18 m display relief. The manifest marks `physicalScaleValidated=false`; this display transform must never be used for Physics, collision, rail grades, clearance, or surveyed elevation.
+
+The FPS warehouse now contains:
+- three physical tables with compressed geographic route-reference ribbons;
+- a full Sacramento–Ogden geographic overview;
+- a Physics-sampled Donner elevation profile;
+- a real-source Donner 3DEP topographic relief mesh on a walk-up display.
+
+The next step is to bind the projected Donner FRA route trace to this terrain surface in the Renderer scene, then replace presentation-only relief scaling only after USGS vertical metadata is independently established. Railhead profile, grade, curve, clearance and track-to-terrain alignment remain unverified.
