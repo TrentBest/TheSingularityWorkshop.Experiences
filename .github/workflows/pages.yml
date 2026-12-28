@@ -244,6 +244,7 @@ jobs:
           cp experiences/ModelRailway/geography/donner-summit-route-segment.v1.json docs/site/model-railway/geography/
           cp TheSingularityWorkshop.Physics/samples/DonnerSummitTerrain/donner-summit-heightfield.v2.json docs/site/model-railway/geography/
           cp TheSingularityWorkshop.FSM_REST/data/terrain/donner-summit-heightfield.v2.json docs/site/model-railway/geography/
+          cp TheSingularityWorkshop.FSM_REST/data/rail/sacramento-ogden-up-freight-candidate.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-session.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-plan.mjs docs/site/model-railway/runtime/
@@ -319,7 +320,18 @@ jobs:
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           corridor_plan = json.loads((railway / "geography/sacramento-ogden-corridor.v1.json").read_text(encoding="utf-8"))
           overlay = json.loads((railway / "geography/donner-summit-route-segment.v1.json").read_text(encoding="utf-8"))
+          full_route = json.loads((railway / "geography/sacramento-ogden-up-freight-candidate.v1.json").read_text(encoding="utf-8"))
           heightfield = json.loads((railway / "geography/donner-summit-heightfield.v2.json").read_text(encoding="utf-8"))
+          full_route_data = full_route.get("route", {})
+          full_coordinates = full_route_data.get("geometry", {}).get("coordinates", [])
+          full_measures = full_route_data.get("routeMeasureKmByVertex", [])
+          if (full_route.get("schema") != "fsm-rest.rail-corridor-route.v1"
+              or full_route.get("routeId") != "sacramento-ogden-up-freight-candidate"
+              or len(full_coordinates) < 10000
+              or len(full_measures) != len(full_coordinates)
+              or full_route_data.get("edgeCount") != len(full_route_data.get("steps", []))
+              or full_route_data.get("nodeCount") != full_route_data.get("edgeCount") + 1):
+              raise SystemExit("The durable FSM_REST Sacramento–Ogden FRA route geometry is incomplete or disconnected.")
           if corridor_plan.get("segments", [{}])[0].get("terrainOverlay", {}).get("artifact") != "donner-summit-route-segment.v1.json":
               raise SystemExit("The Sacramento–Ogden corridor plan does not reference the Donner route overlay.")
           if overlay.get("coordinateReferenceSystem") != "EPSG:26910" or overlay.get("terrainTileId") != "donner-summit-3dep-dem":
@@ -347,7 +359,7 @@ jobs:
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'id="corridor-plan"', 'id="donner-terrain-profile"', 'loadCorridorPlan', 'validateDonnerRouteSegment', 'drapeTerrainRouteWithPhysics', 'donner-summit-route-segment.v1.json', 'donner-summit-heightfield.v2.json', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'id="corridor-plan"', 'id="sacramento-ogden-route-map"', 'id="donner-terrain-profile"', 'loadCorridorPlan', 'validateDonnerRouteSegment', 'drapeTerrainRouteWithPhysics', 'donner-summit-route-segment.v1.json', 'donner-summit-heightfield.v2.json', 'sacramento-ogden-up-freight-candidate.v1.json', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
           print("Validated all three Model Railway layouts, Sacramento–Ogden corridor assignments, projected Donner route overlay, Physics trace, WebAssembly runtime, and player controls.")
