@@ -58,6 +58,7 @@
   ],
   "tableAssignments": [
     {
+      "segmentId": "sacramento-donner-reno",
       "tableId": "freight-yard",
       "region": "Sacramento / Roseville terminal and yard approaches",
       "routeMeasureStartKm": 0,
@@ -66,6 +67,7 @@
       "sceneBindingStatus": "planned-not-yet-bound"
     },
     {
+      "segmentId": "sacramento-donner-reno",
       "tableId": "intermediate-scenic",
       "region": "Donner Summit / Sierra Nevada",
       "routeMeasureStartKm": 140,
@@ -75,6 +77,7 @@
       "terrainTileId": "donner-summit-3dep-dem"
     },
     {
+      "segmentId": "sacramento-donner-reno",
       "tableId": "home-compact",
       "region": "Truckee / Reno approach and eastbound staging",
       "routeMeasureStartKm": 210,
