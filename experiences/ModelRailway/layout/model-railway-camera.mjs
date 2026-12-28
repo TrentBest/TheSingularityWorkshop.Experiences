@@ -68,6 +68,84 @@ export function createFirstPersonCameraSample({
   return cameraSample({ position, forward, aspect, observerRevision });
 }
 
+/**
+ * Derives human-scale first-person navigation from the actual warehouse and display manifest.
+ * Table and terrain-display footprints become walk-around obstacles in the full warehouse bounds.
+ */
+export function createWarehouseFirstPersonNavigation({
+  warehouse,
+  geographicTerrainDisplay,
+  eyeHeightMetres = 1.65,
+  obstacleClearanceMetres = 0.18,
+  approachOffsetMetres = 0.55,
+  boundaryClearanceMetres = 0.25
+} = {}) {
+  if (!warehouse || !finite(warehouse.widthMetres) || warehouse.widthMetres <= 0
+    || !finite(warehouse.depthMetres) || warehouse.depthMetres <= 0
+    || !Array.isArray(warehouse.installations) || warehouse.installations.length < 3
+    || !geographicTerrainDisplay?.displayPositionMetres
+    || !geographicTerrainDisplay?.panelSizeMetres
+    || ![eyeHeightMetres, obstacleClearanceMetres, approachOffsetMetres, boundaryClearanceMetres].every(finite)
+    || eyeHeightMetres <= 0 || obstacleClearanceMetres < 0
+    || approachOffsetMetres <= 0 || boundaryClearanceMetres <= 0) {
+    throw new TypeError("Warehouse dimensions, three table installations, and terrain display placement are required for FPS navigation.");
+  }
+
+  const obstacles = warehouse.installations.map(installation => {
+    const origin = installation.originMetres;
+    if (!origin || ![origin.x, origin.z, installation.widthMetres, installation.depthMetres].every(finite)
+      || installation.widthMetres <= 0 || installation.depthMetres <= 0) {
+      throw new TypeError("Every warehouse table requires a finite origin and physical footprint.");
+    }
+    return {
+      minX: origin.x - obstacleClearanceMetres,
+      maxX: origin.x + installation.widthMetres + obstacleClearanceMetres,
+      minZ: origin.z - obstacleClearanceMetres,
+      maxZ: origin.z + installation.depthMetres + obstacleClearanceMetres
+    };
+  });
+
+  const display = geographicTerrainDisplay.displayPositionMetres;
+  const panel = geographicTerrainDisplay.panelSizeMetres;
+  if (![display.x, display.z, panel.width, panel.depth].every(finite)
+    || panel.width <= 0 || panel.depth <= 0) {
+    throw new TypeError("Terrain display position and panel footprint must be finite and positive.");
+  }
+  obstacles.push({
+    minX: display.x - (panel.width / 2) - obstacleClearanceMetres,
+    maxX: display.x + (panel.width / 2) + obstacleClearanceMetres,
+    minZ: display.z - (panel.depth / 2) - obstacleClearanceMetres,
+    maxZ: display.z + (panel.depth / 2) + obstacleClearanceMetres
+  });
+
+  const bounds = {
+    minX: boundaryClearanceMetres,
+    maxX: warehouse.widthMetres - boundaryClearanceMetres,
+    minZ: boundaryClearanceMetres,
+    maxZ: warehouse.depthMetres - boundaryClearanceMetres,
+    obstacles
+  };
+  if (bounds.minX >= bounds.maxX || bounds.minZ >= bounds.maxZ) {
+    throw new RangeError("Warehouse is too small for first-person navigation bounds.");
+  }
+  const camera = {
+    position: [
+      display.x,
+      eyeHeightMetres,
+      Math.max(bounds.minZ, display.z - (panel.depth / 2) - approachOffsetMetres)
+    ],
+    yawRadians: Math.PI,
+    pitchRadians: -0.12
+  };
+  if (camera.position[0] < bounds.minX || camera.position[0] > bounds.maxX
+    || camera.position[2] > bounds.maxZ
+    || obstacles.some(rect => camera.position[0] >= rect.minX && camera.position[0] <= rect.maxX
+      && camera.position[2] >= rect.minZ && camera.position[2] <= rect.maxZ)) {
+    throw new RangeError("The warehouse FPS start position is outside bounds or inside a scene obstacle.");
+  }
+  return { camera, bounds };
+}
+
 /** Move a grounded first-person camera; vertical position is intentionally unchanged. */
 export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
   walkSpeedMetresPerSecond = 0.42,
