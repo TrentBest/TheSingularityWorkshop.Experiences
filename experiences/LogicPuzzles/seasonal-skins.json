@@ -22,7 +22,6 @@
     {"id":"mabon","name":"Mabon","season":"autumn","holiday":"autumn-equinox","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
     {"id":"thanksgiving","name":"Thanksgiving","season":"autumn","holiday":"us-thanksgiving","tradition":"civil","status":"prototype-artwork"},
     {"id":"samhain","name":"Samhain","season":"autumn","holiday":"samhain","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"mabon","name":"Mabon","season":"autumn","holiday":"autumn-equinox","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
     {"id":"christmas","name":"Christmas","season":"winter","holiday":"christmas","tradition":"civil-cultural","status":"prototype-artwork"},
     {"id":"yule","name":"Yule","season":"winter","holiday":"winter-solstice","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"}
   ],
