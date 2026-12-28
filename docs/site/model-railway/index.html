@@ -53,6 +53,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 .corridor-card small{display:block;margin-top:9px;color:#f1ce7c;font:11px ui-monospace,monospace}
 .corridor-links{margin-top:12px;font-size:13px}
 .corridor-links a{color:#8ed5d8}
+#donner-terrain-profile{display:block;width:100%;height:auto;margin-top:8px;border:1px solid #294656;border-radius:6px;background:#07131d}
 
 </style>
 </head>
@@ -111,6 +112,11 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <h2 id="corridor-heading">Sacramento to Ogden · geographic route plan</h2>
 <p class="corridor-status" id="corridor-status" aria-live="polite">Loading source-backed railroad corridor…</p>
 <p class="corridor-summary" id="corridor-summary">The full Sacramento–Ogden UP freight candidate and its table assignments are loaded from the committed FRA NARN corridor manifest. This is geographic source evidence, not yet a rendered terrain/track scene.</p>
+<div class="corridor-card">
+  <h3>Donner Summit · sampled terrain profile</h3>
+  <canvas id="donner-terrain-profile" width="1200" height="300" role="img" aria-label="Physics-sampled terrain elevation profile along the projected Donner railroad infrastructure reference trace"></canvas>
+  <p class="note" id="donner-profile-caption">Waiting for the Physics terrain sampler. Elevation datum confidence will be shown with the result.</p>
+</div>
 <div class="corridor-grid" id="corridor-assignments" aria-label="Geographic assignments for the three physical table installations"></div>
 <p class="note" id="corridor-continuation">The Sacramento–Ogden freight path is now compiled. The optional three-edge FRONTRUNNER terminal extension is separate; table assignments are planned and not yet bound to scene geometry.</p>
 <div class="corridor-links" id="corridor-links"></div>
@@ -246,7 +252,78 @@ function cross3(a, b) {
 }
 function dot3(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
 
-async function loadCorridorPlan() {
+async function drawDonnerTerrainProfile(drapedRoute) {
+  const canvas = document.getElementById("donner-terrain-profile");
+  const caption = document.getElementById("donner-profile-caption");
+  const context = canvas?.getContext("2d");
+  if (!context) throw new Error("The Donner terrain profile canvas is unavailable.");
+  const points = drapedRoute.points;
+  if (!Array.isArray(points) || points.length < 2) throw new Error("Physics returned too few Donner terrain samples.");
+
+  const width = canvas.width, height = canvas.height;
+  const pad = { left: 76, right: 28, top: 26, bottom: 52 };
+  const plotWidth = width - pad.left - pad.right;
+  const plotHeight = height - pad.top - pad.bottom;
+  let minElevation = Math.min(...points.map(point => point.terrainElevation));
+  let maxElevation = Math.max(...points.map(point => point.terrainElevation));
+  if (maxElevation - minElevation < 1) {
+    minElevation -= 0.5;
+    maxElevation += 0.5;
+  }
+  const minMeasure = points[0].horizontalMeasure;
+  const maxMeasure = points[points.length - 1].horizontalMeasure;
+  const x = measure => pad.left + ((measure - minMeasure) / Math.max(1e-9, maxMeasure - minMeasure)) * plotWidth;
+  const y = elevation => pad.top + ((maxElevation - elevation) / (maxElevation - minElevation)) * plotHeight;
+
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = "#07131d";
+  context.fillRect(0, 0, width, height);
+  context.font = "16px ui-monospace, monospace";
+  context.lineWidth = 1;
+  context.strokeStyle = "#294656";
+  context.fillStyle = "#9fb8c5";
+  context.textAlign = "right";
+  context.textBaseline = "middle";
+  for (let index = 0; index <= 4; index++) {
+    const elevation = minElevation + ((maxElevation - minElevation) * index / 4);
+    const py = y(elevation);
+    context.beginPath();
+    context.moveTo(pad.left, py);
+    context.lineTo(width - pad.right, py);
+    context.stroke();
+    context.fillText(elevation.toFixed(0) + " m", pad.left - 12, py);
+  }
+  context.strokeStyle = "#83d5d8";
+  context.lineWidth = 3;
+  context.beginPath();
+  points.forEach((point, index) => {
+    const px = x(point.horizontalMeasure);
+    const py = y(point.terrainElevation);
+    if (index === 0) context.moveTo(px, py);
+    else context.lineTo(px, py);
+  });
+  context.stroke();
+  context.fillStyle = "#e9c878";
+  context.beginPath();
+  context.arc(x(points[0].horizontalMeasure), y(points[0].terrainElevation), 5, 0, Math.PI * 2);
+  context.fill();
+  context.beginPath();
+  context.arc(x(points.at(-1).horizontalMeasure), y(points.at(-1).terrainElevation), 5, 0, Math.PI * 2);
+  context.fill();
+  context.textAlign = "center";
+  context.textBaseline = "top";
+  context.fillStyle = "#9fb8c5";
+  context.fillText("0 km", pad.left, height - pad.bottom + 14);
+  context.fillText((drapedRoute.horizontalLength / 1000).toFixed(2) + " km", width - pad.right, height - pad.bottom + 14);
+  context.fillStyle = "#d7e8ed";
+  context.textAlign = "left";
+  context.fillText("Sampled terrain elevation · source DEM datum unverified", pad.left, 5);
+  caption.textContent = points.length.toLocaleString() + " Physics samples · " +
+    minElevation.toFixed(1) + "–" + maxElevation.toFixed(1) + " m · " +
+    drapedRoute.verticalDatum + " · display offset " + drapedRoute.surfaceOffset.toFixed(2) + " m";
+}
+
+function loadCorridorPlan() {
   const status = document.getElementById("corridor-status");
   const summary = document.getElementById("corridor-summary");
   const assignmentsHost = document.getElementById("corridor-assignments");
@@ -272,6 +349,7 @@ async function loadCorridorPlan() {
       || drapedRoute.sampledVertexCount <= drapedRoute.sourceVertexCount) {
       throw new Error("Physics returned an invalid or undensified Donner terrain route trace.");
     }
+    drawDonnerTerrainProfile(drapedRoute);
     const segment = plan.segments[0];
     const assignments = getGeographicTableAssignments(plan);
     status.textContent = `${segment.name} · ${segment.geometryLengthKm.toFixed(1)} km candidate · ${segment.nodeCount} nodes / ${segment.edgeCount} edges`;
