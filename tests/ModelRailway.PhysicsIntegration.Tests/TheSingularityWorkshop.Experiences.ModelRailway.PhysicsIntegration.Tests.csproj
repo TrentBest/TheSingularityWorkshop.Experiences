@@ -4,6 +4,7 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <Nullable>enable</Nullable>
+    <WorkshopPhysicsRoot Condition="'$(WorkshopPhysicsRoot)' == ''">$(MSBuildThisFileDirectory)../../TheSingularityWorkshop.Physics</WorkshopPhysicsRoot>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
@@ -17,5 +18,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../integrations/ModelRailway.PhysicsIntegration/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.csproj" />
+    <None Include="$(WorkshopPhysicsRoot)/samples/DonnerSummitTerrain/donner-summit-heightfield.v1.json" Link="Fixtures/donner-summit-heightfield.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../experiences/ModelRailway/geography/donner-summit-route-segment.v1.json" Link="Fixtures/donner-summit-route-segment.v1.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
