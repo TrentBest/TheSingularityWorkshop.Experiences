@@ -108,6 +108,7 @@ const board=document.getElementById("board"),keypad=document.getElementById("key
 const holidayOverture=document.getElementById("holiday-overture");
 const holidayReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const holidayReplay=document.getElementById("replay-holiday-overture");
+const recommendedOpeningSkin=recommendSkin(skins);
 skins[recommendedOpeningSkin].symbols.forEach((symbol,index)=>{
   const cell=document.createElement("span");
   cell.textContent=symbol;
@@ -222,7 +223,7 @@ addThemeSet("science",[
 ["underwater-world","Underwater worlds",["🐠","🐟","🐡","🦑","🪼","🦀","🪸","🐚","🫧"],"#72b9ce"],
 ["microscopic","Microscopic life",["🦠","🧫","🔬","🧬","🧪","🧠","🩻","🧲","💧"],"#8ab9a7"]]);
 
-const recommendedOpeningSkin=recommendSkin(skins);
+
 function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makePuzzle(){const rowOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(r=>b*3+r));const colOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(c=>b*3+c));const digits=shuffle([1,2,3,4,5,6,7,8,9]);solution=rowOrder.map(r=>colOrder.map(c=>digits[baseSolution[r][c]-1]));puzzle=rowOrder.map(r=>colOrder.map(c=>basePuzzle[r][c]?digits[basePuzzle[r][c]-1]:0));values=puzzle.map(r=>r.slice())}
 let activeCategory="holidays";
