@@ -47,10 +47,10 @@ test("compiles three real route-measure windows into bounded physical table foot
     assert.ok(window.sourcePointCount >= 2);
     assert.ok(window.localPoints.length >= 2);
     assert.ok(window.localPoints.every(point =>
-      point.x >= -1e-9
-      && point.x <= window.tableDimensionsMetres.width + 1e-9
-      && point.z >= -1e-9
-      && point.z <= window.tableDimensionsMetres.depth + 1e-9
+      point.x >= window.tableEdgeClearanceMetres - 1e-9
+      && point.x <= window.tableDimensionsMetres.width - window.tableEdgeClearanceMetres + 1e-9
+      && point.z >= window.tableEdgeClearanceMetres - 1e-9
+      && point.z <= window.tableDimensionsMetres.depth - window.tableEdgeClearanceMetres + 1e-9
     ));
     assert.ok(window.localEquirectangularTransform.geographicMetresPerTableMetre > 1000);
     assert.equal(window.sourceCoordinateReferenceSystem, "EPSG:4326");
