@@ -291,7 +291,7 @@ async function drawDonnerTerrainProfile(drapedRoute) {
     context.moveTo(pad.left, py);
     context.lineTo(width - pad.right, py);
     context.stroke();
-    context.fillText(elevation.toFixed(0) + " m", pad.left - 12, py);
+    context.fillText(elevation.toFixed(0) + " " + drapedRoute.verticalUnit, pad.left - 12, py);
   }
   context.strokeStyle = "#83d5d8";
   context.lineWidth = 3;
@@ -317,10 +317,10 @@ async function drawDonnerTerrainProfile(drapedRoute) {
   context.fillText((drapedRoute.horizontalLength / 1000).toFixed(2) + " km", width - pad.right, height - pad.bottom + 14);
   context.fillStyle = "#d7e8ed";
   context.textAlign = "left";
-  context.fillText("Sampled terrain elevation · source DEM datum unverified", pad.left, 5);
+  context.fillText("Sampled terrain elevation · " + drapedRoute.verticalUnit + " vertical unit · datum unverified", pad.left, 5);
   caption.textContent = points.length.toLocaleString() + " Physics samples · " +
-    minElevation.toFixed(1) + "–" + maxElevation.toFixed(1) + " m · " +
-    drapedRoute.verticalDatum + " · display offset " + drapedRoute.surfaceOffset.toFixed(2) + " m";
+    minElevation.toFixed(1) + "–" + maxElevation.toFixed(1) + " " + drapedRoute.verticalUnit + " · " +
+    drapedRoute.verticalDatum + " · horizontal " + drapedRoute.linearUnit;
 }
 
 function loadCorridorPlan() {
@@ -335,25 +335,28 @@ function loadCorridorPlan() {
     const overlayResponse = await fetch("./geography/donner-summit-route-segment.v1.json", { cache: "no-store" });
     if (!overlayResponse.ok) throw new Error(`Donner route overlay request failed (${overlayResponse.status}).`);
     const overlay = validateDonnerRouteSegment(await overlayResponse.json());
-    const heightfieldResponse = await fetch("./geography/donner-summit-heightfield.v1.json", { cache: "no-store" });
+    const heightfieldResponse = await fetch("./geography/donner-summit-heightfield.v2.json", { cache: "no-store" });
     if (!heightfieldResponse.ok) throw new Error(`Donner Physics heightfield request failed (${heightfieldResponse.status}).`);
     const heightfield = await heightfieldResponse.json();
     const drapedRoute = await drapeTerrainRouteWithPhysics({
       heightField: heightfield,
       routeSegment: overlay,
-      surfaceOffset: 0.5
+      surfaceOffset: 0
     });
     if (drapedRoute?.schema !== "experiences.model-railway-terrain-draped-route.v1"
       || drapedRoute.coordinateReferenceSystem !== overlay.coordinateReferenceSystem
       || drapedRoute.verticalDatumVerified !== false
-      || drapedRoute.sampledVertexCount <= drapedRoute.sourceVertexCount) {
+      || drapedRoute.linearUnit !== "metre"
+      || drapedRoute.verticalUnit !== "unknown"
+      || drapedRoute.sampledVertexCount <= 1000
+      || drapedRoute.maximumHorizontalStep > 5.22) {
       throw new Error("Physics returned an invalid or undensified Donner terrain route trace.");
     }
     drawDonnerTerrainProfile(drapedRoute);
     const segment = plan.segments[0];
     const assignments = getGeographicTableAssignments(plan);
     status.textContent = `${segment.name} · ${segment.geometryLengthKm.toFixed(1)} km candidate · ${segment.nodeCount} nodes / ${segment.edgeCount} edges`;
-    summary.textContent = `FRA North American Rail Network · UP primary-owner candidate · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner overlay: ${overlay.trackEdgeCount} source edges, ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km in EPSG:26910. Physics sampled ${drapedRoute.sampledVertexCount.toLocaleString()} terrain-draped points (${drapedRoute.minimumTerrainElevation.toFixed(1)}–${drapedRoute.maximumTerrainElevation.toFixed(1)} m); vertical datum remains unverified. This is infrastructure reference geometry, not a surveyed rail profile; 3D surface manifestation is pending.`
+    summary.textContent = `FRA North American Rail Network · UP primary-owner candidate · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner overlay: ${overlay.trackEdgeCount} source edges, ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km in EPSG:26910. Physics sampled ${drapedRoute.sampledVertexCount.toLocaleString()} terrain-draped points (${drapedRoute.minimumTerrainElevation.toFixed(1)}–${drapedRoute.maximumTerrainElevation.toFixed(1)} ${drapedRoute.verticalUnit}); horizontal coordinates are metres, vertical unit and datum remain unverified. This is infrastructure reference geometry, not a surveyed rail profile; 3D surface manifestation is pending.`
     assignmentsHost.replaceChildren();
     for (const assignment of assignments) {
       const card = document.createElement("article");
@@ -384,7 +387,7 @@ function loadCorridorPlan() {
     overlayLink.rel = "noopener";
     overlayLink.textContent = "Open the projected Donner route overlay";
     const heightfieldLink = document.createElement("a");
-    heightfieldLink.href = "./geography/donner-summit-heightfield.v1.json";
+    heightfieldLink.href = "./geography/donner-summit-heightfield.v2.json";
     heightfieldLink.target = "_blank";
     heightfieldLink.rel = "noopener";
     heightfieldLink.textContent = "Open the Physics Donner heightfield";
