@@ -4,11 +4,6 @@ const finite = Number.isFinite;
 const EARTH_RADIUS_METRES = 6_371_008.8;
 const RADIANS_PER_DEGREE = Math.PI / 180;
 
-function requireFinite(value, name) {
-  if (!finite(value)) throw new TypeError(name + " must be finite.");
-  return value;
-}
-
 function interpolateCoordinate(start, end, fraction) {
   return [
     start[0] + ((end[0] - start[0]) * fraction),
@@ -25,7 +20,7 @@ function coordinateAtMeasure(coordinates, measures, target) {
   for (let index = 1; index < measures.length; index++) {
     if (measures[index] < target) continue;
     const span = measures[index] - measures[index - 1];
-    if (span <= 0) throw new TypeError("Source route measures must be strictly increasing.");
+    if (span <= 0) continue;
     const fraction = (target - measures[index - 1]) / span;
     return interpolateCoordinate(coordinates[index - 1], coordinates[index], fraction);
   }
@@ -93,7 +88,9 @@ export function compileSacramentoOgdenTableWindows({
   const measures = route.route?.routeMeasureKmByVertex;
   if (geometry?.type !== "LineString" || !Array.isArray(coordinates)
     || coordinates.length < 2 || !Array.isArray(measures)
-    || measures.length !== coordinates.length) {
+    || measures.length !== coordinates.length
+    || route.route?.edgeCount !== route.route?.steps?.length
+    || route.route?.nodeCount !== route.route?.edgeCount + 1) {
     throw new TypeError("FRA route geometry and route measures must be aligned LineString arrays.");
   }
   for (let index = 0; index < coordinates.length; index++) {
@@ -104,8 +101,8 @@ export function compileSacramentoOgdenTableWindows({
       || point[1] < -90 || point[1] > 90) {
       throw new TypeError("FRA route geometry contains an invalid WGS84 coordinate.");
     }
-    if (!finite(measures[index]) || (index > 0 && measures[index] <= measures[index - 1])) {
-      throw new TypeError("FRA route measures must be finite and strictly increasing.");
+    if (!finite(measures[index]) || (index > 0 && measures[index] < measures[index - 1])) {
+      throw new TypeError("FRA route measures must be finite and non-decreasing.");
     }
   }
 
