@@ -34,13 +34,23 @@ The target route landmarks are Sacramento, Donner Summit, Truckee, Reno, Winnemu
 
 ## Real Donner Summit terrain
 
-FSM_REST acquired a bounded USGS 3DEP elevation raster:
+FSM_REST now performs a bounded live USGS 3DEP ImageServer acquisition for the Donner route window and retains the original GeoTIFF, response evidence, and Physics-ready compressed heightfield in its `development` data tree.
 
-https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52223784244
+Successful acquisition and conversion workflow:
+https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52237580978
 
-The source raster is 512 × 550 Float32 in EPSG:26910 with approximately 10.4248 m square output pixels. The Physics repository now contains a 64 × 64 coarse sample at `samples/DonnerSummitTerrain/donner-summit-heightfield.v1.json`. It is constructed through the existing Physics `TerrainHeightField2D` contract and has passing sample/bounds/normal tests.
+Durable source files in FSM_REST:
+- `data/terrain/donner-summit-3dep-dem.tif` — original 512 × 550 Float32 GeoTIFF export, 1,312,058 bytes;
+- `data/terrain/donner-summit-terrain-evidence.json` — request URL, response metadata, retrieval time and raster SHA-256;
+- `data/terrain/donner-summit-heightfield.v2.json` — zlib-compressed Float32 grid consumed by Physics.
 
-The vertical datum is intentionally marked unverified because the dynamic export TIFF does not embed its source vertical CRS or source-tile lineage. The sample is a coarse preview, not final terrain resolution. The Physics tests now decompress this source-derived fixture, verify its hash, construct the existing `TerrainHeightField2D`, and exercise sampling/bounds/normals.
+The raster is EPSG:26910 with approximately 10.4248 m horizontal pixels. Its original SHA-256 is `c79611e80b293952a3667f0bab32fb19c82439cad029453462e940af533d07a6`. The 512 × 550 grid is south-to-north row ordered and uses cell-centre sample bounds matching the projected Donner route overlay.
+
+Crucially, the GeoTIFF does not declare its vertical unit or vertical datum. The v2 Physics source contract therefore records horizontal unit `metre`, vertical unit `unknown`, vertical direction `unverified-up`, and an explicit `UNVERIFIED:` datum. No elevation is silently relabelled NAVD88 or treated as authoritative rail grade. Physics now supports independent horizontal and vertical units, and its route draper preserves both.
+
+The browser calls the Physics `TerrainPolylineDraper` against this real Float32 source grid, samples the projected FRA route at no more than half a raster cell spacing (about 5.21 m), and draws the sampled elevation profile. The previous 64 × 64 Physics fixture remains a coarse test/preview sample; the Model Railway browser now uses the FSM_REST v2 source grid.
+
+This is real terrain-derived visual evidence, but still not a 3D terrain mesh, surveyed railhead profile, or geographic FPS ride. The next step is to realize the same v2 heightfield through Renderer/Visualize and bind the projected track trace to that surface.
 
 ## First-person and scene ownership
 
