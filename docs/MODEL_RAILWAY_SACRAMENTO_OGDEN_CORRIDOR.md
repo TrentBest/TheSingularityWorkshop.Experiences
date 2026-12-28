@@ -55,3 +55,19 @@ Next integration sequence:
 6. Expand the same pipeline eastward across Nevada and Utah, then expose the full Sacramento–Ogden journey.
 
 No Three.js or parallel rendering/GIS authority is introduced. Renderer and Visualize remain the scene manifestation stack; Physics owns terrain semantics; Experiences owns the player camera, controls, interaction and table experience.
+
+
+## Three physical tables are now assigned to the corridor
+
+The generated browser manifest now joins the three physical table installations to the geographic route windows in `sacramento-ogden-corridor.v1.json`:
+- `freight-yard`: Sacramento / Roseville, route measure 0–35 km;
+- `intermediate-scenic`: Donner Summit / Sierra Nevada, 140–190 km;
+- `home-compact`: Lakeside subdivision / Ogden terminal approach, 1,050–1,098.986 km.
+
+This is now a validated table-instance-to-route-window binding in each generated scene manifest, enforced by the Pages workflow. It is not yet a claim that the existing local table track has been transformed into the corresponding real-world rail geometry: `trackGeometryBindingStatus` remains `pending-source-centreline-to-local-layout-transform`. The table assignments are real and testable; the physical track geometry still needs to be compiled from the geographic route and checked for grade, curvature, clearance, and infrastructure.
+
+The browser now invokes the Physics `TerrainPolylineDraper` against the Donner 3DEP heightfield and renders a visible sampled elevation profile. It displays the source vertical datum as unverified. This is the first terrain-derived visual evidence in the Model Railway page, not yet the 3D surface mesh. The next step is to turn the validated heightfield into a Renderer/Visualize terrain resource and place it under the geographic rail trace in the Trackside FPS world.
+
+FSM_REST coordination:
+- [Issue #24](https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/issues/24) now tracks Sacramento–Ogden as a second geospatial proving corridor and the TNM product-discovery handoff.
+- [Issue #13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/issues/13) now has the concrete bounded GeoTIFF/LAZ streaming requirement. The current string-bodied REST response remains inappropriate for raster and point-cloud payloads.
