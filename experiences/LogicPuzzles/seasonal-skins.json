@@ -32,37 +32,110 @@
     {
       "id": "rail",
       "name": "Trains & railways",
-      "ids": []
+      "ids": [
+        "steam-trains",
+        "modern-rail",
+        "freight-rail",
+        "model-railway",
+        "subways"
+      ]
     },
     {
       "id": "vehicles",
       "name": "Cars, aircraft & ships",
-      "ids": []
+      "ids": [
+        "classic-cars",
+        "motorsport",
+        "motorcycles",
+        "airliners",
+        "fighter-aircraft",
+        "helicopters",
+        "sailing",
+        "ships",
+        "tanks",
+        "spacecraft"
+      ]
     },
     {
       "id": "nature",
       "name": "Animals, plants & nature",
-      "ids": []
+      "ids": [
+        "woodland-animals",
+        "ocean-life",
+        "birds",
+        "farm-animals",
+        "dogs",
+        "cats",
+        "dinosaurs",
+        "garden",
+        "flowers",
+        "forest",
+        "mountains",
+        "insects"
+      ]
     },
     {
       "id": "hobbies",
       "name": "Hobbies & making",
-      "ids": []
+      "ids": [
+        "model-building",
+        "woodworking",
+        "photography",
+        "camping",
+        "fishing",
+        "cycling",
+        "skateboarding",
+        "board-games",
+        "chess",
+        "music-making",
+        "sports",
+        "baking",
+        "cooking",
+        "reading"
+      ]
     },
     {
       "id": "technology",
       "name": "Computers & technology",
-      "ids": []
+      "ids": [
+        "pc-gaming",
+        "computer-hardware",
+        "retro-computers",
+        "robotics",
+        "electronics",
+        "usb-peripherals",
+        "internet"
+      ]
     },
     {
       "id": "culture",
       "name": "Arts, food & culture",
-      "ids": []
+      "ids": [
+        "space-opera",
+        "fantasy",
+        "mythology",
+        "architecture",
+        "world-landmarks",
+        "travel",
+        "art-studio",
+        "fashion",
+        "coffee",
+        "gemstones"
+      ]
     },
     {
       "id": "science",
       "name": "Science & imagination",
-      "ids": []
+      "ids": [
+        "astronomy",
+        "chemistry",
+        "physics",
+        "marine-science",
+        "prehistoric-earth",
+        "weather",
+        "underwater-world",
+        "microscopic"
+      ]
     },
     {
       "id": "all-themes",
@@ -84,7 +157,73 @@
         "thanksgiving",
         "samhain",
         "christmas",
-        "yule"
+        "yule",
+        "steam-trains",
+        "modern-rail",
+        "freight-rail",
+        "model-railway",
+        "subways",
+        "classic-cars",
+        "motorsport",
+        "motorcycles",
+        "airliners",
+        "fighter-aircraft",
+        "helicopters",
+        "sailing",
+        "ships",
+        "tanks",
+        "spacecraft",
+        "woodland-animals",
+        "ocean-life",
+        "birds",
+        "farm-animals",
+        "dogs",
+        "cats",
+        "dinosaurs",
+        "garden",
+        "flowers",
+        "forest",
+        "mountains",
+        "insects",
+        "model-building",
+        "woodworking",
+        "photography",
+        "camping",
+        "fishing",
+        "cycling",
+        "skateboarding",
+        "board-games",
+        "chess",
+        "music-making",
+        "sports",
+        "baking",
+        "cooking",
+        "reading",
+        "pc-gaming",
+        "computer-hardware",
+        "retro-computers",
+        "robotics",
+        "electronics",
+        "usb-peripherals",
+        "internet",
+        "space-opera",
+        "fantasy",
+        "mythology",
+        "architecture",
+        "world-landmarks",
+        "travel",
+        "art-studio",
+        "fashion",
+        "coffee",
+        "gemstones",
+        "astronomy",
+        "chemistry",
+        "physics",
+        "marine-science",
+        "prehistoric-earth",
+        "weather",
+        "underwater-world",
+        "microscopic"
       ]
     }
   ],
