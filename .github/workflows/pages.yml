@@ -156,6 +156,8 @@ jobs:
         shell: bash
         run: |
           node --check experiences/ModelRailway/layout/model-railway-physics-controller.mjs
+          node --check experiences/ModelRailway/layout/model-railway-camera.mjs
+          node --test experiences/ModelRailway/layout/model-railway-camera.test.mjs
           node --check experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs
           node --check experiences/ModelRailway/layout/model-railway-freight-session.mjs
           node --check experiences/ModelRailway/layout/model-railway-freight-plan.mjs
@@ -227,6 +229,7 @@ jobs:
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs docs/site/model-railway/runtime/
           cp VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-physics-controller.mjs docs/site/model-railway/runtime/
+          cp experiences/ModelRailway/layout/model-railway-camera.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-session.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-plan.mjs docs/site/model-railway/runtime/
@@ -281,13 +284,13 @@ jobs:
                   raise SystemExit(f"Model Railway {layout_id} scene was not exported through Visualize v1.")
               if len(railway_manifest.get("route", [])) < 3 or len(railway_scene.get("commands", [])) < 3:
                   raise SystemExit(f"Model Railway {layout_id} scene is missing its route or rendered parts.")
-          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-stop-dispatcher.mjs", "model-railway-freight-session.mjs", "model-railway-freight-plan.mjs", "model-railway-frame.mjs"]:
+          for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-camera.mjs", "model-railway-stop-dispatcher.mjs", "model-railway-freight-session.mjs", "model-railway-freight-plan.mjs", "model-railway-frame.mjs"]:
               if not (railway / "runtime" / runtime_file).is_file():
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
           print("Validated all three exporter-produced Model Railway layouts, Physics trace, WebAssembly runtime, and player controls.")
