@@ -63,3 +63,77 @@ export function getGeographicTableAssignments(plan) {
     (a, b) => a.routeMeasureStartKm - b.routeMeasureStartKm
   );
 }
+
+
+export function validateDonnerRouteSegment(segment) {
+  if (!segment || segment.schema !== "fsm-rest.model-railway-projected-route-segment.v1"
+    || segment.segmentId !== "donner-summit"
+    || segment.coordinateReferenceSystem !== "EPSG:26910"
+    || segment.terrainTileId !== "donner-summit-3dep-dem"
+    || segment.geometry?.type !== "MultiLineString"
+    || !Array.isArray(segment.geometry.coordinates) || segment.geometry.coordinates.length === 0
+    || !Array.isArray(segment.trackEdges)
+    || !segment.source || segment.source.sourceRouteCoordinateReferenceSystem !== "EPSG:4326"
+    || !String(segment.source.projectionRequest ?? "").includes("outSR=26910")
+    || !Number.isSafeInteger(segment.trackEdgeCount)
+    || segment.trackEdgeCount !== segment.trackEdges.length
+    || !Number.isSafeInteger(segment.clippedVertexCount)
+    || !finite(segment.routeMeasureStartKm) || !finite(segment.routeMeasureEndKm)
+    || segment.routeMeasureStartKm < 0 || segment.routeMeasureEndKm <= segment.routeMeasureStartKm
+    || !finite(segment.clippedGeometryLengthMetres) || segment.clippedGeometryLengthMetres <= 0
+    || !/^[a-f0-9]{64}$/.test(segment.geometrySha256 ?? "")) {
+    throw new TypeError("Donner route overlay is missing its schema, projected frame, source or geometry evidence.");
+  }
+
+  const bounds = segment.terrainBounds;
+  if (!bounds || !finite(bounds.minX) || !finite(bounds.minY)
+    || !finite(bounds.maxX) || !finite(bounds.maxY)
+    || bounds.minX >= bounds.maxX || bounds.minY >= bounds.maxY) {
+    throw new TypeError("Donner route overlay terrain bounds are invalid.");
+  }
+
+  const edgeIds = new Set();
+  let vertexCount = 0;
+  let lengthMetres = 0;
+  for (const edge of segment.trackEdges) {
+    if (!Number.isSafeInteger(edge.fraArcId) || edgeIds.has(edge.fraArcId)
+      || edge.rightOfWayOwner1 !== "UP"
+      || edge.candidateEligibility !== "primary-owner-up") {
+      throw new TypeError("Donner route overlay contains a duplicate or non-UP freight edge.");
+    }
+    edgeIds.add(edge.fraArcId);
+  }
+  for (const line of segment.geometry.coordinates) {
+    if (!Array.isArray(line) || line.length < 2) {
+      throw new TypeError("Donner route overlay contains an invalid clipped line.");
+    }
+    vertexCount += line.length;
+    for (const point of line) {
+      if (!Array.isArray(point) || point.length !== 2 || !finite(point[0]) || !finite(point[1])
+        || point[0] < bounds.minX - 1e-6 || point[0] > bounds.maxX + 1e-6
+        || point[1] < bounds.minY - 1e-6 || point[1] > bounds.maxY + 1e-6) {
+        throw new RangeError("Donner route overlay point lies outside the DEM tile bounds.");
+      }
+    }
+    for (let index = 1; index < line.length; index++) {
+      lengthMetres += Math.hypot(
+        line[index][0] - line[index - 1][0],
+        line[index][1] - line[index - 1][1],
+      );
+    }
+  }
+  if (vertexCount !== segment.clippedVertexCount
+    || Math.abs(lengthMetres - segment.clippedGeometryLengthMetres) > 0.05) {
+    throw new RangeError("Donner route overlay geometry counts or length do not match its evidence.");
+  }
+
+  return Object.freeze({
+    ...segment,
+    geometry: Object.freeze({
+      ...segment.geometry,
+      coordinates: Object.freeze(segment.geometry.coordinates.map(line =>
+        Object.freeze(line.map(point => Object.freeze([...point]))))),
+    }),
+    trackEdges: Object.freeze(segment.trackEdges.map(edge => Object.freeze({ ...edge }))),
+  });
+}
