@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10172a">
-<title>Sudoku · Experiences Observatory</title>
+<title>Sudoku</title>
 <meta name="description" content="A themed Sudoku observatory: holidays, hobbies, machines, nature, technology, and more.">
 <link rel="canonical" href="https://trentbest.github.io/TheSingularityWorkshop.Experiences/sudoku/">
 <meta property="og:title" content="Sudoku · The Singularity Workshop">
@@ -14,8 +14,7 @@
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--line:#354762;--ink:#f1f5ff;--muted:#aab8d0;--accent:#8de5bd;--accent-rgb:141,229,189;--cell:#111a2d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#263954 0,transparent 38rem),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}.shell{width:min(1050px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid #ffffff20}.top a{color:var(--accent);text-decoration:none}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero{padding:32px 0 20px}.hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:8px 0}.layout{display:grid;grid-template-columns:minmax(300px,1fr) 290px;gap:20px;align-items:start}.board-wrap,.side{background:#111a2dcc;border:1px solid #ffffff20;border-radius:18px;padding:16px}.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;border:2px solid #9db1cc;border-radius:5px;overflow:hidden;background:var(--cell)}.cell{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;background:transparent;border:0;border-right:1px solid #354762;border-bottom:1px solid #354762;color:var(--ink);font-size:clamp(18px,3.4vw,32px);cursor:pointer;padding:0;transition:background .18s,border-color .18s}.cell:nth-child(3n){border-right:2px solid #9db1cc}.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #9db1cc}.cell:nth-child(9n){border-right:0}.cell.given{color:#d5e1f7;font-weight:800}.cell.selected{background:#68e2f226;box-shadow:inset 0 0 0 2px var(--accent)}.cell.peer{background:#ffffff0a}.cell.conflict{color:#ff9aab;background:#ff52651a}.cell.symbol-active{animation:border-breathe 1.5s ease-in-out both;z-index:1}.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;z-index:2}@keyframes border-breathe{0%,100%{box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)}50%{box-shadow:inset 0 0 0 3px rgba(var(--accent-rgb),.95),0 0 12px rgba(var(--accent-rgb),.28)}}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.button,select{border:1px solid #ffffff30;background:#1a2942;color:var(--ink);padding:9px 12px;border-radius:9px;font:inherit;font-size:13px}.button{cursor:pointer}.button.primary{border-color:rgba(var(--accent-rgb),.65);background:rgba(var(--accent-rgb),.13)}.button:disabled{opacity:.4;cursor:not-allowed}.side h2{font-size:16px;margin:0 0 8px}.side p,.hint{font-size:12px;color:var(--muted)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.key{font-size:22px;min-height:52px}.key small{display:block;font-size:9px;color:var(--muted)}.status{min-height:48px;padding:10px;border-radius:9px;background:#ffffff08;border-left:2px solid var(--accent);font-size:12px;color:var(--muted);margin-top:12px}.legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:11px}.progress{height:4px;background:#ffffff18;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.footer{padding:25px 0 45px;color:var(--muted);font-size:11px}.footer a{color:var(--accent)}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.board-wrap{padding:8px}.cell{font-size:clamp(16px,5.5vw,30px)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cell.symbol-active{box-shadow:inset 0 0 0 3px var(--accent)}}
 
-.holiday-overture[hidden]{display:none!important}.holiday-overture{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:clamp(18px,4vw,40px);background:radial-gradient(ellipse at 50% 38%,#28445c 0,#111a2d 48%,#070b14 100%);color:var(--ink)}.holiday-overture-inner{width:min(850px,100%);padding:clamp(20px,4vw,40px);border:1px solid #8de5bd66;border-radius:22px;background:linear-gradient(145deg,#14233aee,#0b1220f5);box-shadow:0 30px 100px #0009;text-align:center}.holiday-overture h2{font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:-.06em;margin:14px 0}.holiday-overture-copy{max-width:600px;margin:0 auto;color:var(--muted)}.holiday-constellation{display:grid;grid-template-columns:repeat(3,clamp(58px,9vw,86px));gap:9px;justify-content:center;margin:26px auto}.holiday-constellation span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #8de5bd66;border-radius:14px;background:linear-gradient(145deg,#1d3650,#101827);font-size:clamp(28px,5vw,42px);animation:holiday-symbol-arrive .75s both;animation-delay:calc(var(--i)*.1s)}.holiday-constellation span:nth-child(3n+2){border-color:#f6cf8277}.holiday-constellation span:nth-child(3n){border-color:#ff9fc577}@keyframes holiday-symbol-arrive{from{opacity:0;transform:translateY(20px) rotateX(30deg) scale(.8)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}.holiday-overture-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.holiday-overture-actions button{padding:11px 16px;border:1px solid rgba(var(--accent-rgb),.75);border-radius:10px;background:rgba(var(--accent-rgb),.14);color:var(--ink);font:700 13px system-ui;cursor:pointer}.holiday-overture-actions button.secondary{border-color:#ffffff40;background:#ffffff0a;color:var(--muted)}.holiday-overture-actions button:focus-visible,.holiday-replay:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.holiday-overture-note{margin:14px 0 0;color:var(--muted);font-size:10px}.holiday-overture-open{overflow:hidden}.holiday-replay{margin-left:8px}
-@media(max-width:560px){.holiday-overture-inner{padding:20px 14px}.holiday-constellation{gap:6px}.holiday-constellation span{border-radius:10px}}
+.holiday-constellation{gap:6px}.holiday-constellation span{border-radius:10px}}
 .theme-picker{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(135px,1.2fr);gap:9px;margin:14px 0}
 .theme-column{min-width:0;border:1px solid #ffffff1c;border-radius:11px;background:#0b1425;padding:8px}
 .theme-column h3{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 3px 8px}
@@ -32,20 +31,8 @@
 </head>
 <body>
 
-<div id="holiday-overture" class="holiday-overture" role="dialog" aria-modal="true" aria-labelledby="holiday-overture-title" aria-describedby="holiday-overture-copy" hidden>
-  <div class="holiday-overture-inner">
-    <div class="eyebrow">Experiences Observatory · Logic Puzzles</div>
-    <h2 id="holiday-overture-title">Nine symbols. One living pattern.</h2>
-    <p id="holiday-overture-copy" class="holiday-overture-copy">A world of symbols. One puzzle. Find the pattern.</p>
-    <div id="holiday-constellation" class="holiday-constellation" role="img" aria-label="The nine visual symbol identities used by Sudoku"></div>
-    <p class="holiday-overture-note">A quiet seasonal puzzle.</p>
-    <div class="holiday-overture-actions"><button type="button" id="begin-holiday">Enter Sudoku</button><button type="button" class="secondary" id="skip-holiday">Skip to the board</button></div>
-  </div>
-</div>
-
-<header class="shell top"><a href="../index.html">✳ EXPERIENCES OBSERVATORY</a><span class="eyebrow">Logic Puzzles / Sudoku</span></header>
+<header class="shell top"><a href="./landing.html">← Sudoku home</a><span class="eyebrow">Sudoku</span></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Sudoku</h1><p>Nine symbols. One living pattern. Find what belongs.</p><button class="button holiday-replay" id="replay-holiday-overture" type="button">Replay the Seasonal moment</button></section>
 <div class="layout">
 <section class="board-wrap" aria-label="Sudoku game">
 <div class="legend"><span id="seasonLabel">Recommended seasonal skin</span><span id="selectionLabel">Select a cell, then choose a symbol</span></div>
@@ -64,13 +51,9 @@
 <div class="field"><label>Symbol palette</label><div class="keypad" id="keypad"></div></div>
 <div class="controls"><button class="button" id="pause">Pause symbol cycle</button><button class="button" id="step">Next symbol group</button></div>
 <p class="hint" id="motionLabel">Each symbol group is emphasized for 1.5 seconds. Every matching cell breathes together.</p>
-<h2 style="margin-top:22px">Behind the puzzle</h2>
-<p class="hint">Want to know how it works?</p>
-<div class="controls"><a class="button" id="webpage-sudoku-domain-lab" href="./domain/">Explore the puzzle logic ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/src/LogicPuzzles/SudokuDeductionEngine.cs">Read the deduction engine ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/LogicPuzzles.Tests/SudokuDeductionEngineTests.cs">See the tests ↗</a></div>
 </aside>
 </div>
 </main>
-<footer class="shell footer">A playable themed Sudoku browser experience · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/tree/development/src/LogicPuzzles">Logic Puzzles design and contracts</a></footer>
 <script type="module">
 import { formatHolidayDate, nextHolidayDate, recommendSkin } from "./seasonal-calendar.mjs";
 
@@ -105,41 +88,7 @@ const skins={
 "yule":{name:"Yule",tradition:"pagan",date:"winter-solstice",description:"A winter-solstice observance of returning light and the turning year.",symbols:["🌲","🕯️","🦌","🍊","🌟","🔥","🌿","❄️","🌙"],accent:"#9dc8b5"}
 };
 const board=document.getElementById("board"),keypad=document.getElementById("keypad"),themeCategoriesElement=document.getElementById("themeCategories"),themeChoicesElement=document.getElementById("themeChoices");
-const holidayOverture=document.getElementById("holiday-overture");
-const holidayReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-const holidayReplay=document.getElementById("replay-holiday-overture");
 const recommendedOpeningSkin=recommendSkin(skins);
-skins[recommendedOpeningSkin].symbols.forEach((symbol,index)=>{
-  const cell=document.createElement("span");
-  cell.textContent=symbol;
-  cell.style.setProperty("--i",index);
-  cell.setAttribute("aria-hidden","true");
-  document.getElementById("holiday-constellation").append(cell);
-});
-function closeHolidayOverture(){
-  holidayOverture.hidden=true;
-  document.body.classList.remove("holiday-overture-open");
-  holidayReplay.focus();
-}
-function openHolidayOverture(){
-  holidayOverture.hidden=false;
-  document.body.classList.add("holiday-overture-open");
-  document.getElementById("begin-holiday").focus();
-}
-document.getElementById("begin-holiday").addEventListener("click",closeHolidayOverture);
-document.getElementById("skip-holiday").addEventListener("click",closeHolidayOverture);
-holidayReplay.addEventListener("click",openHolidayOverture);
-document.addEventListener("keydown",event=>{
-  if(holidayOverture.hidden)return;
-  if(event.key==="Escape"){event.preventDefault();closeHolidayOverture();return;}
-  if(event.key==="Tab"){
-    const focusable=Array.from(holidayOverture.querySelectorAll("button:not([disabled])"));
-    const first=focusable[0],last=focusable[focusable.length-1];
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-  }
-});
-if(!holidayReducedMotion.matches)openHolidayOverture();
 let puzzle,solution,values,selected=-1,activeSymbol=1,paused=false,cycle=null,skin="christmas";
 
 const themeCategories=[
