@@ -61,10 +61,11 @@ test("compiles three real route-measure windows into bounded physical table foot
 
 test("interpolates geographic route window boundaries when no source vertex lies at the measure", () => {
   const route = makeRoute();
-  corridorPlan.tableAssignments[0].routeMeasureStartKm = 10;
-  corridorPlan.tableAssignments[0].routeMeasureEndKm = 30;
+  const localPlan = structuredClone(corridorPlan);
+  localPlan.tableAssignments[0].routeMeasureStartKm = 10;
+  localPlan.tableAssignments[0].routeMeasureEndKm = 30;
 
-  const result = compileSacramentoOgdenTableWindows({ route, corridorPlan });
+  const result = compileSacramentoOgdenTableWindows({ route, corridorPlan: localPlan });
   const window = result.windows.find(item => item.tableId === "freight-yard");
 
   assert.equal(window.routeMeasureStartKm, 10);
