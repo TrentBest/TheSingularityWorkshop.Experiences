@@ -235,6 +235,7 @@ jobs:
           cp experiences/ModelRailway/geography/sacramento-ogden-corridor.mjs docs/site/model-railway/runtime/
           mkdir -p docs/site/model-railway/geography
           cp experiences/ModelRailway/geography/sacramento-ogden-corridor.v1.json docs/site/model-railway/geography/
+          cp experiences/ModelRailway/geography/donner-summit-route-segment.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-session.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-plan.mjs docs/site/model-railway/runtime/
@@ -292,13 +293,21 @@ jobs:
           for runtime_file in ["browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs", "model-railway-physics-controller.mjs", "model-railway-camera.mjs", "sacramento-ogden-corridor.mjs", "model-railway-stop-dispatcher.mjs", "model-railway-freight-session.mjs", "model-railway-freight-plan.mjs", "model-railway-frame.mjs"]:
               if not (railway / "runtime" / runtime_file).is_file():
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
+          corridor_plan = json.loads((railway / "geography/sacramento-ogden-corridor.v1.json").read_text(encoding="utf-8"))
+          overlay = json.loads((railway / "geography/donner-summit-route-segment.v1.json").read_text(encoding="utf-8"))
+          if corridor_plan.get("segments", [{}])[0].get("terrainOverlay", {}).get("artifact") != "donner-summit-route-segment.v1.json":
+              raise SystemExit("The Sacramento–Ogden corridor plan does not reference the Donner route overlay.")
+          if overlay.get("coordinateReferenceSystem") != "EPSG:26910" or overlay.get("terrainTileId") != "donner-summit-3dep-dem":
+              raise SystemExit("The projected Donner route overlay does not match the Physics DEM horizontal frame.")
+          if overlay.get("trackEdgeCount") != 4 or overlay.get("clippedVertexCount") != 78:
+              raise SystemExit("The projected Donner route overlay is missing its four-edge, 78-vertex evidence.")
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'id="corridor-plan"', 'loadCorridorPlan', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'id="corridor-plan"', 'loadCorridorPlan', 'validateDonnerRouteSegment', 'donner-summit-route-segment.v1.json', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
-          print("Validated all three exporter-produced Model Railway layouts, Physics trace, WebAssembly runtime, and player controls.")
+          print("Validated all three Model Railway layouts, Sacramento–Ogden corridor assignments, projected Donner route overlay, Physics trace, WebAssembly runtime, and player controls.")
 
           observatory = (root / "index.html").read_text(encoding="utf-8")
           required_arrival_markers = [
