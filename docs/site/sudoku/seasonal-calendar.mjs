@@ -21,7 +21,7 @@ export function astronomicalSeasonDate(kind, year) {
   const [a, b, c, d, e] = coefficients;
   const julianDay = a + b * y + c * y ** 2 + d * y ** 3 + e * y ** 4;
   const instant = new Date((julianDay - 2440587.5) * 86400000);
-  return new Date(year, instant.getUTCMonth(), instant.getUTCDate());
+  return new Date(year, instant.getMonth(), instant.getDate());
 }
 
 export function holidayDate(skin, year) {
