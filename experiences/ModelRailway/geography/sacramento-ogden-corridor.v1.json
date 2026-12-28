@@ -1,29 +1,45 @@
 {
   "schema": "singularity.model-railway-geographic-corridor.v1",
   "corridorId": "sacramento-ogden-central-corridor",
-  "displayName": "Sacramento to Ogden - Central Corridor",
+  "displayName": "Sacramento to Ogden - UP Freight Mainline Candidate",
   "revision": 1,
-  "status": "initial-sierra-route-segment-source-backed; eastern-extension-pending",
+  "status": "source-backed-UP-freight-path-candidate; physical-table-scene-binding-pending",
   "source": {
     "provider": "Federal Railroad Administration / BTS NTAD",
     "dataset": "North American Rail Network Lines",
     "layerUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0",
-    "queryBboxWsen": "-121.8,38.4,-119.5,39.9",
-    "retrievedUtc": "2026-12-28T04:21:19.511162+00:00",
-    "workflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52223476056",
-    "workflowArtifactId": 18021346397,
-    "sourceCommit": "7a2efc6e0045c7fcf8321d1cca4cced3a33e08b5",
+    "workflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52227052485",
+    "workflowArtifactId": 18022337602,
+    "sourceCommit": "32c681f1acdcbc0a06486bcc4587b3d6b704b231",
+    "retrievedUtc": "2026-12-28T04:50:55.531140+00:00",
     "coordinateReferenceSystem": "EPSG:4326",
-    "coordinateAxisOrder": ["longitude", "latitude"],
-    "networkSelection": "RROWNER1=UP",
-    "selectionCaveat": "RROWNER1 is a responsibility/ownership field, not proof of dispatcher, trackage rights, timetable, or current operating authority.",
-    "routeGeometryArtifact": "sacramento-donner-reno-route.json"
+    "coordinateAxisOrder": [
+      "longitude",
+      "latitude"
+    ],
+    "networkSelection": "primary-owner-up",
+    "selectionCaveat": "The freight candidate uses RROWNER1=UP. This is an infrastructure responsibility/ownership field, not proof of dispatch authority, a timetable, current service or operating rights.",
+    "sourceAoiCount": 7,
+    "sourceFeatureCount": 4140,
+    "candidateEdgeCount": 3069,
+    "queryBoundingBoxesWsen": [
+      "-121.8,38.4,-119.5,39.9",
+      "-120.2,39.2,-116.6,41.4",
+      "-117,39.2,-114.4,41.4",
+      "-116,40.2,-114.3,41.8",
+      "-115.2,40.5,-113.5,41.8",
+      "-114.5,40.5,-111.8,41.8",
+      "-112.4,40.5,-111.2,41.8"
+    ],
+    "routeGeometryArtifact": "compiled/sacramento-ogden-route.json",
+    "terminalExtensionArtifact": "compiled/sacramento-ogden-rights-terminal-extension.json",
+    "terminalExtensionNote": "The optional extension adds three UTF-owned FRONTRUNNER NORTH edges with UP trackage rights. It is separate from the UP-owned freight mainline candidate."
   },
   "segments": [
     {
-      "segmentId": "sacramento-donner-reno",
-      "name": "Sacramento - Donner Summit - Reno",
-      "status": "source-backed-network-path-candidate",
+      "segmentId": "sacramento-ogden-up-freight",
+      "name": "Sacramento - Donner Summit - Reno - Winnemucca - Elko - Wells - Ogden",
+      "status": "source-backed-UP-owned-freight-network-path-candidate",
       "start": {
         "name": "Sacramento",
         "longitude": -121.4944,
@@ -32,11 +48,11 @@
         "snapDistanceKm": 0.4472334573637845
       },
       "end": {
-        "name": "Reno",
-        "longitude": -119.8138,
-        "latitude": 39.5296,
-        "snappedNodeId": 316827,
-        "snapDistanceKm": 0.21289091414882783
+        "name": "Ogden UP mainline terminal approach",
+        "longitude": -111.986365247129,
+        "latitude": 41.2305540163128,
+        "snappedNodeId": 333226,
+        "snapDistanceKm": 0
       },
       "via": [
         {
@@ -46,19 +62,59 @@
           "latitude": 39.317,
           "routeMeasureKm": 164.89448439761208,
           "distanceToRouteKm": 0.9071281191567717
+        },
+        {
+          "id": "truckee",
+          "name": "Truckee",
+          "longitude": -120.183,
+          "latitude": 39.327,
+          "routeMeasureKm": 186.46984670355752,
+          "distanceToRouteKm": 0.10756869799651002
+        },
+        {
+          "id": "reno",
+          "name": "Reno",
+          "longitude": -119.8138,
+          "latitude": 39.5296,
+          "routeMeasureKm": 241.99165144728605,
+          "distanceToRouteKm": 0.12050669832557774
+        },
+        {
+          "id": "winnemucca",
+          "name": "Winnemucca",
+          "longitude": -117.7357,
+          "latitude": 40.9729,
+          "routeMeasureKm": 522.644218774829,
+          "distanceToRouteKm": 0.477094024185409
+        },
+        {
+          "id": "elko",
+          "name": "Elko",
+          "longitude": -115.7631,
+          "latitude": 40.8324,
+          "routeMeasureKm": 736.8799915771394,
+          "distanceToRouteKm": 0.5249722209261078
+        },
+        {
+          "id": "wells",
+          "name": "Wells",
+          "longitude": -114.9647,
+          "latitude": 41.1116,
+          "routeMeasureKm": 819.2828976907203,
+          "distanceToRouteKm": 0.1558498855066655
         }
       ],
-      "nodeCount": 104,
-      "edgeCount": 103,
-      "networkLengthKm": 242.3160175377449,
-      "geometryLengthKm": 242.1747497419974,
-      "sourceVertexCount": 6677,
-      "geometryQuality": "source polyline retained in FSM_REST workflow artifact; overview simplification is not final track centerline"
+      "nodeCount": 341,
+      "edgeCount": 340,
+      "networkLengthKm": 1100.196422131446,
+      "geometryLengthKm": 1098.9861384382004,
+      "sourceVertexCount": 14551,
+      "geometryEvidence": "Full source line geometry is retained in the FSM_REST workflow artifact; this manifest carries summary/route measures only."
     }
   ],
   "tableAssignments": [
     {
-      "segmentId": "sacramento-donner-reno",
+      "segmentId": "sacramento-ogden-up-freight",
       "tableId": "freight-yard",
       "region": "Sacramento / Roseville terminal and yard approaches",
       "routeMeasureStartKm": 0,
@@ -67,39 +123,39 @@
       "sceneBindingStatus": "planned-not-yet-bound"
     },
     {
-      "segmentId": "sacramento-donner-reno",
+      "segmentId": "sacramento-ogden-up-freight",
       "tableId": "intermediate-scenic",
       "region": "Donner Summit / Sierra Nevada",
       "routeMeasureStartKm": 140,
       "routeMeasureEndKm": 190,
-      "purpose": "mountain grades, curves, tunnels, bridges and high-Sierra scenery",
+      "purpose": "mountain grades, curves, tunnels, bridges and high-Sierra terrain",
       "sceneBindingStatus": "planned-not-yet-bound",
       "terrainTileId": "donner-summit-3dep-dem"
     },
     {
-      "segmentId": "sacramento-donner-reno",
+      "segmentId": "sacramento-ogden-up-freight",
       "tableId": "home-compact",
-      "region": "Truckee / Reno approach and eastbound staging",
-      "routeMeasureStartKm": 210,
-      "routeMeasureEndKm": 242.1747497419974,
-      "purpose": "Reno approach, terminal operations and eastbound route handoff",
+      "region": "Lakeside subdivision / Ogden UP mainline terminal approach",
+      "routeMeasureStartKm": 1050,
+      "routeMeasureEndKm": 1098.9861384382004,
+      "purpose": "Ogden terminal operations, eastern yard staging and route handoff",
       "sceneBindingStatus": "planned-not-yet-bound"
     }
   ],
   "plannedContinuation": [
     {
-      "from": "Reno",
-      "via": ["Winnemucca", "Elko"],
-      "to": "Ogden",
-      "status": "not-yet-sourced"
+      "from": "Ogden UP mainline terminal approach",
+      "to": "Eastbound network beyond Ogden",
+      "status": "outside-current-Sacramento-Ogden-scope"
     }
   ],
   "limitations": [
     "NARN lines are geographic infrastructure references, not survey-grade track centerlines or rail-profile geometry.",
-    "This is a shortest connected path through the RROWNER1=UP candidate network, not a timetable or proof of a specific scheduled train service.",
+    "The freight route uses RROWNER1=UP; this is not a timetable, dispatch authority or proof of current scheduled service.",
+    "The optional terminal extension uses three UTF-owned FRONTRUNNER NORTH edges with UP trackage rights; it is not included in the freight mainline route.",
     "Track elevation, vertical profile, curve radius, superelevation, bridges, tunnels and clearance have not yet been validated.",
-    "Terrain acquisition is separate; do not infer terrain heights from route geometry.",
-    "Live train observations are a separate data product and are not present.",
-    "The three table assignments are geographic scene plans; existing physical table installations are not yet bound to this route."
+    "Terrain acquisition is separate; the Donner Summit 3DEP export has an unverified vertical datum and is not yet rendered as a terrain surface.",
+    "The three physical table installations have geographic route assignments, but their scene geometry is not yet bound to this corridor.",
+    "Live train observations are a separate data product and are not present."
   ]
 }
