@@ -15,7 +15,7 @@ async function loadPhysicsApi() {
   await runMain();
   const api = exports.ModelRailwayPhysicsRuntime;
   const rendererApi = exports.ModelRailwayRendererRuntime;
-  if (!api || typeof api.Advance !== "function" || typeof api.Reset !== "function" || typeof api.GetState !== "function" || typeof api.GetObservation !== "function") {
+  if (!api || typeof api.Advance !== "function" || typeof api.Reset !== "function" || typeof api.GetState !== "function" || typeof api.GetObservation !== "function" || typeof api.DrapeTerrainRoute !== "function") {
     throw new Error("The .NET WebAssembly build did not expose ModelRailwayPhysicsRuntime.");
   }
   if (!rendererApi || typeof rendererApi.RebuildFrame !== "function") {
@@ -26,11 +26,41 @@ async function loadPhysicsApi() {
     Reset: () => api.Reset(),
     GetState: () => api.GetState(),
     GetObservation: () => api.GetObservation(),
+    DrapeTerrainRoute: (...args) => api.DrapeTerrainRoute(...args),
     RebuildFrame: (...args) => rendererApi.RebuildFrame(...args)
   };
   })();
   return runtimeApiPromise;
 }
+
+/**
+ * Uses the Physics-owned TerrainHeightField2D sampler to drape a projected
+ * geographic route reference trace. The returned elevation remains subject
+ * to the source heightfield's declared vertical-datum confidence.
+ */
+export async function drapeTerrainRouteWithPhysics({
+  heightField,
+  routeSegment,
+  surfaceOffset = 0.5,
+  physicsApi
+} = {}) {
+  if (!heightField || typeof heightField !== "object"
+    || !routeSegment || typeof routeSegment !== "object") {
+    throw new TypeError("A Physics heightfield and projected route segment are required.");
+  }
+  if (!finite(surfaceOffset)) throw new TypeError("Terrain route surface offset must be finite.");
+  const api = physicsApi ?? await loadPhysicsApi();
+  if (typeof api.DrapeTerrainRoute !== "function") {
+    throw new Error("The .NET WebAssembly build did not expose Physics terrain route draping.");
+  }
+  const result = api.DrapeTerrainRoute(
+    JSON.stringify(heightField),
+    JSON.stringify(routeSegment),
+    surfaceOffset
+  );
+  return JSON.parse(result);
+}
+
 
 function measureRoute(points) {
   if (!Array.isArray(points) || points.length < 3) {
