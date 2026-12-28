@@ -311,6 +311,15 @@ jobs:
                       or len(window.get("localPoints", [])) < 2
                       or window.get("localEquirectangularTransform", {}).get("geographicMetresPerTableMetre", 0) < 1000):
                       raise SystemExit(f"Model Railway table {installation['tableId']} is not bound to its expected Sacramento–Ogden geographic window.")
+              terrain_display = railway_manifest.get("geographicTerrainDisplay", {})
+              terrain_parts = [part for part in frame.get("parts", []) if part.get("semanticRole") == "geographic-terrain-surface"]
+              if len(terrain_parts) != 1 or terrain_display.get("entityKey") not in {part.get("entityKey") for part in terrain_parts}:
+                  raise SystemExit(f"Model Railway {layout_id} is missing its rendered Donner 3DEP relief display.")
+              if (terrain_display.get("verticalUnit") != "unknown"
+                  or terrain_display.get("displayTransform", {}).get("physicalScaleValidated") is not False
+                  or terrain_display.get("sourceOriginIsCellCentre") is not True
+                  or terrain_display.get("decimation", {}).get("displayTriangleCount") != 35328):
+                  raise SystemExit(f"Model Railway {layout_id} Donner terrain relief is missing source provenance or display-only scale controls.")
               if sum(bool(item.get("active")) for item in installations) != 1:
                   raise SystemExit(f"Model Railway {layout_id} warehouse must have exactly one active table.")
               if railway_scene.get("schema") != "visualize.browser-submission.v1":
