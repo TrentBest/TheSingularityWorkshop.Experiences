@@ -48,7 +48,7 @@ test("builds a bounded decimated relief mesh and preserves unknown vertical prov
 
   assert.equal(result.schema, "experiences.model-railway-geographic-terrain-relief-mesh.v1");
   assert.equal(result.tileId, "donner-summit-3dep-dem");
-  assert.equal(result.sourceCoordinateFrameId, undefined);
+  assert.equal(result.sourceCoordinateFrameId, "EPSG:26910");
   assert.equal(result.horizontalUnit, "metre");
   assert.equal(result.verticalUnit, "unknown");
   assert.match(result.verticalDatum, /^UNVERIFIED:/);
