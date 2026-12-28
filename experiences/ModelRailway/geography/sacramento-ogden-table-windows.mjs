@@ -88,10 +88,12 @@ export function compileSacramentoOgdenTableWindows({
   const measures = route.route?.routeMeasureKmByVertex;
   if (geometry?.type !== "LineString" || !Array.isArray(coordinates)
     || coordinates.length < 2 || !Array.isArray(measures)
-    || measures.length !== coordinates.length
-    || route.route?.edgeCount !== route.route?.steps?.length
-    || route.route?.nodeCount !== route.route?.edgeCount + 1) {
+    || measures.length !== coordinates.length) {
     throw new TypeError("FRA route geometry and route measures must be aligned LineString arrays.");
+  }
+  if (route.route?.edgeCount !== route.route?.steps?.length
+    || route.route?.nodeCount !== route.route?.edgeCount + 1) {
+    throw new TypeError("FRA route graph must be connected with one more node than edges.");
   }
   for (let index = 0; index < coordinates.length; index++) {
     const point = coordinates[index];
