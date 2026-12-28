@@ -6,6 +6,7 @@ on:
     paths:
       - "experiences/ModelRailway/catalog/**"
       - "experiences/ModelRailway/layout/**"
+      - "experiences/ModelRailway/geography/**"
       - "integrations/ModelRailway.PhysicsIntegration/**"
       - "tests/ModelRailway.PhysicsIntegration.Tests/**"
       - "samples/ModelRailwayShowcase/**"
@@ -36,6 +37,8 @@ jobs:
         run: node --check experiences/ModelRailway/catalog/model-railway-catalog.mjs
       - name: Test catalogue integrity and immutable snapshots
         run: node --test experiences/ModelRailway/catalog/model-railway-catalog.test.mjs
+      - name: Check geographic corridor and terrain-overlay contracts
+        run: node --test experiences/ModelRailway/geography/*.test.mjs
       - name: Check layout planner syntax
         run: node --check experiences/ModelRailway/layout/model-railway-layout.mjs
       - name: Test layout geometry, Hermit snap proposals, and closed-loop validation
