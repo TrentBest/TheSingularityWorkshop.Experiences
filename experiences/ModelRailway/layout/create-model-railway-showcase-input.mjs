@@ -473,6 +473,8 @@ const geographicTerrainDisplay={
   sourceRasterSha256:geographicTerrainMesh.sourceRasterSha256,
   sourceDataSha256:geographicTerrainMesh.sourceDataSha256,
   sourceDimensions:geographicTerrainMesh.sourceDimensions,
+  sourceSampleBounds:geographicTerrainMesh.sourceSampleBounds,
+  sourceOriginIsCellCentre:geographicTerrainMesh.sourceOriginIsCellCentre,
   sourceCoordinateFrameId:geographicTerrainMesh.sourceCoordinateFrameId,
   horizontalUnit:geographicTerrainMesh.horizontalUnit,
   verticalUnit:geographicTerrainMesh.verticalUnit,
