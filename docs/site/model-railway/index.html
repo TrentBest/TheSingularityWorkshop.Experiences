@@ -53,7 +53,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 .corridor-card small{display:block;margin-top:9px;color:#f1ce7c;font:11px ui-monospace,monospace}
 .corridor-links{margin-top:12px;font-size:13px}
 .corridor-links a{color:#8ed5d8}
-#donner-terrain-profile{display:block;width:100%;height:auto;margin-top:8px;border:1px solid #294656;border-radius:6px;background:#07131d}
+#donner-terrain-profile,#sacramento-ogden-route-map{display:block;width:100%;height:auto;margin-top:8px;border:1px solid #294656;border-radius:6px;background:#07131d}
 
 </style>
 </head>
@@ -112,6 +112,11 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <h2 id="corridor-heading">Sacramento to Ogden · geographic route plan</h2>
 <p class="corridor-status" id="corridor-status" aria-live="polite">Loading source-backed railroad corridor…</p>
 <p class="corridor-summary" id="corridor-summary">The full Sacramento–Ogden UP freight candidate and its table assignments are loaded from the committed FRA NARN corridor manifest. This is geographic source evidence, not yet a rendered terrain/track scene.</p>
+<div class="corridor-card">
+  <h3>Full Sacramento–Ogden · FRA rail network geometry</h3>
+  <canvas id="sacramento-ogden-route-map" width="1200" height="420" role="img" aria-label="Geographic overview of the source-backed Sacramento to Ogden Union Pacific candidate route with Sacramento, Donner Summit, Nevada and Ogden landmarks"></canvas>
+  <p class="note" id="route-map-caption">Waiting for the committed full-route FRA geometry.</p>
+</div>
 <div class="corridor-card">
   <h3>Donner Summit · sampled terrain profile</h3>
   <canvas id="donner-terrain-profile" width="1200" height="300" role="img" aria-label="Physics-sampled terrain elevation profile along the projected Donner railroad infrastructure reference trace"></canvas>
@@ -323,7 +328,115 @@ async function drawDonnerTerrainProfile(drapedRoute) {
     drapedRoute.verticalDatum + " · horizontal " + drapedRoute.linearUnit;
 }
 
-function loadCorridorPlan() {
+function drawSacramentoOgdenRouteOverview(source) {
+  const canvas = document.getElementById("sacramento-ogden-route-map");
+  const caption = document.getElementById("route-map-caption");
+  const context = canvas?.getContext("2d");
+  if (!context) throw new Error("The Sacramento–Ogden route overview canvas is unavailable.");
+  const route = source?.route;
+  const coordinates = route?.geometry?.coordinates;
+  const measures = route?.routeMeasureKmByVertex;
+  if (source?.schema !== "fsm-rest.rail-corridor-route.v1"
+    || route?.geometry?.type !== "LineString"
+    || !Array.isArray(coordinates)
+    || coordinates.length < 10000
+    || !Array.isArray(measures)
+    || measures.length !== coordinates.length
+    || route?.steps?.length !== route?.edgeCount) {
+    throw new Error("The committed Sacramento–Ogden FRA route geometry is incomplete or inconsistent.");
+  }
+
+  const width = canvas.width, height = canvas.height;
+  const pad = { left: 56, right: 34, top: 30, bottom: 82 };
+  const plotWidth = width - pad.left - pad.right;
+  const plotHeight = height - pad.top - pad.bottom;
+  const longitudes = coordinates.map(point => point[0]);
+  const latitudes = coordinates.map(point => point[1]);
+  const minLon = Math.min(...longitudes), maxLon = Math.max(...longitudes);
+  const minLat = Math.min(...latitudes), maxLat = Math.max(...latitudes);
+  const x = longitude => pad.left + ((longitude - minLon) / (maxLon - minLon)) * plotWidth;
+  const y = latitude => pad.top + ((maxLat - latitude) / (maxLat - minLat)) * plotHeight;
+
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = "#07131d";
+  context.fillRect(0, 0, width, height);
+  context.font = "14px ui-monospace, monospace";
+  context.lineWidth = 1;
+  context.strokeStyle = "#203d4e";
+  context.fillStyle = "#8faebb";
+  for (let index = 0; index <= 4; index++) {
+    const gx = pad.left + (plotWidth * index / 4);
+    const gy = pad.top + (plotHeight * index / 4);
+    context.beginPath(); context.moveTo(gx, pad.top); context.lineTo(gx, height - pad.bottom); context.stroke();
+    context.beginPath(); context.moveTo(pad.left, gy); context.lineTo(width - pad.right, gy); context.stroke();
+    context.textAlign = "center";
+    context.textBaseline = "top";
+    context.fillText((minLon + (maxLon - minLon) * index / 4).toFixed(1) + "°", gx, height - pad.bottom + 8);
+  }
+
+  const segmentColor = measure => {
+    if (measure <= 35) return "#e5a34c";
+    if (measure >= 140 && measure <= 190) return "#7dd7d6";
+    if (measure >= 1050) return "#d9c17d";
+    return "#547b93";
+  };
+  for (let index = 1; index < coordinates.length; index++) {
+    const previous = coordinates[index - 1], current = coordinates[index];
+    context.beginPath();
+    context.moveTo(x(previous[0]), y(previous[1]));
+    context.lineTo(x(current[0]), y(current[1]));
+    context.strokeStyle = segmentColor((measures[index - 1] + measures[index]) / 2);
+    context.lineWidth = 3;
+    context.stroke();
+  }
+
+  const mark = (longitude, latitude, label, color, dx = 9, dy = -10) => {
+    const px = x(longitude), py = y(latitude);
+    context.beginPath();
+    context.arc(px, py, 6, 0, Math.PI * 2);
+    context.fillStyle = color;
+    context.fill();
+    context.font = "bold 15px ui-monospace, monospace";
+    context.textAlign = "left";
+    context.textBaseline = "bottom";
+    context.fillStyle = "#e8f4f5";
+    context.fillText(label, px + dx, py + dy);
+  };
+  const start = route.start;
+  const end = route.end;
+  mark(coordinates[0][0], coordinates[0][1], "Sacramento", "#e5a34c", 10, -12);
+  const labels = new Set(["Donner Summit", "Reno", "Elko", "Wells"]);
+  for (const vista of route.via ?? []) {
+    if (!labels.has(vista.name)) continue;
+    const point = coordinates[vista.routeVertexIndex];
+    if (point) mark(point[0], point[1], vista.name, vista.name === "Donner Summit" ? "#7dd7d6" : "#a8c5d3");
+  }
+  mark(coordinates.at(-1)[0], coordinates.at(-1)[1], "Ogden", "#d9c17d", -62, -12);
+
+  const legendY = height - 28;
+  const legend = [
+    ["#e5a34c", "Sacramento / Roseville · 0–35 km"],
+    ["#7dd7d6", "Donner Summit · 140–190 km"],
+    ["#d9c17d", "Ogden / Lakeside · 1,050–1,098.986 km"]
+  ];
+  let legendX = pad.left;
+  context.font = "13px ui-monospace, monospace";
+  for (const [color, label] of legend) {
+    context.fillStyle = color;
+    context.fillRect(legendX, legendY, 12, 12);
+    context.fillStyle = "#c7d8df";
+    context.textAlign = "left";
+    context.textBaseline = "middle";
+    context.fillText(label, legendX + 18, legendY + 6);
+    legendX += 365;
+  }
+  caption.textContent = route.edgeCount.toLocaleString() + " UP-primary-owner FRA NARN edges · " +
+    route.nodeCount.toLocaleString() + " connected nodes · " +
+    coordinates.length.toLocaleString() + " source vertices · " +
+    route.geometryLengthKm.toFixed(3) + " km geometry. Schematic geographic plot; not survey-grade track centreline or timetable.";
+}
+
+async function loadCorridorPlan() {
   const status = document.getElementById("corridor-status");
   const summary = document.getElementById("corridor-summary");
   const assignmentsHost = document.getElementById("corridor-assignments");
@@ -332,6 +445,10 @@ function loadCorridorPlan() {
     const response = await fetch("./geography/sacramento-ogden-corridor.v1.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Corridor manifest request failed (${response.status}).`);
     const plan = validateGeographicCorridorPlan(await response.json());
+    const fullRouteResponse = await fetch("./geography/sacramento-ogden-up-freight-candidate.v1.json", { cache: "no-store" });
+    if (!fullRouteResponse.ok) throw new Error(`Full Sacramento–Ogden route request failed (${fullRouteResponse.status}).`);
+    const fullRoute = await fullRouteResponse.json();
+    drawSacramentoOgdenRouteOverview(fullRoute);
     const overlayResponse = await fetch("./geography/donner-summit-route-segment.v1.json", { cache: "no-store" });
     if (!overlayResponse.ok) throw new Error(`Donner route overlay request failed (${overlayResponse.status}).`);
     const overlay = validateDonnerRouteSegment(await overlayResponse.json());
@@ -356,7 +473,7 @@ function loadCorridorPlan() {
     const segment = plan.segments[0];
     const assignments = getGeographicTableAssignments(plan);
     status.textContent = `${segment.name} · ${segment.geometryLengthKm.toFixed(1)} km candidate · ${segment.nodeCount} nodes / ${segment.edgeCount} edges`;
-    summary.textContent = `FRA North American Rail Network · UP primary-owner candidate · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner overlay: ${overlay.trackEdgeCount} source edges, ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km in EPSG:26910. Physics sampled ${drapedRoute.sampledVertexCount.toLocaleString()} terrain-draped points (${drapedRoute.minimumTerrainElevation.toFixed(1)}–${drapedRoute.maximumTerrainElevation.toFixed(1)} ${drapedRoute.verticalUnit}); horizontal coordinates are metres, vertical unit and datum remain unverified. This is infrastructure reference geometry, not a surveyed rail profile; 3D surface manifestation is pending.`
+    summary.textContent = `FRA NARN UP-primary-owner candidate · ${fullRoute.route.edgeCount.toLocaleString()} edges, ${fullRoute.route.nodeCount.toLocaleString()} connected nodes, ${fullRoute.route.geometryLengthKm.toFixed(3)} km and ${fullRoute.route.geometry.coordinates.length.toLocaleString()} source vertices from Sacramento to Ogden. Donner: ${overlay.trackEdgeCount} source edges, ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km in EPSG:26910; Physics sampled ${drapedRoute.sampledVertexCount.toLocaleString()} terrain points (${drapedRoute.minimumTerrainElevation.toFixed(1)}–${drapedRoute.maximumTerrainElevation.toFixed(1)} ${drapedRoute.verticalUnit}). Horizontal coordinates are metres; vertical unit and datum remain unverified. FRA linework is not survey-grade railhead geometry or a timetable; 3D surface manifestation is pending.`
     assignmentsHost.replaceChildren();
     for (const assignment of assignments) {
       const card = document.createElement("article");
@@ -381,6 +498,11 @@ function loadCorridorPlan() {
     sourceLink.target = "_blank";
     sourceLink.rel = "noopener";
     sourceLink.textContent = "Open the full Sacramento–Ogden source-geometry workflow";
+    const routeGeometryLink = document.createElement("a");
+    routeGeometryLink.href = "./geography/sacramento-ogden-up-freight-candidate.v1.json";
+    routeGeometryLink.target = "_blank";
+    routeGeometryLink.rel = "noopener";
+    routeGeometryLink.textContent = "Open the full Sacramento–Ogden route geometry";
     const overlayLink = document.createElement("a");
     overlayLink.href = "./geography/donner-summit-route-segment.v1.json";
     overlayLink.target = "_blank";
@@ -391,7 +513,7 @@ function loadCorridorPlan() {
     heightfieldLink.target = "_blank";
     heightfieldLink.rel = "noopener";
     heightfieldLink.textContent = "Open the Physics Donner heightfield";
-    linksHost.replaceChildren(sourceLink, overlayLink, heightfieldLink);
+    linksHost.replaceChildren(sourceLink, routeGeometryLink, overlayLink, heightfieldLink);
   } catch (error) {
     status.textContent = "Geographic corridor manifest unavailable.";
     summary.textContent = error?.message ?? String(error);
