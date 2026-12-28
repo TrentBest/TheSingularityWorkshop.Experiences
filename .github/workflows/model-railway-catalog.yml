@@ -7,6 +7,8 @@ on:
       - "experiences/ModelRailway/catalog/**"
       - "experiences/ModelRailway/layout/**"
       - "experiences/ModelRailway/geography/**"
+      - "docs/site/model-railway/**"
+      - ".github/workflows/pages.yml"
       - "integrations/ModelRailway.PhysicsIntegration/**"
       - "tests/ModelRailway.PhysicsIntegration.Tests/**"
       - "samples/ModelRailwayShowcase/**"
