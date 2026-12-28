@@ -111,12 +111,18 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Physics
           ref: development
           path: TheSingularityWorkshop.Physics
+      - name: Check out FSM_REST geographic source and terrain
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_REST
+          ref: development
+          path: TheSingularityWorkshop.FSM_REST
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
       - name: Test Physics-owned HO motion observation integration
-        run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true
+        run: dotnet test tests/ModelRailway.PhysicsIntegration.Tests/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.Tests.csproj --configuration Release -p:WorkshopUsePhysicsRepositorySource=true -p:WorkshopRestRoot="${{ github.workspace }}/TheSingularityWorkshop.FSM_REST"
       - name: Export the starter HO scene through Renderer and Visualize
         run: |
           mkdir -p artifacts
