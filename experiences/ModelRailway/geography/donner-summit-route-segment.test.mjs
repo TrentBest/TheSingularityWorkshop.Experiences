@@ -16,7 +16,10 @@ test("Donner route overlay is projected into the real DEM horizontal frame", () 
   assert.equal(segment.clippedVertexCount, 78);
   assert.equal(segment.routeMeasureStartKm, 160.68371587392565);
   assert.equal(segment.routeMeasureEndKm, 170.33427968251422);
-  assert.ok(Math.abs(segment.clippedGeometryLengthMetres - 5691.596432394053) < 1e-6);
+  assert.ok(Math.abs(segment.clippedGeometryLengthMetres - 5680.552043452497) < 1e-6);
+  assert.equal(segment.terrainBoundsKind, "heightfield-sample-centre-domain");
+  assert.equal(segment.terrainBounds.minX, 727526.4651368331);
+  assert.equal(segment.terrainBounds.maxX, 732853.5337017684);
   assert.deepEqual(segment.trackEdges.map(edge => edge.fraArcId), [
     335515, 337941, 328707, 344850,
   ]);
