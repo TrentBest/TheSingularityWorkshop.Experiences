@@ -14,10 +14,10 @@ const plan = JSON.parse(await readFile(
 test("committed Sacramento–Ogden corridor plan validates its FRA source and route evidence", () => {
   const validated = validateGeographicCorridorPlan(plan);
   assert.equal(validated.corridorId, "sacramento-ogden-central-corridor");
-  assert.equal(validated.segments[0].nodeCount, 104);
-  assert.equal(validated.segments[0].edgeCount, 103);
+  assert.equal(validated.segments[0].nodeCount, 341);
+  assert.equal(validated.segments[0].edgeCount, 340);
   assert.equal(validated.segments[0].start.name, "Sacramento");
-  assert.equal(validated.segments[0].end.name, "Reno");
+  assert.equal(validated.segments[0].end.name, "Ogden UP mainline terminal approach");
 });
 
 test("three physical tables are assigned to geographic corridor regions in route order", () => {
