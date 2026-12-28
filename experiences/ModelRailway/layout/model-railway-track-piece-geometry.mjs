@@ -124,8 +124,9 @@ export function createHoCurvedTrackPiece({
   }
   const points = Array.from({ length: segments + 1 }, (_, index) => {
     const angle = magnitude * index / segments;
+    const x = handedness * radiusMetres * (1 - Math.cos(angle));
     return {
-      x: handedness * radiusMetres * (1 - Math.cos(angle)),
+      x: x === 0 ? 0 : x,
       y: 0,
       z: radiusMetres * Math.sin(angle),
     };
