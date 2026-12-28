@@ -68,13 +68,6 @@
       "id": "all-themes",
       "name": "All themes",
       "ids": [
-        "evergreen"
-      ]
-    },
-    {
-      "id": "all-themes",
-      "name": "All themes",
-      "ids": [
         "evergreen",
         "new-year",
         "valentines-day",
@@ -91,8 +84,7 @@
         "thanksgiving",
         "samhain",
         "christmas",
-        "yule",
-        "evergreen"
+        "yule"
       ]
     }
   ],
