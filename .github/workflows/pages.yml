@@ -242,7 +242,7 @@ jobs:
           mkdir -p docs/site/model-railway/geography
           cp experiences/ModelRailway/geography/sacramento-ogden-corridor.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/geography/donner-summit-route-segment.v1.json docs/site/model-railway/geography/
-          cp TheSingularityWorkshop.Physics/samples/DonnerSummitTerrain/donner-summit-heightfield.v1.json docs/site/model-railway/geography/
+          cp TheSingularityWorkshop.Physics/samples/DonnerSummitTerrain/donner-summit-heightfield.v2.json docs/site/model-railway/geography/
           cp TheSingularityWorkshop.FSM_REST/data/terrain/donner-summit-heightfield.v2.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
           cp experiences/ModelRailway/layout/model-railway-freight-session.mjs docs/site/model-railway/runtime/
@@ -319,21 +319,35 @@ jobs:
                   raise SystemExit(f"Model Railway runtime dependency is missing: {runtime_file}")
           corridor_plan = json.loads((railway / "geography/sacramento-ogden-corridor.v1.json").read_text(encoding="utf-8"))
           overlay = json.loads((railway / "geography/donner-summit-route-segment.v1.json").read_text(encoding="utf-8"))
-          heightfield = json.loads((railway / "geography/donner-summit-heightfield.v1.json").read_text(encoding="utf-8"))
+          heightfield = json.loads((railway / "geography/donner-summit-heightfield.v2.json").read_text(encoding="utf-8"))
           if corridor_plan.get("segments", [{}])[0].get("terrainOverlay", {}).get("artifact") != "donner-summit-route-segment.v1.json":
               raise SystemExit("The Sacramento–Ogden corridor plan does not reference the Donner route overlay.")
           if overlay.get("coordinateReferenceSystem") != "EPSG:26910" or overlay.get("terrainTileId") != "donner-summit-3dep-dem":
               raise SystemExit("The projected Donner route overlay does not match the Physics DEM horizontal frame.")
           if overlay.get("trackEdgeCount") != 4 or overlay.get("clippedVertexCount") != 78:
               raise SystemExit("The projected Donner route overlay is missing its four-edge, 78-vertex evidence.")
-          if heightfield.get("heightField", {}).get("coordinateFrameId") != overlay.get("coordinateReferenceSystem"):
-              raise SystemExit("The Donner route overlay and Physics heightfield do not share a horizontal coordinate frame.")
-          if heightfield.get("heightField", {}).get("sampleBounds") != overlay.get("terrainBounds"):
-              raise SystemExit("The Donner route overlay is not clipped to the Physics heightfield sample-centre domain.")
+          grid = heightfield.get("heightField", {})
+          if heightfield.get("schema") != "physics.terrain-heightfield-source-sample.v2":
+              raise SystemExit("The acquired Donner terrain is not the Physics v2 source-heightfield contract.")
+          if grid.get("coordinateFrameId") != overlay.get("coordinateReferenceSystem"):
+              raise SystemExit("The Donner route overlay and acquired 3DEP raster do not share a horizontal coordinate frame.")
+          if grid.get("encoding") != "zlib-base64-f32le" or grid.get("width") != 512 or grid.get("height") != 550:
+              raise SystemExit("The Donner terrain is not the expected full-resolution Float32 export.")
+          if grid.get("linearUnit") != "metre" or grid.get("verticalUnit") != "unknown" or not str(grid.get("verticalDatum", "")).startswith("UNVERIFIED:"):
+              raise SystemExit("The Donner terrain must preserve known horizontal units and unknown vertical metadata.")
+          bounds = grid.get("sampleBounds", {})
+          route_bounds = overlay.get("terrainBounds", {})
+          if not (route_bounds.get("minX", float("inf")) >= bounds.get("minX", float("-inf"))
+                  and route_bounds.get("minY", float("inf")) >= bounds.get("minY", float("-inf"))
+                  and route_bounds.get("maxX", float("-inf")) <= bounds.get("maxX", float("inf"))
+                  and route_bounds.get("maxY", float("-inf")) <= bounds.get("maxY", float("inf"))):
+              raise SystemExit("The projected Donner route overlay is outside the acquired Physics heightfield sample-centre domain.")
+          if not heightfield.get("source", {}).get("rasterSha256"):
+              raise SystemExit("The acquired Donner heightfield is missing its original raster digest.")
           wasm_framework = railway / "physics-runtime/_framework"
           if not (wasm_framework / "dotnet.js").is_file() or not list(wasm_framework.rglob("*.wasm")):
               raise SystemExit("The Physics-owned .NET WebAssembly runtime is missing its loader or compiled WASM module.")
-          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'id="corridor-plan"', 'loadCorridorPlan', 'validateDonnerRouteSegment', 'drapeTerrainRouteWithPhysics', 'donner-summit-route-segment.v1.json', 'donner-summit-heightfield.v1.json', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
+          for marker in ['id="railway"', 'id="throttle"', 'id="start"', 'id="stop"', 'id="reverse"', 'id="camera-mode"', 'id="corridor-plan"', 'id="donner-terrain-profile"', 'loadCorridorPlan', 'validateDonnerRouteSegment', 'drapeTerrainRouteWithPhysics', 'donner-summit-route-segment.v1.json', 'donner-summit-heightfield.v2.json', 'createFirstPersonCameraSample', 'createCabCameraSample', 'createVisualizerBrowserRuntime', 'createPhysicsTrainController', 'model-railway-physics-controller.mjs', 'rebuildObserverFrame', 'render-input-', 'layout-picker', 'createTrainVisualFrame', 'createRailwayFreightSession', 'createRailwayFreightPlan', 'id="freight-load"', 'id="freight-unload"']:
               if marker not in railway_html:
                   raise SystemExit(f"Model Railway player is missing required control/runtime behavior: {marker}")
           print("Validated all three Model Railway layouts, Sacramento–Ogden corridor assignments, projected Donner route overlay, Physics trace, WebAssembly runtime, and player controls.")
