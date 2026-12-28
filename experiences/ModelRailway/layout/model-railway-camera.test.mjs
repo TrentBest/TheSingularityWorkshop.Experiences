@@ -1,0 +1,98 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  advanceFirstPersonCamera,
+  createCabCameraSample,
+  createFirstPersonCameraSample,
+} from "./model-railway-camera.mjs";
+
+const finiteMatrix = values => values.every(Number.isFinite);
+
+test("first-person camera builds a finite view from a grounded world position", () => {
+  const sample = createFirstPersonCameraSample({
+    position: [1, 0.84, 1],
+    yawRadians: 0,
+    pitchRadians: 0,
+    aspect: 16 / 9,
+    observerRevision: 7,
+  });
+  assert.deepEqual(sample.position, [1, 0.84, 1]);
+  assert.equal(sample.observerRevision, 7);
+  assert.equal(sample.view.length, 16);
+  assert.equal(sample.projection.length, 16);
+  assert.ok(finiteMatrix(sample.view));
+  assert.ok(finiteMatrix(sample.projection));
+  // At zero yaw the player looks down the negative Z axis.
+  assert.ok(sample.view[10] < 0);
+});
+
+test("grounded FPS movement follows view-relative WASD axes", () => {
+  const initial = { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 0 };
+  const forward = advanceFirstPersonCamera(initial, { forward: true }, 1);
+  assert.equal(forward.position[0], 1);
+  assert.ok(forward.position[2] < 1);
+  assert.equal(forward.position[1], initial.position[1]);
+
+  const right = advanceFirstPersonCamera(initial, { right: true }, 1);
+  assert.ok(right.position[0] > 1);
+  assert.equal(right.position[2], 1);
+});
+
+test("diagonal movement is normalized and position remains inside table bounds", () => {
+  const initial = { position: [2.37, 0.84, 1.16], yawRadians: 0, pitchRadians: 0 };
+  const diagonal = advanceFirstPersonCamera(initial, { forward: true, right: true }, 0.25);
+  assert.ok(diagonal.position[0] <= 2.38);
+  assert.ok(diagonal.position[2] <= 1.17);
+  assert.equal(diagonal.position[1], initial.position[1]);
+  const single = advanceFirstPersonCamera(
+    { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 0 },
+    { forward: true },
+    0.25,
+  );
+  const both = advanceFirstPersonCamera(
+    { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 0 },
+    { forward: true, right: true },
+    0.25,
+  );
+  const singleDistance = Math.hypot(single.position[0] - 1, single.position[2] - 1);
+  const bothDistance = Math.hypot(both.position[0] - 1, both.position[2] - 1);
+  assert.ok(Math.abs(singleDistance - bothDistance) < 1e-12);
+});
+
+test("mouse look changes yaw and clamps pitch", () => {
+  const camera = advanceFirstPersonCamera(
+    { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 1.34 },
+    { lookX: 100, lookY: -100 },
+    0,
+  );
+  assert.ok(camera.yawRadians < 0);
+  assert.ok(camera.pitchRadians <= 1.35);
+});
+
+test("cab camera follows the locomotive pose at miniature scale", () => {
+  const sample = createCabCameraSample({
+    vehiclePose: {
+      position: { x: 2, y: 0.77, z: 3 },
+      headingRadians: 0,
+    },
+    aspect: 4 / 3,
+    observerRevision: 11,
+  });
+  assert.deepEqual(sample.position, [2, 0.815, 3.035]);
+  assert.equal(sample.observerRevision, 11);
+  assert.ok(finiteMatrix(sample.view));
+  assert.ok(finiteMatrix(sample.projection));
+});
+
+test("camera builders reject invalid pose, aspect, and pitch", () => {
+  assert.throws(() => createFirstPersonCameraSample({
+    position: [0, 1, 0], pitchRadians: Math.PI, aspect: 1, observerRevision: 1,
+  }), /pitch/);
+  assert.throws(() => createFirstPersonCameraSample({
+    position: [0, 1, 0], aspect: 0, observerRevision: 1,
+  }), /valid/);
+  assert.throws(() => createCabCameraSample({
+    vehiclePose: { position: { x: 0, y: 0, z: 0 }, headingRadians: NaN },
+    aspect: 1, observerRevision: 1,
+  }), /valid locomotive pose/);
+});
