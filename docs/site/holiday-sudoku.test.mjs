@@ -7,15 +7,15 @@ const site = resolve("docs/site");
 const article = readFileSync(resolve(site, "holiday-sudoku.html"), "utf8");
 const puzzle = readFileSync(resolve(site, "sudoku/index.html"), "utf8");
 
-test("Christmas invitation is short, signed, and points to the permanent Sudoku destination", () => {
+test("Holiday Sudoku introduction is short, signed, and points to the permanent Sudoku destination", () => {
   assert.match(article, /<span class="signature">Trent Best<\/span>/);
   assert.match(article, /Nine symbols\.<br><span>One living pattern\.<\/span>/);
   assert.match(article, /A quiet winter moment, a board full of possibility, and one satisfying move at a time\./);
-  assert.match(article, /href="\.\/sudoku\/">Enter Christmas Sudoku/);
+  assert.match(article, /href="\.\/sudoku\/">Enter Holiday Sudoku/);
   assert.doesNotMatch(article, /<script\b|<canvas\b|WebGL|Three\.js/i);
 });
 
-test("Christmas invitation presents three authored SVG clutch moments", () => {
+test("Holiday Sudoku introduction presents three authored SVG clutch moments", () => {
   for (const asset of ["holiday-sudoku-place.svg", "holiday-sudoku-holidays.svg", "holiday-sudoku-pulse.svg"]) {
     assert.match(article, new RegExp('src="\\.\\/' + asset + '"'));
     const svg = readFileSync(resolve(site, asset), "utf8");
@@ -42,11 +42,14 @@ test("Sudoku keeps its board primary and moves technical detail behind links", (
   assert.match(puzzle, /id="board"/);
   assert.match(puzzle, /id="keypad"/);
   assert.match(puzzle, /Behind the puzzle/);
-  assert.ok(puzzle.includes("<title>Christmas Sudoku"));
-  assert.ok(puzzle.includes("<h1>Christmas Sudoku</h1>"));
+  assert.ok(puzzle.includes("<title>Holiday Sudoku"));
+  assert.ok(puzzle.includes("<h1>Holiday Sudoku</h1>"));
   assert.ok(puzzle.includes('skin="christmas"'));
   assert.ok(puzzle.includes('skin="christmas";'));
   assert.ok(puzzle.includes("skinSelect.value=skin;"));
+  for (const observance of ["Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon","Samhain","Yule"]) assert.match(puzzle, new RegExp("name:\\\""+observance+"\\\""));
+  assert.match(puzzle, /Pagan · /);
+  assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\\(skins\\)/);
   assert.match(puzzle, /Explore the puzzle logic/);
   assert.doesNotMatch(puzzle, /The reasoning behind the grid|The active symbol is a semantic group|The Experiences C# domain keeps legal candidates/);
 });
@@ -67,7 +70,7 @@ test("Observatory root hands visitors to the canonical Azure front door", () => 
 
 test("Coder Legion proof article stays short and links directly to the playable game", () => {
   const article = readFileSync(resolve(site, "holiday-sudoku-coder-legion.md"), "utf8");
-  assert.match(article, /I built a little Christmas Sudoku as a tiny proof/);
-  assert.match(article, /\*\*\[Check it out: play Christmas Sudoku\]\(https:\/\/trentbest\.github\.io\/TheSingularityWorkshop\.Experiences\/sudoku\/\)\*\*/);
+  assert.match(article, /I built a little Holiday Sudoku as a tiny proof/);
+  assert.match(article, /\*\*\[Check it out: play Holiday Sudoku\]\(https:\/\/trentbest\.github\.io\/TheSingularityWorkshop\.Experiences\/sudoku\/\)\*\*/);
   assert.ok(article.trim().split(/\s+/).length < 60);
 });
