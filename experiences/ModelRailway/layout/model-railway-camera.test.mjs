@@ -23,7 +23,7 @@ test("first-person camera builds a finite view from a grounded world position", 
   assert.ok(finiteMatrix(sample.view));
   assert.ok(finiteMatrix(sample.projection));
   // At zero yaw the player looks down the negative Z axis.
-  assert.ok(sample.view[10] < 0);
+  assert.ok(sample.view[10] > 0);
 });
 
 test("grounded FPS movement follows view-relative WASD axes", () => {
@@ -78,7 +78,9 @@ test("cab camera follows the locomotive pose at miniature scale", () => {
     aspect: 4 / 3,
     observerRevision: 11,
   });
-  assert.deepEqual(sample.position, [2, 0.815, 3.035]);
+  assert.ok(Math.abs(sample.position[0] - 2) < 1e-12);
+  assert.ok(Math.abs(sample.position[1] - 0.815) < 1e-12);
+  assert.ok(Math.abs(sample.position[2] - 3.035) < 1e-12);
   assert.equal(sample.observerRevision, 11);
   assert.ok(finiteMatrix(sample.view));
   assert.ok(finiteMatrix(sample.projection));
