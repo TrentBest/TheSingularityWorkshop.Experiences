@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10172a">
-<title>Christmas Sudoku · Experiences Observatory</title>
-<meta name="description" content="A perennial Christmas Sudoku experience: nine seasonal symbols, one living pattern, and a playable 9×9 puzzle.">
+<title>Holiday Sudoku · Experiences Observatory</title>
+<meta name="description" content="A perennial Holiday Sudoku experience with civil, cultural, seasonal, and Pagan observances.">
 <link rel="canonical" href="https://trentbest.github.io/TheSingularityWorkshop.Experiences/sudoku/">
 <meta property="og:title" content="Christmas Sudoku · The Singularity Workshop">
-<meta property="og:description" content="Nine Christmas symbols. One living pattern. Find what belongs.">
+<meta property="og:description" content="Nine seasonal symbols. One living pattern. Find what belongs.">
 <meta property="og:type" content="website">
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151f35;--line:#354762;--ink:#f1f5ff;--muted:#aab8d0;--accent:#8de5bd;--accent-rgb:141,229,189;--cell:#111a2d}
@@ -25,16 +25,16 @@
   <div class="holiday-overture-inner">
     <div class="eyebrow">Experiences Observatory · Logic Puzzles</div>
     <h2 id="holiday-overture-title">Nine symbols. One living pattern.</h2>
-    <p id="holiday-overture-copy" class="holiday-overture-copy">Nine Christmas symbols. One puzzle. Find the pattern.</p>
-    <div id="holiday-constellation" class="holiday-constellation" role="img" aria-label="The nine Christmas symbol identities used by Christmas Sudoku"></div>
-    <p class="holiday-overture-note">A quiet winter puzzle.</p>
+    <p id="holiday-overture-copy" class="holiday-overture-copy">Nine Holiday symbols. One puzzle. Find the pattern.</p>
+    <div id="holiday-constellation" class="holiday-constellation" role="img" aria-label="The nine Seasonal symbol identities used by Christmas Sudoku"></div>
+    <p class="holiday-overture-note">A quiet seasonal puzzle.</p>
     <div class="holiday-overture-actions"><button type="button" id="begin-holiday">Enter Christmas Sudoku</button><button type="button" class="secondary" id="skip-holiday">Skip to the board</button></div>
   </div>
 </div>
 
 <header class="shell top"><a href="../index.html">✳ EXPERIENCES OBSERVATORY</a><span class="eyebrow">Logic Puzzles / Sudoku</span></header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Christmas Sudoku</h1><p>Nine Christmas symbols. One living pattern. Find what belongs.</p><button class="button holiday-replay" id="replay-holiday-overture" type="button">Replay the Christmas moment</button></section>
+<section class="hero"><div class="eyebrow">A living logic puzzle</div><h1>Christmas Sudoku</h1><p>Nine symbols. One living pattern. Find what belongs.</p><button class="button holiday-replay" id="replay-holiday-overture" type="button">Replay the Seasonal moment</button></section>
 <div class="layout">
 <section class="board-wrap" aria-label="Sudoku game">
 <div class="legend"><span id="seasonLabel">Recommended seasonal skin</span><span id="selectionLabel">Select a cell, then choose a symbol</span></div>
@@ -80,13 +80,21 @@ const skins={
 "summer":{name:"Summer",date:[5,21],symbols:["☀️","🏖️","🐚","🍉","🕶️","🌻","🦀","🍦","🌊"],accent:"#f6cf82"},
 "halloween":{name:"Halloween",date:[9,31],symbols:["🎃","👻","🦇","🕸️","🍬","🧙","🧟","🕯️","💀"],accent:"#ffb16b"},
 "thanksgiving":{name:"Thanksgiving",date:"thanksgiving",symbols:["🦃","🥧","🌽","🍁","🍂","🧡","🥔","🍎","🌾"],accent:"#e8b878"},
-"christmas":{name:"Christmas",date:[11,25],symbols:["🍪","⛄","🎄","🍬","🎁","🌿","🎅","🦌","❄️"],accent:"#8de5bd"}
+"christmas":{name:"Christmas",date:[11,25],symbols:["🍪","⛄","🎄","🍬","🎁","🌿","🎅","🦌","❄️"],accent:"#8de5bd"},
+"imbolc":{name:"Imbolc",tradition:"pagan",date:[1,1],description:"A late-winter observance of returning light and the first signs of spring.",symbols:["🕯️","🥛","🌱","🐑","🔥","🌼","🧹","❄️","✨"],accent:"#e8e0c9"},
+"ostara":{name:"Ostara",tradition:"pagan",date:"spring-equinox",description:"A spring-equinox celebration of balance, renewal, and growing life.",symbols:["🐇","🥚","🌷","🦋","🌱","🌼","🐝","🌸","☀️"],accent:"#b6e3a8"},
+"beltane":{name:"Beltane",tradition:"pagan",date:[4,1],description:"A cross-quarter celebration of flowering life, warmth, and vitality.",symbols:["🔥","🌺","🌿","🌹","🦌","🍯","🌼","🧚","🌞"],accent:"#f3a66b"},
+"litha":{name:"Litha",tradition:"pagan",date:"summer-solstice",description:"A summer-solstice observance celebrating the height of the sun.",symbols:["☀️","🌻","🔥","🌾","🦋","🍓","🌿","🌊","⭐"],accent:"#f6cf82"},
+"lughnasadh":{name:"Lughnasadh",tradition:"pagan",date:[7,1],description:"A first-harvest festival of grain, craft, and gratitude.",symbols:["🌾","🍞","🌻","🍎","🧺","🌽","🐝","🍇","☀️"],accent:"#d6a45f"},
+"mabon":{name:"Mabon",tradition:"pagan",date:"autumn-equinox",description:"An autumn-equinox observance of balance and the harvest.",symbols:["🍎","🍂","🍇","🌰","🍁","🧺","🌾","🍄","🌗"],accent:"#d79a69"},
+"samhain":{name:"Samhain",tradition:"pagan",date:[9,31],description:"A traditional harvest-season observance marking the turn toward winter.",symbols:["🎃","🕯️","🍎","🦇","🍂","🕸️","🌙","🦉","🔥"],accent:"#c18acb"},
+"yule":{name:"Yule",tradition:"pagan",date:"winter-solstice",description:"A winter-solstice observance of returning light and the turning year.",symbols:["🌲","🕯️","🦌","🍊","🌟","🔥","🌿","❄️","🌙"],accent:"#9dc8b5"}
 };
 const board=document.getElementById("board"),skinSelect=document.getElementById("skin"),keypad=document.getElementById("keypad");
 const holidayOverture=document.getElementById("holiday-overture");
 const holidayReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const holidayReplay=document.getElementById("replay-holiday-overture");
-skins.christmas.symbols.forEach((symbol,index)=>{
+skins[recommendedOpeningSkin].symbols.forEach((symbol,index)=>{
   const cell=document.createElement("span");
   cell.textContent=symbol;
   cell.style.setProperty("--i",index);
@@ -118,18 +126,19 @@ document.addEventListener("keydown",event=>{
 });
 if(!holidayReducedMotion.matches)openHolidayOverture();
 let puzzle,solution,values,selected=-1,activeSymbol=1,paused=false,cycle=null,skin="christmas";
+const recommendedOpeningSkin=recommendSkin(skins);
 function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function makePuzzle(){const rowOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(r=>b*3+r));const colOrder=shuffle([0,1,2]).flatMap(b=>shuffle([0,1,2]).map(c=>b*3+c));const digits=shuffle([1,2,3,4,5,6,7,8,9]);solution=rowOrder.map(r=>colOrder.map(c=>digits[baseSolution[r][c]-1]));puzzle=rowOrder.map(r=>colOrder.map(c=>basePuzzle[r][c]?digits[basePuzzle[r][c]-1]:0));values=puzzle.map(r=>r.slice())}
 function initSkins(){
-  const recommended=recommendSkin(skins);
+  const recommended=recommendedOpeningSkin;
   Object.entries(skins).forEach(([id,s])=>{
     const o=document.createElement("option");
     o.value=id;
     const date=nextHolidayDate(id,skins);
-    o.textContent=id==="evergreen"?"Evergreen · year-round":s.name+" · "+formatHolidayDate(date)+(id===recommended?" · recommended":"");
+    o.textContent=id==="evergreen"?"Evergreen · year-round":(s.tradition==="pagan"?"Pagan · ":"")+s.name+" · "+formatHolidayDate(date)+(id===recommended?" · recommended":"");
     skinSelect.append(o);
   });
-  skin="christmas";
+  skin=recommended;
   skinSelect.value=skin;
   applySkin();
 }
