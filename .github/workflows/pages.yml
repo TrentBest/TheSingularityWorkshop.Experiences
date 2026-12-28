@@ -307,7 +307,9 @@ jobs:
                       or abs(window.get("routeMeasureEndKm", -1) - expected_end) > 1e-6
                       or window.get("region") != expected_region
                       or window.get("segmentId") != "sacramento-ogden-up-freight"
-                      or window.get("trackGeometryBindingStatus") != "pending-source-centreline-to-local-layout-transform"):
+                      or "reference-ribbon-ready" not in window.get("trackGeometryBindingStatus", "")
+                      or len(window.get("localPoints", [])) < 2
+                      or window.get("localEquirectangularTransform", {}).get("geographicMetresPerTableMetre", 0) < 1000):
                       raise SystemExit(f"Model Railway table {installation['tableId']} is not bound to its expected Sacramento–Ogden geographic window.")
               if sum(bool(item.get("active")) for item in installations) != 1:
                   raise SystemExit(f"Model Railway {layout_id} warehouse must have exactly one active table.")
