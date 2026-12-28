@@ -6,11 +6,12 @@
   "coordinateReferenceSystem": "EPSG:26910",
   "coordinateOrder": ["eastingMetres", "northingMetres"],
   "terrainTileId": "donner-summit-3dep-dem",
+  "terrainBoundsKind": "heightfield-sample-centre-domain",
   "terrainBounds": {
-    "minX": 727521.252740977,
-    "minY": 4352266.033546931,
-    "maxX": 732858.7460976244,
-    "maxY": 4357999.668988642
+    "minX": 727526.4651368331,
+    "minY": 4352271.245942787,
+    "maxX": 732853.5337017684,
+    "maxY": 4357994.456592786
   },
   "routeMeasureStartKm": 160.68371587392565,
   "routeMeasureEndKm": 170.33427968251422,
@@ -19,12 +20,12 @@
   "trackEdgeCount": 4,
   "sourceProjectedVertexCount": 400,
   "clippedVertexCount": 78,
-  "clippedGeometryLengthMetres": 5691.596432394053,
+  "clippedGeometryLengthMetres": 5680.552043452497,
   "geometry": {
     "type": "MultiLineString",
     "coordinates": [
       [
-        [727521.252740977, 4355446.273360692],
+        [727526.4651368331, 4355444.033673034],
         [727606.887455355, 4355409.47741922],
         [727614.710184848, 4355406.11619492],
         [727615.505676056, 4355405.7744754],
@@ -107,7 +108,7 @@
         [732825.150122538, 4353662.55347619],
         [732827.76165845, 4353661.87887313],
         [732829.737066858, 4353661.387613],
-        [732858.7460976244, 4353654.172899784]
+        [732853.5337017684, 4353655.469252688]
       ]
     ]
   },
@@ -115,20 +116,20 @@
     "provider": "Federal Railroad Administration / BTS NTAD",
     "dataset": "North American Rail Network Lines",
     "layer": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0",
-    "workflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52227826210",
-    "workflowArtifactId": 18023525574,
+    "workflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52228764740",
+    "workflowArtifactId": 18023730873,
     "sourceRouteId": "sacramento-ogden-up-freight-candidate",
     "sourceRouteCoordinateReferenceSystem": "EPSG:4326",
     "projectionRequest": "ArcGIS FeatureServer query with inSR=4326 and outSR=26910",
     "projectedAoiWsen": "-120.38,39.28,-120.28,39.35",
-    "retrievedUtc": "2026-12-28T04:57:12.734726+00:00"
+    "retrievedUtc": "2026-12-28T05:05:28.607536+00:00"
   },
-  "geometrySha256": "42d63152a680f65be41f5f76edcabda19bc2ba2e90c284cc13f6a6791d6859a0",
+  "geometrySha256": "9dce3692c11b7673ef0ee9de966809b935cddd678515075807592cc319a5de38",
   "trackEdges": [
-    {"routeStepIndex": 78, "fraArcId": 335515, "fromNode": 316101, "toNode": 316118, "rightOfWayOwner1": "UP", "subdivision": "ROSEVILLE", "candidateEligibility": "primary-owner-up", "clippedLengthMetres": 298.70781480924757},
+    {"routeStepIndex": 78, "fraArcId": 335515, "fromNode": 316101, "toNode": 316118, "rightOfWayOwner1": "UP", "subdivision": "ROSEVILLE", "candidateEligibility": "primary-owner-up", "clippedLengthMetres": 293.0346083643613},
     {"routeStepIndex": 79, "fraArcId": 337941, "fromNode": 316118, "toNode": 316128, "rightOfWayOwner1": "UP", "subdivision": "ROSEVILLE", "candidateEligibility": "primary-owner-up", "clippedLengthMetres": 203.67911316972027},
     {"routeStepIndex": 80, "fraArcId": 328707, "fromNode": 316128, "toNode": 316141, "rightOfWayOwner1": "UP", "subdivision": "ROSEVILLE", "candidateEligibility": "primary-owner-up", "clippedLengthMetres": 1836.1476995304442},
-    {"routeStepIndex": 81, "fraArcId": 344850, "fromNode": 316141, "toNode": 316224, "rightOfWayOwner1": "UP", "subdivision": "ROSEVILLE", "candidateEligibility": "primary-owner-up", "clippedLengthMetres": 3353.0618048846413}
+    {"routeStepIndex": 81, "fraArcId": 344850, "fromNode": 316141, "toNode": 316224, "rightOfWayOwner1": "UP", "subdivision": "ROSEVILLE", "candidateEligibility": "primary-owner-up", "clippedLengthMetres": 3347.6906223879714}
   ],
   "limitations": [
     "NARN linework is an infrastructure reference, not a surveyed track centreline.",
