@@ -25,7 +25,7 @@ const skins = {
 };
 
 test("recommends the nearest upcoming holiday using the supplied local calendar date", () => {
-  assert.equal(recommendSkin(skins, new Date(2026, 11, 6)), "christmas");
+  assert.equal(recommendSkin(skins, new Date(2026, 11, 6)), "yule");
   assert.equal(recommendSkin(skins, new Date(2026, 11, 26)), "new-year");
 });
 
