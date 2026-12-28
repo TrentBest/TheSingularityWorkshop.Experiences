@@ -133,7 +133,13 @@ export function compileSacramentoOgdenTableWindows({
     if (spanX <= 0 || spanZ <= 0) {
       throw new RangeError("Route window " + assignment.tableId + " has no two-dimensional geographic extent.");
     }
-    const scale = Math.min(table.widthMetres / spanX, table.depthMetres / spanZ);
+    const edgeClearanceMetres = 0.025;
+    const usableWidth = table.widthMetres - (edgeClearanceMetres * 2);
+    const usableDepth = table.depthMetres - (edgeClearanceMetres * 2);
+    if (usableWidth <= 0 || usableDepth <= 0) {
+      throw new RangeError("Physical table " + assignment.tableId + " is too small for geographic route ribbon clearance.");
+    }
+    const scale = Math.min(usableWidth / spanX, usableDepth / spanZ);
     const usedWidth = spanX * scale;
     const usedDepth = spanZ * scale;
     const offsetX = (table.widthMetres - usedWidth) / 2;
@@ -168,6 +174,7 @@ export function compileSacramentoOgdenTableWindows({
         depth: table.depthMetres
       },
       usedFootprintMetres: { width: usedWidth, depth: usedDepth },
+      tableEdgeClearanceMetres: edgeClearanceMetres,
       localEquirectangularTransform: {
         type: "local-equirectangular",
         originLongitudeLatitude: projected.originLongitudeLatitude,
