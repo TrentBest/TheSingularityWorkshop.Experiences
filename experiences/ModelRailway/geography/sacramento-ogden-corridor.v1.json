@@ -134,7 +134,7 @@
       "routeMeasureStartKm": 0,
       "routeMeasureEndKm": 35,
       "purpose": "freight classification, yard switching, Sacramento-area industries",
-      "sceneBindingStatus": "planned-not-yet-bound",
+      "sceneBindingStatus": "table-instance-bound-to-route-window;track-geometry-binding-pending",
       "coordinateFrameId": "EPSG:26910",
       "routeOverlayStatus": "not-yet-projected"
     },
@@ -145,7 +145,7 @@
       "routeMeasureStartKm": 140,
       "routeMeasureEndKm": 190,
       "purpose": "mountain grades, curves, tunnels, bridges and high-Sierra terrain",
-      "sceneBindingStatus": "planned-not-yet-bound",
+      "sceneBindingStatus": "table-instance-bound-to-route-window;track-geometry-binding-pending",
       "terrainTileId": "donner-summit-3dep-dem",
       "coordinateFrameId": "EPSG:26910",
       "routeOverlayArtifact": "donner-summit-route-segment.v1.json",
@@ -158,7 +158,7 @@
       "routeMeasureStartKm": 1050,
       "routeMeasureEndKm": 1098.9861384382004,
       "purpose": "Ogden terminal operations, eastern yard staging and route handoff",
-      "sceneBindingStatus": "planned-not-yet-bound",
+      "sceneBindingStatus": "table-instance-bound-to-route-window;track-geometry-binding-pending",
       "coordinateFrameId": "EPSG:26912",
       "routeOverlayStatus": "not-yet-projected"
     }
