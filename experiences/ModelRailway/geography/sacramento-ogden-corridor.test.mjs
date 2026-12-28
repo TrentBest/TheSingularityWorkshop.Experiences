@@ -49,3 +49,10 @@ test("route evidence rejects disconnected edge/node counts and distant endpoint 
   distant.segments[0].end.snapDistanceKm = 10;
   assert.throws(() => validateGeographicCorridorPlan(distant), /snap exceeds/);
 });
+
+ 
+test("table assignment must reference a known geographic route segment", () => {
+  const malformed = structuredClone(plan);
+  malformed.tableAssignments[0].segmentId = "unknown-segment";
+  assert.throws(() => validateGeographicCorridorPlan(malformed), /unknown route segment/);
+});
