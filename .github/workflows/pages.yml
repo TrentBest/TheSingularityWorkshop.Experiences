@@ -70,13 +70,13 @@ jobs:
           dotnet-version: 10.0.x
       - name: Restore
         working-directory: Experiences
-        run: dotnet restore TheSingularityWorkshop.Experiences.sln -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true
+        run: dotnet restore TheSingularityWorkshop.Experiences.sln -p:WorkshopSourceRoot="${{ github.workspace }}" -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true
       - name: Build
         working-directory: Experiences
-        run: dotnet build TheSingularityWorkshop.Experiences.sln --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true
+        run: dotnet build TheSingularityWorkshop.Experiences.sln --configuration Release --no-restore -p:WorkshopSourceRoot="${{ github.workspace }}" -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true
       - name: Test
         working-directory: Experiences
-        run: dotnet test TheSingularityWorkshop.Experiences.sln --configuration Release --no-build -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true --logger "console;verbosity=normal"
+        run: dotnet test TheSingularityWorkshop.Experiences.sln --configuration Release --no-build -p:WorkshopSourceRoot="${{ github.workspace }}" -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopUseRepositorySources=true --logger "console;verbosity=normal"
 
   verify-site:
     name: Verify the visitor-facing site
