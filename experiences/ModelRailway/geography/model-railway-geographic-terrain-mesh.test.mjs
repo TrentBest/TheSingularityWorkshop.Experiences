@@ -20,6 +20,7 @@ function makeSource(values = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
       originIsCellCentre: true,
       cellWidth: 10,
       cellHeight: 10,
+      sampleBounds: { minX: 100, minY: 200, maxX: 130, maxY: 220 },
       coordinateFrameId: "EPSG:26910",
       verticalDatum: "UNVERIFIED:vertical-datum-not-declared",
       linearUnit: "metre",
@@ -49,6 +50,8 @@ test("builds a bounded decimated relief mesh and preserves unknown vertical prov
   assert.equal(result.schema, "experiences.model-railway-geographic-terrain-relief-mesh.v1");
   assert.equal(result.tileId, "donner-summit-3dep-dem");
   assert.equal(result.sourceCoordinateFrameId, "EPSG:26910");
+  assert.deepEqual(result.sourceSampleBounds, { minX: 100, minY: 200, maxX: 130, maxY: 220 });
+  assert.equal(result.sourceOriginIsCellCentre, true);
   assert.equal(result.horizontalUnit, "metre");
   assert.equal(result.verticalUnit, "unknown");
   assert.match(result.verticalDatum, /^UNVERIFIED:/);
