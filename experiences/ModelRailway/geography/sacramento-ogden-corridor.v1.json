@@ -34,8 +34,8 @@
     "routeGeometryArtifact": "compiled/sacramento-ogden-route.json",
     "terminalExtensionArtifact": "compiled/sacramento-ogden-rights-terminal-extension.json",
     "terminalExtensionNote": "The optional extension adds three UTF-owned FRONTRUNNER NORTH edges with UP trackage rights. It is separate from the UP-owned freight mainline candidate.",
-    "donnerRouteOverlayWorkflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52227826210",
-    "donnerRouteOverlayArtifactId": 18023525574
+    "donnerRouteOverlayWorkflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52228764740",
+    "donnerRouteOverlayArtifactId": 18023730873
   },
   "segments": [
     {
@@ -120,8 +120,9 @@
         "routeMeasureEndKm": 170.33427968251422,
         "trackEdgeCount": 4,
         "clippedVertexCount": 78,
-        "clippedGeometryLengthMetres": 5691.596432394053,
-        "status": "projected-to-dem-horizontal-frame; renderer-surface-binding-pending"
+        "clippedGeometryLengthMetres": 5680.552043452497,
+        "status": "projected-to-heightfield-sample-centre-domain; renderer-surface-binding-pending",
+        "terrainBoundsKind": "heightfield-sample-centre-domain"
       }
     }
   ],
