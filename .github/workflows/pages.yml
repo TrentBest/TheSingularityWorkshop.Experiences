@@ -285,6 +285,22 @@ jobs:
               installations = railway_manifest.get("warehouse", {}).get("installations", [])
               if len(installations) != 3 or len({item.get("tableId") for item in installations}) != 3:
                   raise SystemExit(f"Model Railway {layout_id} warehouse does not contain three distinct physical table installations.")
+              expected_windows = {
+                  "freight-yard": (0.0, 35.0, "Sacramento / Roseville terminal and yard approaches"),
+                  "intermediate-scenic": (140.0, 190.0, "Donner Summit / Sierra Nevada"),
+                  "home-compact": (1050.0, 1098.9861384382004, "Lakeside subdivision / Ogden UP mainline terminal approach"),
+              }
+              if {item.get("tableId") for item in installations} != set(expected_windows):
+                  raise SystemExit(f"Model Railway {layout_id} physical tables do not match the three Sacramento–Ogden route windows.")
+              for installation in installations:
+                  window = installation.get("geographicRouteWindow", {})
+                  expected_start, expected_end, expected_region = expected_windows[installation["tableId"]]
+                  if (window.get("routeMeasureStartKm") != expected_start
+                      or abs(window.get("routeMeasureEndKm", -1) - expected_end) > 1e-6
+                      or window.get("region") != expected_region
+                      or window.get("segmentId") != "sacramento-ogden-up-freight"
+                      or window.get("trackGeometryBindingStatus") != "pending-source-centreline-to-local-layout-transform"):
+                      raise SystemExit(f"Model Railway table {installation['tableId']} is not bound to its expected Sacramento–Ogden geographic window.")
               if sum(bool(item.get("active")) for item in installations) != 1:
                   raise SystemExit(f"Model Railway {layout_id} warehouse must have exactly one active table.")
               if railway_scene.get("schema") != "visualize.browser-submission.v1":
