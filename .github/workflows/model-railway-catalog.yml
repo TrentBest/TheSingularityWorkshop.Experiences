@@ -39,7 +39,11 @@ jobs:
         run: node --check experiences/ModelRailway/catalog/model-railway-catalog.mjs
       - name: Test catalogue integrity and immutable snapshots
         run: node --test experiences/ModelRailway/catalog/model-railway-catalog.test.mjs
-      - name: Check geographic corridor and terrain-overlay contracts
+      - name: Check geographic corridor, route windows and terrain mesh syntax
+        run: |
+          node --check experiences/ModelRailway/geography/sacramento-ogden-table-windows.mjs
+          node --check experiences/ModelRailway/geography/model-railway-geographic-terrain-mesh.mjs
+      - name: Test geographic corridor, route windows and terrain mesh contracts
         run: node --test experiences/ModelRailway/geography/*.test.mjs
       - name: Check layout planner syntax
         run: node --check experiences/ModelRailway/layout/model-railway-layout.mjs
