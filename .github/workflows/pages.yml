@@ -450,6 +450,7 @@ jobs:
           node --test docs/site/domino-studio/hermit-domino-planner.test.mjs
           node --check docs/site/sudoku/seasonal-calendar.mjs
           node --test docs/site/sudoku/seasonal-calendar.test.mjs
+          node --test docs/site/sudoku/theme-catalog.test.mjs
           node --test docs/site/holiday-sudoku.test.mjs
           node --test docs/site/winter-hearth-contract.test.mjs
           node --check docs/site/elemental-weaving/academy-layout.mjs

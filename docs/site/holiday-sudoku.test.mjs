@@ -42,11 +42,14 @@ test("Sudoku keeps its board primary and moves technical detail behind links", (
   assert.match(puzzle, /id="board"/);
   assert.match(puzzle, /id="keypad"/);
   assert.match(puzzle, /Behind the puzzle/);
-  assert.ok(puzzle.includes("<title>Holiday Sudoku"));
-  assert.ok(puzzle.includes("<h1>Holiday Sudoku</h1>"));
+  assert.ok(puzzle.includes("<title>Sudoku"));
+  assert.ok(puzzle.includes("<h1>Sudoku</h1>"));
   assert.ok(puzzle.includes('skin="christmas"'));
   assert.ok(puzzle.includes('skin="christmas";'));
-  assert.ok(puzzle.includes("skinSelect.value=skin;"));
+  assert.ok(puzzle.includes('id="themeCategories"'));
+  assert.ok(puzzle.includes('id="themeChoices"'));
+  assert.ok(!puzzle.includes("skinSelect"));
+  assert.ok(puzzle.indexOf("const recommendedOpeningSkin") < puzzle.indexOf("skins[recommendedOpeningSkin]"));
   for (const observance of ["Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon","Samhain","Yule"]) assert.ok(puzzle.includes('name:"'+observance+'"'));
   assert.match(puzzle, /Pagan · /);
   assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\(skins\)/);
