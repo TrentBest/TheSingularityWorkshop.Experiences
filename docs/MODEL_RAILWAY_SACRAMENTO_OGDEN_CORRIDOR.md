@@ -112,3 +112,8 @@ The FPS warehouse now contains:
 - a real-source Donner 3DEP topographic relief mesh on a walk-up display.
 
 The next step is to bind the projected Donner FRA route trace to this terrain surface in the Renderer scene, then replace presentation-only relief scaling only after USGS vertical metadata is independently established. Railhead profile, grade, curve, clearance and track-to-terrain alignment remain unverified.
+
+
+## FPS navigation now traverses the warehouse, not one table
+
+The first-person camera now starts in the front aisle at the Donner relief display and uses the complete warehouse width/depth as its movement bounds. The three table footprints and terrain display panel are axis-aligned collision obstacles, with axis sliding so the player can walk around them. The camera stays grounded at human eye height. This replaces the earlier single-table movement clamp and makes the route ribbons, walk-up terrain relief and in-world installation consoles reachable from the same FPS scene.
