@@ -41,6 +41,19 @@ input[type=range]{width:100%;accent-color:#83d5d8;margin:12px 0}
 footer{margin-top:24px;color:#90a5b0;font-size:13px}
 @media(max-width:850px){.deck{grid-template-columns:1fr}.instrument{grid-template-columns:repeat(2,minmax(0,1fr))}.instrument h2,.gauge,#status{grid-column:1/-1}}
 @media(max-width:560px){.instrument{grid-template-columns:1fr}.control-row button{flex:1}}
+
+.corridor-panel{margin-top:18px}
+.corridor-panel h2{margin:0 0 8px;color:#e8f6f7;font-size:22px}
+.corridor-status{font:700 16px/1.5 ui-monospace,monospace;color:#a9e0df}
+.corridor-summary{color:#c2d5dd;font-size:14px;line-height:1.6;max-width:1000px}
+.corridor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.corridor-card{padding:14px;border:1px solid #3a5b6b;border-radius:9px;background:#0c1e2b}
+.corridor-card h3{margin:0 0 8px;color:#e8f6f7;font-size:16px}
+.corridor-card p{margin:5px 0;color:#b8cbd4;font-size:13px;line-height:1.5}
+.corridor-card small{display:block;margin-top:9px;color:#f1ce7c;font:11px ui-monospace,monospace}
+.corridor-links{margin-top:12px;font-size:13px}
+.corridor-links a{color:#8ed5d8}
+
 </style>
 </head>
 <body>
@@ -94,6 +107,14 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 </div>
 </aside>
 </div>
+<section class="panel corridor-panel" id="corridor-plan" aria-labelledby="corridor-heading">
+<h2 id="corridor-heading">Sacramento to Ogden · geographic route plan</h2>
+<p class="corridor-status" id="corridor-status" aria-live="polite">Loading source-backed railroad corridor…</p>
+<p class="corridor-summary" id="corridor-summary">The route and table assignments are loaded from the committed FRA NARN corridor manifest. This is geographic source evidence, not yet a rendered terrain/track scene.</p>
+<div class="corridor-grid" id="corridor-assignments" aria-label="Geographic assignments for the three physical table installations"></div>
+<p class="note" id="corridor-continuation">Eastbound continuation from Reno to Winnemucca, Elko and Ogden remains to be sourced. Table assignments are planned and not yet bound to scene geometry.</p>
+<div class="corridor-links" id="corridor-links"></div>
+</section>
 <section class="panel layout-catalog" aria-label="Warehouse layout catalogue">
 <details id="layout-catalog-details">
 <summary><span id="layout-catalog-count">24</span> named warehouse railroad studies · expand catalogue</summary>
@@ -113,6 +134,7 @@ import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
 import { pickMountedConsoleControl } from "./runtime/model-railway-console-pointer.mjs";
 import { createMountedConsoleInteraction } from "./runtime/model-railway-console-browser-adapter.mjs";
 import { advanceFirstPersonCamera, createCabCameraSample, createFirstPersonCameraSample } from "./runtime/model-railway-camera.mjs";
+import { validateGeographicCorridorPlan, getGeographicTableAssignments } from "./runtime/sacramento-ogden-corridor.mjs";
 
 const layoutIds = ["oval", "figure-eight", "over-under"];
 const layoutPicker = document.getElementById("layout-picker");
@@ -125,6 +147,7 @@ const layoutDescriptions = { oval: "A level continuous oval starter route.", "fi
 document.getElementById("layout-description").textContent = layoutDescriptions[layoutId];
 layoutPicker.addEventListener("change", () => { if (layoutIds.includes(layoutPicker.value)) location.search = "?layout=" + encodeURIComponent(layoutPicker.value); });
 cameraModePicker.addEventListener("change", () => setCameraMode(cameraModePicker.value));
+void loadCorridorPlan();
 
 const canvas = document.querySelector("#railway");
 const status = document.querySelector("#status");
@@ -222,6 +245,51 @@ function cross3(a, b) {
   return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
 }
 function dot3(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+
+async function loadCorridorPlan() {
+  const status = document.getElementById("corridor-status");
+  const summary = document.getElementById("corridor-summary");
+  const assignmentsHost = document.getElementById("corridor-assignments");
+  const linksHost = document.getElementById("corridor-links");
+  try {
+    const response = await fetch("./geography/sacramento-ogden-corridor.v1.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Corridor manifest request failed (${response.status}).`);
+    const plan = validateGeographicCorridorPlan(await response.json());
+    const segment = plan.segments[0];
+    const assignments = getGeographicTableAssignments(plan);
+    status.textContent = `${segment.name} · ${segment.geometryLengthKm.toFixed(1)} km candidate · ${segment.nodeCount} nodes / ${segment.edgeCount} edges`;
+    summary.textContent = `FRA North American Rail Network · RROWNER1=UP candidate filter · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner Summit is ${segment.via[0].distanceToRouteKm.toFixed(2)} km from the candidate path. This is infrastructure geometry, not dispatch/timetable proof or a finished track centerline.`;
+    assignmentsHost.replaceChildren();
+    for (const assignment of assignments) {
+      const card = document.createElement("article");
+      card.className = "corridor-card";
+      const heading = document.createElement("h3");
+      heading.textContent = assignment.tableId;
+      const region = document.createElement("p");
+      region.textContent = assignment.region;
+      const purpose = document.createElement("p");
+      purpose.textContent = assignment.purpose;
+      const range = document.createElement("p");
+      range.textContent = `Route window: ${assignment.routeMeasureStartKm.toFixed(0)}–${assignment.routeMeasureEndKm.toFixed(1)} km`;
+      const state = document.createElement("small");
+      state.textContent = assignment.sceneBindingStatus;
+      card.append(heading, region, purpose, range, state);
+      assignmentsHost.append(card);
+    }
+    const sourceLink = document.createElement("a");
+    sourceLink.href = plan.source.workflowRunUrl;
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener";
+    sourceLink.textContent = "Open the FRA source-geometry workflow evidence";
+    linksHost.replaceChildren(sourceLink);
+  } catch (error) {
+    status.textContent = "Geographic corridor manifest unavailable.";
+    summary.textContent = error?.message ?? String(error);
+    assignmentsHost.replaceChildren();
+    linksHost.replaceChildren();
+  }
+}
+
 function makeObserverSample(advanceRevision = true) {
   const revision = advanceRevision ? ++observerRevision : observerRevision;
   const aspect = Math.max(0.1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
