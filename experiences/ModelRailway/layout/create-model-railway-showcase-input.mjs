@@ -31,11 +31,21 @@ if (geographicAssignments.size !== defaults.length
 }
 const selected = defaults.find(item=>item.layoutId===selectedLayoutId);
 if(!selected) throw new RangeError("Unknown selected railway layout: "+selectedLayoutId);
+if (selectedTableId && !geographicAssignments.has(selectedTableId)) {
+  throw new RangeError(
+    "Unknown geographic railway table preset: " + selectedTableId
+    + ". Choose one of: " + [...geographicAssignments.keys()].join(", ")
+  );
+}
 const installations = defaults.map(item=>({
   ...item,
   tableId:item.layoutId===selectedLayoutId ? (selectedTableId ?? item.tableId) : item.tableId,
   active:item.layoutId===selectedLayoutId
 }));
+const installationTableIds = installations.map(item=>item.tableId);
+if (new Set(installationTableIds).size !== installations.length) {
+  throw new Error("Each warehouse installation must use a distinct physical table preset; selected table overrides cannot alias another installation.");
+}
 const gapMetres=1.5;
 const totalTableWidth=installations.reduce((sum,item)=>sum+createRailwayBenchworkAssembly(item.tableId).table.widthMetres,0);
 const maximumTableDepth=Math.max(...installations.map(item=>createRailwayBenchworkAssembly(item.tableId).table.depthMetres));
