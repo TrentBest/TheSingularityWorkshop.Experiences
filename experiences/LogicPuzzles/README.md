@@ -2,18 +2,21 @@
 
 **A living collection of puzzles that teaches players to see structure.**
 
-Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Christmas Sudoku**: a playable 9×9 board using nine stable semantic symbol identities, seasonal symbol packs, and synchronized group emphasis.
+Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**: a playable 9×9 board using nine stable semantic symbol identities, seasonal symbol packs, and synchronized group emphasis.
 
 ## Try it
 
-Open the [Christmas Sudoku experience](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
+Open the [Holiday Sudoku experience](../../docs/site/sudoku/index.html) from the repository, or use **Check it out** on the Logic Puzzles card in the Observatory.
 
-The Christmas Sudoku page has its own silent exhibit overture: the nine Christmas symbol identities assemble into a 3×3 constellation before the player enters the board. Enter, Skip, Escape, and Replay are available; visitors who prefer reduced motion go directly to the puzzle. This is a game-specific introduction beneath the repository-wide Observatory arrival, not a competing root scene.
+The Holiday Sudoku page has its own silent exhibit overture: the nine winter symbol identities assemble into a 3×3 constellation before the player enters the board. Enter, Skip, Escape, and Replay are available; visitors who prefer reduced motion go directly to the puzzle. This is a game-specific introduction beneath the repository-wide Observatory arrival, not a competing root scene.
 
 The prototype includes:
+- A year-independent seasonal calendar: recurring labels show month and day only, never a year.
+- The eight commonly used Wheel of the Year observances—Samhain, Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, and Mabon—as selectable Pagan themes with distinct symbol palettes.
+- Equinox and solstice dates calculated with an astronomical approximation; Pagan traditions differ in how and when they observe these dates.
 - Randomized Sudoku variants generated from a known-unique template using row/column band and symbol permutations; givens remain immutable.
-- Nine symbol identities mapped to seasonal emoji artwork, with the same Christmas identity set driving the exhibit overture.
-- Christmas is the starting skin, with evergreen and the other seasonal packs available as manual overrides. The next local-calendar date is displayed for each holiday skin. The selected skin remains active for the current game.
+- Nine symbol identities mapped to seasonal emoji artwork, with the same winter identity set driving the exhibit overture.
+- The nearest upcoming holiday is the default skin, with evergreen and the other seasonal packs available as manual overrides. The next local-calendar date is displayed for each holiday skin without displaying a year. The selected skin remains active for the current game.
 - A tested calendar module at `docs/site/sudoku/seasonal-calendar.mjs`; its Node tests cover upcoming-date rollover, local-calendar selection, Thanksgiving, Evergreen, and unknown skin identities.
 - Cell selection, symbol entry by mouse or keyboard, clearing, conflict detection, completion validation, and reset.
 - A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
@@ -33,7 +36,7 @@ Persistent notes are currently a C# domain capability only; the browser has not 
 
 Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation.
 
-| Identity | Christmas symbol |
+| Identity | winter symbol |
 |---|---|
 | gingerbread | Gingerbread person |
 | snowman | Snowman |
@@ -64,7 +67,7 @@ The same semantic grouping mechanism can later support rows, columns, regions, c
 
 ## Seasonal skins
 
-The catalogue is data, not separate puzzle implementations. Include evergreen/classic and holiday packs across the year: New Year, Valentine's Day, St Patrick's Day, spring/Easter where appropriate, summer, Halloween, Thanksgiving, and Christmas/winter.
+The catalogue is data, not separate puzzle implementations. Include evergreen/classic and holiday packs across the year: New Year, Valentine's Day, St Patrick's Day, spring/Easter where appropriate, summer, Halloween, Thanksgiving, Christmas/winter, and the Wheel of the Year.
 
 The default recommendation is the nearest upcoming holiday using the browser's local calendar. The selector displays the next occurrence date for each holiday skin; Evergreen is explicitly year-round. Players can override the recommendation. The selected skin is pinned to the active game; changing the calendar later does not silently reskin it. The calendar calculations are presentation policy isolated from Sudoku rules and covered by `seasonal-calendar.test.mjs`.
 
