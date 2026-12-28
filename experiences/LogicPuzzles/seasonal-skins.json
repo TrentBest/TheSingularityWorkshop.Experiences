@@ -1,41 +1,1862 @@
 {
-  "schemaVersion": "logic-puzzle-skin-catalog/1",
+  "schemaVersion": "logic-puzzle-theme-catalog/2",
   "defaultSelection": "nearest-upcoming-holiday",
   "selectionPolicy": {
     "calendar": "browser-local",
     "activeSessionPinned": true,
     "fallback": "evergreen"
   },
+  "categories": [
+    {
+      "id": "holidays",
+      "name": "Holidays & seasons",
+      "ids": [
+        "new-year",
+        "valentines-day",
+        "imbolc",
+        "st-patricks-day",
+        "ostara",
+        "spring",
+        "beltane",
+        "summer",
+        "litha",
+        "lughnasadh",
+        "halloween",
+        "mabon",
+        "thanksgiving",
+        "samhain",
+        "christmas",
+        "yule"
+      ]
+    },
+    {
+      "id": "rail",
+      "name": "Trains & railways",
+      "ids": []
+    },
+    {
+      "id": "vehicles",
+      "name": "Cars, aircraft & ships",
+      "ids": []
+    },
+    {
+      "id": "nature",
+      "name": "Animals, plants & nature",
+      "ids": []
+    },
+    {
+      "id": "hobbies",
+      "name": "Hobbies & making",
+      "ids": []
+    },
+    {
+      "id": "technology",
+      "name": "Computers & technology",
+      "ids": []
+    },
+    {
+      "id": "culture",
+      "name": "Arts, food & culture",
+      "ids": []
+    },
+    {
+      "id": "science",
+      "name": "Science & imagination",
+      "ids": []
+    },
+    {
+      "id": "all-themes",
+      "name": "All themes",
+      "ids": [
+        "evergreen"
+      ]
+    },
+    {
+      "id": "all-themes",
+      "name": "All themes",
+      "ids": [
+        "evergreen",
+        "new-year",
+        "valentines-day",
+        "imbolc",
+        "st-patricks-day",
+        "ostara",
+        "spring",
+        "beltane",
+        "summer",
+        "litha",
+        "lughnasadh",
+        "halloween",
+        "mabon",
+        "thanksgiving",
+        "samhain",
+        "christmas",
+        "yule",
+        "evergreen"
+      ]
+    }
+  ],
   "skins": [
-    {"id":"evergreen","name":"Evergreen","season":"all-year","holiday":null,"tradition":"year-round","status":"prototype-artwork"},
-    {"id":"new-year","name":"New Year","season":"winter","holiday":"new-year","tradition":"civil","status":"prototype-artwork"},
-    {"id":"valentines-day","name":"Valentine's Day","season":"winter","holiday":"valentines-day","tradition":"civil","status":"prototype-artwork"},
-    {"id":"imbolc","name":"Imbolc","season":"late-winter","holiday":"imbolc","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"st-patricks-day","name":"St Patrick's Day","season":"spring","holiday":"st-patricks-day","tradition":"civil-cultural","status":"prototype-artwork"},
-    {"id":"ostara","name":"Ostara","season":"spring","holiday":"spring-equinox","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"spring","name":"Spring","season":"spring","holiday":"spring","tradition":"seasonal","status":"prototype-artwork"},
-    {"id":"beltane","name":"Beltane","season":"spring","holiday":"beltane","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"summer","name":"Summer","season":"summer","holiday":"summer-solstice","tradition":"seasonal","status":"prototype-artwork"},
-    {"id":"litha","name":"Litha","season":"summer","holiday":"summer-solstice","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"lughnasadh","name":"Lughnasadh","season":"late-summer","holiday":"lughnasadh","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"halloween","name":"Halloween","season":"autumn","holiday":"samhain","tradition":"civil-cultural","status":"prototype-artwork"},
-    {"id":"mabon","name":"Mabon","season":"autumn","holiday":"autumn-equinox","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"thanksgiving","name":"Thanksgiving","season":"autumn","holiday":"us-thanksgiving","tradition":"civil","status":"prototype-artwork"},
-    {"id":"samhain","name":"Samhain","season":"autumn","holiday":"samhain","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"},
-    {"id":"christmas","name":"Christmas","season":"winter","holiday":"christmas","tradition":"civil-cultural","status":"prototype-artwork"},
-    {"id":"yule","name":"Yule","season":"winter","holiday":"winter-solstice","tradition":"pagan-wheel-of-the-year","status":"prototype-artwork"}
+    {
+      "id": "evergreen",
+      "name": "Evergreen",
+      "season": "all-year",
+      "holiday": null,
+      "tradition": "year-round",
+      "status": "prototype-artwork",
+      "category": "all-themes",
+      "symbols": [
+        "🍃",
+        "🪨",
+        "🌲",
+        "🌿",
+        "🍄",
+        "🌼",
+        "🦉",
+        "🦊",
+        "❄️"
+      ],
+      "accent": "#8de5bd",
+      "date": null
+    },
+    {
+      "id": "new-year",
+      "name": "New Year",
+      "season": "winter",
+      "holiday": "new-year",
+      "tradition": "civil",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🎆",
+        "🥂",
+        "🎇",
+        "🕛",
+        "🎁",
+        "✨",
+        "🎉",
+        "⭐",
+        "❄️"
+      ],
+      "accent": "#f6cf82",
+      "date": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "valentines-day",
+      "name": "Valentine's Day",
+      "season": "winter",
+      "holiday": "valentines-day",
+      "tradition": "civil",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "💌",
+        "💗",
+        "🌹",
+        "🍫",
+        "🎀",
+        "💝",
+        "💘",
+        "🧸",
+        "💞"
+      ],
+      "accent": "#ff9fc5",
+      "date": [
+        1,
+        14
+      ]
+    },
+    {
+      "id": "imbolc",
+      "name": "Imbolc",
+      "season": "late-winter",
+      "holiday": "imbolc",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🕯️",
+        "🥛",
+        "🌱",
+        "🐑",
+        "🔥",
+        "🌼",
+        "🧹",
+        "❄️",
+        "✨"
+      ],
+      "accent": "#e8e0c9",
+      "date": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "st-patricks-day",
+      "name": "St Patrick's Day",
+      "season": "spring",
+      "holiday": "st-patricks-day",
+      "tradition": "civil-cultural",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "☘️",
+        "🌈",
+        "🍀",
+        "🪙",
+        "🎩",
+        "🥬",
+        "🐸",
+        "🌱",
+        "💚"
+      ],
+      "accent": "#8de5bd",
+      "date": [
+        2,
+        17
+      ]
+    },
+    {
+      "id": "ostara",
+      "name": "Ostara",
+      "season": "spring",
+      "holiday": "spring-equinox",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🐇",
+        "🥚",
+        "🌷",
+        "🦋",
+        "🌱",
+        "🌼",
+        "🐝",
+        "🌸",
+        "☀️"
+      ],
+      "accent": "#b6e3a8",
+      "date": "spring-equinox"
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "season": "spring",
+      "holiday": "spring",
+      "tradition": "seasonal",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🐣",
+        "🌷",
+        "🌱",
+        "🦋",
+        "🥚",
+        "🌼",
+        "🐝",
+        "🌸",
+        "☀️"
+      ],
+      "accent": "#f5cf8a",
+      "date": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "beltane",
+      "name": "Beltane",
+      "season": "spring",
+      "holiday": "beltane",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🔥",
+        "🌺",
+        "🌿",
+        "🌹",
+        "🦌",
+        "🍯",
+        "🌼",
+        "🧚",
+        "🌞"
+      ],
+      "accent": "#f3a66b",
+      "date": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "summer",
+      "name": "Summer",
+      "season": "summer",
+      "holiday": "summer-solstice",
+      "tradition": "seasonal",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "☀️",
+        "🏖️",
+        "🐚",
+        "🍉",
+        "🕶️",
+        "🌻",
+        "🦀",
+        "🍦",
+        "🌊"
+      ],
+      "accent": "#f6cf82",
+      "date": [
+        5,
+        21
+      ]
+    },
+    {
+      "id": "litha",
+      "name": "Litha",
+      "season": "summer",
+      "holiday": "summer-solstice",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "☀️",
+        "🌻",
+        "🔥",
+        "🌾",
+        "🦋",
+        "🍓",
+        "🌿",
+        "🌊",
+        "⭐"
+      ],
+      "accent": "#f6cf82",
+      "date": "summer-solstice"
+    },
+    {
+      "id": "lughnasadh",
+      "name": "Lughnasadh",
+      "season": "late-summer",
+      "holiday": "lughnasadh",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🌾",
+        "🍞",
+        "🌻",
+        "🍎",
+        "🧺",
+        "🌽",
+        "🐝",
+        "🍇",
+        "☀️"
+      ],
+      "accent": "#d6a45f",
+      "date": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "halloween",
+      "name": "Halloween",
+      "season": "autumn",
+      "holiday": "samhain",
+      "tradition": "civil-cultural",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🎃",
+        "👻",
+        "🦇",
+        "🕸️",
+        "🍬",
+        "🧙",
+        "🧟",
+        "🕯️",
+        "💀"
+      ],
+      "accent": "#ffb16b",
+      "date": [
+        9,
+        31
+      ]
+    },
+    {
+      "id": "mabon",
+      "name": "Mabon",
+      "season": "autumn",
+      "holiday": "autumn-equinox",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🍎",
+        "🍂",
+        "🍇",
+        "🌰",
+        "🍁",
+        "🧺",
+        "🌾",
+        "🍄",
+        "🌗"
+      ],
+      "accent": "#d79a69",
+      "date": "autumn-equinox"
+    },
+    {
+      "id": "thanksgiving",
+      "name": "Thanksgiving",
+      "season": "autumn",
+      "holiday": "us-thanksgiving",
+      "tradition": "civil",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🦃",
+        "🥧",
+        "🌽",
+        "🍁",
+        "🍂",
+        "🧡",
+        "🥔",
+        "🍎",
+        "🌾"
+      ],
+      "accent": "#e8b878",
+      "date": "thanksgiving"
+    },
+    {
+      "id": "samhain",
+      "name": "Samhain",
+      "season": "autumn",
+      "holiday": "samhain",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🎃",
+        "🕯️",
+        "🍎",
+        "🦇",
+        "🍂",
+        "🕸️",
+        "🌙",
+        "🦉",
+        "🔥"
+      ],
+      "accent": "#c18acb",
+      "date": [
+        9,
+        31
+      ]
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "season": "winter",
+      "holiday": "christmas",
+      "tradition": "civil-cultural",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🍪",
+        "⛄",
+        "🎄",
+        "🍬",
+        "🎁",
+        "🌿",
+        "🎅",
+        "🦌",
+        "❄️"
+      ],
+      "accent": "#8de5bd",
+      "date": [
+        11,
+        25
+      ]
+    },
+    {
+      "id": "yule",
+      "name": "Yule",
+      "season": "winter",
+      "holiday": "winter-solstice",
+      "tradition": "pagan-wheel-of-the-year",
+      "status": "prototype-artwork",
+      "category": "holidays",
+      "symbols": [
+        "🌲",
+        "🕯️",
+        "🦌",
+        "🍊",
+        "🌟",
+        "🔥",
+        "🌿",
+        "❄️",
+        "🌙"
+      ],
+      "accent": "#9dc8b5",
+      "date": "winter-solstice"
+    },
+    {
+      "id": "steam-trains",
+      "name": "Steam locomotives",
+      "category": "rail",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚂",
+        "🚃",
+        "🚞",
+        "🛤️",
+        "🚦",
+        "🔔",
+        "🧳",
+        "🛠️",
+        "💨"
+      ],
+      "accent": "#d6a45f",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "modern-rail",
+      "name": "Modern railways",
+      "category": "rail",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚄",
+        "🚆",
+        "🚈",
+        "🚉",
+        "🚇",
+        "🚊",
+        "🛤️",
+        "🚦",
+        "⚡"
+      ],
+      "accent": "#79c9df",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "freight-rail",
+      "name": "Freight railroads",
+      "category": "rail",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚂",
+        "🚃",
+        "🚛",
+        "📦",
+        "🏗️",
+        "🏭",
+        "⚙️",
+        "🛤️",
+        "🚦"
+      ],
+      "accent": "#d7a46a",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "model-railway",
+      "name": "Model railways",
+      "category": "rail",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚂",
+        "🏠",
+        "🌲",
+        "🌉",
+        "🛤️",
+        "🚦",
+        "🏔️",
+        "🚃",
+        "💡"
+      ],
+      "accent": "#9dc8b5",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "subways",
+      "name": "Subways & metros",
+      "category": "rail",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚇",
+        "🚉",
+        "🚈",
+        "🎫",
+        "🗺️",
+        "🚦",
+        "🚶",
+        "🚌",
+        "⚡"
+      ],
+      "accent": "#75b7d7",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "classic-cars",
+      "name": "Classic automobiles",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚗",
+        "🚙",
+        "🚘",
+        "🏁",
+        "🔧",
+        "🛞",
+        "⛽",
+        "🏎️",
+        "🧰"
+      ],
+      "accent": "#d9a36a",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "motorsport",
+      "name": "Motorsports",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🏎️",
+        "🏁",
+        "🏆",
+        "🛞",
+        "⛽",
+        "🪖",
+        "🚦",
+        "🔧",
+        "⚡"
+      ],
+      "accent": "#ed8a63",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "motorcycles",
+      "name": "Motorcycles",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🏍️",
+        "🛣️",
+        "🪖",
+        "🧤",
+        "🧰",
+        "🛞",
+        "🏁",
+        "⛽",
+        "⚙️"
+      ],
+      "accent": "#d5a16d",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "airliners",
+      "name": "Commercial aviation",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "✈️",
+        "🛫",
+        "🛬",
+        "🧳",
+        "🧑‍✈️",
+        "🗼",
+        "☁️",
+        "🛩️",
+        "🌐"
+      ],
+      "accent": "#83c5df",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "fighter-aircraft",
+      "name": "Fighter aircraft",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🛩️",
+        "✈️",
+        "🎯",
+        "🪖",
+        "🛠️",
+        "☁️",
+        "⚡",
+        "🛫",
+        "🛬"
+      ],
+      "accent": "#9baec2",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "helicopters",
+      "name": "Helicopters",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚁",
+        "🛩️",
+        "🪖",
+        "🧭",
+        "🌲",
+        "🏔️",
+        "🚑",
+        "⚙️",
+        "☁️"
+      ],
+      "accent": "#a7c69b",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "sailing",
+      "name": "Sailing & sailboats",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "⛵",
+        "🌊",
+        "⚓",
+        "🧭",
+        "🪢",
+        "🐚",
+        "🪸",
+        "🌅",
+        "🐬"
+      ],
+      "accent": "#72c7d5",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "ships",
+      "name": "Ships & maritime",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚢",
+        "⚓",
+        "🛟",
+        "🧭",
+        "🌊",
+        "📦",
+        "🏗️",
+        "🪝",
+        "🐳"
+      ],
+      "accent": "#77b8d2",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "tanks",
+      "name": "Armored vehicles",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🛡️",
+        "🎖️",
+        "🪖",
+        "🚜",
+        "⚙️",
+        "🔩",
+        "🧭",
+        "🏴",
+        "📡"
+      ],
+      "accent": "#a6a68b",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "spacecraft",
+      "name": "Spacecraft & rockets",
+      "category": "vehicles",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚀",
+        "🛰️",
+        "🌌",
+        "🪐",
+        "🌙",
+        "☄️",
+        "👩‍🚀",
+        "🛸",
+        "⭐"
+      ],
+      "accent": "#9b91d6",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "woodland-animals",
+      "name": "Woodland animals",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🦊",
+        "🦌",
+        "🐻",
+        "🐿️",
+        "🦉",
+        "🦔",
+        "🐇",
+        "🦝",
+        "🐺"
+      ],
+      "accent": "#9cbd8b",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "ocean-life",
+      "name": "Ocean life",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐬",
+        "🐳",
+        "🦈",
+        "🐙",
+        "🦀",
+        "🐠",
+        "🪼",
+        "🦭",
+        "🐚"
+      ],
+      "accent": "#69b9ce",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "birds",
+      "name": "Birds & birdwatching",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🦅",
+        "🦉",
+        "🦜",
+        "🦆",
+        "🪶",
+        "🐦",
+        "🦢",
+        "🐧",
+        "🪺"
+      ],
+      "accent": "#8db9a2",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "farm-animals",
+      "name": "Farm animals",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐄",
+        "🐑",
+        "🐓",
+        "🐖",
+        "🐎",
+        "🦆",
+        "🐐",
+        "🐕",
+        "🐈"
+      ],
+      "accent": "#d6b27a",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "dogs",
+      "name": "Dogs",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐕",
+        "🦮",
+        "🐩",
+        "🦴",
+        "🎾",
+        "🐾",
+        "🛁",
+        "🦺",
+        "🏡"
+      ],
+      "accent": "#c99b78",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "cats",
+      "name": "Cats",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐈",
+        "🐈‍⬛",
+        "🐾",
+        "🧶",
+        "🐟",
+        "🛋️",
+        "🐁",
+        "🪟",
+        "💤"
+      ],
+      "accent": "#b99bcf",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "dinosaurs",
+      "name": "Dinosaurs",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🦖",
+        "🦕",
+        "🥚",
+        "🌋",
+        "🦴",
+        "🌿",
+        "🪨",
+        "🦎",
+        "☄️"
+      ],
+      "accent": "#8eae83",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "garden",
+      "name": "Gardening",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🌱",
+        "🌷",
+        "🌻",
+        "🪴",
+        "🪻",
+        "🌿",
+        "🍅",
+        "🧤",
+        "🦋"
+      ],
+      "accent": "#8ec49a",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "flowers",
+      "name": "Flowers & botanicals",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🌹",
+        "🌻",
+        "🌷",
+        "🌼",
+        "🪷",
+        "🌺",
+        "💐",
+        "🪻",
+        "🌸"
+      ],
+      "accent": "#d79bbd",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "forest",
+      "name": "Forests & trees",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🌲",
+        "🌳",
+        "🍄",
+        "🪵",
+        "🌿",
+        "🦌",
+        "🪺",
+        "🍂",
+        "🌰"
+      ],
+      "accent": "#83ad8a",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "mountains",
+      "name": "Mountains & outdoors",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🏔️",
+        "🌄",
+        "🥾",
+        "🧭",
+        "🏕️",
+        "🌲",
+        "🦅",
+        "🪨",
+        "🌌"
+      ],
+      "accent": "#91b6a5",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "insects",
+      "name": "Insects & pollinators",
+      "category": "nature",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐝",
+        "🦋",
+        "🐞",
+        "🪲",
+        "🐛",
+        "🕷️",
+        "🪰",
+        "🐜",
+        "🌼"
+      ],
+      "accent": "#c9b36e",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "model-building",
+      "name": "Model building",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🛠️",
+        "🧰",
+        "📐",
+        "✂️",
+        "🧲",
+        "🪚",
+        "🧱",
+        "🎨",
+        "💡"
+      ],
+      "accent": "#d5a276",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "woodworking",
+      "name": "Woodworking",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🪵",
+        "🪚",
+        "🔨",
+        "🪛",
+        "📏",
+        "🧰",
+        "🪑",
+        "🧤",
+        "⚙️"
+      ],
+      "accent": "#bd936a",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "📷",
+        "📸",
+        "🔭",
+        "🌄",
+        "🌆",
+        "🦋",
+        "🎞️",
+        "💡",
+        "🖼️"
+      ],
+      "accent": "#a9b9d8",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "camping",
+      "name": "Camping",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "⛺",
+        "🔥",
+        "🥾",
+        "🧭",
+        "🎒",
+        "🌲",
+        "🌙",
+        "🦉",
+        "☕"
+      ],
+      "accent": "#8db69b",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🎣",
+        "🐟",
+        "🛶",
+        "🌊",
+        "🪝",
+        "🧢",
+        "🪣",
+        "🐠",
+        "🌅"
+      ],
+      "accent": "#73b8c9",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "cycling",
+      "name": "Cycling",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚲",
+        "🚴",
+        "🪖",
+        "🛞",
+        "🛣️",
+        "🔧",
+        "🚵",
+        "🥇",
+        "💧"
+      ],
+      "accent": "#9ac6a4",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "skateboarding",
+      "name": "Skateboarding",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🛹",
+        "🪖",
+        "🛞",
+        "🏙️",
+        "🛝",
+        "🎧",
+        "👟",
+        "⭐",
+        "🏁"
+      ],
+      "accent": "#b59bd0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "board-games",
+      "name": "Board games",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🎲",
+        "♟️",
+        "🃏",
+        "🀄",
+        "🎯",
+        "🧩",
+        "🪙",
+        "🏆",
+        "🎮"
+      ],
+      "accent": "#c3a2d4",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "chess",
+      "name": "Chess",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "♔",
+        "♕",
+        "♖",
+        "♗",
+        "♘",
+        "♙",
+        "♚",
+        "♛",
+        "♜"
+      ],
+      "accent": "#b5b8c8",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "music-making",
+      "name": "Music & instruments",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🎸",
+        "🥁",
+        "🎹",
+        "🎺",
+        "🎷",
+        "🎻",
+        "🪇",
+        "🎤",
+        "🎧"
+      ],
+      "accent": "#c79bd0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "sports",
+      "name": "Sports & games",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "⚽",
+        "🏀",
+        "🏈",
+        "⚾",
+        "🎾",
+        "🏐",
+        "🏉",
+        "🏓",
+        "🏆"
+      ],
+      "accent": "#e0a36c",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "baking",
+      "name": "Baking",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🍞",
+        "🥐",
+        "🧁",
+        "🍰",
+        "🥧",
+        "🍪",
+        "🥨",
+        "🍩",
+        "🎂"
+      ],
+      "accent": "#d9ae82",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🍳",
+        "🥕",
+        "🧅",
+        "🧄",
+        "🥣",
+        "🍲",
+        "🥘",
+        "🔪",
+        "🧂"
+      ],
+      "accent": "#d5a26f",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "reading",
+      "name": "Books & reading",
+      "category": "hobbies",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "📚",
+        "📖",
+        "🔖",
+        "✒️",
+        "🖋️",
+        "📜",
+        "🕯️",
+        "🪶",
+        "☕"
+      ],
+      "accent": "#b69acb",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "pc-gaming",
+      "name": "PC gaming",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🖥️",
+        "⌨️",
+        "🖱️",
+        "🎮",
+        "🎧",
+        "🕹️",
+        "💾",
+        "🖲️",
+        "⚡"
+      ],
+      "accent": "#8e9de0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "computer-hardware",
+      "name": "Computer hardware",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🖥️",
+        "🖱️",
+        "⌨️",
+        "💽",
+        "💾",
+        "🧠",
+        "🔌",
+        "🧰",
+        "🖨️"
+      ],
+      "accent": "#81b9d5",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "retro-computers",
+      "name": "Retro computers",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "💾",
+        "📼",
+        "🖥️",
+        "⌨️",
+        "🕹️",
+        "📟",
+        "💿",
+        "📠",
+        "🧮"
+      ],
+      "accent": "#9cc9a2",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🤖",
+        "🦾",
+        "⚙️",
+        "🔩",
+        "🔧",
+        "🧠",
+        "🔋",
+        "📡",
+        "💡"
+      ],
+      "accent": "#8bbbc8",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics & circuits",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🔌",
+        "🔋",
+        "💡",
+        "📟",
+        "📡",
+        "🧲",
+        "🔬",
+        "🖥️",
+        "⚡"
+      ],
+      "accent": "#87b6d0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "usb-peripherals",
+      "name": "PC peripherals",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🔌",
+        "💾",
+        "🖱️",
+        "⌨️",
+        "🖥️",
+        "🎧",
+        "🎙️",
+        "🖨️",
+        "📷"
+      ],
+      "accent": "#8b9ed4",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "internet",
+      "name": "Internet & networks",
+      "category": "technology",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🌐",
+        "📡",
+        "🛰️",
+        "🔗",
+        "🖥️",
+        "📶",
+        "🔒",
+        "☁️",
+        "⚡"
+      ],
+      "accent": "#7bbbd0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "space-opera",
+      "name": "Space opera",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🚀",
+        "🛸",
+        "👽",
+        "🤖",
+        "🌌",
+        "🪐",
+        "⚔️",
+        "🛰️",
+        "⭐"
+      ],
+      "accent": "#a18bd5",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy realms",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐉",
+        "🧙",
+        "🧝",
+        "🗡️",
+        "🛡️",
+        "🧚",
+        "🏰",
+        "🔮",
+        "🦄"
+      ],
+      "accent": "#b38bc9",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "mythology",
+      "name": "Mythology",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "⚡",
+        "🔱",
+        "🪽",
+        "🐍",
+        "🦉",
+        "🌞",
+        "🌙",
+        "🔥",
+        "🏛️"
+      ],
+      "accent": "#d3aa75",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🏛️",
+        "🏰",
+        "🏠",
+        "🌉",
+        "🗼",
+        "🏙️",
+        "🧱",
+        "📐",
+        "🪟"
+      ],
+      "accent": "#c1a58d",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "world-landmarks",
+      "name": "World landmarks",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🗽",
+        "🗼",
+        "🏰",
+        "🏛️",
+        "🌉",
+        "⛩️",
+        "🕌",
+        "🏟️",
+        "🗿"
+      ],
+      "accent": "#91b6c7",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "travel",
+      "name": "Travel & exploration",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🧳",
+        "🗺️",
+        "🧭",
+        "✈️",
+        "🚆",
+        "🚢",
+        "🏕️",
+        "📷",
+        "🌍"
+      ],
+      "accent": "#83b8b0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "art-studio",
+      "name": "Art & studio",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🎨",
+        "🖌️",
+        "🖍️",
+        "🖼️",
+        "✏️",
+        "🧵",
+        "🪡",
+        "🧶",
+        "🪄"
+      ],
+      "accent": "#c49acb",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion & style",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "👒",
+        "👗",
+        "👟",
+        "👜",
+        "🧣",
+        "🕶️",
+        "💍",
+        "⌚",
+        "👠"
+      ],
+      "accent": "#d59bb8",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee & tea",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "☕",
+        "🫖",
+        "🫘",
+        "🍵",
+        "🥛",
+        "🧋",
+        "🍪",
+        "🧁",
+        "🥄"
+      ],
+      "accent": "#b88f75",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "gemstones",
+      "name": "Gemstones & minerals",
+      "category": "culture",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "💎",
+        "🔮",
+        "🪨",
+        "🟣",
+        "🟢",
+        "🟡",
+        "🔵",
+        "🧊",
+        "✨"
+      ],
+      "accent": "#a99bd0",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "astronomy",
+      "name": "Astronomy",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🔭",
+        "🌌",
+        "🪐",
+        "🌙",
+        "☀️",
+        "⭐",
+        "☄️",
+        "🌠",
+        "🛰️"
+      ],
+      "accent": "#9b9bdd",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "⚗️",
+        "🧪",
+        "🧫",
+        "🔬",
+        "🧬",
+        "⚛️",
+        "💧",
+        "🔥",
+        "🧲"
+      ],
+      "accent": "#80b9cb",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "⚛️",
+        "🧲",
+        "🔭",
+        "🌌",
+        "💡",
+        "⚡",
+        "🧪",
+        "📐",
+        "🌀"
+      ],
+      "accent": "#8faad5",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "marine-science",
+      "name": "Marine science",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🌊",
+        "🐙",
+        "🪸",
+        "🦈",
+        "🐚",
+        "🪼",
+        "🔬",
+        "🐬",
+        "🧭"
+      ],
+      "accent": "#6db8c9",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "prehistoric-earth",
+      "name": "Prehistoric Earth",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🦕",
+        "🦖",
+        "🌋",
+        "🪨",
+        "🦴",
+        "🌍",
+        "🌿",
+        "☄️",
+        "🧭"
+      ],
+      "accent": "#a8aa83",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "weather",
+      "name": "Weather & climate",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🌤️",
+        "🌧️",
+        "⛈️",
+        "🌪️",
+        "❄️",
+        "🌈",
+        "🌫️",
+        "☀️",
+        "🌡️"
+      ],
+      "accent": "#88b9cf",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "underwater-world",
+      "name": "Underwater worlds",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🐠",
+        "🐟",
+        "🐡",
+        "🦑",
+        "🪼",
+        "🦀",
+        "🪸",
+        "🐚",
+        "🫧"
+      ],
+      "accent": "#72b9ce",
+      "status": "prototype-artwork"
+    },
+    {
+      "id": "microscopic",
+      "name": "Microscopic life",
+      "category": "science",
+      "tradition": "interest",
+      "date": null,
+      "symbols": [
+        "🦠",
+        "🧫",
+        "🔬",
+        "🧬",
+        "🧪",
+        "🧠",
+        "🩻",
+        "🧲",
+        "💧"
+      ],
+      "accent": "#8ab9a7",
+      "status": "prototype-artwork"
+    }
   ],
   "paganObservances": {
     "collection": "Wheel of the Year",
     "note": "A commonly used modern Pagan/Wiccan seasonal cycle; traditions and observance dates vary.",
-    "observances": ["Samhain","Yule","Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon"]
+    "observances": [
+      "Samhain",
+      "Yule",
+      "Imbolc",
+      "Ostara",
+      "Beltane",
+      "Litha",
+      "Lughnasadh",
+      "Mabon"
+    ]
   },
-  "symbolIdentities": ["gingerbread","snowman","evergreen","candy-cane","present","mistletoe","santa","reindeer","snowflake"],
+  "symbolIdentities": [
+    "gingerbread",
+    "snowman",
+    "evergreen",
+    "candy-cane",
+    "present",
+    "mistletoe",
+    "santa",
+    "reindeer",
+    "snowflake"
+  ],
   "notes": [
     "The browser prototype uses emoji artwork as a temporary, dependency-free symbol pack.",
     "Skin selection changes presentation mappings only; it must not change puzzle semantics.",
     "Thanksgiving is resolved as the fourth Thursday in November.",
     "Equinox and solstice dates use an astronomical approximation; observance traditions may use local or ritual calendars.",
-    "A selected skin is pinned for the active game. Calendar labels omit the year because these observances recur annually."
+    "A selected skin is pinned for the active game. Calendar labels omit the year because these observances recur annually.",
+    "Every theme maps exactly nine visual symbols onto the same nine Sudoku value identities.",
+    "Theme category selection is a presentation choice; it never changes the underlying puzzle."
   ]
 }
