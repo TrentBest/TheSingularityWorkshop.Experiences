@@ -1,0 +1,198 @@
+using System.Buffers.Binary;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
+using TheSingularityWorkshop.Physics.Geology;
+
+namespace TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
+
+/// <summary>Serializable result of sampling a projected route trace against a terrain height field.</summary>
+public sealed record TerrainRouteDrapingResult(
+    string Schema,
+    string TerrainTileId,
+    string RouteId,
+    double SourceRouteMeasureStartKm,
+    double SourceRouteMeasureEndKm,
+    string CoordinateReferenceSystem,
+    string VerticalDatum,
+    bool VerticalDatumVerified,
+    string LinearUnit,
+    string PositiveVerticalDirection,
+    double SurfaceOffset,
+    int SourceVertexCount,
+    int SampledVertexCount,
+    double MaximumHorizontalStep,
+    double HorizontalLength,
+    double MinimumTerrainElevation,
+    double MaximumTerrainElevation,
+    IReadOnlyList<int> SourceFraArcIds,
+    IReadOnlyList<TerrainDrapedPolylineVertex> Points);
+
+/// <summary>
+/// Loads the source-derived Donner heightfield and projected FRA route trace, then delegates
+/// elevation sampling to the Physics-owned TerrainPolylineDraper.
+/// </summary>
+public static class TerrainRouteDrapingService
+{
+    public static TerrainRouteDrapingResult Drape(
+        string heightFieldJson,
+        string routeSegmentJson,
+        double surfaceOffset)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(heightFieldJson);
+        ArgumentException.ThrowIfNullOrWhiteSpace(routeSegmentJson);
+        if (!double.IsFinite(surfaceOffset))
+            throw new ArgumentOutOfRangeException(nameof(surfaceOffset));
+
+        using var heightDocument = JsonDocument.Parse(heightFieldJson);
+        using var routeDocument = JsonDocument.Parse(routeSegmentJson);
+        var heightRoot = heightDocument.RootElement;
+        var routeRoot = routeDocument.RootElement;
+        if (heightRoot.GetProperty("schema").GetString() != "physics.terrain-heightfield-source-sample.v1")
+            throw new InvalidDataException("Unsupported Physics terrain heightfield fixture schema.");
+        if (routeRoot.GetProperty("schema").GetString() != "fsm-rest.model-railway-projected-route-segment.v1")
+            throw new InvalidDataException("Unsupported projected route segment schema.");
+
+        var grid = heightRoot.GetProperty("heightField");
+        var width = grid.GetProperty("width").GetInt32();
+        var height = grid.GetProperty("height").GetInt32();
+        var compressed = Convert.FromBase64String(grid.GetProperty("dataBase64").GetString()!);
+        var expectedHash = grid.GetProperty("dataSha256").GetString();
+        var actualHash = Convert.ToHexString(SHA256.HashData(compressed)).ToLowerInvariant();
+        if (!string.Equals(actualHash, expectedHash, StringComparison.Ordinal))
+            throw new InvalidDataException("Physics terrain heightfield payload SHA-256 does not match its manifest.");
+
+        byte[] raw;
+        using (var compressedStream = new MemoryStream(compressed))
+        using (var zlib = new ZLibStream(compressedStream, CompressionMode.Decompress))
+        using (var decodedStream = new MemoryStream())
+        {
+            zlib.CopyTo(decodedStream);
+            raw = decodedStream.ToArray();
+        }
+        if (raw.Length != checked(width * height * sizeof(ushort)))
+            throw new InvalidDataException("Decoded Physics terrain heightfield byte count does not match its dimensions.");
+
+        var baseElevation = grid.GetProperty("baseElevationMetres").GetDouble();
+        var quantization = grid.GetProperty("quantizationMetres").GetDouble();
+        var elevations = new double[checked(width * height)];
+        for (var index = 0; index < elevations.Length; index++)
+        {
+            var quantized = BinaryPrimitives.ReadUInt16LittleEndian(
+                raw.AsSpan(index * sizeof(ushort), sizeof(ushort)));
+            elevations[index] = baseElevation + (quantized * quantization);
+        }
+
+        var field = new TerrainHeightField2D(
+            width,
+            height,
+            grid.GetProperty("cellWidth").GetDouble(),
+            grid.GetProperty("cellHeight").GetDouble(),
+            grid.GetProperty("originX").GetDouble(),
+            grid.GetProperty("originY").GetDouble(),
+            grid.GetProperty("coordinateFrameId").GetString()!,
+            grid.GetProperty("verticalDatum").GetString()!,
+            grid.GetProperty("linearUnit").GetString()!,
+            grid.GetProperty("positiveVerticalDirection").GetString()!,
+            elevations);
+
+        var tileId = heightRoot.GetProperty("tileId").GetString()!;
+        var routeTileId = routeRoot.GetProperty("terrainTileId").GetString()!;
+        var routeFrame = routeRoot.GetProperty("coordinateReferenceSystem").GetString()!;
+        var routeBounds = routeRoot.GetProperty("terrainBounds");
+        var sampleBounds = grid.GetProperty("sampleBounds");
+        static bool Near(double left, double right) => Math.Abs(left - right) <= 1e-6;
+        var fieldMaxX = field.OriginX + ((field.Width - 1) * field.CellWidth);
+        var fieldMaxY = field.OriginY + ((field.Height - 1) * field.CellHeight);
+        if (routeTileId != tileId
+            || routeFrame != field.CoordinateFrameId
+            || routeRoot.GetProperty("terrainBoundsKind").GetString() != "heightfield-sample-centre-domain"
+            || !Near(sampleBounds.GetProperty("minX").GetDouble(), field.OriginX)
+            || !Near(sampleBounds.GetProperty("minY").GetDouble(), field.OriginY)
+            || !Near(sampleBounds.GetProperty("maxX").GetDouble(), fieldMaxX)
+            || !Near(sampleBounds.GetProperty("maxY").GetDouble(), fieldMaxY)
+            || !Near(routeBounds.GetProperty("minX").GetDouble(), field.OriginX)
+            || !Near(routeBounds.GetProperty("minY").GetDouble(), field.OriginY)
+            || !Near(routeBounds.GetProperty("maxX").GetDouble(), fieldMaxX)
+            || !Near(routeBounds.GetProperty("maxY").GetDouble(), fieldMaxY))
+        {
+            throw new InvalidDataException("Projected route frame/bounds do not match the Physics heightfield sample-centre domain.");
+        }
+
+        var trackEdges = routeRoot.GetProperty("trackEdges");
+        var trackEdgeCount = routeRoot.GetProperty("trackEdgeCount").GetInt32();
+        if (trackEdges.GetArrayLength() != trackEdgeCount)
+            throw new InvalidDataException("Projected route edge count does not match its source edge records.");
+        var arcIds = new List<int>(trackEdgeCount);
+        foreach (var edge in trackEdges.EnumerateArray())
+        {
+            if (edge.GetProperty("rightOfWayOwner1").GetString() != "UP"
+                || edge.GetProperty("candidateEligibility").GetString() != "primary-owner-up")
+                throw new InvalidDataException("Projected freight route overlay contains a non-UP primary-owner edge.");
+            arcIds.Add(edge.GetProperty("fraArcId").GetInt32());
+        }
+
+        var coordinates = routeRoot.GetProperty("geometry").GetProperty("coordinates");
+        var routePoints = new List<TerrainPolylineVertex2D>();
+        foreach (var line in coordinates.EnumerateArray())
+        {
+            if (line.GetArrayLength() < 2)
+                throw new InvalidDataException("Projected route contains a line with fewer than two vertices.");
+            var isFirstPoint = true;
+            foreach (var point in line.EnumerateArray())
+            {
+                if (point.ValueKind != JsonValueKind.Array || point.GetArrayLength() != 2)
+                    throw new InvalidDataException("Projected route contains an invalid 2D point.");
+                var vertex = new TerrainPolylineVertex2D(point[0].GetDouble(), point[1].GetDouble());
+                if (routePoints.Count == 0)
+                {
+                    routePoints.Add(vertex);
+                    isFirstPoint = false;
+                    continue;
+                }
+
+                var previous = routePoints[^1];
+                var dx = vertex.X - previous.X;
+                var dy = vertex.Y - previous.Y;
+                var distance = Math.Sqrt((dx * dx) + (dy * dy));
+                if (isFirstPoint && distance > 0.05)
+                    throw new InvalidDataException("Projected route MultiLineString parts are not connected in route order.");
+                if (distance > 1e-6)
+                    routePoints.Add(vertex);
+                isFirstPoint = false;
+            }
+        }
+        if (routePoints.Count < 2)
+            throw new InvalidDataException("Projected Donner route overlay contains fewer than two unique points.");
+
+        var maximumHorizontalStep = Math.Min(field.CellWidth, field.CellHeight) / 2d;
+        var draped = TerrainPolylineDraper.Drape(
+            field,
+            routePoints,
+            coordinateFrameId: routeFrame,
+            surfaceOffset: surfaceOffset,
+            requireVerifiedVerticalDatum: false,
+            maximumHorizontalStep: maximumHorizontalStep);
+
+        return new TerrainRouteDrapingResult(
+            "experiences.model-railway-terrain-draped-route.v1",
+            tileId,
+            routeRoot.GetProperty("routeId").GetString()!,
+            routeRoot.GetProperty("routeMeasureStartKm").GetDouble(),
+            routeRoot.GetProperty("routeMeasureEndKm").GetDouble(),
+            draped.CoordinateFrameId,
+            draped.VerticalDatum,
+            draped.IsVerticalDatumVerified,
+            draped.LinearUnit,
+            draped.PositiveVerticalDirection,
+            draped.SurfaceOffset,
+            draped.SourceVertexCount,
+            draped.Vertices.Count,
+            draped.MaximumHorizontalStep,
+            draped.HorizontalLength,
+            draped.MinimumTerrainElevation,
+            draped.MaximumTerrainElevation,
+            Array.AsReadOnly(arcIds.ToArray()),
+            draped.Vertices);
+    }
+}
