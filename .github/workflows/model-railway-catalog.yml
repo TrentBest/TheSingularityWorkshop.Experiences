@@ -150,6 +150,17 @@ jobs:
           if len(route_ribbons) != 3:
               raise SystemExit("Each Sacramento–Ogden table must render one geographic route reference ribbon.")
           route_entities = {part.get("entityKey") for part in route_ribbons}
+          terrain_parts = [part for part in frame.get("parts", []) if part.get("semanticRole") == "geographic-terrain-surface"]
+          terrain_display = manifest.get("geographicTerrainDisplay", {})
+          if len(terrain_parts) != 1 or terrain_display.get("entityKey") not in {part.get("entityKey") for part in terrain_parts}:
+              raise SystemExit("Warehouse must render one source-backed Donner Summit terrain relief surface.")
+          if (terrain_display.get("sourceTileId") != "donner-summit-3dep-dem"
+              or terrain_display.get("sourceCoordinateFrameId") != "EPSG:26910"
+              or terrain_display.get("horizontalUnit") != "metre"
+              or terrain_display.get("verticalUnit") != "unknown"
+              or terrain_display.get("displayTransform", {}).get("physicalScaleValidated") is not False
+              or terrain_display.get("decimation", {}).get("displayVertexCount", 0) < 10000):
+              raise SystemExit("Donner terrain relief must preserve source provenance and explicitly non-physical vertical display scaling.")
           for installation in installations:
               window = installation.get("geographicRouteWindow", {})
               expected_entity = "geographic-route-window:" + installation["tableId"]
