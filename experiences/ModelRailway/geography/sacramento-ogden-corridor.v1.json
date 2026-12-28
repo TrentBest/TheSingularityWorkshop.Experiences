@@ -1,0 +1,102 @@
+{
+  "schema": "singularity.model-railway-geographic-corridor.v1",
+  "corridorId": "sacramento-ogden-central-corridor",
+  "displayName": "Sacramento to Ogden - Central Corridor",
+  "revision": 1,
+  "status": "initial-sierra-route-segment-source-backed; eastern-extension-pending",
+  "source": {
+    "provider": "Federal Railroad Administration / BTS NTAD",
+    "dataset": "North American Rail Network Lines",
+    "layerUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0",
+    "queryBboxWsen": "-121.8,38.4,-119.5,39.9",
+    "retrievedUtc": "2026-12-28T04:21:19.511162+00:00",
+    "workflowRunUrl": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/52223476056",
+    "workflowArtifactId": 18021346397,
+    "sourceCommit": "7a2efc6e0045c7fcf8321d1cca4cced3a33e08b5",
+    "coordinateReferenceSystem": "EPSG:4326",
+    "coordinateAxisOrder": ["longitude", "latitude"],
+    "networkSelection": "RROWNER1=UP",
+    "selectionCaveat": "RROWNER1 is a responsibility/ownership field, not proof of dispatcher, trackage rights, timetable, or current operating authority.",
+    "routeGeometryArtifact": "sacramento-donner-reno-route.json"
+  },
+  "segments": [
+    {
+      "segmentId": "sacramento-donner-reno",
+      "name": "Sacramento - Donner Summit - Reno",
+      "status": "source-backed-network-path-candidate",
+      "start": {
+        "name": "Sacramento",
+        "longitude": -121.4944,
+        "latitude": 38.5816,
+        "snappedNodeId": 312653,
+        "snapDistanceKm": 0.4472334573637845
+      },
+      "end": {
+        "name": "Reno",
+        "longitude": -119.8138,
+        "latitude": 39.5296,
+        "snappedNodeId": 316827,
+        "snapDistanceKm": 0.21289091414882783
+      },
+      "via": [
+        {
+          "id": "donner-summit",
+          "name": "Donner Summit",
+          "longitude": -120.333,
+          "latitude": 39.317,
+          "routeMeasureKm": 164.89448439761208,
+          "distanceToRouteKm": 0.9071281191567717
+        }
+      ],
+      "nodeCount": 104,
+      "edgeCount": 103,
+      "networkLengthKm": 242.3160175377449,
+      "geometryLengthKm": 242.1747497419974,
+      "sourceVertexCount": 6677,
+      "geometryQuality": "source polyline retained in FSM_REST workflow artifact; overview simplification is not final track centerline"
+    }
+  ],
+  "tableAssignments": [
+    {
+      "tableId": "freight-yard",
+      "region": "Sacramento / Roseville terminal and yard approaches",
+      "routeMeasureStartKm": 0,
+      "routeMeasureEndKm": 35,
+      "purpose": "freight classification, yard switching, Sacramento-area industries",
+      "sceneBindingStatus": "planned-not-yet-bound"
+    },
+    {
+      "tableId": "intermediate-scenic",
+      "region": "Donner Summit / Sierra Nevada",
+      "routeMeasureStartKm": 140,
+      "routeMeasureEndKm": 190,
+      "purpose": "mountain grades, curves, tunnels, bridges and high-Sierra scenery",
+      "sceneBindingStatus": "planned-not-yet-bound",
+      "terrainTileId": "donner-summit-3dep-dem"
+    },
+    {
+      "tableId": "home-compact",
+      "region": "Truckee / Reno approach and eastbound staging",
+      "routeMeasureStartKm": 210,
+      "routeMeasureEndKm": 242.1747497419974,
+      "purpose": "Reno approach, terminal operations and eastbound route handoff",
+      "sceneBindingStatus": "planned-not-yet-bound"
+    }
+  ],
+  "plannedContinuation": [
+    {
+      "from": "Reno",
+      "via": ["Winnemucca", "Elko"],
+      "to": "Ogden",
+      "status": "not-yet-sourced"
+    }
+  ],
+  "limitations": [
+    "NARN lines are geographic infrastructure references, not survey-grade track centerlines or rail-profile geometry.",
+    "This is a shortest connected path through the RROWNER1=UP candidate network, not a timetable or proof of a specific scheduled train service.",
+    "Track elevation, vertical profile, curve radius, superelevation, bridges, tunnels and clearance have not yet been validated.",
+    "Terrain acquisition is separate; do not infer terrain heights from route geometry.",
+    "Live train observations are a separate data product and are not present.",
+    "The three table assignments are geographic scene plans; existing physical table installations are not yet bound to this route."
+  ]
+}
