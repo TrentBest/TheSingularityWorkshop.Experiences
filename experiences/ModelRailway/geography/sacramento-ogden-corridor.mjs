@@ -32,7 +32,8 @@ export function validateGeographicCorridorPlan(plan) {
 
   const assignmentIds = new Set();
   for (const assignment of plan.tableAssignments) {
-    if (!assignment || typeof assignment.tableId !== "string" || !assignment.tableId.trim()
+    if (!assignment || typeof assignment.segmentId !== "string"
+      || typeof assignment.tableId !== "string" || !assignment.tableId.trim()
       || assignmentIds.has(assignment.tableId)
       || typeof assignment.region !== "string" || !assignment.region.trim()
       || !finite(assignment.routeMeasureStartKm) || !finite(assignment.routeMeasureEndKm)
@@ -40,10 +41,11 @@ export function validateGeographicCorridorPlan(plan) {
       || assignment.routeMeasureEndKm < assignment.routeMeasureStartKm) {
       throw new TypeError("Geographic table assignment is malformed or duplicated.");
     }
-    const segment = plan.segments.find(item =>
-      assignment.routeMeasureEndKm <= item.geometryLengthKm + 1e-6
-    );
-    if (!segment) throw new RangeError("Geographic table assignment exceeds the compiled route geometry.");
+    const segment = plan.segments.find(item => item.segmentId === assignment.segmentId);
+    if (!segment) throw new RangeError("Geographic table assignment references an unknown route segment.");
+    if (assignment.routeMeasureEndKm > segment.geometryLengthKm + 1e-6) {
+      throw new RangeError("Geographic table assignment exceeds the compiled route geometry.");
+    }
     assignmentIds.add(assignment.tableId);
   }
 
