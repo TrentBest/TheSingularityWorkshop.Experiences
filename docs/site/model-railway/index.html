@@ -127,7 +127,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <script type="module">
 import { parseVisualizerBrowserSubmission } from "./runtime/browser-submission.mjs";
 import { createVisualizerBrowserRuntime } from "./runtime/browser-runtime.mjs";
-import { createPhysicsTrainController } from "./runtime/model-railway-physics-controller.mjs";
+import { createPhysicsTrainController, drapeTerrainRouteWithPhysics } from "./runtime/model-railway-physics-controller.mjs";
 import { createRailwayFreightSession } from "./runtime/model-railway-freight-session.mjs";
 import { createRailwayFreightPlan } from "./runtime/model-railway-freight-plan.mjs";
 import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
@@ -258,10 +258,24 @@ async function loadCorridorPlan() {
     const overlayResponse = await fetch("./geography/donner-summit-route-segment.v1.json", { cache: "no-store" });
     if (!overlayResponse.ok) throw new Error(`Donner route overlay request failed (${overlayResponse.status}).`);
     const overlay = validateDonnerRouteSegment(await overlayResponse.json());
+    const heightfieldResponse = await fetch("./geography/donner-summit-heightfield.v1.json", { cache: "no-store" });
+    if (!heightfieldResponse.ok) throw new Error(`Donner Physics heightfield request failed (${heightfieldResponse.status}).`);
+    const heightfield = await heightfieldResponse.json();
+    const drapedRoute = await drapeTerrainRouteWithPhysics({
+      heightField: heightfield,
+      routeSegment: overlay,
+      surfaceOffset: 0.5
+    });
+    if (drapedRoute?.schema !== "experiences.model-railway-terrain-draped-route.v1"
+      || drapedRoute.coordinateReferenceSystem !== overlay.coordinateReferenceSystem
+      || drapedRoute.verticalDatumVerified !== false
+      || drapedRoute.sampledVertexCount <= drapedRoute.sourceVertexCount) {
+      throw new Error("Physics returned an invalid or undensified Donner terrain route trace.");
+    }
     const segment = plan.segments[0];
     const assignments = getGeographicTableAssignments(plan);
     status.textContent = `${segment.name} · ${segment.geometryLengthKm.toFixed(1)} km candidate · ${segment.nodeCount} nodes / ${segment.edgeCount} edges`;
-    summary.textContent = `FRA North American Rail Network · UP primary-owner candidate · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner overlay: ${overlay.trackEdgeCount} source edges, ${overlay.clippedVertexCount} vertices and ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km clipped to the 3DEP tile in EPSG:26910. It is infrastructure reference geometry, not a surveyed track centerline; terrain surface binding is pending.`;
+    summary.textContent = `FRA North American Rail Network · UP primary-owner candidate · ${segment.sourceVertexCount.toLocaleString()} original source vertices. Donner overlay: ${overlay.trackEdgeCount} source edges, ${(overlay.clippedGeometryLengthMetres / 1000).toFixed(2)} km in EPSG:26910. Physics sampled ${drapedRoute.sampledVertexCount.toLocaleString()} terrain-draped points (${drapedRoute.minimumTerrainElevation.toFixed(1)}–${drapedRoute.maximumTerrainElevation.toFixed(1)} m); vertical datum remains unverified. This is infrastructure reference geometry, not a surveyed rail profile; 3D surface manifestation is pending.`
     assignmentsHost.replaceChildren();
     for (const assignment of assignments) {
       const card = document.createElement("article");
@@ -291,7 +305,12 @@ async function loadCorridorPlan() {
     overlayLink.target = "_blank";
     overlayLink.rel = "noopener";
     overlayLink.textContent = "Open the projected Donner route overlay";
-    linksHost.replaceChildren(sourceLink, overlayLink);
+    const heightfieldLink = document.createElement("a");
+    heightfieldLink.href = "./geography/donner-summit-heightfield.v1.json";
+    heightfieldLink.target = "_blank";
+    heightfieldLink.rel = "noopener";
+    heightfieldLink.textContent = "Open the Physics Donner heightfield";
+    linksHost.replaceChildren(sourceLink, overlayLink, heightfieldLink);
   } catch (error) {
     status.textContent = "Geographic corridor manifest unavailable.";
     summary.textContent = error?.message ?? String(error);
