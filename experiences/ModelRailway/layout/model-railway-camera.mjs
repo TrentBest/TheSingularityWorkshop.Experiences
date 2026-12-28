@@ -78,6 +78,7 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
   lookSensitivity = 0.0022,
 } = {}) {
   if (!camera || !Array.isArray(camera.position) || camera.position.length !== 3
+    || !camera.position.every(finite)
     || !finite(camera.yawRadians) || !finite(camera.pitchRadians)
     || !input || !finite(deltaSeconds) || deltaSeconds < 0 || deltaSeconds > 0.25
     || !finite(walkSpeedMetresPerSecond) || walkSpeedMetresPerSecond <= 0
@@ -85,6 +86,9 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
     || minX >= maxX || minZ >= maxZ || lookSensitivity <= 0) {
     throw new TypeError("First-person movement inputs or bounds are invalid.");
   }
+  const lookX = input.lookX ?? 0;
+  const lookY = input.lookY ?? 0;
+  if (!finite(lookX) || !finite(lookY)) throw new TypeError("Mouse-look deltas must be finite.");
   const forwardInput = (input.forward ? 1 : 0) - (input.backward ? 1 : 0);
   const rightInput = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   const magnitude = Math.hypot(forwardInput, rightInput) || 1;
@@ -98,7 +102,7 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
   ) * distance;
   const pitch = Math.max(
     -1.35,
-    Math.min(1.35, camera.pitchRadians - (input.lookY ?? 0) * lookSensitivity),
+    Math.min(1.35, camera.pitchRadians - lookY * lookSensitivity),
   );
   return {
     position: [
@@ -106,7 +110,7 @@ export function advanceFirstPersonCamera(camera, input, deltaSeconds, {
       camera.position[1],
       Math.max(minZ, Math.min(maxZ, z)),
     ],
-    yawRadians: yaw - (input.lookX ?? 0) * lookSensitivity,
+    yawRadians: yaw - lookX * lookSensitivity,
     pitchRadians: pitch,
   };
 }
