@@ -49,7 +49,7 @@ test("Sudoku keeps its board primary and moves technical detail behind links", (
   assert.ok(puzzle.includes("skinSelect.value=skin;"));
   for (const observance of ["Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon","Samhain","Yule"]) assert.ok(puzzle.includes('name:"'+observance+'"'));
   assert.match(puzzle, /Pagan · /);
-  assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\\(skins\\)/);
+  assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\(skins\)/);
   assert.match(puzzle, /Explore the puzzle logic/);
   assert.doesNotMatch(puzzle, /The reasoning behind the grid|The active symbol is a semantic group|The Experiences C# domain keeps legal candidates/);
 });
