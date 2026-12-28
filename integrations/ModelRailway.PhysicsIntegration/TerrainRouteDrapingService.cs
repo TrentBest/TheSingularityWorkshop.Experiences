@@ -15,7 +15,8 @@ namespace TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
 /// <param name="CoordinateReferenceSystem">Horizontal coordinate reference system of the returned points.</param>
 /// <param name="VerticalDatum">Source vertical datum label.</param>
 /// <param name="VerticalDatumVerified">Whether the source vertical datum is verified.</param>
-/// <param name="LinearUnit">Horizontal and vertical linear unit.</param>
+/// <param name="LinearUnit">Horizontal coordinate unit.</param>
+/// <param name="VerticalUnit">Vertical elevation unit, which may be explicitly unknown.</param>
 /// <param name="PositiveVerticalDirection">Direction represented by increasing elevation.</param>
 /// <param name="SurfaceOffset">Display-only offset applied to sampled terrain elevation.</param>
 /// <param name="SourceVertexCount">Number of unique source route vertices before densification.</param>
@@ -36,6 +37,7 @@ public sealed record TerrainRouteDrapingResult(
     string VerticalDatum,
     bool VerticalDatumVerified,
     string LinearUnit,
+    string VerticalUnit,
     string PositiveVerticalDirection,
     double SurfaceOffset,
     int SourceVertexCount,
@@ -72,7 +74,8 @@ public static class TerrainRouteDrapingService
         using var routeDocument = JsonDocument.Parse(routeSegmentJson);
         var heightRoot = heightDocument.RootElement;
         var routeRoot = routeDocument.RootElement;
-        if (heightRoot.GetProperty("schema").GetString() != "physics.terrain-heightfield-source-sample.v1")
+        var heightSchema = heightRoot.GetProperty("schema").GetString();
+        if (heightSchema is not ("physics.terrain-heightfield-source-sample.v1" or "physics.terrain-heightfield-source-sample.v2"))
             throw new InvalidDataException("Unsupported Physics terrain heightfield fixture schema.");
         if (routeRoot.GetProperty("schema").GetString() != "fsm-rest.model-railway-projected-route-segment.v1")
             throw new InvalidDataException("Unsupported projected route segment schema.");
@@ -94,18 +97,48 @@ public static class TerrainRouteDrapingService
             zlib.CopyTo(decodedStream);
             raw = decodedStream.ToArray();
         }
-        if (raw.Length != checked(width * height * sizeof(ushort)))
-            throw new InvalidDataException("Decoded Physics terrain heightfield byte count does not match its dimensions.");
 
-        var baseElevation = grid.GetProperty("baseElevationMetres").GetDouble();
-        var quantization = grid.GetProperty("quantizationMetres").GetDouble();
-        var elevations = new double[checked(width * height)];
-        for (var index = 0; index < elevations.Length; index++)
+        var sampleCount = checked(width * height);
+        var elevations = new double[sampleCount];
+        var encoding = grid.GetProperty("encoding").GetString();
+        if (encoding == "zlib-base64-u16le" && heightSchema == "physics.terrain-heightfield-source-sample.v1")
         {
-            var quantized = BinaryPrimitives.ReadUInt16LittleEndian(
-                raw.AsSpan(index * sizeof(ushort), sizeof(ushort)));
-            elevations[index] = baseElevation + (quantized * quantization);
+            if (raw.Length != checked(sampleCount * sizeof(ushort)))
+                throw new InvalidDataException("Decoded Physics UInt16 heightfield byte count does not match its dimensions.");
+            var baseElevation = grid.GetProperty("baseElevationMetres").GetDouble();
+            var quantization = grid.GetProperty("quantizationMetres").GetDouble();
+            for (var index = 0; index < elevations.Length; index++)
+            {
+                var quantized = BinaryPrimitives.ReadUInt16LittleEndian(
+                    raw.AsSpan(index * sizeof(ushort), sizeof(ushort)));
+                elevations[index] = baseElevation + (quantized * quantization);
+            }
         }
+        else if (encoding == "zlib-base64-f32le" && heightSchema == "physics.terrain-heightfield-source-sample.v2")
+        {
+            if (raw.Length != checked(sampleCount * sizeof(float)))
+                throw new InvalidDataException("Decoded Physics Float32 heightfield byte count does not match its dimensions.");
+            for (var index = 0; index < elevations.Length; index++)
+            {
+                var bits = BinaryPrimitives.ReadInt32LittleEndian(
+                    raw.AsSpan(index * sizeof(float), sizeof(float)));
+                var value = BitConverter.Int32BitsToSingle(bits);
+                if (!float.IsFinite(value))
+                    throw new InvalidDataException($"Physics Float32 heightfield sample {index} is non-finite.");
+                elevations[index] = value;
+            }
+        }
+        else
+        {
+            throw new InvalidDataException($"Heightfield schema '{heightSchema}' does not support encoding '{encoding}'.");
+        }
+
+        var linearUnit = grid.GetProperty("linearUnit").GetString()!;
+        var verticalUnit = grid.TryGetProperty("verticalUnit", out var verticalUnitElement)
+            ? verticalUnitElement.GetString()
+            : linearUnit;
+        if (string.IsNullOrWhiteSpace(verticalUnit))
+            throw new InvalidDataException("Physics terrain heightfield vertical unit must be explicit; use 'unknown' when metadata is absent.");
 
         var field = new TerrainHeightField2D(
             width,
@@ -116,9 +149,10 @@ public static class TerrainRouteDrapingService
             grid.GetProperty("originY").GetDouble(),
             grid.GetProperty("coordinateFrameId").GetString()!,
             grid.GetProperty("verticalDatum").GetString()!,
-            grid.GetProperty("linearUnit").GetString()!,
+            linearUnit,
             grid.GetProperty("positiveVerticalDirection").GetString()!,
-            elevations);
+            elevations,
+            verticalUnit);
 
         var tileId = heightRoot.GetProperty("tileId").GetString()!;
         var routeTileId = routeRoot.GetProperty("terrainTileId").GetString()!;
@@ -135,10 +169,10 @@ public static class TerrainRouteDrapingService
             || !Near(sampleBounds.GetProperty("minY").GetDouble(), field.OriginY)
             || !Near(sampleBounds.GetProperty("maxX").GetDouble(), fieldMaxX)
             || !Near(sampleBounds.GetProperty("maxY").GetDouble(), fieldMaxY)
-            || !Near(routeBounds.GetProperty("minX").GetDouble(), field.OriginX)
-            || !Near(routeBounds.GetProperty("minY").GetDouble(), field.OriginY)
-            || !Near(routeBounds.GetProperty("maxX").GetDouble(), fieldMaxX)
-            || !Near(routeBounds.GetProperty("maxY").GetDouble(), fieldMaxY))
+            || routeBounds.GetProperty("minX").GetDouble() < field.OriginX - 1e-6
+            || routeBounds.GetProperty("minY").GetDouble() < field.OriginY - 1e-6
+            || routeBounds.GetProperty("maxX").GetDouble() > fieldMaxX + 1e-6
+            || routeBounds.GetProperty("maxY").GetDouble() > fieldMaxY + 1e-6)
         {
             throw new InvalidDataException("Projected route frame/bounds do not match the Physics heightfield sample-centre domain.");
         }
@@ -208,6 +242,7 @@ public static class TerrainRouteDrapingService
             draped.VerticalDatum,
             draped.IsVerticalDatumVerified,
             draped.LinearUnit,
+            draped.VerticalUnit,
             draped.PositiveVerticalDirection,
             draped.SurfaceOffset,
             draped.SourceVertexCount,
