@@ -160,6 +160,9 @@ jobs:
               raise SystemExit("Warehouse must render one source-backed Donner Summit terrain relief surface.")
           if (terrain_display.get("sourceTileId") != "donner-summit-3dep-dem"
               or terrain_display.get("sourceCoordinateFrameId") != "EPSG:26910"
+              or terrain_display.get("sourceOriginIsCellCentre") is not True
+              or terrain_display.get("sourceDimensions") != {"width": 512, "height": 550}
+              or terrain_display.get("decimation", {}).get("displayTriangleCount") != 35328
               or terrain_display.get("horizontalUnit") != "metre"
               or terrain_display.get("verticalUnit") != "unknown"
               or terrain_display.get("displayTransform", {}).get("physicalScaleValidated") is not False
