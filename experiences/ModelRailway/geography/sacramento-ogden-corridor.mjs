@@ -70,6 +70,7 @@ export function validateDonnerRouteSegment(segment) {
     || segment.segmentId !== "donner-summit"
     || segment.coordinateReferenceSystem !== "EPSG:26910"
     || segment.terrainTileId !== "donner-summit-3dep-dem"
+    || segment.terrainBoundsKind !== "heightfield-sample-centre-domain"
     || segment.geometry?.type !== "MultiLineString"
     || !Array.isArray(segment.geometry.coordinates) || segment.geometry.coordinates.length === 0
     || !Array.isArray(segment.trackEdges)
