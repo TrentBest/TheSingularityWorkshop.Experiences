@@ -120,7 +120,9 @@ test("warehouse navigation starts at the Donner display and bounds the full ware
     }
   });
 
-  assert.deepEqual(navigation.camera.position, [6.548, 1.65, 0.5249999999999999]);
+  assert.equal(navigation.camera.position[0], 6.548);
+  assert.equal(navigation.camera.position[1], 1.65);
+  assert.ok(Math.abs(navigation.camera.position[2] - 0.525) < 1e-12);
   assert.equal(navigation.camera.yawRadians, Math.PI);
   assert.equal(navigation.bounds.minX, 0.25);
   assert.equal(navigation.bounds.maxX, 15.95);
