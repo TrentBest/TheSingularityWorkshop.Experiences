@@ -336,7 +336,7 @@ jobs:
               'id="begin-holiday"',
               'id="skip-holiday"',
               'id="replay-holiday-overture"',
-              'skins.christmas.symbols.forEach',
+              'skins[recommendedOpeningSkin].symbols.forEach',
               'holidayOverture.hidden',
               'event.key==="Escape"',
               'event.key==="Tab"',
