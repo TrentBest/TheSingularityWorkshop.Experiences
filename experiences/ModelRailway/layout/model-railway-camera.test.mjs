@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   advanceFirstPersonCamera,
   createCabCameraSample,
+  createWarehouseFirstPersonNavigation,
   createFirstPersonCameraSample,
 } from "./model-railway-camera.mjs";
 
@@ -100,6 +101,41 @@ test("FPS warehouse bounds and obstacles prevent walking through the physical ta
   assert.ok(camera.position[2] < 2);
   assert.ok(camera.position[2] > 1.5);
   assert.equal(camera.position[1], 1.65);
+});
+
+test("warehouse navigation starts at the Donner display and bounds the full warehouse", () => {
+  const navigation = createWarehouseFirstPersonNavigation({
+    warehouse: {
+      widthMetres: 16.2,
+      depthMetres: 10.44,
+      installations: [
+        { originMetres: { x: 2, z: 4.76 }, widthMetres: 1.8288, depthMetres: 0.9144 },
+        { originMetres: { x: 5.3288, z: 4.6096 }, widthMetres: 2.4384, depthMetres: 1.2192 },
+        { originMetres: { x: 9.2672, z: 4 }, widthMetres: 4.8768, depthMetres: 2.4384 }
+      ]
+    },
+    geographicTerrainDisplay: {
+      displayPositionMetres: { x: 6.548, y: 0.9, z: 1.7 },
+      panelSizeMetres: { width: 1.25, depth: 1.25 }
+    }
+  });
+
+  assert.deepEqual(navigation.camera.position, [6.548, 1.65, 0.5249999999999999]);
+  assert.equal(navigation.camera.yawRadians, Math.PI);
+  assert.equal(navigation.bounds.minX, 0.25);
+  assert.equal(navigation.bounds.maxX, 15.95);
+  assert.equal(navigation.bounds.minZ, 0.25);
+  assert.equal(navigation.bounds.maxZ, 10.19);
+  assert.equal(navigation.bounds.obstacles.length, 4);
+});
+
+test("warehouse navigation rejects missing terrain display placement", () => {
+  assert.throws(
+    () => createWarehouseFirstPersonNavigation({
+      warehouse: { widthMetres: 10, depthMetres: 8, installations: [{}, {}, {}] }
+    }),
+    /terrain display placement/
+  );
 });
 
 test("FPS movement rejects malformed collision rectangles", () => {
