@@ -59,6 +59,61 @@ test("diagonal movement is normalized and position remains inside table bounds",
   assert.ok(Math.abs(singleDistance - bothDistance) < 1e-12);
 });
 
+test("FPS movement collides with table footprints while allowing axis sliding", () => {
+  const obstacle = { minX: 0.8, maxX: 1.2, minZ: 0.8, maxZ: 0.9 };
+  const initial = { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 0 };
+  const blockedForward = advanceFirstPersonCamera(
+    initial,
+    { forward: true },
+    0.25,
+    { obstacles: [obstacle] }
+  );
+  assert.equal(blockedForward.position[2], 1);
+
+  const slideRight = advanceFirstPersonCamera(
+    initial,
+    { right: true },
+    0.25,
+    { obstacles: [obstacle] }
+  );
+  assert.ok(slideRight.position[0] > 1);
+  assert.equal(slideRight.position[2], 1);
+});
+
+test("FPS warehouse bounds and obstacles prevent walking through the physical tables", () => {
+  let camera = { position: [3, 1.65, 1], yawRadians: Math.PI, pitchRadians: -0.1 };
+  const table = { minX: 2, maxX: 4, minZ: 2, maxZ: 4 };
+  for (let step = 0; step < 20; step++) {
+    camera = advanceFirstPersonCamera(
+      camera,
+      { forward: true },
+      0.25,
+      {
+        minX: 0.25,
+        maxX: 16,
+        minZ: 0.25,
+        maxZ: 10,
+        obstacles: [table]
+      }
+    );
+  }
+  assert.ok(camera.position[2] < 2);
+  assert.ok(camera.position[2] > 1.5);
+  assert.equal(camera.position[1], 1.65);
+});
+
+test("FPS movement rejects malformed collision rectangles", () => {
+  assert.throws(
+    () => advanceFirstPersonCamera(
+      { position: [1, 1, 1], yawRadians: 0, pitchRadians: 0 },
+      {},
+      0.1,
+      { obstacles: [{ minX: 2, maxX: 1, minZ: 0, maxZ: 1 }] }
+    ),
+    /bounds are invalid/
+  );
+});
+
 test("mouse look changes yaw and clamps pitch", () => {
   const camera = advanceFirstPersonCamera(
     { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 1.34 },
