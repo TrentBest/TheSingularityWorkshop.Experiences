@@ -94,6 +94,7 @@ const materialIds = new Map([
   ["benchwork-lumber", 209], ["benchwork-plywood", 210],
   ["warehouse-concrete", 211], ["warehouse-steel", 212], ["warehouse-cladding", 213],
   ["retail-box-cardboard", 214], ["retail-csx-blue", 215], ["retail-up-yellow", 216], ["retail-box-label", 217],
+  ["route-sacramento", 218], ["route-donner", 219], ["route-ogden", 220],
 ]);
 const colors = {
   "track-rail": [0.62, 0.69, 0.75, 1],
@@ -113,6 +114,9 @@ const colors = {
   "retail-csx-blue": [0.035, 0.16, 0.39, 1],
   "retail-up-yellow": [0.86, 0.66, 0.12, 1],
   "retail-box-label": [0.86, 0.85, 0.78, 1],
+  "route-sacramento": [0.95, 0.45, 0.12, 1],
+  "route-donner": [0.25, 0.85, 0.84, 1],
+  "route-ogden": [0.88, 0.75, 0.35, 1],
 };
 const parts=[];
 let geometryId=1000;
@@ -165,6 +169,41 @@ function box(size){
     indices:[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]
   };
 }
+
+function createPolylineRibbon(points,width,y){
+  if(!Array.isArray(points)||points.length<2||!Number.isFinite(width)||width<=0||!Number.isFinite(y)){
+    throw new TypeError("Geographic route ribbon requires at least two points and a finite positive width.");
+  }
+  const positions=[];
+  const indices=[];
+  for(let index=0;index<points.length;index++){
+    const previous=points[Math.max(0,index-1)];
+    const next=points[Math.min(points.length-1,index+1)];
+    const dx=next.x-previous.x;
+    const dz=next.z-previous.z;
+    const length=Math.hypot(dx,dz);
+    if(!Number.isFinite(length)||length<=1e-9){
+      throw new TypeError("Geographic route ribbon contains a degenerate tangent.");
+    }
+    const normalX=-dz/length;
+    const normalZ=dx/length;
+    const halfWidth=width/2;
+    const point=points[index];
+    positions.push(
+      point.x+normalX*halfWidth,y,point.z+normalZ*halfWidth,
+      point.x-normalX*halfWidth,y,point.z-normalZ*halfWidth
+    );
+    if(index>0){
+      const previousBase=(index-1)*2;
+      const currentBase=index*2;
+      indices.push(
+        previousBase,currentBase,previousBase+1,
+        previousBase+1,currentBase,currentBase+1
+      );
+    }
+  }
+  return {positions,indices};
+}
 let warehousePart=1;
 function addWarehouseBox(partKey,role,materialKey,center,size){
   const geometry=box(size);
@@ -215,6 +254,26 @@ for(let index=0;index<installations.length;index++){
     // rejects reuse of one numeric entity identity for multiple source entities.
     addPart({...part,entityIdentity:entityBase+1,worldTransform:translated(part.worldTransform,origin)});
   }
+  const routeWindow=installation.geographicRouteWindow;
+  const routeMaterialKey=installation.tableId==="freight-yard"
+    ?"route-sacramento":installation.tableId==="intermediate-scenic"?"route-donner":"route-ogden";
+  const routeRibbon=createPolylineRibbon(
+    routeWindow.localPoints,
+    0.006,
+    installation.benchwork.deckTopElevationMetres+0.014
+  );
+  addPart({
+    entityKey:"geographic-route-window:"+installation.tableId,
+    entityIdentity:entityBase+80,
+    partKey:"compressed-route-reference-ribbon",
+    partIdentity:1,
+    semanticRole:"geographic-route-window-reference",
+    materialKey:routeMaterialKey,
+    positions:routeRibbon.positions,
+    indices:routeRibbon.indices,
+    worldTransform:translated([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],origin),
+    detailTiers:everyTier
+  });
   for(let vehicleIndex=0;vehicleIndex<state.vehicles.length;vehicleIndex++){
     const vehicle=state.vehicles[vehicleIndex];
     const stock=current.rollingStock.find(item=>item.stockId===vehicle.carId);
