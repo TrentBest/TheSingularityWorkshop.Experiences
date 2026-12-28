@@ -47,16 +47,17 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <main>
 <div class="kicker">The Singularity Workshop · HO scale · First playable build</div>
 <h1>Take the throttle.</h1>
-<p class="intro">A working model railway warehouse. Three separate plywood table installations stand in one open industrial bay: a compact home railroad, a scenic intermediate layout, and a large freight yard. Orbit the camera to inspect the installations, then zoom in on the selected running train.</p>
+<p class="intro">Three separate plywood table installations stand in one open industrial bay. Inspect the railway from orbit, walk the layout in first-person trackside view, or board the moving locomotive in its cab. The next geographic expansion brings the Sacramento–Ogden corridor and Sierra Nevada terrain into this same experience.</p>
 <div class="deck">
 <section class="panel" aria-label="Live model railway">
-<canvas id="railway" width="1440" height="810" aria-label="Perspective warehouse view of the HO model railway"></canvas>
+<canvas id="railway" width="1440" height="810" tabindex="0" aria-label="Interactive HO railway scene with orbit, first-person trackside and locomotive cab views"></canvas>
 <div id="status" role="status" aria-live="polite">Preparing the authored HO layout and Visualize WebGPU runtime…</div>
 <p class="note">The track, benchwork and vehicle meshes are exported through the Workshop Renderer / Visualize bridge. Player throttle, braking, and direction commands now advance the Physics-owned HO electric train stepper in .NET WebAssembly. Visualize maps Physics-integrated route distance onto the authored track; it never assigns train position. The Physics bench below remains a separate reproducible 120-step source-evidence trace.</p>
 </section>
 <aside class="panel instrument" aria-label="Locomotive controls">
 <h2>Railway controls</h2>
 <div><label for="layout-picker">Track layout</label><select id="layout-picker"><option value="oval">Classic oval</option><option value="figure-eight">Figure eight</option><option value="over-under">Over-under crossing</option></select><p class="note" id="layout-description">A level continuous oval starter route.</p></div>
+<div><label for="camera-mode">Camera view</label><select id="camera-mode"><option value="orbit">Orbit / inspect</option><option value="trackside">First-person trackside</option><option value="cab">Locomotive cab</option></select><p class="note" id="camera-help">Orbit: drag to look, right-drag to pan, wheel to dolly.</p></div>
 <h2>Locomotive controls</h2>
 <div class="gauge"><div class="readout"><span>Scale speed</span><span id="direction">FORWARD</span></div><strong id="speed">0.0 m/s</strong></div>
 <div>
@@ -100,7 +101,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <div id="layout-catalog-list" class="layout-catalog-grid" aria-live="polite"></div>
 </details>
 </section>
-<footer><a href="../index.html">Back to the Experiences Observatory</a> · Drag to orbit · Shift-drag or right-drag to pan · wheel to dolly · WASD to move · Q/E to orbit. Three physical table installations in one warehouse · drag to orbit · Shift/right-drag to pan · wheel to dolly · WASD to move · Q/E to orbit.</footer>
+<footer><a href="../index.html">Back to the Experiences Observatory</a> · Orbit: drag / pan / wheel · Trackside FPS: click scene to capture mouse, WASD or arrows to walk, mouse to look, Esc to release · Cab: follows the locomotive pose · Camera stays grounded within the table footprint.</footer>
 </main>
 <script type="module">
 import { parseVisualizerBrowserSubmission } from "./runtime/browser-submission.mjs";
@@ -111,15 +112,19 @@ import { createRailwayFreightPlan } from "./runtime/model-railway-freight-plan.m
 import { createTrainVisualFrame } from "./runtime/model-railway-frame.mjs";
 import { pickMountedConsoleControl } from "./runtime/model-railway-console-pointer.mjs";
 import { createMountedConsoleInteraction } from "./runtime/model-railway-console-browser-adapter.mjs";
+import { advanceFirstPersonCamera, createCabCameraSample, createFirstPersonCameraSample } from "./runtime/model-railway-camera.mjs";
 
 const layoutIds = ["oval", "figure-eight", "over-under"];
 const layoutPicker = document.getElementById("layout-picker");
+const cameraModePicker = document.getElementById("camera-mode");
+const cameraHelp = document.getElementById("camera-help");
 const requestedLayout = new URLSearchParams(location.search).get("layout");
 const layoutId = layoutIds.includes(requestedLayout) ? requestedLayout : "oval";
 layoutPicker.value = layoutId;
 const layoutDescriptions = { oval: "A level continuous oval starter route.", "figure-eight": "A level figure-eight route with a central crossing.", "over-under": "A continuous over-under demonstration with a 0.12 m elevation difference at its crossing; clearance is not yet certified." };
 document.getElementById("layout-description").textContent = layoutDescriptions[layoutId];
 layoutPicker.addEventListener("change", () => { if (layoutIds.includes(layoutPicker.value)) location.search = "?layout=" + encodeURIComponent(layoutPicker.value); });
+cameraModePicker.addEventListener("change", () => setCameraMode(cameraModePicker.value));
 
 const canvas = document.querySelector("#railway");
 const status = document.querySelector("#status");
@@ -152,6 +157,11 @@ let observerTargetZ = 0.6;
 let observerYaw = Math.PI * 0.22;
 let observerPitch = Math.PI * 0.27;
 let observerDistance = 4.8;
+let cameraMode = "orbit";
+let firstPersonCamera = { position: [1.2, 0.84, 0.95], yawRadians: 0, pitchRadians: 0 };
+const movementKeys = new Set();
+let fpsMovementFrame = 0;
+let fpsMovementTimestamp = 0;
 let observerDirty = false;
 let lastTimestamp = 0;
 let frameInFlight = false;
@@ -213,6 +223,17 @@ function cross3(a, b) {
 }
 function dot3(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
 function makeObserverSample(advanceRevision = true) {
+  const revision = advanceRevision ? ++observerRevision : observerRevision;
+  const aspect = Math.max(0.1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
+  if (cameraMode === "trackside") {
+    return createFirstPersonCameraSample({ ...firstPersonCamera, aspect, observerRevision: revision });
+  }
+  if (cameraMode === "cab") {
+    const state = controller?.getState();
+    const locomotive = state?.vehicles?.find(vehicle => vehicle.kind === "locomotive") ?? state?.vehicles?.[0];
+    if (!locomotive?.pose) throw new Error("Cab view requires the Physics locomotive pose.");
+    return createCabCameraSample({ vehiclePose: locomotive.pose, aspect, observerRevision: revision });
+  }
   const horizontal = Math.cos(observerPitch);
   const position = [
     observerTargetX + observerDistance * horizontal * Math.sin(observerYaw),
@@ -229,7 +250,6 @@ function makeObserverSample(advanceRevision = true) {
     right[2],up[2],back[2],0,
     -dot3(right,position),-dot3(up,position),-dot3(back,position),1
   ];
-  const aspect = Math.max(0.1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
   const f = 1 / Math.tan(Math.PI / 7.2);
   const near = 0.05, far = 100;
   const projection = [
@@ -238,7 +258,58 @@ function makeObserverSample(advanceRevision = true) {
     0,0,far/(near-far),-1,
     0,0,(near*far)/(near-far),0
   ];
-  return { observerRevision: advanceRevision ? ++observerRevision : observerRevision, position, view, projection };
+  return { observerRevision: revision, position, view, projection };
+}
+
+function updateCameraHelp() {
+  if (cameraMode === "trackside") {
+    cameraHelp.textContent = "First-person: click the scene to capture mouse. WASD / arrows walk, mouse looks, Shift moves faster, Esc releases. Movement stays grounded inside the table footprint.";
+  } else if (cameraMode === "cab") {
+    cameraHelp.textContent = "Cab view is attached to the Physics locomotive pose. Start the train to ride; orbit mode remains available at any time.";
+  } else {
+    cameraHelp.textContent = "Orbit: drag to look, right-drag or Shift-drag to pan, wheel to dolly, WASD to reposition.";
+  }
+}
+
+function setCameraMode(nextMode) {
+  if (!["orbit", "trackside", "cab"].includes(nextMode)) return;
+  cameraMode = nextMode;
+  movementKeys.clear();
+  if (fpsMovementFrame) cancelAnimationFrame(fpsMovementFrame);
+  fpsMovementFrame = 0;
+  fpsMovementTimestamp = 0;
+  if (document.pointerLockElement === canvas && cameraMode !== "trackside") {
+    document.exitPointerLock?.();
+  }
+  updateCameraHelp();
+  void rebuildObserverFrame();
+}
+
+function runFpsMovement(timestamp) {
+  if (cameraMode !== "trackside" || movementKeys.size === 0) {
+    fpsMovementFrame = 0;
+    fpsMovementTimestamp = 0;
+    return;
+  }
+  const delta = fpsMovementTimestamp
+    ? Math.min(0.05, Math.max(0, (timestamp - fpsMovementTimestamp) / 1000))
+    : 0;
+  fpsMovementTimestamp = timestamp;
+  firstPersonCamera = advanceFirstPersonCamera(firstPersonCamera, {
+    forward: movementKeys.has("w") || movementKeys.has("arrowup"),
+    backward: movementKeys.has("s") || movementKeys.has("arrowdown"),
+    left: movementKeys.has("a") || movementKeys.has("arrowleft"),
+    right: movementKeys.has("d") || movementKeys.has("arrowright")
+  }, delta, {
+    walkSpeedMetresPerSecond: movementKeys.has("shift") ? 0.8 : 0.42,
+    minX: 0.05, maxX: 2.38, minZ: 0.05, maxZ: 1.17
+  });
+  void rebuildObserverFrame();
+  fpsMovementFrame = requestAnimationFrame(runFpsMovement);
+}
+
+function startFpsMovement() {
+  if (!fpsMovementFrame) fpsMovementFrame = requestAnimationFrame(runFpsMovement);
 }
 
 async function rebuildObserverFrame() {
@@ -296,6 +367,7 @@ async function tick(timestamp) {
     const state = controller.advance(delta);
     advanceFreight(state);
     await draw(state);
+    if (cameraMode === "cab") observerDirty = true;
   } catch (error) {
     status.textContent = "Frame failed: " + (error?.message ?? String(error));
   } finally {
@@ -516,6 +588,11 @@ throttle.addEventListener("input", () => {
 let dragPointer = null;
 canvas.addEventListener("contextmenu", event => event.preventDefault());
 canvas.addEventListener("pointerdown", event => {
+  if (cameraMode === "trackside" && event.button === 0) {
+    canvas.focus();
+    if (document.pointerLockElement !== canvas) canvas.requestPointerLock?.();
+    return;
+  }
   dragPointer = {
     id: event.pointerId, x: event.clientX, y: event.clientY,
     startX: event.clientX, startY: event.clientY, moved: false,
@@ -524,6 +601,13 @@ canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener("pointermove", event => {
+  if (cameraMode === "trackside" && document.pointerLockElement === canvas) {
+    firstPersonCamera = advanceFirstPersonCamera(firstPersonCamera, {
+      lookX: event.movementX, lookY: event.movementY
+    }, 0, { minX: 0.05, maxX: 2.38, minZ: 0.05, maxZ: 1.17 });
+    void rebuildObserverFrame();
+    return;
+  }
   if (!dragPointer || dragPointer.id !== event.pointerId) return;
   const dx = event.clientX - dragPointer.x, dy = event.clientY - dragPointer.y;
   if (Math.hypot(event.clientX - dragPointer.startX, event.clientY - dragPointer.startY) > 5) dragPointer.moved = true;
@@ -540,6 +624,7 @@ canvas.addEventListener("pointermove", event => {
   void rebuildObserverFrame();
 });
 canvas.addEventListener("pointerup", event => {
+  if (cameraMode === "trackside") return;
   if (dragPointer?.id !== event.pointerId) return;
   const completed = dragPointer;
   dragPointer = null;
@@ -558,11 +643,21 @@ canvas.addEventListener("pointerup", event => {
 canvas.addEventListener("pointercancel", () => { dragPointer = null; });
 canvas.addEventListener("wheel", event => {
   event.preventDefault();
+  if (cameraMode !== "orbit") return;
   observerDistance = Math.max(1.1, Math.min(30, observerDistance * (event.deltaY < 0 ? 0.9 : 1.1)));
   void rebuildObserverFrame();
 }, { passive: false });
 window.addEventListener("keydown", event => {
   const key = event.key.toLowerCase();
+  if (["input","textarea","select"].includes(document.activeElement?.tagName?.toLowerCase())) return;
+  if (cameraMode === "trackside") {
+    if (["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","shift"].includes(key)) {
+      movementKeys.add(key);
+      event.preventDefault();
+      startFpsMovement();
+    }
+    return;
+  }
   const step = observerDistance * 0.025;
   let moved = true;
   if (key === "arrowleft" || key === "a") observerTargetX -= step;
@@ -572,13 +667,24 @@ window.addEventListener("keydown", event => {
   else if (key === "q") observerYaw -= 0.08;
   else if (key === "e") observerYaw += 0.08;
   else moved = false;
-  if (moved && !["input","textarea","select"].includes(document.activeElement?.tagName?.toLowerCase())) {
+  if (moved) {
     event.preventDefault();
     void rebuildObserverFrame();
   }
 });
+window.addEventListener("keyup", event => {
+  movementKeys.delete(event.key.toLowerCase());
+});
+document.addEventListener("pointerlockchange", () => {
+  if (document.pointerLockElement !== canvas) movementKeys.clear();
+  updateCameraHelp();
+});
+
 window.addEventListener("pagehide", () => {
   active = false;
+  movementKeys.clear();
+  if (fpsMovementFrame) cancelAnimationFrame(fpsMovementFrame);
+  if (document.pointerLockElement === canvas) document.exitPointerLock?.();
   void runtime.dispose();
 }, { once: true });
 </script>
