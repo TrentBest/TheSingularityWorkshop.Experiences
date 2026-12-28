@@ -4,7 +4,7 @@ export function validateGeographicCorridorPlan(plan) {
   if (!plan || plan.schema !== "singularity.model-railway-geographic-corridor.v1"
     || typeof plan.corridorId !== "string" || !plan.corridorId.trim()
     || !plan.source || plan.source.coordinateReferenceSystem !== "EPSG:4326"
-    || plan.source.networkSelection !== "RROWNER1=UP"
+    || plan.source.networkSelection !== "primary-owner-up"
     || typeof plan.source.workflowRunUrl !== "string"
     || !Array.isArray(plan.segments) || plan.segments.length === 0
     || !Array.isArray(plan.tableAssignments)) {
