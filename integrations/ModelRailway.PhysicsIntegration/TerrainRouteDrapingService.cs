@@ -7,6 +7,25 @@ using TheSingularityWorkshop.Physics.Geology;
 namespace TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration;
 
 /// <summary>Serializable result of sampling a projected route trace against a terrain height field.</summary>
+/// <param name="Schema">Stable result schema identifier.</param>
+/// <param name="TerrainTileId">Identity of the sampled terrain tile.</param>
+/// <param name="RouteId">Source geographic route identity.</param>
+/// <param name="SourceRouteMeasureStartKm">Start measure on the full source route.</param>
+/// <param name="SourceRouteMeasureEndKm">End measure on the full source route.</param>
+/// <param name="CoordinateReferenceSystem">Horizontal coordinate reference system of the returned points.</param>
+/// <param name="VerticalDatum">Source vertical datum label.</param>
+/// <param name="VerticalDatumVerified">Whether the source vertical datum is verified.</param>
+/// <param name="LinearUnit">Horizontal and vertical linear unit.</param>
+/// <param name="PositiveVerticalDirection">Direction represented by increasing elevation.</param>
+/// <param name="SurfaceOffset">Display-only offset applied to sampled terrain elevation.</param>
+/// <param name="SourceVertexCount">Number of unique source route vertices before densification.</param>
+/// <param name="SampledVertexCount">Number of terrain samples after densification.</param>
+/// <param name="MaximumHorizontalStep">Maximum requested spacing between terrain samples.</param>
+/// <param name="HorizontalLength">Horizontal length of the clipped route trace.</param>
+/// <param name="MinimumTerrainElevation">Minimum sampled terrain elevation.</param>
+/// <param name="MaximumTerrainElevation">Maximum sampled terrain elevation.</param>
+/// <param name="SourceFraArcIds">Source FRA NARN edge identifiers.</param>
+/// <param name="Points">Terrain-sampled route points.</param>
 public sealed record TerrainRouteDrapingResult(
     string Schema,
     string TerrainTileId,
@@ -34,6 +53,11 @@ public sealed record TerrainRouteDrapingResult(
 /// </summary>
 public static class TerrainRouteDrapingService
 {
+    /// <summary>Validates, loads and terrain-samples a projected route segment.</summary>
+    /// <param name="heightFieldJson">Serialized Physics-owned terrain heightfield fixture.</param>
+    /// <param name="routeSegmentJson">Serialized projected route segment in the same horizontal frame.</param>
+    /// <param name="surfaceOffset">Optional display offset along the positive vertical direction.</param>
+    /// <returns>Terrain-draped route points with source coordinate and vertical-datum provenance.</returns>
     public static TerrainRouteDrapingResult Drape(
         string heightFieldJson,
         string routeSegmentJson,
