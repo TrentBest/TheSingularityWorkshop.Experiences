@@ -14,6 +14,7 @@ public sealed record GrandHallAssetMaterialProfile(
     string MaterialIdentity,
     ulong Revision,
     uint BaseColorRgba,
+    string ColorSpace,
     double Metallic,
     double Roughness)
 {
@@ -155,8 +156,8 @@ public static class GrandHallAssetCompiler
             var geometry = CreateBoxMesh();
             var material = new GrandHallMaterialPayload(
                 MaterialSchema, profile.MaterialIdentity, profile.Revision,
-                profile.BaseColorRgba, profile.Metallic, profile.Roughness, EvidenceClass);
-            var digest = ComputeDigest(placement, geometry, material);
+                profile.BaseColorRgba, "sRGB", profile.Metallic, profile.Roughness, EvidenceClass);
+            var digest = ComputeDigest(geometry, material);
             return new GrandHallPublishedAsset(
                 placement.ObjectKey, placement.ContentKey, layout.Revision, digest, geometry, material);
         }).ToArray();
@@ -201,20 +202,20 @@ public static class GrandHallAssetCompiler
     }
 
     private static string ComputeDigest(
-        MuseumSpatialPlacement placement,
         GrandHallMeshPayload geometry,
         GrandHallMaterialPayload material)
     {
         var builder = new StringBuilder();
-        builder.Append(GrandHallSpatialLayout.StableSceneIdentity).Append('|')
-            .Append(placement.ObjectKey).Append('|').Append(placement.ContentKey).Append('|')
-            .Append(placement.Size.WidthMetres.ToString("R", CultureInfo.InvariantCulture)).Append('|')
-            .Append(placement.Size.HeightMetres.ToString("R", CultureInfo.InvariantCulture)).Append('|')
-            .Append(placement.Size.DepthMetres.ToString("R", CultureInfo.InvariantCulture)).Append('|')
-            .Append(material.MaterialIdentity).Append('|').Append(material.Revision).Append('|')
+        builder.Append(geometry.Schema).Append('|').Append(geometry.GeometryIdentity).Append('|')
+            .Append(geometry.CoordinateFrame).Append('|').Append(geometry.SpatialUnit).Append('|')
+            .Append(geometry.EvidenceClass).Append('|')
+            .Append(material.Schema).Append('|').Append(material.MaterialIdentity).Append('|')
+            .Append(material.Revision).Append('|')
             .Append(material.BaseColorRgba.ToString("X8", CultureInfo.InvariantCulture)).Append('|')
+            .Append(material.ColorSpace).Append('|')
             .Append(material.Metallic.ToString("R", CultureInfo.InvariantCulture)).Append('|')
-            .Append(material.Roughness.ToString("R", CultureInfo.InvariantCulture));
+            .Append(material.Roughness.ToString("R", CultureInfo.InvariantCulture)).Append('|')
+            .Append(material.EvidenceClass);
         foreach (var vertex in geometry.Vertices)
             builder.Append('|').Append(vertex.XMetres.ToString("R", CultureInfo.InvariantCulture))
                 .Append(',').Append(vertex.YMetres.ToString("R", CultureInfo.InvariantCulture))
