@@ -242,7 +242,6 @@ jobs:
           mkdir -p docs/site/model-railway/geography
           cp experiences/ModelRailway/geography/sacramento-ogden-corridor.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/geography/donner-summit-route-segment.v1.json docs/site/model-railway/geography/
-          cp TheSingularityWorkshop.Physics/samples/DonnerSummitTerrain/donner-summit-heightfield.v2.json docs/site/model-railway/geography/
           cp TheSingularityWorkshop.FSM_REST/data/terrain/donner-summit-heightfield.v2.json docs/site/model-railway/geography/
           cp TheSingularityWorkshop.FSM_REST/data/rail/sacramento-ogden-up-freight-candidate.v1.json docs/site/model-railway/geography/
           cp experiences/ModelRailway/layout/model-railway-stop-dispatcher.mjs docs/site/model-railway/runtime/
