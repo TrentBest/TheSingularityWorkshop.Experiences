@@ -10,7 +10,7 @@ const puzzle = readFileSync(resolve(site, "sudoku/index.html"), "utf8");
 test("Holiday Sudoku introduction is short, signed, and points to the permanent Sudoku destination", () => {
   assert.match(article, /<span class="signature">Trent Best<\/span>/);
   assert.match(article, /Nine symbols\.<br><span>One living pattern\.<\/span>/);
-  assert.match(article, /A quiet winter moment, a board full of possibility, and one satisfying move at a time\./);
+  assert.match(article, /A seasonal moment, a board full of possibility, and one satisfying move at a time\./);
   assert.match(article, /href="\.\/sudoku\/landing\.html">Play Sudoku/);
   assert.doesNotMatch(article, /<script\b|<canvas\b|WebGL|Three\.js/i);
 });
