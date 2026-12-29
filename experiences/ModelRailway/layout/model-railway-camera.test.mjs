@@ -29,12 +29,12 @@ test("first-person camera builds a finite view from a grounded world position", 
 
 test("grounded FPS movement follows view-relative WASD axes", () => {
   const initial = { position: [1, 0.84, 1], yawRadians: 0, pitchRadians: 0 };
-  const forward = advanceFirstPersonCamera(initial, { forward: true }, 1);
+  const forward = advanceFirstPersonCamera(initial, { forward: true }, 0.25);
   assert.equal(forward.position[0], 1);
   assert.ok(forward.position[2] < 1);
   assert.equal(forward.position[1], initial.position[1]);
 
-  const right = advanceFirstPersonCamera(initial, { right: true }, 1);
+  const right = advanceFirstPersonCamera(initial, { right: true }, 0.25);
   assert.ok(right.position[0] > 1);
   assert.equal(right.position[2], 1);
 });
