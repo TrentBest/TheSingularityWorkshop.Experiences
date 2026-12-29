@@ -152,7 +152,7 @@ public static class GrandHallAssetCompiler
         var assets = layout.Placements.Select(placement =>
         {
             var profile = materialProfiles[placement.ContentKey];
-            var geometry = CreateBoxMesh(placement);
+            var geometry = CreateBoxMesh();
             var material = new GrandHallMaterialPayload(
                 MaterialSchema, profile.MaterialIdentity, profile.Revision,
                 profile.BaseColorRgba, profile.Metallic, profile.Roughness, EvidenceClass);
@@ -175,7 +175,7 @@ public static class GrandHallAssetCompiler
         string contentKey, string materialIdentity, uint color, double metallic, double roughness) =>
         new(contentKey, materialIdentity, Revision: 1, color, metallic, roughness);
 
-    private static GrandHallMeshPayload CreateBoxMesh(MuseumSpatialPlacement placement)
+    private static GrandHallMeshPayload CreateBoxMesh()
     {
         // Renderer applies MuseumSpatialPlacement.Size as the entity scale. Keep this mesh
         // canonical so the source dimensions are applied exactly once in the host transform.
