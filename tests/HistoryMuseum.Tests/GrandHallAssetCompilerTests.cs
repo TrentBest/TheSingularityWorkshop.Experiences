@@ -42,6 +42,38 @@ public sealed class GrandHallAssetCompilerTests
     }
 
     [Fact]
+    public void UnitBoxTrianglesHaveOutwardWindingInTheAuthoredRightHandedFrame()
+    {
+        var asset = GrandHallAssetCompiler.Compile(
+            GrandHallSpatialLayout.CreateInitial(),
+            GrandHallAssetCompiler.CreateBlockoutProfiles()).Assets[0];
+        var vertices = asset.Geometry.Vertices;
+        var indices = asset.Geometry.Indices;
+
+        for (var index = 0; index < indices.Count; index += 3)
+        {
+            var a = vertices[indices[index]];
+            var b = vertices[indices[index + 1]];
+            var c = vertices[indices[index + 2]];
+            var abx = b.XMetres - a.XMetres;
+            var aby = b.YMetres - a.YMetres;
+            var abz = b.ZMetres - a.ZMetres;
+            var acx = c.XMetres - a.XMetres;
+            var acy = c.YMetres - a.YMetres;
+            var acz = c.ZMetres - a.ZMetres;
+            var nx = aby * acz - abz * acy;
+            var ny = abz * acx - abx * acz;
+            var nz = abx * acy - aby * acx;
+            var centerX = (a.XMetres + b.XMetres + c.XMetres) / 3d;
+            var centerY = (a.YMetres + b.YMetres + c.YMetres) / 3d;
+            var centerZ = (a.ZMetres + b.ZMetres + c.ZMetres) / 3d;
+
+            Assert.True(nx * centerX + ny * centerY + nz * centerZ > 0,
+                $"Triangle {index / 3} must face away from the unit-box center.");
+        }
+    }
+
+    [Fact]
     public void CompilationIsDeterministicAndDoesNotChangeAuthoredPlacementIdentities()
     {
         var layout = GrandHallSpatialLayout.CreateInitial();
