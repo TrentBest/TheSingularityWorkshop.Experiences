@@ -28,7 +28,7 @@ const geographicAssignments = new Map(
   geographicPlan.tableAssignments.map(assignment => [assignment.tableId, assignment])
 );
 const sourceRoute = JSON.parse(await readFile(
-  new URL("../../../../TheSingularityWorkshop.FSM_REST/data/rail/sacramento-ogden-up-freight-candidate.v1.json", import.meta.url),
+  new URL("../../../TheSingularityWorkshop.FSM_REST/data/rail/sacramento-ogden-up-freight-candidate.v1.json", import.meta.url),
   "utf8"
 ));
 const geographicWindows = compileSacramentoOgdenTableWindows({
@@ -39,7 +39,7 @@ const geographicWindowsByTableId = new Map(
   geographicWindows.windows.map(window => [window.tableId, window])
 );
 const sourceTerrain = JSON.parse(await readFile(
-  new URL("../../../../TheSingularityWorkshop.FSM_REST/data/terrain/donner-summit-heightfield.v2.json", import.meta.url),
+  new URL("../../../TheSingularityWorkshop.FSM_REST/data/terrain/donner-summit-heightfield.v2.json", import.meta.url),
   "utf8"
 ));
 const geographicTerrainMesh = createGeographicTerrainReliefMesh({
