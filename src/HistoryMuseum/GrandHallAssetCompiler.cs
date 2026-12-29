@@ -81,8 +81,9 @@ public sealed record GrandHallAssetPublication(
 
 /// <summary>
 /// Compiles the authored placement schedule and an explicit material profile catalog into
-/// real CPU-side box meshes and material payloads. All geometry is labelled procedural-blockout.
-/// No dimensions, material assignments, renderer IDs, or GPU handles are inferred downstream.
+/// real CPU-side unit-box mesh and material payloads. Placement dimensions remain in the
+/// Experience schedule and are applied once by the host transform. All geometry is labelled
+/// procedural-blockout; no renderer IDs or GPU handles are inferred downstream.
 /// </summary>
 public static class GrandHallAssetCompiler
 {
@@ -176,13 +177,12 @@ public static class GrandHallAssetCompiler
 
     private static GrandHallMeshPayload CreateBoxMesh(MuseumSpatialPlacement placement)
     {
-        var x = placement.Size.WidthMetres / 2d;
-        var y = placement.Size.HeightMetres / 2d;
-        var z = placement.Size.DepthMetres / 2d;
+        // Renderer applies MuseumSpatialPlacement.Size as the entity scale. Keep this mesh
+        // canonical so the source dimensions are applied exactly once in the host transform.
         GrandHallMeshVertex[] vertices =
         [
-            new(-x, -y, -z), new(x, -y, -z), new(x, -y, z), new(-x, -y, z),
-            new(-x, y, -z), new(x, y, -z), new(x, y, z), new(-x, y, z)
+            new(-0.5, -0.5, -0.5), new(0.5, -0.5, -0.5), new(0.5, -0.5, 0.5), new(-0.5, -0.5, 0.5),
+            new(-0.5, 0.5, -0.5), new(0.5, 0.5, -0.5), new(0.5, 0.5, 0.5), new(-0.5, 0.5, 0.5)
         ];
         int[] indices =
         [
@@ -192,7 +192,7 @@ public static class GrandHallAssetCompiler
         ];
         return new GrandHallMeshPayload(
             GeometrySchema,
-            $"{GrandHallSpatialLayout.StableSceneIdentity}/geometry/{placement.ObjectKey}",
+            $"{GrandHallSpatialLayout.StableSceneIdentity}/geometry/unit-box.v1",
             GrandHallSpatialLayout.StableCoordinateFrame,
             GrandHallSpatialLayout.StableSpatialUnit,
             Array.AsReadOnly(vertices),
