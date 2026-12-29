@@ -35,6 +35,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check out FSM_REST geographic source and terrain
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_REST
+          ref: development
+          path: TheSingularityWorkshop.FSM_REST
       - name: Check catalogue validator syntax
         run: node --check experiences/ModelRailway/catalog/model-railway-catalog.mjs
       - name: Test catalogue integrity and immutable snapshots
@@ -115,12 +121,6 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Physics
           ref: development
           path: TheSingularityWorkshop.Physics
-      - name: Check out FSM_REST geographic source and terrain
-        uses: actions/checkout@v4
-        with:
-          repository: TrentBest/TheSingularityWorkshop.FSM_REST
-          ref: development
-          path: TheSingularityWorkshop.FSM_REST
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:
