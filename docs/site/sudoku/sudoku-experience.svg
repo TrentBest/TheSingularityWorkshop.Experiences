@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+<title id="title">Sudoku experience interface</title>
+<desc id="desc">A dark, mint-accented Sudoku interface. A large nine by nine symbol board fills the left side; the right side shows theme categories, a Christmas theme selection, a nine-symbol keypad, and puzzle controls.</desc>
+<defs>
+ <linearGradient id="back" x2="1" y2="1"><stop stop-color="#1c304a"/><stop offset="1" stop-color="#090f1d"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#17263d"/><stop offset="1" stop-color="#101a2b"/></linearGradient>
+ <filter id="mintGlow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="820" rx="28" fill="url(#back)"/>
+<text x="48" y="58" fill="#8de5bd" font-family="system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="4">THE SINGULARITY WORKSHOP</text>
+<text x="48" y="119" fill="#f1f5ff" font-family="system-ui,sans-serif" font-size="48" font-weight="800">Sudoku</text>
+<text x="50" y="151" fill="#aab8d0" font-family="system-ui,sans-serif" font-size="17">Select a cell, then choose a symbol.</text>
+<rect x="42" y="178" width="790" height="590" rx="20" fill="#111a2d" stroke="#ffffff25" stroke-width="2"/>
+<rect x="76" y="210" width="722" height="522" rx="8" fill="#0c1729" stroke="#a9c5d6" stroke-width="4"/>
+<g fill="#15243a">
+<rect x="80" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="214" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="271.3" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="328.6" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="385.9" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="443.2" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="500.5" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="557.8" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="615.0999999999999" width="78.3" height="56.3" rx="1"/>
+<rect x="80" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="159.3" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="238.6" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="317.9" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="397.2" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="476.5" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="555.8" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="635.1" y="672.4" width="78.3" height="56.3" rx="1"/>
+<rect x="714.4" y="672.4" width="78.3" height="56.3" rx="1"/>
+</g>
+<g stroke="#506985" stroke-width="1.5">
+<path d="M159.3 214v516M80 271.3h714"/>
+<path d="M238.60000000000002 214v516M80 328.6h714"/>
+<path d="M317.9 214v516M80 385.9h714"/>
+<path d="M397.2 214v516M80 443.2h714"/>
+<path d="M476.5 214v516M80 500.5h714"/>
+<path d="M555.8 214v516M80 557.8h714"/>
+<path d="M635.0999999999999 214v516M80 615.0999999999999h714"/>
+<path d="M714.4000000000001 214v516M80 672.4h714"/>
+</g>
+<g stroke="#d8e7f4" stroke-width="4"><path d="M317.9 214v516M555.8 214v516M80 386h714M80 558h714"/></g>
+<rect x="397.2" y="328.6" width="78.3" height="56.3" fill="#8de5bd" opacity=".17" stroke="#8de5bd" stroke-width="3"/>
+<g font-family="system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif" font-size="27" text-anchor="middle" dominant-baseline="central">
+
+
+
+<text x="357.09999999999997" y="242.2" fill="#e7f2ff">⛄</text>
+<text x="436.4" y="242.2" fill="#e7f2ff">🌿</text>
+
+<text x="595" y="242.2" fill="#e7f2ff">🎅</text>
+
+<text x="753.6" y="242.2" fill="#e7f2ff">🍪</text>
+<text x="119.2" y="299.5" fill="#e7f2ff">🌿</text>
+<text x="198.5" y="299.5" fill="#e7f2ff">🦌</text>
+
+
+<text x="436.4" y="299.5" fill="#e7f2ff">🎅</text>
+
+
+<text x="674.3000000000001" y="299.5" fill="#e7f2ff">❄️</text>
+
+<text x="119.2" y="356.79999999999995" fill="#e7f2ff">🍪</text>
+<text x="198.5" y="356.79999999999995" fill="#e7f2ff">❄️</text>
+
+
+
+<text x="515.7" y="356.79999999999995" fill="#e7f2ff">🍬</text>
+<text x="595" y="356.79999999999995" fill="#e7f2ff">🎁</text>
+
+
+<text x="119.2" y="414.09999999999997" fill="#e7f2ff">🦌</text>
+<text x="198.5" y="414.09999999999997" fill="#e7f2ff">⛄</text>
+
+<text x="357.09999999999997" y="414.09999999999997" fill="#e7f2ff">🍪</text>
+
+
+
+<text x="674.3000000000001" y="414.09999999999997" fill="#e7f2ff">🍬</text>
+
+
+
+<text x="277.8" y="471.4" fill="#e7f2ff">🍬</text>
+<text x="357.09999999999997" y="471.4" fill="#e7f2ff">🌿</text>
+
+<text x="515.7" y="471.4" fill="#e7f2ff">⛄</text>
+<text x="595" y="471.4" fill="#e7f2ff">❄️</text>
+
+
+
+<text x="198.5" y="528.7" fill="#e7f2ff">🎁</text>
+
+
+
+<text x="515.7" y="528.7" fill="#e7f2ff">🎄</text>
+
+<text x="674.3000000000001" y="528.7" fill="#e7f2ff">⛄</text>
+<text x="753.6" y="528.7" fill="#e7f2ff">🦌</text>
+
+
+<text x="277.8" y="586" fill="#e7f2ff">❄️</text>
+<text x="357.09999999999997" y="586" fill="#e7f2ff">🎄</text>
+
+
+
+<text x="674.3000000000001" y="586" fill="#e7f2ff">🎅</text>
+<text x="753.6" y="586" fill="#e7f2ff">🍬</text>
+
+<text x="198.5" y="643.3" fill="#e7f2ff">🍬</text>
+
+
+<text x="436.4" y="643.3" fill="#e7f2ff">🎁</text>
+
+
+<text x="674.3000000000001" y="643.3" fill="#e7f2ff">🎄</text>
+<text x="753.6" y="643.3" fill="#e7f2ff">🌿</text>
+<text x="119.2" y="700.5999999999999" fill="#e7f2ff">🎅</text>
+
+<text x="277.8" y="700.5999999999999" fill="#e7f2ff">🎄</text>
+
+<text x="436.4" y="700.5999999999999" fill="#e7f2ff">🍪</text>
+<text x="515.7" y="700.5999999999999" fill="#e7f2ff">🦌</text>
+
+
+
+</g>
+<rect x="860" y="178" width="378" height="590" rx="20" fill="url(#panel)" stroke="#ffffff25" stroke-width="2"/>
+<text x="892" y="224" fill="#f1f5ff" font-family="system-ui,sans-serif" font-size="23" font-weight="750">Choose your world</text>
+<text x="892" y="254" fill="#aab8d0" font-family="system-ui,sans-serif" font-size="14">Browse categories and themes</text>
+<text x="892" y="298" fill="#8de5bd" font-family="system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="1">CATEGORIES</text>
+<text x="1085" y="298" fill="#8de5bd" font-family="system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="1">THEMES</text>
+<g font-family="system-ui,sans-serif" font-size="14">
+<rect x="890" y="315" width="180" height="36" rx="7" fill="#21483f" stroke="#8de5bd"/><text x="902" y="338" fill="#f1fff8">Holidays & seasons</text>
+<rect x="890" y="358" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="381" fill="#c7d4e5">Trains & railways</text>
+<rect x="890" y="401" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="424" fill="#c7d4e5">Vehicles</text>
+<rect x="890" y="444" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="467" fill="#c7d4e5">Nature</text>
+<rect x="890" y="487" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="510" fill="#c7d4e5">Hobbies</text>
+<rect x="890" y="530" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="553" fill="#c7d4e5">Technology</text>
+<rect x="890" y="573" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="596" fill="#c7d4e5">Arts & culture</text>
+<rect x="890" y="616" width="180" height="36" rx="7" fill="#ffffff08" stroke="#ffffff12"/><text x="902" y="639" fill="#c7d4e5">Science</text>
+<rect x="1082" y="315" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="334" fill="#c7d4e5" font-size="12">New Year</text>
+<rect x="1082" y="349" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="368" fill="#c7d4e5" font-size="12">Imbolc</text>
+<rect x="1082" y="383" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="402" fill="#c7d4e5" font-size="12">Ostara</text>
+<rect x="1082" y="417" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="436" fill="#c7d4e5" font-size="12">Beltane</text>
+<rect x="1082" y="451" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="470" fill="#c7d4e5" font-size="12">Litha</text>
+<rect x="1082" y="485" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="504" fill="#c7d4e5" font-size="12">Lughnasadh</text>
+<rect x="1082" y="519" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="538" fill="#c7d4e5" font-size="12">Mabon</text>
+<rect x="1082" y="553" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="572" fill="#c7d4e5" font-size="12">Samhain</text>
+<rect x="1082" y="587" width="130" height="29" rx="6" fill="#21483f" stroke="#8de5bd"/><text x="1091" y="606" fill="#f1fff8" font-size="12">Christmas</text>
+<rect x="1082" y="621" width="130" height="29" rx="6" fill="#ffffff08" stroke="#ffffff12"/><text x="1091" y="640" fill="#c7d4e5" font-size="12">Yule</text>
+</g>
+<text x="892" y="684" fill="#8de5bd" font-family="system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="1">SYMBOL PALETTE</text>
+<g font-family="system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif" font-size="27" text-anchor="middle">
+<rect x="890" y="700" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="917.5" y="730" fill="#fff">🍪</text>
+<rect x="953" y="700" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="980.5" y="730" fill="#fff">⛄</text>
+<rect x="1016" y="700" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="1043.5" y="730" fill="#fff">🎄</text>
+<rect x="1079" y="700" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="1106.5" y="730" fill="#fff">🍬</text>
+<rect x="1142" y="700" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="1169.5" y="730" fill="#fff">🎁</text>
+<rect x="890" y="746" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="917.5" y="776" fill="#fff">🌿</text>
+<rect x="953" y="746" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="980.5" y="776" fill="#fff">🎅</text>
+<rect x="1016" y="746" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="1043.5" y="776" fill="#fff">🦌</text>
+<rect x="1079" y="746" width="55" height="40" rx="7" fill="#20324a" stroke="#ffffff20"/><text x="1106.5" y="776" fill="#fff">❄️</text>
+</g>
+</svg>
