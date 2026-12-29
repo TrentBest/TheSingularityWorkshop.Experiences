@@ -7,7 +7,7 @@ const site = resolve("docs/site");
 const article = readFileSync(resolve(site, "holiday-sudoku.html"), "utf8");
 const puzzle = readFileSync(resolve(site, "sudoku/index.html"), "utf8");
 
-test("Holiday Sudoku introduction is short, signed, and points to the permanent Sudoku destination", () => {
+test("Sudoku introduction is short, signed, and points to the permanent Sudoku destination", () => {
   assert.match(article, /<span class="signature">Trent Best<\/span>/);
   assert.match(article, /Nine symbols\.<br><span>One living pattern\.<\/span>/);
   assert.match(article, /A seasonal moment, a board full of possibility, and one satisfying move at a time\./);
@@ -15,7 +15,7 @@ test("Holiday Sudoku introduction is short, signed, and points to the permanent 
   assert.doesNotMatch(article, /<script\b|<canvas\b|WebGL|Three\.js/i);
 });
 
-test("Holiday Sudoku introduction presents three authored SVG clutch moments", () => {
+test("Sudoku introduction presents three authored SVG clutch moments", () => {
   for (const asset of ["holiday-sudoku-place.svg", "holiday-sudoku-holidays.svg", "holiday-sudoku-pulse.svg"]) {
     assert.match(article, new RegExp('src="\\.\\/' + asset + '"'));
     const svg = readFileSync(resolve(site, asset), "utf8");
