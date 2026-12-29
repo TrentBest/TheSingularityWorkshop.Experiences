@@ -26,7 +26,12 @@ test("three physical tables are assigned to geographic corridor regions in route
     "freight-yard", "intermediate-scenic", "home-compact",
   ]);
   assert.equal(assignments[1].terrainTileId, "donner-summit-3dep-dem");
-  assert.ok(assignments.every(item => item.sceneBindingStatus === "planned-not-yet-bound"));
+  assert.ok(assignments.every(item =>
+    item.sceneBindingStatus.startsWith("table-instance-bound-to-compressed-geographic-reference-ribbon;")
+  ));
+  assert.ok(assignments.every(item =>
+    item.sceneBindingStatus.includes("rail-profile-clearance-and-operating-geometry-unverified")
+  ));
 });
 
 test("duplicate physical table assignments are rejected", () => {
@@ -37,7 +42,7 @@ test("duplicate physical table assignments are rejected", () => {
 
 test("table route measures cannot exceed the compiled geographic segment", () => {
   const malformed = structuredClone(plan);
-  malformed.tableAssignments[2].routeMeasureEndKm = 300;
+  malformed.tableAssignments[2].routeMeasureEndKm = 1200;
   assert.throws(() => validateGeographicCorridorPlan(malformed), /exceeds/);
 });
 
@@ -50,7 +55,6 @@ test("route evidence rejects disconnected edge/node counts and distant endpoint 
   assert.throws(() => validateGeographicCorridorPlan(distant), /snap exceeds/);
 });
 
- 
 test("table assignment must reference a known geographic route segment", () => {
   const malformed = structuredClone(plan);
   malformed.tableAssignments[0].segmentId = "unknown-segment";
