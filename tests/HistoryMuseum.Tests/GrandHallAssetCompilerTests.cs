@@ -35,6 +35,7 @@ public sealed class GrandHallAssetCompilerTests
             Assert.Equal(-0.5, asset.Geometry.Vertices.Min(vertex => vertex.YMetres));
             Assert.Equal(0.5, asset.Geometry.Vertices.Max(vertex => vertex.YMetres));
             Assert.Equal(GrandHallAssetCompiler.MaterialSchema, asset.Material.Schema);
+            Assert.Equal("sRGB", asset.Material.ColorSpace);
             Assert.Equal("procedural-blockout", asset.Material.EvidenceClass);
             Assert.Equal(64, asset.ContentDigest.Length);
         }
@@ -72,7 +73,7 @@ public sealed class GrandHallAssetCompilerTests
         profiles = GrandHallAssetCompiler.CreateBlockoutProfiles().ToDictionary(
             pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         profiles.Add("history-museum.material.unused", new GrandHallAssetMaterialProfile(
-            "history-museum.material.unused", "history-museum.asset-material.unused", 1, 0xFFFFFFFF, 0, 1));
+            "history-museum.material.unused", "history-museum.asset-material.unused", 1, 0xFFFFFFFF, "sRGB", 0, 1));
         Assert.Throws<InvalidOperationException>(() => GrandHallAssetCompiler.Compile(layout, profiles));
     }
 
