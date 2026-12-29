@@ -30,6 +30,10 @@ public sealed class GrandHallAssetCompilerTests
             Assert.Equal("procedural-blockout", asset.Geometry.EvidenceClass);
             Assert.Equal(8, asset.Geometry.Vertices.Count);
             Assert.Equal(36, asset.Geometry.Indices.Count);
+            Assert.Equal(-0.5, asset.Geometry.Vertices.Min(vertex => vertex.XMetres));
+            Assert.Equal(0.5, asset.Geometry.Vertices.Max(vertex => vertex.XMetres));
+            Assert.Equal(-0.5, asset.Geometry.Vertices.Min(vertex => vertex.YMetres));
+            Assert.Equal(0.5, asset.Geometry.Vertices.Max(vertex => vertex.YMetres));
             Assert.Equal(GrandHallAssetCompiler.MaterialSchema, asset.Material.Schema);
             Assert.Equal("procedural-blockout", asset.Material.EvidenceClass);
             Assert.Equal(64, asset.ContentDigest.Length);
