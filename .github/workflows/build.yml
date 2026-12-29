@@ -561,6 +561,13 @@ jobs:
         with:
           path: Experiences
 
+      - name: Checkout FSM_API development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: FSM_API
+
       - name: Checkout MicroBundleDomain source
         uses: actions/checkout@v7
         with:
@@ -609,6 +616,13 @@ jobs:
         uses: actions/checkout@v7
         with:
           path: Experiences
+
+      - name: Checkout FSM_API development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: FSM_API
 
       - name: Checkout MicroBundleDomain source
         uses: actions/checkout@v7
