@@ -15,4 +15,8 @@
     <RepositoryUrl>https://github.com/TrentBest/TheSingularityWorkshop.Experiences</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../experiences/LogicPuzzles/seasonal-skins.json"
+                      LogicalName="TheSingularityWorkshop.Experiences.LogicPuzzles.seasonal-skins.json" />
+  </ItemGroup>
 </Project>
