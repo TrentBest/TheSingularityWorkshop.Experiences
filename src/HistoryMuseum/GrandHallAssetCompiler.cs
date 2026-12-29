@@ -24,6 +24,8 @@ public sealed record GrandHallAssetMaterialProfile(
         MuseumGuiSurfaceDefinition.RequireIdentity(MaterialIdentity, "Grand Hall material identity");
         if (Revision == 0)
             throw new InvalidOperationException($"Material '{MaterialIdentity}' must have a positive revision.");
+        if (!string.Equals(ColorSpace, "sRGB", StringComparison.Ordinal))
+            throw new InvalidOperationException($"Material '{MaterialIdentity}' must declare the supported sRGB color space.");
         if (!double.IsFinite(Metallic) || Metallic is < 0 or > 1 ||
             !double.IsFinite(Roughness) || Roughness is < 0 or > 1)
             throw new InvalidOperationException($"Material '{MaterialIdentity}' has invalid metallic/roughness parameters.");
@@ -38,6 +40,7 @@ public sealed record GrandHallMaterialPayload(
     string MaterialIdentity,
     ulong Revision,
     uint BaseColorRgba,
+    string ColorSpace,
     double Metallic,
     double Roughness,
     string EvidenceClass);
@@ -174,7 +177,7 @@ public static class GrandHallAssetCompiler
 
     private static GrandHallAssetMaterialProfile Profile(
         string contentKey, string materialIdentity, uint color, double metallic, double roughness) =>
-        new(contentKey, materialIdentity, Revision: 1, color, metallic, roughness);
+        new(contentKey, materialIdentity, Revision: 1, color, ColorSpace: "sRGB", metallic, roughness);
 
     private static GrandHallMeshPayload CreateBoxMesh()
     {
