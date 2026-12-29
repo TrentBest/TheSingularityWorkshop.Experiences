@@ -23,6 +23,8 @@
   <ItemGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' != ''">
     <ProjectReference Include="$(WorkshopPhysicsProject)" />
     <Compile Include="$(WorkshopPhysicsProvenanceFile)" />
+    <!-- The PhysicsIntegration project owns these sources; do not compile linked copies into the browser host. -->
+    <Compile Remove="../ModelRailway.PhysicsIntegration/**/*.cs" />
     <ProjectReference Include="../ModelRailway.PhysicsIntegration/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.csproj"
                       AdditionalProperties="WorkshopUsePhysicsRepositorySource=true;WorkshopPhysicsRoot=$(WorkshopPhysicsRoot)" />
     <ProjectReference Include="../ModelRailway.VisualizeIntegration/TheSingularityWorkshop.Experiences.ModelRailway.VisualizeIntegration.csproj"
