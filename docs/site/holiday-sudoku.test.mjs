@@ -49,7 +49,7 @@ test("Sudoku keeps its board primary and moves technical detail behind links", (
   assert.ok(puzzle.includes('id="themeCategories"'));
   assert.ok(puzzle.includes('id="themeChoices"'));
   assert.ok(!puzzle.includes("skinSelect"));
-  assert.ok(puzzle.indexOf("const recommendedOpeningSkin") < puzzle.indexOf("skins[recommendedOpeningSkin]"));
+  assert.ok(puzzle.indexOf("skin=recommendedOpeningSkin") < puzzle.indexOf("applySkin();", puzzle.indexOf("skin=recommendedOpeningSkin")));
   for (const observance of ["Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon","Samhain","Yule"]) assert.ok(puzzle.includes('name:"'+observance+'"'));
   assert.ok(puzzle.includes('tradition:"pagan"'));
   assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\(skins\)/);
