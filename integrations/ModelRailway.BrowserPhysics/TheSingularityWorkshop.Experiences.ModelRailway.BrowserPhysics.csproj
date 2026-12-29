@@ -22,7 +22,6 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopUsePhysicsRepositorySource)' == 'true' and '$(WorkshopPhysicsProject)' != ''">
     <ProjectReference Include="$(WorkshopPhysicsProject)" />
-    <Compile Include="../ModelRailway.PhysicsIntegration/ModelRailwayPhysicsObservationFactory.cs" Link="ModelRailwayPhysicsObservationFactory.cs" />
     <Compile Include="$(WorkshopPhysicsProvenanceFile)" />
     <ProjectReference Include="../ModelRailway.PhysicsIntegration/TheSingularityWorkshop.Experiences.ModelRailway.PhysicsIntegration.csproj"
                       AdditionalProperties="WorkshopUsePhysicsRepositorySource=true;WorkshopPhysicsRoot=$(WorkshopPhysicsRoot)" />
