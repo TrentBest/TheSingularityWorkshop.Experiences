@@ -6,20 +6,20 @@ This project compiles the Physics repository's `HoElectricTrainStepper` and the 
 
 - Physics owns the equations and authoritative longitudinal train state.
 - Experiences owns the revision-bound, immutable observation envelope and invokes Physics exactly once per accepted browser step.
-- The browser supplies bounded controller intent (throttle, brake, direction), fixed timestep, and authored route conditions; it cannot submit speed, position, or route distance.
+- The browser supplies bounded controller intent (throttle, brake, direction), authored supply voltage/current limit, local grade, and fixed timestep; it cannot submit speed, position, or route distance.
 - Each reset creates a new runtime session. Each observation binds the stable Experience/layout identity, monotonically increasing observation revision, UTC timestamp, previous exact Physics state, and full Physics source commit SHA.
 - The Pages workflow captures the checked-out Physics commit with `git rev-parse HEAD`, validates the full 40-character SHA, and passes it as `WorkshopPhysicsSourceRevision`. The browser build fails closed when this provenance is missing or malformed; the mutable branch name is never stored as source identity.
 - The renderer samples the authored closed track from Physics-integrated route distance. It may wrap distance for presentation only; it does not calculate speed, assign position, wrap the Physics observation, or infer traction.
 - The player receives the actual Physics observation fields, including force, adhesion, slip, energy, parameter maturity, and session/revision provenance.
 
-The browser runtime uses the same explicitly illustrative HO profile and electrical envelope as the deterministic showcase trace: 12 V supply, 0.5 A current limit, 0.35 kg locomotive, 4 mm driven-wheel radius, and two passive cars. These are authored demonstration inputs, not manufacturer specifications or measured calibration.
+The browser runtime defaults to the explicitly illustrative HO electrical envelope used by the deterministic showcase trace: 12 V supply and 0.5 A current limit. The controller's supply settings are forwarded to Physics on every step, so a host may author a different validated envelope. 0.35 kg locomotive, 4 mm driven-wheel radius, and two passive cars. These are authored demonstration inputs, not manufacturer specifications or measured calibration.
 
 ## Browser API
 
 - `ModelRailwayPhysicsRuntime.Reset()` restores the initial state and begins a new session lineage.
 - `ModelRailwayPhysicsRuntime.GetState()` returns the current Physics-owned longitudinal state as JSON.
 - `ModelRailwayPhysicsRuntime.GetObservation()` returns the last immutable Experience observation, or null before the first step.
-- `ModelRailwayPhysicsRuntime.Advance(throttle, brakeForceNewtons, direction, gradeRadians, deltaTimeSeconds)` invokes the observation factory exactly once, which invokes one Physics step and returns a provenance-bound browser envelope.
+- `ModelRailwayPhysicsRuntime.Advance(throttle, brakeForceNewtons, direction, supplyVoltageVolts, supplyCurrentLimitAmperes, gradeRadians, deltaTimeSeconds)` invokes the observation factory exactly once, which invokes one Physics step and returns a provenance-bound browser envelope.
 
 The JS adapter uses a fixed-step accumulator at 60 Hz. Stop and reversal commands apply braking through Physics; they do not set speed to zero or flip its sign. The route distance remains unwrapped in the Physics state. Only the presentation sampler wraps it around the authored closed route.
 
