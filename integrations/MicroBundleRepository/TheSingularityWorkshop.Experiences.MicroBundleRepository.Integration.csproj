@@ -11,7 +11,7 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopUseRepositorySources)' == 'true'">
     <ProjectReference Include="../../src/Contracts/TheSingularityWorkshop.Experiences.Contracts.csproj" />
-    <ProjectReference Include="../../TheSingularityWorkshop.MicroBundleRepository/src/Core/TheSingularityWorkshop.MicroBundleRepository.Core/TheSingularityWorkshop.MicroBundleRepository.Core.csproj" />
-    <ProjectReference Include="../../TheSingularityWorkshop.MicroBundleRepository/src/Local/TheSingularityWorkshop.MicroBundleRepository.Local/TheSingularityWorkshop.MicroBundleRepository.Local.csproj" />
+    <ProjectReference Include="../../../TheSingularityWorkshop.MicroBundleRepository/src/Core/TheSingularityWorkshop.MicroBundleRepository.Core/TheSingularityWorkshop.MicroBundleRepository.Core.csproj" />
+    <ProjectReference Include="../../../TheSingularityWorkshop.MicroBundleRepository/src/Local/TheSingularityWorkshop.MicroBundleRepository.Local/TheSingularityWorkshop.MicroBundleRepository.Local.csproj" />
   </ItemGroup>
 </Project>
