@@ -12,7 +12,7 @@ This project compiles the Physics repository's `HoElectricTrainStepper` and the 
 - The renderer samples the authored closed track from Physics-integrated route distance. It may wrap distance for presentation only; it does not calculate speed, assign position, wrap the Physics observation, or infer traction.
 - The player receives the actual Physics observation fields, including force, adhesion, slip, energy, parameter maturity, and session/revision provenance.
 
-The browser runtime defaults to the explicitly illustrative HO electrical envelope used by the deterministic showcase trace: 12 V supply and 0.5 A current limit. The controller's supply settings are forwarded to Physics on every step, so a host may author a different validated envelope. 0.35 kg locomotive, 4 mm driven-wheel radius, and two passive cars. These are authored demonstration inputs, not manufacturer specifications or measured calibration.
+The browser runtime defaults to the explicitly illustrative HO electrical envelope used by the deterministic showcase trace: 12 V supply and 0.5 A current limit. The controller forwards its configured supply voltage and current limit to Physics on every step, allowing the host to author a different envelope within the Physics validation limits. The demonstration profile uses a 0.35 kg locomotive, 4 mm driven-wheel radius, and two passive cars. These are authored inputs, not manufacturer specifications or measured calibration.
 
 ## Browser API
 
