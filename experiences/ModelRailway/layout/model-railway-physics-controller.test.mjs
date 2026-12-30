@@ -35,8 +35,8 @@ function createFakePhysicsApi() {
     },
     GetState() { return JSON.stringify(state); },
     GetObservation() { return JSON.stringify(lastObservation); },
-    Advance(throttle, brake, direction, grade, delta) {
-      commands.push({ throttle, brake, direction, grade, delta });
+    Advance(throttle, brake, direction, supplyVoltage, supplyCurrentLimit, grade, delta) {
+      commands.push({ throttle, brake, direction, supplyVoltage, supplyCurrentLimit, grade, delta });
       const priorSpeed = state.speedMetresPerSecond;
       const reversing = direction !== 0 && priorSpeed !== 0 && Math.sign(priorSpeed) !== direction;
       let speed = priorSpeed;
@@ -87,7 +87,9 @@ function createFakePhysicsApi() {
 
 test("fixed-step commands are sent to the Physics API and its distance drives render poses", async () => {
   const physicsApi = createFakePhysicsApi();
-  const controller = await createPhysicsTrainController({ route, physicsApi });
+  const controller = await createPhysicsTrainController({
+    route, physicsApi, supplyVoltageVolts: 9, supplyCurrentLimitAmperes: 0.35
+  });
   controller.start();
   controller.setThrottle(0.5);
   const state = controller.advance(0.05);
@@ -95,7 +97,10 @@ test("fixed-step commands are sent to the Physics API and its distance drives re
   assert.ok(state.distanceMetres > 0);
   assert.ok(state.vehicles[0].pose.position.x > 0);
   assert.equal(physicsApi.commands.length, 3);
-  assert.ok(physicsApi.commands.every(command => command.throttle === 0.5 && command.direction === 1));
+  assert.ok(physicsApi.commands.every(command =>
+    command.throttle === 0.5 && command.direction === 1
+    && command.supplyVoltage === 9 && command.supplyCurrentLimit === 0.35
+  ));
   assert.equal(state.physics.parameterSetId, "test-physics-profile");
   const observation = controller.getObservation();
   assert.equal(observation.schema, "singularity.model-railway-physics-observation.v1");
