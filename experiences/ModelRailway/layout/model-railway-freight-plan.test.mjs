@@ -36,6 +36,12 @@ test("route-derived freight plan drives a complete timber pickup and delivery", 
   assert.deepEqual(session.advance(0).arrivals, []);
   const pickup = session.advance(plan.routeLengthMetres * 0.25).arrivals[0];
   assert.equal(pickup.locationId, "timber-mill");
+  session.moveCar({
+    arrivalEventId: pickup.eventId,
+    eventId: "manifest-train:flatcar-arrival:timber-mill",
+    carId: plan.transfer.carId,
+    fromLocationId: "departure-yard"
+  });
   const loaded = session.load({
     arrivalEventId: pickup.eventId,
     eventId: "manifest-train:lumber-load:1",
@@ -45,6 +51,12 @@ test("route-derived freight plan drives a complete timber pickup and delivery", 
   session.depart(pickup.eventId);
   const delivery = session.advance(plan.routeLengthMetres * 0.7).arrivals[0];
   assert.equal(delivery.locationId, "building-supply");
+  session.moveCar({
+    arrivalEventId: delivery.eventId,
+    eventId: "manifest-train:flatcar-arrival:building-supply",
+    carId: plan.transfer.carId,
+    fromLocationId: "timber-mill"
+  });
   const unloaded = session.unload({
     arrivalEventId: delivery.eventId,
     eventId: "manifest-train:lumber-unload:2",
