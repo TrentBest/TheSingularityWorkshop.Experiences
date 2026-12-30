@@ -3,8 +3,8 @@ import { createRailwayFreightOperations } from "./model-railway-freight-operatio
 
 /**
  * Joins Physics-distance stop events to the existing freight inventory contract.
- * This is a deterministic operating-session domain adapter: it does not own train
- * motion, infer physical sidings, or render cargo. The host supplies authored stops.
+ * Physics owns train motion; the host confirms a car's physical arrival before
+ * calling moveCar. This adapter never teleports every car to a newly crossed stop.
  */
 export function createRailwayFreightSession({
   routeLengthMetres,
@@ -37,46 +37,37 @@ export function createRailwayFreightSession({
 
   function advance(physicsDistanceMetres) {
     const arrivals = dispatcher.advance(physicsDistanceMetres);
-    for (const arrival of arrivals) {
-      const state = freight.getState();
-      for (const car of state.cars) {
-        if (car.locationId === arrival.locationId) continue;
-        freight.moveCar({
-          eventId: arrival.eventId + ":car:" + car.carId,
-          carId: car.carId,
-          fromLocationId: car.locationId,
-          toLocationId: arrival.locationId
-        });
-      }
+    return Object.freeze({ arrivals, state: getState() });
+  }
+
+  /**
+   * Records a car's arrival only after the host has confirmed its physical
+   * movement with the train to the active stop. The caller supplies the
+   * previously recorded location so stale or duplicate movement fails closed.
+   */
+  function moveCar({ arrivalEventId, eventId, carId, fromLocationId }) {
+    const visit = activeVisit(arrivalEventId);
+    if (typeof eventId !== "string" || !eventId.trim()) {
+      throw new TypeError("A stable freight movement event ID is required.");
     }
-    return Object.freeze({
-      arrivals,
-      state: getState()
+    return freight.moveCar({
+      eventId,
+      carId,
+      fromLocationId,
+      toLocationId: visit.locationId
     });
   }
 
   function load({ arrivalEventId, eventId, carId, cargoType, quantity }) {
     const visit = activeVisit(arrivalEventId);
     if (typeof eventId !== "string" || !eventId.trim()) throw new TypeError("A stable freight transfer event ID is required.");
-    return freight.load({
-      eventId,
-      carId,
-      locationId: visit.locationId,
-      cargoType,
-      quantity
-    });
+    return freight.load({ eventId, carId, locationId: visit.locationId, cargoType, quantity });
   }
 
   function unload({ arrivalEventId, eventId, carId, cargoType, quantity }) {
     const visit = activeVisit(arrivalEventId);
     if (typeof eventId !== "string" || !eventId.trim()) throw new TypeError("A stable freight transfer event ID is required.");
-    return freight.unload({
-      eventId,
-      carId,
-      locationId: visit.locationId,
-      cargoType,
-      quantity
-    });
+    return freight.unload({ eventId, carId, locationId: visit.locationId, cargoType, quantity });
   }
 
   function depart(arrivalEventId) {
@@ -93,5 +84,5 @@ export function createRailwayFreightSession({
     });
   }
 
-  return Object.freeze({ advance, load, unload, depart, getState });
+  return Object.freeze({ advance, moveCar, load, unload, depart, getState });
 }
