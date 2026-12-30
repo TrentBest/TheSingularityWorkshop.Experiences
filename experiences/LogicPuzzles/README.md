@@ -2,7 +2,7 @@
 
 **A living collection of puzzles that teaches players to see structure.**
 
-Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**: a playable 9×9 board using nine stable semantic symbol identities, seasonal symbol packs, and synchronized group emphasis.
+Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**, a themed 9×9 player hosted by WebPage and backed by the Experiences C# domain. Nine stable semantic symbol identities can be mapped to seasonal symbol packs; synchronized semantic-group emphasis is defined and tested in the optional FSM_API adapter but is not yet connected to the live player.
 
 ## Try it
 
