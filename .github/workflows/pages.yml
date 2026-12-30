@@ -410,16 +410,15 @@ jobs:
               raise SystemExit("Experiences Observatory must define exactly five opening beats.")
           sudoku = (root / "sudoku/index.html").read_text(encoding="utf-8")
           required_sudoku_markers = [
-              'id="board"',
-              'id="keypad"',
-              'id="themeCategories"',
-              'id="themeChoices"',
-              'const recommendedOpeningSkin=recommendSkin(skins)',
-              'seasonal-calendar.mjs',
+              'http-equiv="refresh"',
+              'url=./play/',
+              'Open the C# domain-backed Sudoku experience',
           ]
           for marker in required_sudoku_markers:
               if marker not in sudoku:
                   raise SystemExit(f"Sudoku game is missing required play behavior: {marker}")
+          if "<script" in sudoku.lower():
+              raise SystemExit("Sudoku handoff must not contain a parallel JavaScript game implementation.")
           if any(marker in sudoku for marker in ["Behind the puzzle", "Explore the puzzle logic", "Read the deduction engine"]):
               raise SystemExit("Sudoku game must keep technology promotion outside the play surface.")
           landing = (root / "sudoku/landing.html").read_text(encoding="utf-8")
