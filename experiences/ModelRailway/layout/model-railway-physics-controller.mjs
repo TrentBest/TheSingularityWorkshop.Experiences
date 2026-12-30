@@ -227,6 +227,8 @@ export async function createPhysicsTrainController({
           throttle,
           brakeForceNewtons,
           direction,
+          supplyVoltageVolts,
+          supplyCurrentLimitAmperes,
           gradeRadians,
           fixedStepSeconds
         ));
