@@ -107,6 +107,8 @@ public static partial class ModelRailwayPhysicsRuntime
         double throttle,
         double brakeForceNewtons,
         int direction,
+        double supplyVoltageVolts,
+        double supplyCurrentLimitAmperes,
         double gradeRadians,
         double deltaTimeSeconds)
     {
@@ -116,8 +118,8 @@ public static partial class ModelRailwayPhysicsRuntime
             observedAtUtc, WorkshopPhysicsBuildProvenance.SourceRevision,
             Locomotive, Consist, _state,
             new HoElectricTrainStepper.ControllerCommand(throttle, brakeForceNewtons, direction),
-            supplyVoltageVolts: 12d,
-            supplyCurrentLimitAmperes: 0.5d,
+            supplyVoltageVolts: supplyVoltageVolts,
+            supplyCurrentLimitAmperes: supplyCurrentLimitAmperes,
             localGradeRadians: gradeRadians,
             deltaTimeSeconds: deltaTimeSeconds,
             previousObservation: _previousObservation);
