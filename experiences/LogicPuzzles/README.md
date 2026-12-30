@@ -22,7 +22,9 @@ The prototype includes:
 - A deterministic cycle through the nine symbol identities. Every cell containing the active symbol receives a synchronized breathing border for 1.5 seconds.
 - Pause, manual next-group, visibility suspension, and reduced-motion behavior.
 
-The browser is the first playable manifestation. Its reasoning panel links directly to the current C# deduction implementation and its tests on the development branch; the page explicitly says that the browser is not yet connected to that engine. A renderer-independent C# domain now lives in [src/LogicPuzzles](../../src/LogicPuzzles/README.md), with a deterministic variant generator, bounded solution counter, player-entry rules, live row/column/region candidate calculation, player-owned pencil marks, conflict detection, and a pure semantic-group frame projector. The core C# domain remains independent of runtime packages. An optional adapter now drives its semantic-group frame contract through FSM_API's integer-backed nine-state cycle; the host supplies measured elapsed time and owns processing-group ticks, while the adapter creates no timer or scheduler. FSM_Execution remains outside this per-frame state-machine path because it owns higher-level workflows, not FSM primitives. The browser cycle still uses its local presentation driver and is not yet connected to the C# adapter. The projects are not yet MicroBundles.
+The current playable browser manifestation is hosted by WebPage at the [domain-backed Holiday Sudoku player](https://trentbest.github.io/WebPage/experiences/observatory/sudoku/play/). Its thin host service consumes this C# domain directly: it projects immutable board snapshots, asks the domain for legal candidates and conflicts, applies entry/erase/reset/new-seed operations, and keeps player-authored pencil marks in `SudokuPencilMarks`. It does not calculate Sudoku constraints or maintain a second board. The companion [Sudoku Domain Lab](https://trentbest.github.io/WebPage/experiences/observatory/sudoku/domain/) previews explainable deductions and applies one supported step only when requested. The Experiences-owned [Sudoku entry page](../../docs/site/sudoku/index.html) is a small handoff to the WebPage player; it is not a second browser game.
+
+The core C# domain remains independent of runtime packages. The optional FSM_API adapter drives the semantic-group frame contract through an integer-backed nine-state cycle; the host supplies measured elapsed time and owns processing-group ticks, while the adapter creates no timer or scheduler. FSM_Execution remains outside this per-frame state-machine path because it owns higher-level workflows, not FSM primitives. The adapter is covered by its own integration tests but is not yet consumed by the WebPage player or Domain Lab. The C# projects are not yet MicroBundles.
 
 The C# domain now distinguishes three concepts:
 - **Legal candidates** are recomputed from the current board's row, column, and region; filled cells have none.
@@ -30,7 +32,7 @@ The C# domain now distinguishes three concepts:
 - **Solver deductions** now have an initial C# capability: `SudokuDeductionEngine.FindNextDeduction` returns the next naked single, or (if none exists) the first hidden single in deterministic row/column/box and symbol order. Results include the technique, target cell, symbol, pre-placement candidate set, and supporting unit for hidden singles. The engine is non-mutating; `null` means no supported single was found, not that the puzzle is unsolvable. It is not yet a complete solver. A separate `SudokuDeductionSession` now previews without mutation, applies exactly one supported deduction only when explicitly requested, and records the explanation with immutable before/after board snapshots; reset restores the givens and clears that history. Tests exercise naked-single application, no-op behavior when no supported single exists, and reset.
 - **Applied solver-step history** is now recorded by the C# deduction session. Player-facing hint policy remains unimplemented and must be derived from explainable solver steps, not conflated with player notes or legal-candidate calculation.
 
-Persistent notes are currently a C# domain capability only; the browser has not yet been wired to this model. Player-facing hint policy, difficulty metadata, and broader multi-step solving techniques remain future work.
+Player pencil marks are integrated into the WebPage player through the host service and remain separate from derived legal candidates. The WebPage player does not yet consume the optional FSM_API semantic-group adapter. Player-facing hint policy, difficulty metadata, and broader multi-step solving techniques remain future work.
 
 ## Sudoku: nine living symbols
 
@@ -52,25 +54,25 @@ Symbols remain distinguishable by shape and accessible text, not colour alone.
 
 ## Group animation: teach the eye
 
-The first motion implementation uses the simplest useful cue: **the borders of every cell containing the active symbol breathe together**.
+The domain and optional FSM_API adapter now define and test a synchronized semantic-group cycle:
 
 - There are nine semantic groups, one per stable symbol identity.
-- Group membership is derived from the current visible cell values.
-- The cycle is deterministic; one group is emphasized for 1.5 seconds before advancing.
-- The effect is emphasis only. It does not reveal the solution or mutate values, candidates, score, or puzzle validity.
-- The player can pause the cycle or advance manually.
-- Reduced-motion settings replace the breathing animation with a static outline cue.
+- Group membership is derived from the latest immutable board snapshot.
+- The default frame duration is 1.5 seconds; each frame identifies one symbol and all matching cells.
+- The pure domain projection does not animate, schedule, or mutate puzzle state.
+- The FSM_API adapter maps the cycle to nine integer-backed states. The host supplies elapsed time and ticks the established processing group; the adapter creates no timer.
+- The adapter is tested against the real FSM_API runtime, including group ticks, frame membership, duration, sequence wrap, ID collision rejection, and scoped cleanup.
 
-This is deliberately a first gesture primitive, not the full gesture system. A future gesture model should describe a sequence of poses, the transition between poses, timing, and interpolation separately. The discrete pose/transition model should be deterministic and testable; the renderer should only visualize it.
+**Integration status:** the WebPage player and Domain Lab do not yet consume this adapter, so synchronized group emphasis is a tested domain/runtime contract, not a claim about the current live player. Renderer interpolation, pause/resume, visibility suspension, and reduced-motion presentation remain host/presentation work. Do not add a competing scheduler.
 
-The same semantic grouping mechanism can later support rows, columns, regions, clue categories, relationships, and other meaningful equivalence classes. Do not create a competing scheduler: use the repository's established update/execution contracts when the C# integration is added.
+This is deliberately not the complete pose-to-pose gesture system. Future gesture work can define named poses and legal transitions as discrete states, with timing and interpolation kept separate.
 
+The same semantic grouping mechanism can later support rows, columns, regions, clue categories, relationships, and other meaningful equivalence classes.
 ## Seasonal skins
 
-The catalogue is data, not separate puzzle implementations. Include evergreen/classic and holiday packs across the year: New Year, Valentine's Day, St Patrick's Day, spring/Easter where appropriate, summer, Halloween, Thanksgiving, Christmas/winter, and the Wheel of the Year.
+The theme catalogue is data, not separate puzzle implementations. It includes seasonal and evergreen symbol packs, with the Wheel of the Year represented alongside other holiday and interest categories. A skin maps stable symbol identities to artwork; it never changes puzzle values, candidate legality, or validation.
 
-The default recommendation is the nearest upcoming holiday using the browser's local calendar. The selector displays the next occurrence date for each holiday skin; Evergreen is explicitly year-round. Players can override the recommendation. The selected skin is pinned to the active game; changing the calendar later does not silently reskin it. The calendar calculations are presentation policy isolated from Sudoku rules and covered by `seasonal-calendar.test.mjs`.
-
+The Experiences static-site calendar module at `docs/site/sudoku/seasonal-calendar.mjs` has tests for upcoming-date rollover, local-calendar selection, Thanksgiving, Evergreen, and unknown skin identities. The current WebPage player exposes theme-category and theme selectors, but its initial selection currently follows catalogue order rather than applying the nearest-upcoming-holiday recommendation. Connecting the tested calendar recommendation to the domain-backed player, displaying the selected occurrence date, and pinning the chosen skin for the active game remain follow-up work. Calendar policy belongs to the host/presentation boundary, not the Sudoku constraint engine.
 ## Logic-grid mysteries and StoryBuilder
 
 Experiences owns puzzle dimensions, entities, constraints, solver, uniqueness check, player elimination state, validation, and playable manifestation.
