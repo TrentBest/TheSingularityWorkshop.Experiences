@@ -38,27 +38,18 @@ test("the pulse illustration includes a repeating highlight", () => {
   assert.doesNotMatch(placement, /<animate\b/);
 });
 
-test("Sudoku keeps its board primary and moves technical detail behind links", () => {
-  assert.match(puzzle, /id="board"/);
-  assert.match(puzzle, /id="keypad"/);
-  assert.doesNotMatch(puzzle, /Behind the puzzle|Explore the puzzle logic|Read the deduction engine|See the tests/);
+test("Experiences Sudoku handoff points to the WebPage C# player", () => {
   assert.ok(puzzle.includes("<title>Sudoku"));
   assert.ok(puzzle.includes("<h1>Sudoku</h1>"));
-  assert.ok(puzzle.includes('skin="christmas"'));
-  assert.ok(puzzle.includes('skin="christmas";'));
-  assert.ok(puzzle.includes('id="themeCategories"'));
-  assert.ok(puzzle.includes('id="themeChoices"'));
-  assert.ok(!puzzle.includes("skinSelect"));
-  assert.ok(puzzle.indexOf("skin=recommendedOpeningSkin") < puzzle.indexOf("applySkin();", puzzle.indexOf("skin=recommendedOpeningSkin")));
-  for (const observance of ["Imbolc","Ostara","Beltane","Litha","Lughnasadh","Mabon","Samhain","Yule"]) assert.ok(puzzle.includes('name:"'+observance+'"'));
-  assert.ok(puzzle.includes('tradition:"pagan"'));
-  assert.match(puzzle, /const recommendedOpeningSkin=recommendSkin\(skins\)/);
+  assert.match(puzzle, /url=\.\/play\//);
+  assert.match(puzzle, /href="\.\/play\/">Enter the C# Sudoku experience/);
+  assert.match(puzzle, /C# Sudoku domain and Blazor host/);
+  assert.doesNotMatch(puzzle, /id="board"|id="keypad"|id="themeCategories"|id="themeChoices"/);
   const landing = readFileSync(resolve(site, "sudoku/landing.html"), "utf8");
   assert.match(landing, /Enter Sudoku/);
   assert.match(landing, /Find out how it was built/);
   assert.match(landing, /Explore the puzzle logic/);
-  assert.match(puzzle, /href="\.\/landing\.html">← Sudoku home/);
-  assert.doesNotMatch(puzzle, /The reasoning behind the grid|The active symbol is a semantic group|The Experiences C# domain keeps legal candidates/);
+  assert.match(landing, /href="\.\/index\.html"/);
 });
 
 test("visitor destinations and SVG assets resolve inside the Pages artifact", () => {
@@ -79,6 +70,6 @@ test("Observatory root hands visitors to the canonical Azure front door", () => 
 test("Coder Legion proof article stays short and links directly to the playable game", () => {
   const article = readFileSync(resolve(site, "holiday-sudoku-coder-legion.md"), "utf8");
   assert.match(article, /I built a little Sudoku as a tiny proof/);
-  assert.match(article, /\*\*\[Check it out: play Sudoku\]\(https:\/\/trentbest\.github\.io\/TheSingularityWorkshop\.Experiences\/sudoku\/landing\.html\)\*\*/);
+  assert.match(article, /\*\*\[Check it out: play Sudoku\]\(https:\/\/trentbest\.github\.io\/WebPage\/experiences\/observatory\/sudoku\/play\/\)\*\*/);
   assert.ok(article.trim().split(/\s+/).length < 60);
 });
