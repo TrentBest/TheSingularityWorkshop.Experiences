@@ -20,7 +20,7 @@ function session() {
   });
 }
 
-test("Physics-distance stop crossings drive a complete livestock pickup and delivery", () => {
+test("Physics-distance stop crossings do not teleport freight cars; confirmed car movement enables delivery", () => {
   const operating = session();
   assert.deepEqual(operating.advance(0).arrivals, []);
 
@@ -41,7 +41,22 @@ test("Physics-distance stop crossings drive a complete livestock pickup and deli
 
   const delivery = operating.advance(8).arrivals[0];
   assert.equal(delivery.stopId, "stockyard");
-  assert.equal(operating.getState().freight.cars[0].locationId, "stockyard");
+  assert.equal(operating.getState().freight.cars[0].locationId, "farm-loading-pen");
+  assert.throws(() => operating.unload({
+    arrivalEventId: delivery.eventId,
+    eventId: "unload-before-car-arrival",
+    carId: "stock-car-01",
+    cargoType: "livestock",
+    quantity: 4
+  }), /physically at the loading point/);
+
+  const moved = operating.moveCar({
+    arrivalEventId: delivery.eventId,
+    eventId: "stock-car-arrival-001",
+    carId: "stock-car-01",
+    fromLocationId: "farm-loading-pen"
+  });
+  assert.equal(moved.cars[0].locationId, "stockyard");
 
   const unloaded = operating.unload({
     arrivalEventId: delivery.eventId,
@@ -55,7 +70,7 @@ test("Physics-distance stop crossings drive a complete livestock pickup and deli
   assert.equal(operating.getState().stops.events.filter(item => item.eventType === "arrival").length, 2);
 });
 
-test("freight transfer requires a currently active arrival and cannot use another stop's inventory", () => {
+test("freight transfer and car movement require a currently active arrival", () => {
   const operating = session();
   operating.advance(0);
   assert.throws(() => operating.load({
@@ -64,6 +79,12 @@ test("freight transfer requires a currently active arrival and cannot use anothe
     carId: "stock-car-01",
     cargoType: "livestock",
     quantity: 1
+  }), /active train arrival/);
+  assert.throws(() => operating.moveCar({
+    arrivalEventId: "not-an-arrival",
+    eventId: "move-without-arrival",
+    carId: "stock-car-01",
+    fromLocationId: "farm-loading-pen"
   }), /active train arrival/);
 
   const pickup = operating.advance(3).arrivals[0];
@@ -83,7 +104,7 @@ test("a stop cannot reference an unknown freight location", () => {
   }), /authored freight location/);
 });
 
-test("repeated Physics distance does not create duplicate visits or move cars twice", () => {
+test("repeated Physics distance does not create duplicate visits or car movement events", () => {
   const operating = session();
   operating.advance(0);
   const first = operating.advance(3);
