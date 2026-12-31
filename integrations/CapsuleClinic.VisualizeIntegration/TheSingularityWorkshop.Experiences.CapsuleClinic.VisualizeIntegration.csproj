@@ -12,6 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj" AdditionalProperties="WorkshopUseFsmApiRepositorySource=true;WorkshopSourceRoot=$(WorkshopVisualizeRoot)" />
+    <PackageReference Include="TheSingularityWorkshop.MicroBundleDomain" Version="1.0.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(WorkshopRendererAdapterProject)' != ''">
     <ProjectReference Include="$(WorkshopRendererAdapterProject)" />
