@@ -74,6 +74,37 @@ public sealed class SudokuThemeCatalogTests
     }
 
     [Fact]
+    public void LeapDayHolidaySkipsNonLeapYears()
+    {
+        var catalog = LoadCatalogue(
+            """{"schemaVersion":"logic-puzzle-theme-catalog/2","defaultSelection":"nearest-upcoming-holiday","categories":[{"id":"all","name":"All","ids":["evergreen","leap-day"]}],"skins":[{"id":"evergreen","name":"Evergreen","symbols":["1","2","3","4","5","6","7","8","9"]},{"id":"leap-day","name":"Leap Day","holiday":"leap-day","date":[1,29],"symbols":["a","b","c","d","e","f","g","h","i"]}]}""");
+
+        var recommendation = SudokuThemeCalendar.RecommendNextHoliday(
+            catalog, new DateOnly(2027, 2, 28));
+
+        Assert.Equal("leap-day", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2028, 2, 29), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void CatalogueRejectsImpossibleFixedCalendarDates()
+    {
+        const string invalid = """
+        {
+          "schemaVersion": "logic-puzzle-theme-catalog/2",
+          "defaultSelection": "evergreen",
+          "categories": [{ "id": "all", "name": "All", "ids": ["broken"] }],
+          "skins": [{ "id": "broken", "name": "Broken",
+            "symbols": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+            "holiday": "broken", "date": [1, 30] }]
+        }
+        """;
+
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(invalid));
+        Assert.Throws<InvalidDataException>(() => SudokuThemeCatalog.Load(stream));
+    }
+
+    [Fact]
     public void RecommendationDoesNotMutateTheCatalogueOrThemeIdentity()
     {
         var catalog = SudokuThemeCatalog.LoadDefault();
@@ -116,5 +147,11 @@ public sealed class SudokuThemeCatalogTests
 
         using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(invalid));
         Assert.Throws<InvalidDataException>(() => SudokuThemeCatalog.Load(stream));
+    }
+
+    private static SudokuThemeCatalog LoadCatalogue(string json)
+    {
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json));
+        return SudokuThemeCatalog.Load(stream);
     }
 }
