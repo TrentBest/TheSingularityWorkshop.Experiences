@@ -74,13 +74,23 @@ public sealed class CapsuleClinicRenderSceneSnapshotFactoryTests
     {
         foreach (var entity in scene.Snapshot.Entities)
         {
-            Assert.True(scene.ResourceCatalog.TryGetGeometry(
+            Assert.True(scene.ResourceProvider.TryGetGeometry(
                 new VisualizerResourceId(entity.Geometry.Value), out var geometry));
             Assert.NotNull(geometry);
-            Assert.True(scene.ResourceCatalog.TryGetMaterial(
+            Assert.True(scene.ResourceProvider.TryGetMaterial(
                 new VisualizerResourceId(entity.Material.Value), out var material));
             Assert.NotNull(material);
         }
+
+        var geometryId = new VisualizerResourceId(scene.Snapshot.Resources
+            .Single(resource => resource.Kind == RenderSceneResourceKind.Geometry).Id.Value);
+        var materialId = new VisualizerResourceId(scene.Snapshot.Resources
+            .Single(resource => resource.Kind == RenderSceneResourceKind.Material).Id.Value);
+        Assert.False(scene.ResourceProvider.TryGetMaterial(geometryId, out _));
+        Assert.False(scene.ResourceProvider.TryGetGeometry(materialId, out _));
+        Assert.False(scene.ResourceProvider.TryGetInstances(geometryId, out _));
+        Assert.False(scene.ResourceProvider.TryGetGeometry(new VisualizerResourceId(999), out _));
+        Assert.False(scene.ResourceProvider.TryGetMaterial(new VisualizerResourceId(999), out _));
     }
 
     private static void AssertExportProvenance(
