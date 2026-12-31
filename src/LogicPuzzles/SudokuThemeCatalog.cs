@@ -123,7 +123,11 @@ public sealed class SudokuThemeCatalog
                 day is < 1 or > 31)
                 throw new InvalidDataException($"Theme '{themeId}' has an invalid fixed calendar date.");
 
-            return new SudokuThemeDate(SudokuThemeDateKind.Fixed, zeroBasedMonth + 1, day);
+            var month = zeroBasedMonth + 1;
+            if (day > DateTime.DaysInMonth(2000, month))
+                throw new InvalidDataException($"Theme '{themeId}' has an impossible fixed calendar date.");
+
+            return new SudokuThemeDate(SudokuThemeDateKind.Fixed, month, day);
         }
 
         if (value.ValueKind == JsonValueKind.String)
@@ -184,7 +188,6 @@ public sealed record SudokuThemeDefinition(
     string? Holiday,
     SudokuThemeDate? Date);
 
-
 /// <summary>Supported date rules in the canonical seasonal theme catalogue.</summary>
 public enum SudokuThemeDateKind
 {
@@ -198,6 +201,7 @@ public enum SudokuThemeDateKind
 
 /// <summary>
 /// A calendar rule for a seasonal theme. Fixed dates use one-based month numbers.
+/// February 29 is valid and recurs on the next leap year.
 /// </summary>
 public sealed record SudokuThemeDate(
     SudokuThemeDateKind Kind,
