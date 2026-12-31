@@ -11,10 +11,10 @@ namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 /// <remarks>
 /// The caller owns the supplied session lifetime. This bundle neither fabricates scene identity
 /// nor advances gameplay; each capture delegates to the session's immutable presentation snapshot.
-/// The host can discover this capability by enumerating composed IMicroBundle instances and testing
-/// for IRenderSceneSnapshotSource, without adding a Renderer dependency to MicroBundleDomain.
+/// Hosts that need Visualize payloads should use <see cref="CaptureScene"/> to keep the resource
+/// provider and Renderer snapshot tied to the exact same source revision.
 /// </remarks>
-public sealed class CapsuleClinicRenderSceneMicroBundle : IMicroBundle, IRenderSceneSnapshotSource
+public sealed class CapsuleClinicRenderSceneMicroBundle : IMicroBundle, ICapsuleClinicRenderSceneSource
 {
     /// <summary>Stable MicroBundle identifier reserved for the Capsule Clinic Renderer source.</summary>
     public const ulong BundleId = 3420;
@@ -58,9 +58,12 @@ public sealed class CapsuleClinicRenderSceneMicroBundle : IMicroBundle, IRenderS
     }
 
     /// <summary>Captures one session-issued immutable presentation snapshot as a Renderer scene snapshot.</summary>
-    public RenderSceneSnapshot CaptureSnapshot()
+    public RenderSceneSnapshot CaptureSnapshot() => CaptureScene().Snapshot;
+
+    /// <summary>Captures the Renderer scene and matching Visualize resources in one source revision.</summary>
+    public CapsuleClinicRenderSceneSnapshot CaptureScene()
     {
         var presentation = _session.CapturePresentationSnapshot();
-        return CapsuleClinicRenderSceneSnapshotFactory.Create(presentation).Snapshot;
+        return CapsuleClinicRenderSceneSnapshotFactory.Create(presentation);
     }
 }
