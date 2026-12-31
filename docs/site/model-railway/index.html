@@ -92,7 +92,7 @@ footer{margin-top:24px;color:#90a5b0;font-size:13px}
 <div class="readout"><span>Mill inventory</span><span id="freight-inventory">8 bundles</span></div>
 <div class="control-row"><button id="freight-load" type="button" disabled>Load lumber</button><button id="freight-unload" type="button" disabled>Unload lumber</button></div>
 <button id="freight-depart" type="button" disabled>Depart stop</button>
-<div class="note">Stops are authored main-line operating markers. Lumber bundles now appear on the open flatcar when loaded; physical sidings and loading machinery remain future work.</div>
+<div class="note">These are main-line operating markers, not sidings. Freight handling unlocks only after the flatcar itself has rolled past the marker; physical sidings and loading machinery remain future work.</div>
 <div class="note" id="freight-status" aria-live="polite">Awaiting the first Physics-distance stop arrival.</div>
 </div>
 <div class="gauge" id="physics-bench" aria-live="polite">
@@ -217,6 +217,7 @@ function updateFreightControls() {
   const state = freightSession.getState();
   const visit = state.stops.activeVisits.find(item => item.eventId === activeFreightArrivalId) ?? null;
   const car = state.freight.cars.find(item => item.carId === freightPlan.transfer.carId);
+  const carAtVisit = !!visit && car?.locationId === visit.locationId;
   const loaded = car?.loads.find(item => item.cargoType === freightPlan.transfer.cargoType)?.quantity ?? 0;
   const mill = state.freight.locations.find(item => item.locationId === "timber-mill");
   const destination = state.freight.locations.find(item => item.locationId === "building-supply");
@@ -226,11 +227,11 @@ function updateFreightControls() {
   document.getElementById("freight-inventory").textContent =
     (mill?.inventory.lumber ?? 0) + " bundles";
   document.getElementById("freight-load").disabled =
-    !visit || visit.locationId !== "timber-mill" || loaded > 0
+    !carAtVisit || visit.locationId !== "timber-mill" || loaded > 0
     || (mill?.inventory.lumber ?? 0) < freightPlan.transfer.quantity;
   document.getElementById("freight-unload").disabled =
-    !visit || visit.locationId !== "building-supply" || loaded < freightPlan.transfer.quantity;
-  document.getElementById("freight-depart").disabled = !visit;
+    !carAtVisit || visit.locationId !== "building-supply" || loaded < freightPlan.transfer.quantity;
+  document.getElementById("freight-depart").disabled = !carAtVisit;
   const delivered = destination?.inventory.lumber ?? 0;
   if (delivered > 0) {
     document.getElementById("freight-status").textContent =
@@ -245,7 +246,38 @@ function advanceFreight(state) {
     if (activeFreightArrivalId) freightSession.depart(activeFreightArrivalId);
     activeFreightArrivalId = arrival.eventId;
     document.getElementById("freight-status").textContent =
-      "Arrived: " + arrival.stopName + ". Handle freight, then depart.";
+      "Train reached " + arrival.stopName + "; waiting for the flatcar to arrive.";
+  }
+
+  // The locomotive reaches a main-line marker before its trailing freight car.
+  // Record the car's location transition only when Physics' unwrapped train
+  // distance proves that the car's own longitudinal position has crossed it.
+  const snapshot = freightSession.getState();
+  const freightCar = manifest.consist.find(item => item.stockId === freightPlan.transfer.carId);
+  const distanceBehind = freightCar?.distanceBehindMetres ?? 0;
+  for (const visit of snapshot.stops.activeVisits) {
+    const carArrivalDistance = visit.routeDistanceMetres + visit.direction * distanceBehind;
+    const carHasArrived = visit.direction > 0
+      ? state.distanceMetres >= carArrivalDistance
+      : state.distanceMetres <= carArrivalDistance;
+    if (!carHasArrived) continue;
+    const car = snapshot.freight.cars.find(item => item.carId === freightPlan.transfer.carId);
+    if (!car || car.locationId === visit.locationId) continue;
+    try {
+      freightSession.moveCar({
+        arrivalEventId: visit.eventId,
+        eventId: visit.eventId + ":car-arrival:" + freightPlan.transfer.carId,
+        carId: freightPlan.transfer.carId,
+        fromLocationId: car.locationId
+      });
+      if (visit.eventId === activeFreightArrivalId) {
+        document.getElementById("freight-status").textContent =
+          "Flatcar arrived at " + visit.stopName + ". Freight handling is ready.";
+      }
+    } catch (error) {
+      document.getElementById("freight-status").textContent =
+        "Freight-car arrival rejected: " + (error?.message ?? String(error));
+    }
   }
   updateFreightControls();
 }
