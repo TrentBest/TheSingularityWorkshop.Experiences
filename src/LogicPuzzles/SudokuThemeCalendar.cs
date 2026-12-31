@@ -34,7 +34,7 @@ public static class SudokuThemeCalendar
             throw new InvalidDataException(
                 $"The default Sudoku theme selection '{catalog.DefaultSelection}' is not available.");
 
-        var holidayDate = theme.Holiday is not null && theme.Date is not null
+        DateOnly? holidayDate = theme.Holiday is not null && theme.Date is not null
             ? NextOccurrence(theme.Date, localDate)
             : null;
         return new SudokuThemeRecommendation(theme, holidayDate);
