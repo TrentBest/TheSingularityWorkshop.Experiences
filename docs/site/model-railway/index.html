@@ -182,6 +182,7 @@ let manifest = null;
 let freightPlan = null;
 let freightSession = null;
 let activeFreightArrivalId = null;
+const confirmedFreightCarArrivals = new Set();
 let freightTransferSequence = 0;
 let baseSubmission = null;
 let authoredScene = null;
@@ -217,7 +218,7 @@ function updateFreightControls() {
   const state = freightSession.getState();
   const visit = state.stops.activeVisits.find(item => item.eventId === activeFreightArrivalId) ?? null;
   const car = state.freight.cars.find(item => item.carId === freightPlan.transfer.carId);
-  const carAtVisit = !!visit && car?.locationId === visit.locationId;
+  const carAtVisit = !!visit && confirmedFreightCarArrivals.has(visit.eventId) && car?.locationId === visit.locationId;
   const loaded = car?.loads.find(item => item.cargoType === freightPlan.transfer.cargoType)?.quantity ?? 0;
   const mill = state.freight.locations.find(item => item.locationId === "timber-mill");
   const destination = state.freight.locations.find(item => item.locationId === "building-supply");
@@ -262,14 +263,17 @@ function advanceFreight(state) {
       : state.distanceMetres <= carArrivalDistance;
     if (!carHasArrived) continue;
     const car = snapshot.freight.cars.find(item => item.carId === freightPlan.transfer.carId);
-    if (!car || car.locationId === visit.locationId) continue;
+    if (!car) continue;
     try {
-      freightSession.moveCar({
-        arrivalEventId: visit.eventId,
-        eventId: visit.eventId + ":car-arrival:" + freightPlan.transfer.carId,
-        carId: freightPlan.transfer.carId,
-        fromLocationId: car.locationId
-      });
+      if (car.locationId !== visit.locationId) {
+        freightSession.moveCar({
+          arrivalEventId: visit.eventId,
+          eventId: visit.eventId + ":car-arrival:" + freightPlan.transfer.carId,
+          carId: freightPlan.transfer.carId,
+          fromLocationId: car.locationId
+        });
+      }
+      confirmedFreightCarArrivals.add(visit.eventId);
       if (visit.eventId === activeFreightArrivalId) {
         document.getElementById("freight-status").textContent =
           "Flatcar arrived at " + visit.stopName + ". Freight handling is ready.";
