@@ -2,6 +2,7 @@ using TheSingularityWorkshop.Experiences.CapsuleClinic;
 using TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 using TheSingularityWorkshop.MicroBundleDomain;
 using TheSingularityWorkshop.Renderer;
+using TheSingularityWorkshop.Visualize;
 using Xunit;
 
 namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.Tests;
@@ -18,26 +19,31 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
         var providers = new[] { composedBundle }.OfType<IRenderSceneSnapshotSource>().ToArray();
 
         var source = Assert.Single(providers);
+        var visualSource = Assert.IsAssignableFrom<ICapsuleClinicRenderSceneSource>(source);
         Assert.Equal(CapsuleClinicRenderSceneMicroBundle.BundleId, composedBundle.Id);
         Assert.Equal(CapsuleClinicRenderSceneMicroBundle.ProviderId,
             Assert.Single(composedBundle.Descriptor.Providers).Id);
         Assert.Equal(CapsuleClinicRenderSceneMicroBundle.ProviderContractVersion,
             Assert.Single(composedBundle.Descriptor.Providers).ContractVersion);
 
-        var initial = source.CaptureSnapshot();
+        var initialCapture = visualSource.CaptureScene();
+        var initial = initialCapture.Snapshot;
         Assert.Equal("runtime-discovery-room", initial.SourceId);
         Assert.Equal(1, initial.SourceRevision);
         Assert.NotEmpty(initial.Entities);
         Assert.NotEmpty(initial.Resources);
+        AssertResourcesResolve(initialCapture);
 
         var accepted = session.SubmitIntent(CapsuleClinicIntents.SoftDrop);
         Assert.True(accepted.Decision.Accepted);
 
-        var updated = source.CaptureSnapshot();
+        var updatedCapture = visualSource.CaptureScene();
+        var updated = updatedCapture.Snapshot;
         Assert.Equal(initial.SourceId, updated.SourceId);
         Assert.True(updated.SourceRevision > initial.SourceRevision);
         Assert.Equal(initial.Entities.Select(entity => entity.Entity),
             updated.Entities.Select(entity => entity.Entity));
+        AssertResourcesResolve(updatedCapture);
     }
 
     [Fact]
@@ -51,5 +57,18 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
 
         Assert.Equal("exact-room-identity", snapshot.SourceId);
         Assert.DoesNotContain("player-a", snapshot.SourceId, StringComparison.Ordinal);
+    }
+
+    private static void AssertResourcesResolve(CapsuleClinicRenderSceneSnapshot capture)
+    {
+        foreach (var entity in capture.Snapshot.Entities)
+        {
+            Assert.True(capture.ResourceProvider.TryGetGeometry(
+                new VisualizerResourceId(entity.Geometry.Value), out var geometry));
+            Assert.NotNull(geometry);
+            Assert.True(capture.ResourceProvider.TryGetMaterial(
+                new VisualizerResourceId(entity.Material.Value), out var material));
+            Assert.NotNull(material);
+        }
     }
 }
