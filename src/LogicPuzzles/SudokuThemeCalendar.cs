@@ -17,6 +17,29 @@ public static class SudokuThemeCalendar
         (2451900.05952, 365242.74049, -0.06223, -0.00823, 0.00032)
     ];
 
+    /// <summary>Resolves the catalogue's configured default theme policy.</summary>
+    public static SudokuThemeRecommendation RecommendDefaultSelection(
+        SudokuThemeCatalog catalog,
+        DateOnly localDate)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+
+        if (string.Equals(
+            catalog.DefaultSelection,
+            "nearest-upcoming-holiday",
+            StringComparison.Ordinal))
+            return RecommendNextHoliday(catalog, localDate);
+
+        if (!catalog.Themes.TryGetValue(catalog.DefaultSelection, out var theme))
+            throw new InvalidDataException(
+                $"The default Sudoku theme selection '{catalog.DefaultSelection}' is not available.");
+
+        var holidayDate = theme.Holiday is not null && theme.Date is not null
+            ? NextOccurrence(theme.Date, localDate)
+            : null;
+        return new SudokuThemeRecommendation(theme, holidayDate);
+    }
+
     /// <summary>Finds the next upcoming holiday, including an event occurring today.</summary>
     public static SudokuThemeRecommendation RecommendNextHoliday(
         SudokuThemeCatalog catalog,
