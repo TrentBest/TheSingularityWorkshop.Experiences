@@ -1,0 +1,93 @@
+using System.Numerics;
+using TheSingularityWorkshop.Experiences.CapsuleClinic;
+using TheSingularityWorkshop.Renderer;
+using TheSingularityWorkshop.Renderer.VisualizeAdapter;
+using TheSingularityWorkshop.Visualize;
+
+namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
+
+/// <summary>Builds a source-owned Renderer scene snapshot and matching Visualize resources from one captured session revision.</summary>
+/// <remarks>This is a domain-to-scene projection. It does not evaluate gameplay, choose host observer state, or own browser lifecycle.</remarks>
+public static class CapsuleClinicRenderSceneSnapshotFactory
+{
+    private static readonly RenderResourceId[] GeometryResources =
+    [
+        new(1), new(7), new(8), new(9), new(10)
+    ];
+
+    private static readonly RenderResourceId[] MaterialResources =
+    [
+        new(2), new(3), new(4), new(5), new(6)
+    ];
+
+    /// <summary>Creates the immutable Renderer snapshot and resource provider from the same session-issued presentation capture.</summary>
+    public static CapsuleClinicRenderSceneSnapshot Create(CapsuleClinicPresentationSnapshot presentationSnapshot)
+    {
+        ArgumentNullException.ThrowIfNull(presentationSnapshot);
+        if (presentationSnapshot.SourceRevision <= 0)
+            throw new ArgumentOutOfRangeException(nameof(presentationSnapshot), "Source revisions must be non-zero.");
+
+        var presentation = CapsuleClinicRenderFrameFactory.Create(presentationSnapshot);
+        var entities = presentation.Frame.Commands.Select(command =>
+        {
+            if (!command.Entity.IsValid)
+                throw new InvalidOperationException("Every Capsule Clinic scene command must have a stable semantic entity identity.");
+            if (string.IsNullOrWhiteSpace(command.SemanticRole))
+                throw new InvalidOperationException("Every Capsule Clinic scene command must declare its semantic role.");
+
+            return new RenderSceneEntity(
+                command.Entity,
+                command.SemanticRole,
+                command.WorldTransform,
+                command.Geometry,
+                command.Material,
+                command.IndexCount,
+                command.FirstIndex,
+                command.BaseVertex,
+                command.Representation,
+                command.Instances,
+                command.InstanceCount,
+                command.FirstInstance,
+                command.PartId);
+        }).ToArray();
+
+        var resources = GeometryResources
+            .Select(id => new RenderSceneResource(id, RenderSceneResourceKind.Geometry, presentationSnapshot.SourceRevision))
+            .Concat(MaterialResources.Select(id =>
+                new RenderSceneResource(id, RenderSceneResourceKind.Material, presentationSnapshot.SourceRevision)))
+            .ToArray();
+
+        var source = presentationSnapshot.Snapshot;
+        var sceneSnapshot = new RenderSceneSnapshot(
+            $"capsule-clinic-local-session/{source.LocalPlayerId}",
+            presentationSnapshot.SourceRevision,
+            "capsule-clinic-arena",
+            "board-cell",
+            entities,
+            resources);
+
+        return new CapsuleClinicRenderSceneSnapshot(sceneSnapshot, presentation.ResourceCatalog, presentation);
+    }
+
+    /// <summary>Exports the captured scene with observer identity/revision supplied by the host.</summary>
+    public static string Export(
+        CapsuleClinicPresentationSnapshot presentationSnapshot,
+        RenderView view,
+        string observerId,
+        long observerRevision)
+    {
+        var scene = Create(presentationSnapshot);
+        return RendererFrameSubmissionExporter.ExportSnapshot(
+            scene.Snapshot,
+            view,
+            observerId,
+            observerRevision,
+            scene.ResourceCatalog);
+    }
+}
+
+/// <summary>A source-owned scene snapshot and the exact resource catalog used to resolve its references.</summary>
+public sealed record CapsuleClinicRenderSceneSnapshot(
+    RenderSceneSnapshot Snapshot,
+    VisualizerResourceCatalog ResourceCatalog,
+    CapsuleClinicRenderFrame PresentationFrame);

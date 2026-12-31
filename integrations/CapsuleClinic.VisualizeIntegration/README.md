@@ -8,10 +8,14 @@ This project is the Experience-owned bridge between Capsule Clinic's authoritati
 
 - Convert a captured `CapsuleArenaSnapshot` or session-issued `CapsuleClinicPresentationSnapshot` into deterministic Renderer draw commands and a Visualize resource catalog.
 - Preserve the authoritative source revision with the exact snapshot through the render-frame factory; the snapshot-only compatibility path deliberately carries no invented revision.
+- Assign board-cell and active-segment entity IDs from pane, coordinate, and semantic role rather than traversal order.
+- Project the session capture into an immutable Renderer `RenderSceneSnapshot` with a revision-matched resource catalog, then export it through `RendererFrameSubmissionExporter.ExportSnapshot` using host-supplied observer identity and revision.
 - Preserve the four-pane layout, settled cell colors, and active capsule segments in the detailed interactive representation.
 - Build a distinct coarse semantic representation by aggregating each 2×2 board region into one tile. Occupied regions retain one representative capsule silhouette/color; active capsule motion is intentionally omitted from this far-field view.
 - Adapt either Renderer frame to Visualize and manifest it through GUI.SVG.
 - Return the SVG as a string for the browser host or integration tests.
+
+The `CapsuleClinicRenderSceneSnapshotFactory` is the source-owned scene projection seam. It builds its `RenderSceneSnapshot` and `VisualizerResourceCatalog` from one `CapsuleClinicPresentationSnapshot`, declares the exact geometry/material resource kinds, and refuses commands without stable entity IDs and semantic roles. Its `Export` method passes the host's `RenderView`, observer ID, and observer revision to the existing browser-v1 exporter. The integration test covers an unrecognized intent (same source revision), an accepted intent (new source revision), stable board-cell IDs, resource resolution, and two exact observer-provenance envelopes. This is a CPU-side immutable snapshot/export proof, not a GPU or browser-pixel proof.
 
 The detailed frame uses `RendererRepresentation.Interactive`. The coarse frame uses `RendererRepresentation.Semantic`, contains fewer commands, and is built from the same immutable presentation snapshot and source revision. The coarse output is a lower-detail semantic summary, not a pixel-equivalent replacement for interactive detail.
 

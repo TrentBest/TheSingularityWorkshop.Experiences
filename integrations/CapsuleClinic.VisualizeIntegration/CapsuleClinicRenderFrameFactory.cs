@@ -89,7 +89,6 @@ public static class CapsuleClinicRenderFrameFactory
         var activeCommands = new List<RenderDrawCommand>();
         var occupiedCells = 0;
         var activeSegments = 0;
-        var entityId = 1UL;
         for (var paneIndex = 0; paneIndex < snapshot.Panes.Count; paneIndex++)
         {
             var pane = snapshot.Panes[paneIndex];
@@ -118,7 +117,9 @@ public static class CapsuleClinicRenderFrameFactory
                         0);
                 commands.Add(new RenderDrawCommand(
                     geometry.Geometry, materialId, transform, geometry.IndexCount, 0, 0,
-                    RendererRepresentation.Interactive, entity: new RenderEntityId(entityId++)));
+                    RendererRepresentation.Interactive,
+                    entity: CreateEntityId(paneIndex, x, y, isActiveSegment: false),
+                    semanticRole: "board.cell"));
             }
 
             if (pane.Player?.Active is not { } active)
@@ -145,7 +146,9 @@ public static class CapsuleClinicRenderFrameFactory
                         0.001f);
                 activeCommands.Add(new RenderDrawCommand(
                     geometry.Geometry, MaterialFor(segment.Color), transform, geometry.IndexCount, 0, 0,
-                    RendererRepresentation.Interactive, entity: new RenderEntityId(entityId++)));
+                    RendererRepresentation.Interactive,
+                    entity: CreateEntityId(paneIndex, segment.X, segment.Y, isActiveSegment: true),
+                    semanticRole: "capsule.active-segment"));
                 activeSegments++;
             }
         }
@@ -156,6 +159,26 @@ public static class CapsuleClinicRenderFrameFactory
             commands);
         return new CapsuleClinicRenderFrame(frame, catalog, snapshot.Panes.Count,
             snapshot.BoardWidth, snapshot.BoardHeight, occupiedCells, activeSegments, sourceRevision);
+    }
+
+    /// <summary>Creates a stable identity from pane, board coordinate, and semantic role.</summary>
+    private static RenderEntityId CreateEntityId(int paneIndex, int x, int y, bool isActiveSegment)
+    {
+        if ((uint)paneIndex >= 4)
+            throw new ArgumentOutOfRangeException(nameof(paneIndex));
+        const uint coordinateLimit = 1u << 30;
+        if ((uint)x >= coordinateLimit)
+            throw new ArgumentOutOfRangeException(nameof(x));
+        if ((uint)y >= coordinateLimit)
+            throw new ArgumentOutOfRangeException(nameof(y));
+
+        // Two pane bits, one role bit, and two 30-bit coordinates form a collision-free
+        // identity independent of traversal order and board dimensions. Zero remains invalid.
+        var value = ((ulong)paneIndex << 61)
+            | ((isActiveSegment ? 1UL : 0UL) << 60)
+            | ((ulong)(uint)y << 30)
+            | (uint)x;
+        return new RenderEntityId(checked(value + 1));
     }
 
     private static void SetPolygon(VisualizerResourceCatalog catalog, RenderResourceId id, int sides)
