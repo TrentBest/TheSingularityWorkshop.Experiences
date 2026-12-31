@@ -27,6 +27,7 @@ public sealed class CapsuleClinicRenderSceneSnapshotFactoryTests
         var firstScene = CapsuleClinicRenderSceneSnapshotFactory.Create(firstCapture);
         var rejectedScene = CapsuleClinicRenderSceneSnapshotFactory.Create(rejectedCapture);
 
+        Assert.Equal("scene-snapshot-proof", firstScene.Snapshot.SourceId);
         Assert.Equal(firstScene.Snapshot.SourceRevision, rejectedScene.Snapshot.SourceRevision);
         Assert.Equal(
             firstScene.Snapshot.Entities.Select(entity => entity.Entity),
@@ -99,7 +100,9 @@ public sealed class CapsuleClinicRenderSceneSnapshotFactoryTests
         Assert.Equal("capsule-clinic/main", observer.GetProperty("observerId").GetString());
         Assert.Equal(observerRevision, observer.GetProperty("observerRevision").GetInt64());
         Assert.Equal(snapshot.Entities.Count, root.GetProperty("commands").GetArrayLength());
-        Assert.Equal(5, root.GetProperty("geometries").GetArrayLength());
-        Assert.Equal(5, root.GetProperty("materials").GetArrayLength());
+        Assert.Equal(snapshot.Entities.Select(entity => entity.Geometry).Distinct().Count(),
+            root.GetProperty("geometries").GetArrayLength());
+        Assert.Equal(snapshot.Entities.Select(entity => entity.Material).Distinct().Count(),
+            root.GetProperty("materials").GetArrayLength());
     }
 }

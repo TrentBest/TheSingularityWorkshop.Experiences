@@ -58,8 +58,11 @@ public static class CapsuleClinicRenderSceneSnapshotFactory
             .ToArray();
 
         var source = presentationSnapshot.Snapshot;
+        if (presentationSnapshot.SourceId is not null && string.IsNullOrWhiteSpace(presentationSnapshot.SourceId))
+            throw new ArgumentException("A source identity cannot be empty or whitespace.", nameof(presentationSnapshot));
+        var sourceId = presentationSnapshot.SourceId ?? $"capsule-clinic-local-session/{source.LocalPlayerId}";
         var sceneSnapshot = new RenderSceneSnapshot(
-            $"capsule-clinic-local-session/{source.LocalPlayerId}",
+            sourceId,
             presentationSnapshot.SourceRevision,
             "capsule-clinic-arena",
             "board-cell",

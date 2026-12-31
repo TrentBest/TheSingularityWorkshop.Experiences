@@ -19,7 +19,7 @@ The `CapsuleClinicRenderSceneSnapshotFactory` is the source-owned scene projecti
 
 The detailed frame uses `RendererRepresentation.Interactive`. The coarse frame uses `RendererRepresentation.Semantic`, contains fewer commands, and is built from the same immutable presentation snapshot and source revision. The coarse output is a lower-detail semantic summary, not a pixel-equivalent replacement for interactive detail.
 
-The `CapsuleClinicLocalSession` owns the monotonic source revision. It starts at revision 1 and advances only after an accepted authoritative intent; rejected and unrecognized intents leave it unchanged. `CapturePresentationSnapshot()` captures the revision and arena snapshot together. The browser host uses this envelope for `/api/state` and `/api/arena.svg`, and returns the revision with intent responses.
+The `CapsuleClinicLocalSession` owns the monotonic source revision and stamps captures with the authoritative room ID as their source identity. It starts at revision 1 and advances only after an accepted authoritative intent; rejected and unrecognized intents leave it unchanged. `CapturePresentationSnapshot()` captures the revision and arena snapshot together. The browser host uses this envelope for `/api/state` and `/api/arena.svg`, and returns the revision with intent responses.
 
 The current browser slice exposes accepted intents as its only mutation boundary. If simulation ticks or round replacement are later exposed, those authoritative mutation paths must advance this same revision contract. Per-player accepted-command sequences are not global source revisions.
 

@@ -55,7 +55,8 @@ public sealed record CapsuleClinicSessionResult(
 /// <remarks>The revision identifies the source state, not a render request or a player's command sequence.</remarks>
 public sealed record CapsuleClinicPresentationSnapshot(
     long SourceRevision,
-    CapsuleArenaSnapshot Snapshot);
+    CapsuleArenaSnapshot Snapshot,
+    string? SourceId = null);
 
 /// <summary>
 /// A small deterministic local play session that connects semantic intents to the existing authority boundary.
@@ -115,7 +116,7 @@ public sealed class CapsuleClinicLocalSession : IDisposable
     public CapsuleClinicPresentationSnapshot CapturePresentationSnapshot()
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        return new CapsuleClinicPresentationSnapshot(_sourceRevision, CaptureSnapshot());
+        return new CapsuleClinicPresentationSnapshot(_sourceRevision, CaptureSnapshot(), _room.RoomId);
     }
 
     /// <summary>Submits one stable semantic intent through authoritative validation.</summary>
