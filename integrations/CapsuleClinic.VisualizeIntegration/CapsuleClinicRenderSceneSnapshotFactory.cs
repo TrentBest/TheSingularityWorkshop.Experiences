@@ -72,7 +72,7 @@ public static class CapsuleClinicRenderSceneSnapshotFactory
         var resourceProvider = new CapsuleClinicRevisionBoundResourceProvider(
             sceneSnapshot,
             presentation.ResourceCatalog);
-        return new CapsuleClinicRenderSceneSnapshot(sceneSnapshot, resourceProvider, presentation);
+        return new CapsuleClinicRenderSceneSnapshot(sceneSnapshot, resourceProvider, presentation.Frame);
     }
 
     /// <summary>Exports the captured scene with observer identity/revision supplied by the host.</summary>
@@ -92,8 +92,8 @@ public static class CapsuleClinicRenderSceneSnapshotFactory
     }
 }
 
-/// <summary>A source-owned scene snapshot and the revision-bound provider for its referenced resources.</summary>
+/// <summary>A source-owned scene snapshot, its revision-bound resources, and its ordered Renderer frame.</summary>
 public sealed record CapsuleClinicRenderSceneSnapshot(
     RenderSceneSnapshot Snapshot,
     IVisualizerResourceProvider ResourceProvider,
-    CapsuleClinicRenderFrame PresentationFrame);
+    RenderFrame Frame);
