@@ -21,6 +21,68 @@ public sealed class SudokuThemeCatalogTests
         });
         Assert.Contains(catalog.Categories, category => category.Id == "rail");
         Assert.Contains(catalog.Themes.Values, theme => theme.Id == "yule");
+        Assert.All(catalog.Themes.Values.Where(theme => theme.Holiday is not null),
+            theme => Assert.NotNull(theme.Date));
+    }
+
+    [Fact]
+    public void RecommendsNewYearWhenTheCalendarIsNearYearEnd()
+    {
+        var catalog = SudokuThemeCatalog.LoadDefault();
+
+        var recommendation = SudokuThemeCalendar.RecommendNextHoliday(
+            catalog, new DateOnly(2026, 12, 30));
+
+        Assert.Equal("new-year", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2027, 1, 1), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void IncludesAHolidayThatOccursToday()
+    {
+        var catalog = SudokuThemeCatalog.LoadDefault();
+
+        var recommendation = SudokuThemeCalendar.RecommendNextHoliday(
+            catalog, new DateOnly(2027, 2, 1));
+
+        Assert.Equal("imbolc", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2027, 2, 1), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void CalculatesUsThanksgivingAsTheFourthThursdayOfNovember()
+    {
+        var catalog = SudokuThemeCatalog.LoadDefault();
+
+        var recommendation = SudokuThemeCalendar.RecommendNextHoliday(
+            catalog, new DateOnly(2026, 11, 1));
+
+        Assert.Equal("thanksgiving", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2026, 11, 26), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void SeasonalFixedDateForHalloweenIsValidOctoberThirtyFirst()
+    {
+        var catalog = SudokuThemeCatalog.LoadDefault();
+
+        var recommendation = SudokuThemeCalendar.RecommendNextHoliday(
+            catalog, new DateOnly(2026, 10, 30));
+
+        Assert.Equal("halloween", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2026, 10, 31), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void RecommendationDoesNotMutateTheCatalogueOrThemeIdentity()
+    {
+        var catalog = SudokuThemeCatalog.LoadDefault();
+        var original = catalog.Themes["evergreen"];
+
+        _ = SudokuThemeCalendar.RecommendNextHoliday(catalog, new DateOnly(2026, 12, 30));
+
+        Assert.Same(original, catalog.Themes["evergreen"]);
+        Assert.Equal("evergreen", original.Id);
     }
 
     [Fact]

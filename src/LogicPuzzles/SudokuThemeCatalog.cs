@@ -73,7 +73,9 @@ public sealed class SudokuThemeCatalog
                 OptionalString(item, "description"),
                 OptionalString(item, "tradition"),
                 OptionalString(item, "accent"),
-                symbols);
+                symbols,
+                OptionalString(item, "holiday"),
+                ParseDate(item, id));
             if (!themes.TryAdd(id, theme))
                 throw new InvalidDataException($"Duplicate Sudoku theme id '{id}'.");
         }
@@ -106,6 +108,40 @@ public sealed class SudokuThemeCatalog
             defaultSelection,
             categories.AsReadOnly(),
             new System.Collections.ObjectModel.ReadOnlyDictionary<string, SudokuThemeDefinition>(themes));
+    }
+
+    private static SudokuThemeDate? ParseDate(JsonElement item, string themeId)
+    {
+        if (!item.TryGetProperty("date", out var value) || value.ValueKind == JsonValueKind.Null)
+            return null;
+
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            var parts = value.EnumerateArray().ToArray();
+            if (parts.Length != 2 || !parts[0].TryGetInt32(out var zeroBasedMonth) ||
+                !parts[1].TryGetInt32(out var day) || zeroBasedMonth is < 0 or > 11 ||
+                day is < 1 or > 31)
+                throw new InvalidDataException($"Theme '{themeId}' has an invalid fixed calendar date.");
+
+            return new SudokuThemeDate(SudokuThemeDateKind.Fixed, zeroBasedMonth + 1, day);
+        }
+
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var kind = value.GetString() switch
+            {
+                "spring-equinox" => SudokuThemeDateKind.SpringEquinox,
+                "summer-solstice" => SudokuThemeDateKind.SummerSolstice,
+                "autumn-equinox" => SudokuThemeDateKind.AutumnEquinox,
+                "winter-solstice" => SudokuThemeDateKind.WinterSolstice,
+                "thanksgiving" => SudokuThemeDateKind.UsThanksgiving,
+                _ => throw new InvalidDataException(
+                    $"Theme '{themeId}' has an unsupported calendar date rule.")
+            };
+            return new SudokuThemeDate(kind);
+        }
+
+        throw new InvalidDataException($"Theme '{themeId}' has an invalid calendar date rule.");
     }
 
     private static JsonElement RequiredArray(JsonElement parent, string name)
@@ -144,4 +180,26 @@ public sealed record SudokuThemeDefinition(
     string? Description,
     string? Tradition,
     string? Accent,
-    IReadOnlyList<string> Symbols);
+    IReadOnlyList<string> Symbols,
+    string? Holiday,
+    SudokuThemeDate? Date);
+
+
+/// <summary>Supported date rules in the canonical seasonal theme catalogue.</summary>
+public enum SudokuThemeDateKind
+{
+    Fixed,
+    SpringEquinox,
+    SummerSolstice,
+    AutumnEquinox,
+    WinterSolstice,
+    UsThanksgiving
+}
+
+/// <summary>
+/// A calendar rule for a seasonal theme. Fixed dates use one-based month numbers.
+/// </summary>
+public sealed record SudokuThemeDate(
+    SudokuThemeDateKind Kind,
+    int Month = 0,
+    int Day = 0);
