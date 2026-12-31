@@ -57,7 +57,7 @@ public static class SudokuThemeCalendar
     private static DateOnly DateForYear(SudokuThemeDate rule, int year) =>
         rule.Kind switch
         {
-            SudokuThemeDateKind.Fixed => new DateOnly(year, rule.Month, rule.Day),
+            SudokuThemeDateKind.Fixed => FixedDate(rule, year),
             SudokuThemeDateKind.SpringEquinox => AstronomicalDate(0, year),
             SudokuThemeDateKind.SummerSolstice => AstronomicalDate(1, year),
             SudokuThemeDateKind.AutumnEquinox => AstronomicalDate(2, year),
@@ -65,6 +65,17 @@ public static class SudokuThemeCalendar
             SudokuThemeDateKind.UsThanksgiving => Thanksgiving(year),
             _ => throw new ArgumentOutOfRangeException(nameof(rule))
         };
+
+    private static DateOnly FixedDate(SudokuThemeDate rule, int year)
+    {
+        if (rule.Month == 2 && rule.Day == 29)
+        {
+            while (!DateTime.IsLeapYear(year))
+                year = checked(year + 1);
+        }
+
+        return new DateOnly(year, rule.Month, rule.Day);
+    }
 
     private static DateOnly Thanksgiving(int year)
     {
