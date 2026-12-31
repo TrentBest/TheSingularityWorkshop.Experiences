@@ -83,6 +83,7 @@ public static class CapsuleClinicRenderSceneSnapshotFactory
         long observerRevision)
     {
         var scene = Create(presentationSnapshot);
+        scene.ResourceProvider.EnsureMatches(scene.Snapshot);
         return RendererFrameSubmissionExporter.ExportSnapshot(
             scene.Snapshot,
             view,
@@ -95,5 +96,5 @@ public static class CapsuleClinicRenderSceneSnapshotFactory
 /// <summary>A source-owned scene snapshot, its revision-bound resources, and its ordered Renderer frame.</summary>
 public sealed record CapsuleClinicRenderSceneSnapshot(
     RenderSceneSnapshot Snapshot,
-    IVisualizerResourceProvider ResourceProvider,
+    CapsuleClinicRevisionBoundResourceProvider ResourceProvider,
     RenderFrame Frame);

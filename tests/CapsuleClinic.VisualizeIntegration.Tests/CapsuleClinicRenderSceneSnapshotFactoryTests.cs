@@ -58,6 +58,9 @@ public sealed class CapsuleClinicRenderSceneSnapshotFactoryTests
 
         AssertResourcesResolve(firstScene);
         AssertResourcesResolve(secondScene);
+        Assert.Equal(firstScene.Snapshot.SourceId, firstScene.ResourceProvider.SourceId);
+        Assert.Equal(firstScene.Snapshot.SourceRevision, firstScene.ResourceProvider.SourceRevision);
+        Assert.Throws<ArgumentException>(() => secondScene.ResourceProvider.EnsureMatches(firstScene.Snapshot));
 
         var view = new RenderView(Vector3.Zero, Matrix4x4.Identity, Matrix4x4.Identity);
         AssertExportProvenance(

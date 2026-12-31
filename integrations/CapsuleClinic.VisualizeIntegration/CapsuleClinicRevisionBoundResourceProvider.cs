@@ -11,8 +11,9 @@ namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 /// The wrapped provider is deliberately not exposed. Callers receive only this read-only
 /// boundary, so later catalog replacement/removal cannot be performed through the scene result.
 /// </remarks>
-internal sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerResourceProvider
+public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerResourceProvider
 {
+    private readonly RenderSceneSnapshot _snapshot;
     private readonly IVisualizerResourceProvider _inner;
     private readonly Dictionary<VisualizerResourceId, RenderSceneResourceKind> _resources;
 
@@ -23,6 +24,7 @@ internal sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerRe
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(inner);
 
+        _snapshot = snapshot;
         _inner = inner;
         _resources = new Dictionary<VisualizerResourceId, RenderSceneResourceKind>();
         foreach (var resource in snapshot.Resources)
@@ -46,6 +48,23 @@ internal sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerRe
         }
     }
 
+    /// <summary>The source identity for this provider's exact scene snapshot.</summary>
+    public string SourceId => _snapshot.SourceId;
+
+    /// <summary>The source revision for this provider's exact scene snapshot.</summary>
+    public long SourceRevision => _snapshot.SourceRevision;
+
+    /// <summary>Rejects any scene other than the exact immutable snapshot paired with this provider.</summary>
+    public void EnsureMatches(RenderSceneSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        if (!ReferenceEquals(snapshot, _snapshot))
+            throw new ArgumentException(
+                "The resource provider is bound to a different Capsule Clinic scene snapshot.",
+                nameof(snapshot));
+    }
+
+    /// <inheritdoc />
     public bool TryGetGeometry(VisualizerResourceId id, out VisualizerGeometry? geometry)
     {
         geometry = null;
