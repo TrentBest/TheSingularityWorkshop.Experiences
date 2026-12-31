@@ -103,6 +103,17 @@ public sealed class SudokuThemeCatalog
         if (categories.Count == 0 || themes.Count == 0)
             throw new InvalidDataException("The Sudoku theme catalogue cannot be empty.");
 
+        if (!string.Equals(defaultSelection, "nearest-upcoming-holiday", StringComparison.Ordinal) &&
+            !themes.ContainsKey(defaultSelection))
+            throw new InvalidDataException(
+                $"The default Sudoku theme selection '{defaultSelection}' is not a supported policy or theme id.");
+
+        if (string.Equals(defaultSelection, "nearest-upcoming-holiday", StringComparison.Ordinal) &&
+            !themes.Values.Any(theme => theme.Holiday is not null && theme.Date is not null) &&
+            !themes.ContainsKey("evergreen"))
+            throw new InvalidDataException(
+                "The nearest-holiday selection policy requires a dated holiday or an evergreen fallback.");
+
         return new SudokuThemeCatalog(
             schemaVersion,
             defaultSelection,
