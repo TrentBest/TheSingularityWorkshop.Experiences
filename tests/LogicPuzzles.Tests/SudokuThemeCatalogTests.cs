@@ -26,6 +26,48 @@ public sealed class SudokuThemeCatalogTests
     }
 
     [Fact]
+    public void DefaultSelectionPolicyRecommendsNearestUpcomingHoliday()
+    {
+        var catalog = SudokuThemeCatalog.LoadDefault();
+
+        var recommendation = SudokuThemeCalendar.RecommendDefaultSelection(
+            catalog, new DateOnly(2026, 12, 30));
+
+        Assert.Equal("new-year", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2027, 1, 1), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void ExplicitDefaultThemeIsHonouredInsteadOfHolidayRecommendation()
+    {
+        var catalog = LoadCatalogue(
+            """{"schemaVersion":"logic-puzzle-theme-catalog/2","defaultSelection":"chosen","categories":[{"id":"all","name":"All","ids":["evergreen","chosen","new-year"]}],"skins":[{"id":"evergreen","name":"Evergreen","symbols":["1","2","3","4","5","6","7","8","9"]},{"id":"chosen","name":"Chosen","holiday":"chosen-day","date":[0,1],"symbols":["a","b","c","d","e","f","g","h","i"]},{"id":"new-year","name":"New Year","holiday":"new-year","date":[0,1],"symbols":["A","B","C","D","E","F","G","H","I"]}]}""");
+
+        var recommendation = SudokuThemeCalendar.RecommendDefaultSelection(
+            catalog, new DateOnly(2026, 12, 30));
+
+        Assert.Equal("chosen", recommendation.Theme.Id);
+        Assert.Equal(new DateOnly(2027, 1, 1), recommendation.HolidayDate);
+    }
+
+    [Fact]
+    public void CatalogueRejectsUnknownDefaultThemeSelection()
+    {
+        const string invalid = """
+        {
+          "schemaVersion": "logic-puzzle-theme-catalog/2",
+          "defaultSelection": "missing",
+          "categories": [{ "id": "all", "name": "All", "ids": ["evergreen"] }],
+          "skins": [{ "id": "evergreen", "name": "Evergreen",
+            "symbols": ["1", "2", "3", "4", "5", "6", "7", "8", "9"] }]
+        }
+        """;
+
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(invalid));
+        Assert.Throws<InvalidDataException>(() => SudokuThemeCatalog.Load(stream));
+    }
+
+    [Fact]
     public void RecommendsNewYearWhenTheCalendarIsNearYearEnd()
     {
         var catalog = SudokuThemeCatalog.LoadDefault();
