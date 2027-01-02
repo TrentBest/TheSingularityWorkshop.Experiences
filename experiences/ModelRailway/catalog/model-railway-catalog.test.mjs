@@ -58,3 +58,10 @@ test("invalid catalogue cannot become a runtime snapshot", () => {
   assert.throws(() => createModelRailwayCatalogueSnapshot(invalid), error =>
     error.validation?.errors.some(item => item.path === "$.revision"));
 });
+
+test("catalogue category vocabulary is accepted by the published JSON Schema", async () => {
+  const schemaUrl = new URL("./model-railway-catalog.schema.json", import.meta.url);
+  const schema = JSON.parse(await readFile(schemaUrl, "utf8"));
+  const allowed = new Set(schema.$defs.item.properties.category.enum);
+  for (const item of fixture.items) assert.ok(allowed.has(item.category), item.itemId + ": " + item.category);
+});
