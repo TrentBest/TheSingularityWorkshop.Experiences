@@ -64,3 +64,34 @@ test("historic scenery research has unique identities and resolvable source prov
   assert.ok(scenery.sceneryRegions.find(region => region.regionId === "donner-sierra").motifs.some(feature => feature.featureId === "snow-sheds"));
   assert.ok(scenery.implementationRules.some(rule => rule.includes("Workshop Renderer/Visualize")));
 });
+
+test("manufacturer-backed HO shop stock carries product identity and compatibility evidence", () => {
+  const result = validateModelRailwayCatalogue(catalogue);
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+  const expected = [
+    ["bachmann.ho.gp38-2.csx-2640.61720", "61720", "bachmanntrains.com"],
+    ["bachmann.ho.gp38-2.wisconsin-central-2001.61712", "61712", "bachmanntrains.com"],
+    ["bachmann.ho.gp40.western-pacific-3508.63541", "63541", "bachmanntrains.com"],
+    ["atlas.ho.code83.track.straight-9in.0520", "0520", "atlasrr.com"],
+    ["atlas.ho.code83.turnout.left-6.0505", "0505", "atlasrr.com"],
+    ["atlas.ho.roundhouse.0709", "0709", "atlasrr.com"]
+  ];
+  for (const [itemId, partNumber, domain] of expected) {
+    const item = catalogue.items.find(candidate => candidate.itemId === itemId);
+    assert.ok(item, itemId);
+    assert.equal(item.recordStatus, "sourced");
+    assert.deepEqual(item.scaleCompatibility, ["HO"]);
+    assert.equal(item.manufacturerPartNumbers[0].partNumber, partNumber);
+    assert.ok(item.sources.some(source => new URL(source.uri).hostname.endsWith(domain)));
+    assert.ok(item.claims.length > 0);
+    assert.ok(item.claims.every(claim => claim.status === "sourced"));
+    assert.ok(item.claims.every(claim => claim.sourceIds.length > 0));
+    assert.ok(item.claims.every(claim => claim.sourceIds.every(sourceId => item.sources.some(source => source.sourceId === sourceId))));
+  }
+  const turnout = catalogue.items.find(item => item.itemId === "atlas.ho.code83.turnout.left-6.0505");
+  assert.equal(turnout.claims.find(claim => claim.property === "frogNumber").value, 6);
+  const track = catalogue.items.find(item => item.itemId === "atlas.ho.code83.track.straight-9in.0520");
+  assert.equal(track.claims.find(claim => claim.property === "piecesPerPackage").value, 6);
+  const roundhouse = catalogue.items.find(item => item.itemId === "atlas.ho.roundhouse.0709");
+  assert.equal(roundhouse.claims.find(claim => claim.property === "stallCount").value, 3);
+});
