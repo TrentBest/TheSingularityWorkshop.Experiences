@@ -54,6 +54,12 @@ test("historic scenery research has unique identities and resolvable source prov
       for (const sourceId of feature.sourceIds) assert.ok(sourceIds.has(sourceId), sourceId);
     }
   }
+  assert.ok(scenery.historicalTimeline.some(event => event.eventId === "promontory-connection" && event.date === "1869-05-10"));
+  assert.ok(scenery.historicalTimeline.some(event => event.eventId === "ogden-junction" && event.date === "1870"));
+  for (const event of scenery.historicalTimeline) {
+    assert.ok(event.sourceIds.length > 0, event.eventId);
+    for (const sourceId of event.sourceIds) assert.ok(sourceIds.has(sourceId), sourceId);
+  }
   assert.ok(scenery.sceneryRegions.some(region => region.regionId === "donner-sierra"));
   assert.ok(scenery.sceneryRegions.find(region => region.regionId === "donner-sierra").motifs.some(feature => feature.featureId === "snow-sheds"));
   assert.ok(scenery.implementationRules.some(rule => rule.includes("Workshop Renderer/Visualize")));
