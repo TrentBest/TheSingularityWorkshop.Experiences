@@ -37,7 +37,12 @@
         "themeChinese": "Chinese numerals",
         "themeJapanese": "Japanese formal numerals",
         "themeHebrew": "Hebrew numeral letters",
-        "themeGreek": "Greek numerals"
+        "themeGreek": "Greek numerals",
+        "secondsPerFullCycle": "s per full cycle",
+        "returnToExperiences": "Return to Experiences",
+        "sudokuGame": "Sudoku game",
+        "sudokuBoard": "Nine by nine Sudoku board",
+        "symbolCyclePreview": "Nine symbol groups cycling through their matching cell-border colors"
       }
     },
     {
@@ -75,7 +80,12 @@
         "themeChinese": "Números chinos",
         "themeJapanese": "Numerales japoneses formales",
         "themeHebrew": "Letras numéricas hebreas",
-        "themeGreek": "Números griegos"
+        "themeGreek": "Números griegos",
+        "secondsPerFullCycle": "s por ciclo completo",
+        "returnToExperiences": "Volver a Experiencias",
+        "sudokuGame": "Partida de Sudoku",
+        "sudokuBoard": "Tablero de Sudoku de nueve por nueve",
+        "symbolCyclePreview": "Nueve grupos de símbolos recorren sus colores de borde"
       }
     },
     {
@@ -113,7 +123,12 @@
         "themeChinese": "Chiffres chinois",
         "themeJapanese": "Chiffres japonais formels",
         "themeHebrew": "Lettres numérales hébraïques",
-        "themeGreek": "Chiffres grecs"
+        "themeGreek": "Chiffres grecs",
+        "secondsPerFullCycle": "s par cycle complet",
+        "returnToExperiences": "Retour aux expériences",
+        "sudokuGame": "Partie de Sudoku",
+        "sudokuBoard": "Grille de Sudoku de neuf par neuf",
+        "symbolCyclePreview": "Neuf groupes de symboles parcourent leurs couleurs de bordure"
       }
     },
     {
@@ -151,7 +166,12 @@
         "themeChinese": "漢数字",
         "themeJapanese": "大字",
         "themeHebrew": "ヘブライ数字",
-        "themeGreek": "ギリシャ数字"
+        "themeGreek": "ギリシャ数字",
+        "secondsPerFullCycle": "秒 / 1周",
+        "returnToExperiences": "エクスペリエンスに戻る",
+        "sudokuGame": "数独ゲーム",
+        "sudokuBoard": "9×9 数独盤",
+        "symbolCyclePreview": "9つの記号グループが対応する枠線色で順番に点灯"
       }
     },
     {
@@ -189,7 +209,12 @@
         "themeChinese": "中文数字",
         "themeJapanese": "日式大字",
         "themeHebrew": "希伯来数字字母",
-        "themeGreek": "希腊数字"
+        "themeGreek": "希腊数字",
+        "secondsPerFullCycle": "秒 / 完整循环",
+        "returnToExperiences": "返回体验",
+        "sudokuGame": "数独游戏",
+        "sudokuBoard": "九宫格数独棋盘",
+        "symbolCyclePreview": "九组符号依次显示对应的单元格边框颜色"
       }
     }
   ]
