@@ -74,11 +74,11 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore adapter against FSM_API source
-        run: dotnet restore src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet restore src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopSourceRoot=$GITHUB_WORKSPACE/
       - name: Build adapter against FSM_API source
-        run: dotnet build src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet build src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-restore -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopSourceRoot=$GITHUB_WORKSPACE/
       - name: Pack adapter
-        run: dotnet pack src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-build --output ./artifacts -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet pack src/LogicPuzzles.FsmApi/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.csproj --configuration Release --no-build --output ./artifacts -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopSourceRoot=$GITHUB_WORKSPACE/
 
 
   drone-construction-showcase:
@@ -299,9 +299,9 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Restore FSM_API adapter tests
-        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet restore tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopSourceRoot=$GITHUB_WORKSPACE/
       - name: Run FSM_API semantic-group integration tests
-        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true
+        run: dotnet test tests/LogicPuzzles.FsmApi.Tests/TheSingularityWorkshop.Experiences.LogicPuzzles.FsmApi.Tests.csproj --configuration Release -p:WorkshopUseFsmApiRepositorySource=true -p:WorkshopSourceRoot=$GITHUB_WORKSPACE/
 
   # Card rules stay host-neutral and are tested without GUI or MicroBundle dependencies.
   test-games-cards:
