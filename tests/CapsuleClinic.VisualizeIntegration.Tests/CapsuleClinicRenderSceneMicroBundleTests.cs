@@ -111,6 +111,16 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
         Assert.Equal(capture.Snapshot.SourceId, resources.SourceId);
         Assert.Equal(capture.Snapshot.SourceRevision, resources.SourceRevision);
         Assert.True(capture.HasVisualizerResources);
+
+        var mismatchedSnapshot = new RenderSceneSnapshot(
+            capture.Snapshot.SourceId,
+            capture.Snapshot.SourceRevision + 1,
+            "capsule-clinic-arena",
+            "board-cell",
+            capture.Snapshot.Entities,
+            capture.Snapshot.Resources);
+        Assert.Throws<ArgumentException>(() =>
+            new RendererVisualizerSceneCapture(mismatchedSnapshot, resources));
     }
 
     private static RenderSceneSnapshot GetBoundSnapshot(
