@@ -2,7 +2,7 @@
 
 # Capsule Clinic browser slice
 
-Run a small playable Capsule Clinic session in a browser. The Experiences session remains authoritative for game state, rules, keyboard mapping, intent validation, and accepted-command sequencing. The arena SVG is now manifested from its snapshot through **Renderer → Visualize → GUI.SVG**.
+Run a small playable Capsule Clinic session in a browser. The Experiences session remains authoritative for game state, rules, keyboard mapping, intent validation, and accepted-command sequencing. The arena SVG is manifested from its snapshot through **Renderer → Visualize → GUI.SVG**.
 
 ## Run it
 
@@ -25,18 +25,25 @@ Open http://127.0.0.1:5088. Use arrow keys to move/rotate/drop and Space to hard
 - Authoritative command validation and monotonically sequenced accepted commands.
 - A fresh authoritative snapshot after each submitted intent.
 - Four-pane arena rendering from the captured snapshot through Renderer, Visualize, and GUI.SVG.
+- A server-generated `visualize.browser-submission.v1` JSON envelope at `GET /api/browser-submission`, carrying the exact source and fixed observer revisions for the existing Visualize WebGPU runtime.
 - Accessible control labels, keyboard focus indication, and live status feedback.
+
+## Browser WebGPU handoff
+
+`GET /api/browser-submission` captures the same authoritative session snapshot used by the SVG path, exports it through `CapsuleClinicRenderSceneSnapshotFactory.Export`, and returns the immutable browser-v1 envelope. The sample's observer is currently fixed at `capsule-clinic/main`, revision 1. A host that changes camera or viewport state must advance that revision and request a fresh Renderer evaluation/export; changing only the view matrix is not sufficient.
+
+This endpoint establishes the producer-to-runtime transport handoff. The current visible page still displays CPU-generated SVG; it does **not** yet initialize the Visualize WebGPU runtime or claim browser-GPU pixels. The next host step is to load the existing Visualize runtime and submit this endpoint's response to it, while keeping camera/input/lifecycle authority in the host.
 
 ## Boundary
 
-Experiences owns the game session and authoritative state. The integration project maps an immutable snapshot into Renderer draw commands and Visualize resources; the Renderer adapter carries the frame into Visualize, and GUI.SVG produces the SVG document returned by `GET /api/arena.svg`. Rendering does not advance game rules or authorize player intents. This is a CPU/SVG presentation path, not a GPU renderer or a live Blazor GUI-event runtime. The room is in-process; this is not network multiplayer. The separate Petri-dish Lab Mode is not part of this puzzle.
+Experiences owns the game session and authoritative state. The integration project maps an immutable snapshot into Renderer draw commands and Visualize resources; the Renderer adapter carries the frame into Visualize, and GUI.SVG produces the SVG document returned by `GET /api/arena.svg`. Rendering does not advance game rules or authorize player intents. The room is in-process; this is not network multiplayer. The separate Petri-dish Lab Mode is not part of this puzzle.
 
 ## Build and test
 
     dotnet build samples/CapsuleClinic.Web/CapsuleClinic.Web.csproj --configuration Release
     dotnet test tests/CapsuleClinic.Tests/TheSingularityWorkshop.Experiences.CapsuleClinic.Tests.csproj --configuration Release
 
-The browser workflow checks out the same source repositories, builds the full integration graph, and smoke-tests the state, SVG, accepted-input, and invalid-input endpoints.
+The browser workflow checks out the source repositories, builds the integration graph, and smoke-tests the authoritative state, SVG, browser-submission envelope, accepted-input, and invalid-input endpoints.
 
 ---
 
