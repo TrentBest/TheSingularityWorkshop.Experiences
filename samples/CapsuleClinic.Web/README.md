@@ -32,7 +32,11 @@ Open http://127.0.0.1:5088. Use arrow keys to move/rotate/drop and Space to hard
 
 `GET /api/browser-submission` captures the same authoritative session snapshot used by the SVG path, exports it through `CapsuleClinicRenderSceneSnapshotFactory.Export`, and returns the immutable browser-v1 envelope. The sample's observer is currently fixed at `capsule-clinic/main`, revision 1. A host that changes camera or viewport state must advance that revision and request a fresh Renderer evaluation/export; changing only the view matrix is not sufficient.
 
-This endpoint establishes the producer-to-runtime transport handoff. The current visible page still displays CPU-generated SVG; it does **not** yet initialize the Visualize WebGPU runtime or claim browser-GPU pixels. The next host step is to load the existing Visualize runtime and submit this endpoint's response to it, while keeping camera/input/lifecycle authority in the host.
+This endpoint establishes the producer-to-runtime transport handoff. The original `/` route continues to display CPU-generated SVG. The separate `/browser.html` route now loads the existing Visualize browser runtime and submits this endpoint's response to its WebGPU backend. The WebGPU host assets are linked directly from the Visualize source checkout during build; they are not copied into a separately maintained Experiences runtime. The page supplies the exact observer sample carried by the exported envelope and refreshes the frame after accepted or rejected input.
+
+## Browser WebGPU verification boundary
+
+The browser page is a real runtime consumer, but this is not yet an FPS/3D scene: the Capsule Clinic producer still exports its established orthographic XY arena view. CI verifies that the page and all five Visualize-owned ES modules are served, and the existing browser-slice job validates the producer envelope and input lifecycle. A successful HTTP smoke test is not browser pixel evidence. WebGPU pixels must be captured and inspected in a supported browser separately; the current host does not claim Quest hardware validation or a live movable-camera observer loop.
 
 ## Boundary
 
