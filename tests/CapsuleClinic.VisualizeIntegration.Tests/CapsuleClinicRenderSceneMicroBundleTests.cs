@@ -2,6 +2,7 @@ using TheSingularityWorkshop.Experiences.CapsuleClinic;
 using TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 using TheSingularityWorkshop.MicroBundleDomain;
 using TheSingularityWorkshop.Renderer;
+using TheSingularityWorkshop.Renderer.VisualizeAdapter;
 using TheSingularityWorkshop.Visualize;
 using Xunit;
 
@@ -93,6 +94,31 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
 
         Assert.Equal("exact-room-identity", snapshot.SourceId);
         Assert.DoesNotContain("player-a", snapshot.SourceId, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void SharedPresentationCaptureCarriesResourcesBoundToItsExactSnapshot()
+    {
+        using var session = new CapsuleClinicLocalSession(
+            "shared-capture-room", "local-player", 501, "opponent", 502);
+        var provider = new CapsuleClinicRenderSceneMicroBundle(session);
+        var source = Assert.IsAssignableFrom<IRendererVisualizerSceneSource>(provider);
+
+        var capture = source.CapturePresentation();
+        var resources = Assert.IsAssignableFrom<CapsuleClinicRevisionBoundResourceProvider>(capture.Resources);
+
+        Assert.Same(capture.Snapshot, GetBoundSnapshot(resources, capture.Snapshot));
+        Assert.Equal(capture.Snapshot.SourceId, resources.SourceId);
+        Assert.Equal(capture.Snapshot.SourceRevision, resources.SourceRevision);
+        Assert.True(capture.HasVisualizerResources);
+    }
+
+    private static RenderSceneSnapshot GetBoundSnapshot(
+        CapsuleClinicRevisionBoundResourceProvider resources,
+        RenderSceneSnapshot snapshot)
+    {
+        resources.EnsureMatches(snapshot);
+        return snapshot;
     }
 
     private static void AssertResourcesResolve(CapsuleClinicRenderSceneSnapshot capture)
