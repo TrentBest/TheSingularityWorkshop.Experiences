@@ -119,6 +119,8 @@ jobs:
           curl --silent --show-error --fail http://127.0.0.1:5088/browser.html -o /tmp/capsule-clinic-browser.html
           grep -q 'createVisualizerBrowserRuntime' /tmp/capsule-clinic-browser.html
           for module in browser-runtime browser-observer browser-frame-host browser-submission browser-webgpu-backend; do
+            curl --silent --show-error --fail "http://127.0.0.1:5088/visualize/$module.mjs" -o "/tmp/$module.mjs"
+            test -s "/tmp/$module.mjs"
             node --check "/tmp/$module.mjs"
           done
           awk '/<script type="module">/{capture=1;next}/<\\/script>/{capture=0}capture' /tmp/capsule-clinic-browser.html > /tmp/capsule-clinic-browser-host.mjs
