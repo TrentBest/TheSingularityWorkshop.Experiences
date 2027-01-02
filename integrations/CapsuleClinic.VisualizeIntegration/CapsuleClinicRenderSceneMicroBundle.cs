@@ -1,6 +1,7 @@
 using TheSingularityWorkshop.Experiences.CapsuleClinic;
 using TheSingularityWorkshop.MicroBundleDomain;
 using TheSingularityWorkshop.Renderer;
+using TheSingularityWorkshop.Renderer.VisualizeAdapter;
 
 namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 
@@ -59,6 +60,14 @@ public sealed class CapsuleClinicRenderSceneMicroBundle : IMicroBundle, ICapsule
 
     /// <summary>Captures one session-issued immutable presentation snapshot as a Renderer scene snapshot.</summary>
     public RenderSceneSnapshot CaptureSnapshot() => CaptureScene().Snapshot;
+
+    /// <summary>Captures one shared-contract scene and resource publication from one session revision.</summary>
+    public RendererVisualizerSceneCapture CapturePresentation()
+    {
+        var scene = CaptureScene();
+        scene.ResourceProvider.EnsureMatches(scene.Snapshot);
+        return new RendererVisualizerSceneCapture(scene.Snapshot, scene.ResourceProvider);
+    }
 
     /// <summary>Captures the Renderer scene and matching Visualize resources in one source revision.</summary>
     public CapsuleClinicRenderSceneSnapshot CaptureScene()
