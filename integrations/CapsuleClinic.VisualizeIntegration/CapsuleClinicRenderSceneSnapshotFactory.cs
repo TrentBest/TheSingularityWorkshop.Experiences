@@ -84,12 +84,12 @@ public static class CapsuleClinicRenderSceneSnapshotFactory
     {
         var scene = Create(presentationSnapshot);
         scene.ResourceProvider.EnsureMatches(scene.Snapshot);
-        return RendererFrameSubmissionExporter.ExportSnapshot(
-            scene.Snapshot,
+        var capture = new RendererVisualizerSceneCapture(scene.Snapshot, scene.ResourceProvider);
+        return RendererFrameSubmissionExporter.ExportPresentation(
+            capture,
             view,
             observerId,
-            observerRevision,
-            scene.ResourceProvider);
+            observerRevision);
     }
 }
 
