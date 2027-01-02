@@ -1,6 +1,6 @@
 const allowedCategories = new Set([
-  "locomotive", "tender", "passenger-car", "freight-car", "track", "turnout",
-  "crossing", "signal", "building", "bridge", "tunnel", "scenery", "wiring",
+  "locomotive", "tender", "passenger-car", "freight-car", "caboose", "track", "turnout",
+  "crossing", "signal", "building", "structure", "bridge", "tunnel", "scenery", "wiring",
   "controller", "tool", "fuel", "maintenance"
 ]);
 const allowedRecordStatuses = new Set([
