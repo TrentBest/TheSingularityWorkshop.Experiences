@@ -86,9 +86,11 @@ public sealed class CapsuleClinicRenderSceneSnapshotFactoryTests
         }
 
         var geometryId = new VisualizerResourceId(scene.Snapshot.Resources
-            .First(resource => resource.Kind == RenderSceneResourceKind.Geometry).Id.Value);
+            .Where(resource => resource.Kind == RenderSceneResourceKind.Geometry)
+            .Select(resource => resource.Id).Distinct().First().Value);
         var materialId = new VisualizerResourceId(scene.Snapshot.Resources
-            .First(resource => resource.Kind == RenderSceneResourceKind.Material).Id.Value);
+            .Where(resource => resource.Kind == RenderSceneResourceKind.Material)
+            .Select(resource => resource.Id).Distinct().First().Value);
         Assert.False(scene.ResourceProvider.TryGetMaterial(geometryId, out _));
         Assert.False(scene.ResourceProvider.TryGetGeometry(materialId, out _));
         Assert.False(scene.ResourceProvider.TryGetInstances(geometryId, out _));
