@@ -9,7 +9,7 @@ namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 /// <remarks>
 /// Hosts that render through Visualize should consume this composite capture rather than call
 /// the inherited Renderer-only
-/// <see cref="TheSingularityWorkshop.Renderer.IRenderSceneSnapshotSource.CaptureSnapshot"/>
+/// <see cref="IRendererVisualizerSceneSource.CapturePresentation"/>
 /// and independently recapture resources.
 /// </remarks>
 public interface ICapsuleClinicRenderSceneSource : IRendererVisualizerSceneSource
