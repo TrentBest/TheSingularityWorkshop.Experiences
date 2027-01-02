@@ -26,6 +26,11 @@ test("historic Golden Spike locomotive prototypes are source-backed and distinct
     assert.ok(item.claims.every(claim => claim.sourceIds.every(id => item.sources.some(source => source.sourceId === id))));
   }
   assert.notEqual(jupiter.prototype.builder, no119.prototype.builder);
+  assert.equal(jupiter.claims.find(claim => claim.property === "wheelArrangement").value, "4-4-0");
+  assert.equal(no119.claims.find(claim => claim.property === "wheelArrangement").value, "4-4-0");
+  assert.ok(catalogue.items.some(item => item.itemId === "starter.ho.scenery.snow-shed-01" && item.recordStatus === "research-seed"));
+  assert.ok(catalogue.items.some(item => item.itemId === "starter.ho.bridge.trestle-01" && item.recordStatus === "research-seed"));
+  assert.ok(catalogue.items.filter(item => item.itemId.startsWith("starter.ho.scenery.") || item.itemId.startsWith("starter.ho.tunnel.") || item.itemId.startsWith("starter.ho.bridge.") || item.itemId.startsWith("starter.ho.building.")).every(item => item.manufacturerPartNumbers.length === 0 && item.sources.length === 0));
   assert.equal(jupiter.prototype.railwayOrOperator, "Central Pacific Railroad");
   assert.equal(no119.prototype.railwayOrOperator, "Union Pacific Railroad");
 });
