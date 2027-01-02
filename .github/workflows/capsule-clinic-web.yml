@@ -116,6 +116,12 @@ jobs:
           grep -q '"observerId":"capsule-clinic/main"' /tmp/capsule-clinic-browser-submission.json
           grep -q '"observerRevision":1' /tmp/capsule-clinic-browser-submission.json
           grep -q '"commands":\[' /tmp/capsule-clinic-browser-submission.json
+          curl --silent --show-error --fail http://127.0.0.1:5088/browser.html -o /tmp/capsule-clinic-browser.html
+          grep -q 'createVisualizerBrowserRuntime' /tmp/capsule-clinic-browser.html
+          for module in browser-runtime browser-observer browser-frame-host browser-submission browser-webgpu-backend; do
+            curl --silent --show-error --fail "http://127.0.0.1:5088/visualize/$module.mjs" -o "/tmp/$module.mjs"
+            test -s "/tmp/$module.mjs"
+          done
           curl --silent --show-error --fail -H 'content-type: application/json' -d '{"key":"ArrowLeft"}' http://127.0.0.1:5088/api/key > /tmp/capsule-clinic-command.json
           grep -q '"accepted":true' /tmp/capsule-clinic-command.json
           grep -q '"sourceRevision":2' /tmp/capsule-clinic-command.json
