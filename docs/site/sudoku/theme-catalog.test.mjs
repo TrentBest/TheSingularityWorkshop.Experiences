@@ -7,10 +7,10 @@ const catalog = JSON.parse(readFileSync(resolve("experiences/LogicPuzzles/season
 
 test("theme catalog has layered categories and a broad all-themes collection", () => {
   assert.equal(catalog.schemaVersion, "logic-puzzle-theme-catalog/2");
-  assert.equal(catalog.categories.length, 9);
-  assert.equal(new Set(catalog.categories.map(category => category.id)).size, 9);
-  assert.equal(catalog.skins.length, 83);
-  assert.equal(catalog.categories.find(category => category.id === "all-themes").ids.length, 83);
+  assert.equal(catalog.categories.length, 10);
+  assert.equal(new Set(catalog.categories.map(category => category.id)).size, 10);
+  assert.equal(catalog.skins.length, 92);
+  assert.equal(catalog.categories.find(category => category.id === "all-themes").ids.length, 92);
   for (const category of catalog.categories) {
     assert.ok(category.ids.length > 0, category.id);
     for (const id of category.ids) assert.ok(catalog.skins.some(skin => skin.id === id), `Unknown theme ${id}`);
