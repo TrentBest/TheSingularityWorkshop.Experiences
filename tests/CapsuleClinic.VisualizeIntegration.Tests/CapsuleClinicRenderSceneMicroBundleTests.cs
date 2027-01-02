@@ -47,6 +47,29 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
     }
 
     [Fact]
+    public void RendererOnlyCaptureMatchesTheCompositeCaptureAtAnUnchangedSessionRevision()
+    {
+        using var session = new CapsuleClinicLocalSession(
+            "capture-parity-room", "local-player", 351, "opponent", 352);
+        var provider = new CapsuleClinicRenderSceneMicroBundle(session);
+
+        var composite = provider.CaptureScene();
+        var rendererOnly = provider.CaptureSnapshot();
+
+        Assert.Equal(composite.Snapshot.SourceId, rendererOnly.SourceId);
+        Assert.Equal(composite.Snapshot.SourceRevision, rendererOnly.SourceRevision);
+        Assert.Equal(
+            composite.Snapshot.Entities.Select(entity => entity.Entity),
+            rendererOnly.Entities.Select(entity => entity.Entity));
+        Assert.Equal(
+            composite.Snapshot.Entities.Select(entity => entity.Geometry),
+            rendererOnly.Entities.Select(entity => entity.Geometry));
+        Assert.Equal(
+            composite.Snapshot.Entities.Select(entity => entity.Material),
+            rendererOnly.Entities.Select(entity => entity.Material));
+    }
+
+    [Fact]
     public void ProviderDoesNotInventIdentityWhenSessionRoomIsAuthoritative()
     {
         using var session = new CapsuleClinicLocalSession(
