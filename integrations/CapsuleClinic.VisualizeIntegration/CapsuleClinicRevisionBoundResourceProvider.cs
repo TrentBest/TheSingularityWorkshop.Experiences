@@ -1,4 +1,5 @@
 using TheSingularityWorkshop.Renderer;
+using TheSingularityWorkshop.Renderer.VisualizeAdapter;
 using TheSingularityWorkshop.Visualize;
 
 namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
