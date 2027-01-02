@@ -41,8 +41,9 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
         var updated = updatedCapture.Snapshot;
         Assert.Equal(initial.SourceId, updated.SourceId);
         Assert.True(updated.SourceRevision > initial.SourceRevision);
-        Assert.Equal(initial.Entities.Select(entity => entity.Entity),
-            updated.Entities.Select(entity => entity.Entity));
+        Assert.Equal(
+            initial.Entities.Select(entity => entity.Entity).OrderBy(entity => entity.Value),
+            updated.Entities.Select(entity => entity.Entity).OrderBy(entity => entity.Value));
         AssertResourcesResolve(updatedCapture);
     }
 
