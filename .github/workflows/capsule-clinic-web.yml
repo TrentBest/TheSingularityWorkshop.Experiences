@@ -119,9 +119,45 @@ jobs:
           curl --silent --show-error --fail http://127.0.0.1:5088/browser.html -o /tmp/capsule-clinic-browser.html
           grep -q 'createVisualizerBrowserRuntime' /tmp/capsule-clinic-browser.html
           for module in browser-runtime browser-observer browser-frame-host browser-submission browser-webgpu-backend; do
-            curl --silent --show-error --fail "http://127.0.0.1:5088/visualize/$module.mjs" -o "/tmp/$module.mjs"
-            test -s "/tmp/$module.mjs"
+            node --check "/tmp/$module.mjs"
           done
+          awk '/<script type="module">/{capture=1;next}/<\\/script>/{capture=0}capture' /tmp/capsule-clinic-browser.html > /tmp/capsule-clinic-browser-host.mjs
+          test -s /tmp/capsule-clinic-browser-host.mjs
+          node --check /tmp/capsule-clinic-browser-host.mjs
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          import { pathToFileURL } from "node:url";
+
+          const submissionModule = await import(pathToFileURL("/tmp/browser-submission.mjs"));
+          const runtimeModule = await import(pathToFileURL("/tmp/browser-runtime.mjs"));
+          assert.equal(typeof submissionModule.parseVisualizerBrowserSubmission, "function");
+          assert.equal(typeof runtimeModule.createVisualizerBrowserRuntime, "function");
+
+          const raw = await readFile("/tmp/capsule-clinic-browser-submission.json", "utf8");
+          const envelope = submissionModule.parseVisualizerBrowserSubmission(raw);
+          assert.ok(Object.isFrozen(envelope));
+          assert.ok(Object.isFrozen(envelope.view));
+          assert.equal(envelope.observer.observerId, "capsule-clinic/main");
+          assert.equal(envelope.observer.observerRevision, 1);
+
+          const runtime = runtimeModule.createVisualizerBrowserRuntime({
+            canvas: { getContext() { return null; } },
+            gpu: {},
+            backendFactory() { throw new Error("Backend must not initialize in this contract test."); }
+          });
+          const sample = runtime.setObserverSample({
+            observerId: envelope.observer.observerId,
+            observerRevision: envelope.observer.observerRevision,
+            observerPosition: envelope.view.observerPosition,
+            viewMatrix: envelope.view.viewMatrix,
+            projectionMatrix: envelope.view.projectionMatrix
+          });
+          assert.ok(Object.isFrozen(sample));
+          assert.deepEqual(sample.viewMatrix, envelope.view.viewMatrix);
+          assert.equal(runtime.observerSample.observerRevision, envelope.observer.observerRevision);
+          await runtime.dispose();
+          NODE
           curl --silent --show-error --fail -H 'content-type: application/json' -d '{"key":"ArrowLeft"}' http://127.0.0.1:5088/api/key > /tmp/capsule-clinic-command.json
           grep -q '"accepted":true' /tmp/capsule-clinic-command.json
           grep -q '"sourceRevision":2' /tmp/capsule-clinic-command.json
