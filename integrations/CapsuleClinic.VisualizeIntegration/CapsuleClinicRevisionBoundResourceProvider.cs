@@ -17,6 +17,11 @@ public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerReso
     private readonly IVisualizerResourceProvider _inner;
     private readonly Dictionary<VisualizerResourceId, RenderSceneResourceKind> _resources;
 
+    /// <summary>Creates a provider restricted to the supplied snapshot's declared resources.</summary>
+    /// <param name="snapshot">The immutable scene snapshot defining allowed resources.</param>
+    /// <param name="inner">The backing resource provider, retained behind this boundary.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentException">A resource declaration is duplicated, has a different source revision, or is referenced with the wrong kind.</exception>
     public CapsuleClinicRevisionBoundResourceProvider(
         RenderSceneSnapshot snapshot,
         IVisualizerResourceProvider inner)
@@ -72,6 +77,7 @@ public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerReso
             _inner.TryGetGeometry(id, out geometry) && geometry is not null;
     }
 
+    /// <inheritdoc />
     public bool TryGetMaterial(VisualizerResourceId id, out VisualizerMaterial? material)
     {
         material = null;
@@ -79,6 +85,7 @@ public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerReso
             _inner.TryGetMaterial(id, out material) && material is not null;
     }
 
+    /// <inheritdoc />
     public bool TryGetInstances(VisualizerResourceId id, out VisualizerInstanceBuffer? instances)
     {
         instances = null;
