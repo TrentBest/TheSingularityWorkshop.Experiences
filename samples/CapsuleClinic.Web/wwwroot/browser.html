@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070d15">
+<title>Capsule Clinic · Visualize WebGPU</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:#070d15;color:#e7f0f5}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#183246,#070d15 70%)}
+main{width:min(1100px,calc(100% - 32px));margin:auto;padding:clamp(20px,4vw,48px) 0}.eyebrow{font:700 12px ui-monospace,monospace;letter-spacing:.18em;color:#8fc5d4}
+h1{font-size:clamp(30px,5vw,54px);font-weight:550;letter-spacing:-.035em;margin:8px 0}p{max-width:75ch;color:#b4c8d4}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;margin-top:24px}.panel{min-width:0;border:1px solid #35546a;border-radius:14px;background:#0b1a27;padding:16px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#02070d;border:1px solid #456779;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{font:inherit;color:inherit;background:#173447;border:1px solid #456779;border-radius:8px;padding:11px;cursor:pointer}
+button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}.wide{grid-column:span 3}
+#status{margin-top:14px;padding:12px;background:#102536;border-left:3px solid #70bdc8;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace}
+.note{font-size:12px;color:#91a9b7}@media(max-width:760px){.layout{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="eyebrow">THE SINGULARITY WORKSHOP / EXPERIENCES</div><h1>Capsule Clinic</h1>
+<p>This page consumes the authoritative session frame through the existing Visualize WebGPU runtime. The host owns browser input and lifecycle; the C# producer owns source snapshot, observer provenance, and Renderer-selected frame.</p>
+<div class="layout"><section class="panel" aria-label="Visualize WebGPU arena"><canvas id="surface" width="1280" height="720" aria-label="Capsule Clinic rendered by Visualize WebGPU"></canvas>
+<p class="note">WebGPU presentation preview. The current producer uses its established orthographic XY arena view; this is not yet a navigable FPS camera or 3D world.</p></section>
+<aside class="panel"><h2>Controls</h2><div class="controls"><button data-key="ArrowLeft" aria-label="Move left">← Left</button><button data-key="ArrowUp" aria-label="Rotate capsule">↻ Rotate</button><button data-key="ArrowRight" aria-label="Move right">Right →</button>
+<button class="wide" data-key="ArrowDown">↓ Soft drop</button><button class="wide" data-key=" " aria-label="Hard drop (Space)">Space · Hard drop</button></div>
+<div id="status" role="status" aria-live="polite">Connecting to the authoritative session and initializing Visualize…</div></aside></div></main>
+<script type="module">
+import { parseVisualizerBrowserSubmission } from "/visualize/browser-submission.mjs";
+import { createVisualizerBrowserRuntime } from "/visualize/browser-runtime.mjs";
+const canvas=document.querySelector("#surface"),status=document.querySelector("#status"),controls=[...document.querySelectorAll("button[data-key]")];
+let busy=false,disposed=false;
+const runtime=createVisualizerBrowserRuntime({canvas,onStateChange:({state,detail})=>{if(state==="initializing")status.textContent="Initializing Visualize WebGPU runtime…";if(state==="ready")status.textContent="Visualize WebGPU runtime ready.";if(state==="recovering")status.textContent="WebGPU device lost; rebuilding backend…";if(state==="unavailable")status.textContent="WebGPU unavailable: "+(detail?.message??String(detail));}});runtime.observeSize();
+async function renderFrame(){const response=await fetch("/api/browser-submission",{cache:"no-store"});if(!response.ok)throw new Error("Could not obtain authoritative browser frame ("+response.status+").");
+const envelope=parseVisualizerBrowserSubmission(await response.text());if(!envelope.observer)throw new Error("Producer did not supply observer provenance.");
+runtime.setObserverSample({observerId:envelope.observer.observerId,observerRevision:envelope.observer.observerRevision,observerPosition:envelope.view.observerPosition,viewMatrix:envelope.view.viewMatrix,projectionMatrix:envelope.view.projectionMatrix});
+const delivery=await runtime.submit(envelope);status.textContent="WEBGPU FRAME SUBMITTED\nsource: "+delivery.sourceId+" @ "+delivery.sourceRevision+"\nobserver: "+delivery.observerId+" @ "+delivery.observerRevision+"\ndraw calls: "+delivery.result.drawCalls+" · indices: "+delivery.result.indexCount+"\ngeometry uploads: "+delivery.result.geometryUploadCount+"\nFrame validated and submitted through the ordered Visualize runtime.";}
+async function submitKey(key){if(busy||disposed)return;busy=true;controls.forEach(button=>button.disabled=true);try{const response=await fetch("/api/key",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});const result=await response.json();if(!response.ok)throw new Error(result.error||"Input rejected.");await renderFrame();status.textContent=(result.accepted?"Accepted ":"Rejected ")+result.intentId+" · sequence "+result.sequence+"\n"+status.textContent;}catch(error){status.textContent="Capsule Clinic / Visualize error: "+(error?.message??String(error));}finally{busy=false;controls.forEach(button=>button.disabled=false);}}
+controls.forEach(button=>button.addEventListener("click",()=>void submitKey(button.dataset.key)));
+window.addEventListener("keydown",event=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(event.key)){event.preventDefault();void submitKey(event.key);}});
+window.addEventListener("pagehide",()=>{disposed=true;void runtime.dispose();},{once:true});try{await renderFrame();}catch(error){status.textContent="Visualize could not start: "+(error?.message??String(error));}
+</script></body></html>
