@@ -12,7 +12,7 @@ namespace TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 /// The wrapped provider is deliberately not exposed. Callers receive only this read-only
 /// boundary, so later catalog replacement/removal cannot be performed through the scene result.
 /// </remarks>
-public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerResourceProvider
+public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerResourceProvider, IRendererVisualizerSceneResourceRevision
 {
     private readonly RenderSceneSnapshot _snapshot;
     private readonly IVisualizerResourceProvider _inner;
