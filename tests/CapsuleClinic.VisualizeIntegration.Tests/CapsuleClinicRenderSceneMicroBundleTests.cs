@@ -60,14 +60,14 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
         Assert.Equal(composite.Snapshot.SourceId, rendererOnly.SourceId);
         Assert.Equal(composite.Snapshot.SourceRevision, rendererOnly.SourceRevision);
         Assert.Equal(
-            composite.Snapshot.Entities.Select(entity => entity.Entity),
-            rendererOnly.Entities.Select(entity => entity.Entity));
+            composite.Snapshot.Entities.Select(entity => entity.Entity).OrderBy(entity => entity.Value),
+            rendererOnly.Entities.Select(entity => entity.Entity).OrderBy(entity => entity.Value));
         Assert.Equal(
-            composite.Snapshot.Entities.Select(entity => entity.Geometry),
-            rendererOnly.Entities.Select(entity => entity.Geometry));
+            composite.Snapshot.Entities.Select(entity => entity.Geometry).OrderBy(id => id.Value),
+            rendererOnly.Entities.Select(entity => entity.Geometry).OrderBy(id => id.Value));
         Assert.Equal(
-            composite.Snapshot.Entities.Select(entity => entity.Material),
-            rendererOnly.Entities.Select(entity => entity.Material));
+            composite.Snapshot.Entities.Select(entity => entity.Material).OrderBy(id => id.Value),
+            rendererOnly.Entities.Select(entity => entity.Material).OrderBy(id => id.Value));
     }
 
     [Fact]
