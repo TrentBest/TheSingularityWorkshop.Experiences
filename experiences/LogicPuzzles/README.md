@@ -2,7 +2,7 @@
 
 **A living collection of puzzles that teaches players to see structure.**
 
-Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**, a themed 9×9 player hosted by WebPage and backed by the Experiences C# domain. Nine stable semantic symbol identities can be mapped to seasonal symbol packs or number systems. Standard decimal digits and Roman numerals are now canonical display sets; synchronized semantic-group emphasis is defined and tested in the optional FSM_API adapter but is not yet connected to the live player.
+Logic Puzzles is an Experience family in the Experiences Observatory. Its first browser manifestation is **Holiday Sudoku**, a themed 9×9 player hosted by WebPage and backed by the Experiences C# domain. Nine stable semantic symbol identities can be mapped to seasonal symbol packs or number systems. Standard decimal, Roman, Arabic-Indic, Devanagari, Thai, Chinese, Japanese formal, Hebrew, and Greek numeral sets are now canonical display alphabets; synchronized semantic-group emphasis is defined and tested in the optional FSM_API adapter but is not yet connected to the live player.
 
 ## Try it
 
@@ -36,7 +36,7 @@ Player pencil marks are integrated into the WebPage player through the host serv
 
 ## Sudoku: nine living symbols
 
-Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation. The `Number systems` category includes `1–9` and `I–IX` as display alphabets. The numeric domain identities remain integers 1 through 9 regardless of the selected alphabet.
+Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation. The `Number systems` category includes decimal (`1–9`), Roman (`I–IX`), Arabic-Indic, Devanagari, Thai, Chinese, Japanese formal (daiji), Hebrew numeral letters, and Greek numerals. These are display alphabets only: the numeric domain identities remain integers 1 through 9 regardless of the selected alphabet.
 
 | Identity | winter symbol |
 |---|---|
