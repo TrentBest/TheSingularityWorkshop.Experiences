@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogueKey": "model-railway",
-  "revision": 4,
+  "revision": 5,
   "items": [
     {
       "itemId": "starter.ho.track.straight-01",
@@ -636,6 +636,188 @@
             "nps-promontory-locomotive-configurations"
           ],
           "notes": "National Park Service historical locomotive evaluation identifies both original engines as 4-4-0 American-type locomotives."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.scenery.granite-cut-01",
+      "revision": 1,
+      "category": "scenery",
+      "displayName": "HO granite rock face and cut-slope scenery — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.scenery.granite-cut-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Terrain, rock texture and retaining-wall product family; manufacturer and part number not yet identified. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.tunnel.portal-01",
+      "revision": 1,
+      "category": "tunnel",
+      "displayName": "HO mountain tunnel portal and liner — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.tunnel.portal-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Portal style, loading gauge, track centreline and manufacturer compatibility remain to be researched. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.scenery.snow-shed-01",
+      "revision": 1,
+      "category": "scenery",
+      "displayName": "HO timber railroad snow shed — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.scenery.snow-shed-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Prototype-inspired snow protection structure; period, dimensions and purchasable kit identity remain unverified. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.bridge.trestle-01",
+      "revision": 1,
+      "category": "bridge",
+      "displayName": "HO timber trestle and mountain bridge — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.bridge.trestle-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Bridge/trestle product family; span, height, curve compatibility and manufacturer part number remain unverified. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.scenery.conifer-forest-01",
+      "revision": 1,
+      "category": "scenery",
+      "displayName": "HO Sierra conifer trees and forest ground cover — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.scenery.conifer-forest-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Tree species, scale height, density and product manufacturer remain to be researched. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.scenery.river-waterfall-01",
+      "revision": 1,
+      "category": "scenery",
+      "displayName": "HO river, stream and waterfall scenery — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.scenery.river-waterfall-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Watercourse geometry and scenic material families; no physical simulation or product specification is implied. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "starter.ho.building.railroad-depot-01",
+      "revision": 1,
+      "category": "building",
+      "displayName": "HO railroad depot and section-house structures — product research seed",
+      "recordStatus": "research-seed",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": null,
+      "sources": [],
+      "claims": [
+        {
+          "claimId": "starter.ho.building.railroad-depot-01.availability",
+          "subject": "scale-model",
+          "property": "manufacturerProductIdentity",
+          "value": null,
+          "unit": null,
+          "status": "incomplete",
+          "sourceIds": [],
+          "notes": "Building family only; named historic station/depot identity must be separately sourced before depiction. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
         }
       ],
       "simulationProfile": null
