@@ -160,7 +160,7 @@ jobs:
           assert.equal(runtime.observerSample.observerRevision, envelope.observer.observerRevision);
           await runtime.dispose();
           NODE
-          curl --silent --show-error --fail -H 'content-type: application/json' -d '{"key":"ArrowLeft"}' http://127.0.0.1:5088/api/key > /tmp/capsule-clinic-command.json
+          curl --silent --show-error --fail -X POST -H 'content-type: application/json' -d '{"key":"ArrowLeft"}' http://127.0.0.1:5088/api/key > /tmp/capsule-clinic-command.json
           grep -q '"accepted":true' /tmp/capsule-clinic-command.json
           grep -q '"sourceRevision":2' /tmp/capsule-clinic-command.json
           curl --silent --show-error --fail http://127.0.0.1:5088/api/state > /tmp/capsule-clinic-state-after.json
