@@ -1,3 +1,4 @@
+using System.Text;
 using TheSingularityWorkshop.Experiences.LogicPuzzles;
 using Xunit;
 
@@ -33,7 +34,18 @@ public sealed class SudokuLocaleCatalogTests
     [Fact]
     public void TranslationFallsBackToEnglishAndThenToTheKey()
     {
-        var catalog = SudokuLocaleCatalog.LoadDefault();
+        const string json = """
+            {
+              "schemaVersion": "sudoku-locales/1",
+              "defaultLocale": "en",
+              "locales": [
+                { "id": "en", "nativeName": "English", "strings": { "load": "Load", "settings": "Settings" } },
+                { "id": "es", "nativeName": "Español", "strings": { "load": "Cargar" } }
+              ]
+            }
+            """;
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var catalog = SudokuLocaleCatalog.Load(stream);
 
         Assert.Equal("Settings", catalog.Translate("es", "settings"));
         Assert.Equal("unknown-key", catalog.Translate("es", "unknown-key"));
