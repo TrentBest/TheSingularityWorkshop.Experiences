@@ -9,10 +9,11 @@
     <WorkshopVisualizeRoot Condition="'$(WorkshopVisualizeRoot)' == ''">$(MSBuildThisFileDirectory)../../VisualizeSource</WorkshopVisualizeRoot>
     <WorkshopRendererAdapterProject Condition="Exists('$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj')">$(WorkshopVisualizeRoot)/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj</WorkshopRendererAdapterProject>
     <WorkshopGuiSvgAdapterProject Condition="Exists('$(WorkshopVisualizeRoot)/integrations/GuiSvg/TheSingularityWorkshop.Visualize.GUI.SVG.csproj')">$(WorkshopVisualizeRoot)/integrations/GuiSvg/TheSingularityWorkshop.Visualize.GUI.SVG.csproj</WorkshopGuiSvgAdapterProject>
+    <WorkshopMicroBundleDomainProject Condition="Exists('$(WorkshopVisualizeRoot)/TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj')">$(WorkshopVisualizeRoot)/TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj</WorkshopMicroBundleDomainProject>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj" AdditionalProperties="WorkshopUseFsmApiRepositorySource=true;WorkshopSourceRoot=$(WorkshopVisualizeRoot)" />
-    <PackageReference Include="TheSingularityWorkshop.MicroBundleDomain" Version="1.0.1" />
+    <ProjectReference Include="$(WorkshopMicroBundleDomainProject)" />
   </ItemGroup>
   <ItemGroup Condition="'$(WorkshopRendererAdapterProject)' != ''">
     <ProjectReference Include="$(WorkshopRendererAdapterProject)" />
@@ -21,7 +22,7 @@
     <ProjectReference Include="$(WorkshopGuiSvgAdapterProject)" />
   </ItemGroup>
   <Target Name="RequireVisualizeSource" BeforeTargets="ResolveReferences"
-          Condition="'$(WorkshopRendererAdapterProject)' == '' or '$(WorkshopGuiSvgAdapterProject)' == ''">
-    <Error Text="Capsule Clinic pipeline integration requires TheSingularityWorkshop.Visualize checked out at '$(WorkshopVisualizeRoot)'. Set WorkshopVisualizeRoot to that checkout." />
+          Condition="'$(WorkshopRendererAdapterProject)' == '' or '$(WorkshopGuiSvgAdapterProject)' == '' or '$(WorkshopMicroBundleDomainProject)' == ''">
+    <Error Text="Capsule Clinic pipeline integration requires Visualize, Renderer, GUI.SVG, and MicroBundleDomain source checkouts under '$(WorkshopVisualizeRoot)'. Set WorkshopVisualizeRoot to that source root." />
   </Target>
 </Project>
