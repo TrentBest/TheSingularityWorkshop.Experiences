@@ -18,5 +18,7 @@
   <ItemGroup>
     <EmbeddedResource Include="../../experiences/LogicPuzzles/seasonal-skins.json"
                       LogicalName="TheSingularityWorkshop.Experiences.LogicPuzzles.seasonal-skins.json" />
+    <EmbeddedResource Include="../../experiences/LogicPuzzles/sudoku-locales.json"
+                      LogicalName="TheSingularityWorkshop.Experiences.LogicPuzzles.sudoku-locales.json" />
   </ItemGroup>
 </Project>
