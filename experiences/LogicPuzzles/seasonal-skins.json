@@ -238,7 +238,16 @@
         "prehistoric-earth",
         "weather",
         "underwater-world",
-        "microscopic"
+        "microscopic",
+        "greek",
+        "hebrew",
+        "japanese-formal",
+        "chinese",
+        "thai",
+        "devanagari",
+        "arabic-indic",
+        "numeric",
+        "roman-numerals"
       ]
     }
   ],
