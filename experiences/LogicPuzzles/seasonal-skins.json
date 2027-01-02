@@ -30,6 +30,14 @@
       ]
     },
     {
+      "id": "number-systems",
+      "name": "Number systems",
+      "ids": [
+        "numeric",
+        "roman-numerals"
+      ]
+    },
+    {
       "id": "rail",
       "name": "Trains & railways",
       "ids": [
@@ -249,6 +257,46 @@
       ],
       "accent": "#8de5bd",
       "date": null
+    },
+    {
+      "id": "numeric",
+      "name": "Standard digits",
+      "category": "number-systems",
+      "tradition": "decimal-numerals",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "accent": "#e8f4f8"
+    },
+    {
+      "id": "roman-numerals",
+      "name": "Roman numerals",
+      "category": "number-systems",
+      "tradition": "roman-numerals",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "IX"
+      ],
+      "accent": "#d7b979"
     },
     {
       "id": "new-year",
