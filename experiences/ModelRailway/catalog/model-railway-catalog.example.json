@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogueKey": "model-railway",
-  "revision": 5,
+  "revision": 6,
   "items": [
     {
       "itemId": "starter.ho.track.straight-01",
@@ -818,6 +818,688 @@
           "status": "incomplete",
           "sourceIds": [],
           "notes": "Building family only; named historic station/depot identity must be separately sourced before depiction. This is a catalogue coverage placeholder, not a real product, price, stock listing or purchasable offer."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.gp38-2.csx-2640.61720",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Bachmann HO EMD GP38-2 — CSX #2640 (DCC-ready, 21-pin)",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "61720"
+        }
+      ],
+      "prototype": {
+        "name": "EMD GP38-2",
+        "classOrDesignation": "GP38-2",
+        "builder": "Electro-Motive Division",
+        "railwayOrOperator": "CSX livery represented by model; prototype unit identity not asserted",
+        "country": "United States",
+        "servicePeriod": "GP38-2 production 1972–1986",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-61720-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann EMD GP38-2 — CSX #2640, model 61720",
+          "uri": "https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=7019",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Model 61720; UPC 022899617206",
+            "HO 1:87 scale",
+            "factory-installed 21-pin DCC decoder socket; decoder of choice sold separately",
+            "product dimensions 8.5 × 1.5 × 2 inches",
+            "retail package dimensions 10.25 × 2 × 3.5 inches",
+            "2000 horsepower four-axle EMD GP38-2 prototype summary",
+            "18-inch minimum recommended curve radius"
+          ],
+          "limitations": [
+            "Manufacturer listing supports the named product variant only; displayed price and availability can change.",
+            "This manufacturer listing does not establish inventory or a seller offer in Singularity Hobby Shop.",
+            "No Economy price, stock quantity, or checkout entitlement is implied."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-61720",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61720-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "sku-61720",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "61720",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61720-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "upc-61720",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899617206",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61720-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "dcc-61720",
+          "subject": "scale-model",
+          "property": "dccDecoderInterface",
+          "value": "factory-installed 21-pin socket; decoder not included",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61720-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "dimensions-61720",
+          "subject": "scale-model",
+          "property": "productDimensions",
+          "value": {
+            "length": 8.5,
+            "width": 1.5,
+            "height": 2
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61720-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "curve-61720",
+          "subject": "scale-model",
+          "property": "recommendedMinimumCurveRadius",
+          "value": 18,
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61720-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.gp38-2.wisconsin-central-2001.61712",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Bachmann HO EMD GP38-2 — Wisconsin Central #2001 (DCC-ready, 8-pin)",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "61712"
+        }
+      ],
+      "prototype": {
+        "name": "EMD GP38-2",
+        "classOrDesignation": "GP38-2",
+        "builder": "Electro-Motive Division",
+        "railwayOrOperator": "Wisconsin Central livery represented by model; prototype unit identity not asserted",
+        "country": "United States",
+        "servicePeriod": "GP38-2 production 1972–1986",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-61712-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann EMD GP38-2 — Wisconsin Central #2001, model 61712",
+          "uri": "https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=1941",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Model 61712; UPC 022899617121",
+            "HO 1:87 scale",
+            "factory-installed 8-pin DCC decoder socket; decoder of choice sold separately",
+            "2000 horsepower four-axle EMD GP38-2 prototype summary",
+            "18-inch minimum recommended curve radius"
+          ],
+          "limitations": [
+            "Manufacturer listing supports the named product variant only; displayed price and availability can change.",
+            "This manufacturer listing does not establish inventory or a seller offer in Singularity Hobby Shop.",
+            "No Economy price, stock quantity, or checkout entitlement is implied."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-61712",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61712-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "sku-61712",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "61712",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61712-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "upc-61712",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899617121",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61712-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "dcc-61712",
+          "subject": "scale-model",
+          "property": "dccDecoderInterface",
+          "value": "factory-installed 8-pin socket; decoder not included",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61712-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "curve-61712",
+          "subject": "scale-model",
+          "property": "recommendedMinimumCurveRadius",
+          "value": 18,
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-61712-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.gp40.western-pacific-3508.63541",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Bachmann HO EMD GP40 — Western Pacific #3508 (DCC-ready, 8-pin)",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "63541"
+        }
+      ],
+      "prototype": {
+        "name": "EMD GP40",
+        "classOrDesignation": "GP40",
+        "builder": "Electro-Motive Division",
+        "railwayOrOperator": "Western Pacific livery represented by model; prototype unit identity not asserted",
+        "country": "United States",
+        "servicePeriod": "GP40 production began in the late 1960s",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-63541-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann EMD GP40 — Western Pacific #3508, model 63541",
+          "uri": "https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=8464",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Model 63541; UPC 022899635415",
+            "HO 1:87 scale",
+            "factory-installed 8-pin DCC decoder socket",
+            "manufacturer EMD GP40 prototype summary"
+          ],
+          "limitations": [
+            "Manufacturer listing supports the named product variant only; displayed price and availability can change.",
+            "This manufacturer listing does not establish inventory or a seller offer in Singularity Hobby Shop.",
+            "No Economy price, stock quantity, or checkout entitlement is implied."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-63541",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63541-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "sku-63541",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "63541",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63541-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "upc-63541",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899635415",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63541-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "dcc-63541",
+          "subject": "scale-model",
+          "property": "dccDecoderInterface",
+          "value": "factory-installed 8-pin socket; decoder not included",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-63541-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "atlas.ho.code83.track.straight-9in.0520",
+      "revision": 1,
+      "category": "track",
+      "displayName": "Atlas HO Code 83 — 9-inch straight track (6 per package)",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Atlas",
+          "partNumber": "0520"
+        }
+      ],
+      "prototype": null,
+      "sources": [
+        {
+          "sourceId": "atlas-0520-product-page",
+          "kind": "manufacturer",
+          "title": "Atlas HO Code-83 9-inch Straight Section (6), item 0520",
+          "uri": "https://shop.atlasrr.com/p-199-ho-code-83-9-straight-section-6.aspx",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Atlas item 0520",
+            "HO Code 83 track",
+            "six pieces per package",
+            "each straight section is 9 inches long",
+            "brown ties and nickel-silver rail"
+          ],
+          "limitations": [
+            "Manufacturer listing supports the named product variant only; displayed price and availability can change.",
+            "This manufacturer listing does not establish inventory or a seller offer in Singularity Hobby Shop.",
+            "No Economy price, stock quantity, or checkout entitlement is implied."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-0520",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0520-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "sku-0520",
+          "subject": "scale-model",
+          "property": "manufacturerItemNumber",
+          "value": "0520",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0520-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "rail-code-0520",
+          "subject": "scale-model",
+          "property": "railCode",
+          "value": "Code 83",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0520-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "section-length-0520",
+          "subject": "scale-model",
+          "property": "sectionLength",
+          "value": 9,
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0520-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "package-count-0520",
+          "subject": "scale-model",
+          "property": "piecesPerPackage",
+          "value": 6,
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0520-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "rail-material-0520",
+          "subject": "scale-model",
+          "property": "railMaterial",
+          "value": "nickel silver",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0520-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "atlas.ho.code83.turnout.left-6.0505",
+      "revision": 1,
+      "category": "turnout",
+      "displayName": "Atlas HO Code 83 #6 left turnout — item 0505",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Atlas",
+          "partNumber": "0505"
+        }
+      ],
+      "prototype": null,
+      "sources": [
+        {
+          "sourceId": "atlas-0505-product-page",
+          "kind": "manufacturer",
+          "title": "Atlas HO Code-83 #6 Turnout Left, item 0505",
+          "uri": "https://shop.atlasrr.com/p-190-ho-code-83-6-turnout-left.aspx",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Atlas item 0505; left-hand turnout",
+            "HO Code 83 track system",
+            "true #6 frog angle, 9 degrees 30 minutes",
+            "blackened metal frog; NMRA-standard frog and guardrail flangeways",
+            "brown ties and nickel-silver rail"
+          ],
+          "limitations": [
+            "Manufacturer listing supports the named product variant only; displayed price and availability can change.",
+            "This manufacturer listing does not establish inventory or a seller offer in Singularity Hobby Shop.",
+            "No Economy price, stock quantity, or checkout entitlement is implied."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-0505",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0505-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "sku-0505",
+          "subject": "scale-model",
+          "property": "manufacturerItemNumber",
+          "value": "0505",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0505-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "rail-code-0505",
+          "subject": "scale-model",
+          "property": "railCode",
+          "value": "Code 83",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0505-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "turnout-direction-0505",
+          "subject": "scale-model",
+          "property": "turnoutHand",
+          "value": "left",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0505-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "frog-0505",
+          "subject": "scale-model",
+          "property": "frogNumber",
+          "value": 6,
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0505-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "frog-angle-0505",
+          "subject": "scale-model",
+          "property": "frogAngle",
+          "value": "9 degrees, 30 minutes",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0505-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "atlas.ho.roundhouse.0709",
+      "revision": 1,
+      "category": "structure",
+      "displayName": "Atlas HO Roundhouse — three-stall modular structure, item 0709",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Atlas",
+          "partNumber": "0709"
+        }
+      ],
+      "prototype": null,
+      "sources": [
+        {
+          "sourceId": "atlas-0709-roundhouse-product-page",
+          "kind": "manufacturer",
+          "title": "Atlas HO Roundhouse, item 0709",
+          "uri": "https://shop.atlasrr.com/p-283-ho-roundhouse.aspx",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Atlas item 0709; HO scale structure",
+            "three stalls spaced at 15 degrees",
+            "modular construction; expandable in three-stall sections",
+            "opening doors and movable office",
+            "designed for Atlas HO manual turntable 0305 and motor drive 0304, sold separately",
+            "Atlas recommends Code 83 or Code 100 track",
+            "each stall requires one 9-inch, one 3-inch and one 1.5-inch straight section"
+          ],
+          "limitations": [
+            "Manufacturer listing supports the named product variant only; displayed price and availability can change.",
+            "This manufacturer listing does not establish inventory or a seller offer in Singularity Hobby Shop.",
+            "No Economy price, stock quantity, or checkout entitlement is implied."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-0709",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0709-roundhouse-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "sku-0709",
+          "subject": "scale-model",
+          "property": "manufacturerItemNumber",
+          "value": "0709",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0709-roundhouse-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "stall-count-0709",
+          "subject": "scale-model",
+          "property": "stallCount",
+          "value": 3,
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0709-roundhouse-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "stall-spacing-0709",
+          "subject": "scale-model",
+          "property": "stallSpacing",
+          "value": 15,
+          "unit": "degrees",
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0709-roundhouse-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "track-compat-0709",
+          "subject": "scale-model",
+          "property": "recommendedTrackCodes",
+          "value": [
+            "Code 83",
+            "Code 100"
+          ],
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0709-roundhouse-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
+        },
+        {
+          "claimId": "turntable-compat-0709",
+          "subject": "scale-model",
+          "property": "compatibleTurntable",
+          "value": "Atlas HO manual turntable 0305",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "atlas-0709-roundhouse-product-page"
+          ],
+          "notes": "Manufacturer-listed product specification."
         }
       ],
       "simulationProfile": null
