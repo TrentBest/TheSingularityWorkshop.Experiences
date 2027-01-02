@@ -1,0 +1,333 @@
+{
+  "schema": "singularity.model-railway-historic-scenery.v1",
+  "corridorId": "sacramento-ogden-central-corridor",
+  "revision": 1,
+  "purpose": "Evidence-backed scene research for the Sacramento–Donner Summit–Nevada–Ogden railway experience. These are prototype landscape and infrastructure references, not surveyed model track geometry or purchasable products.",
+  "sources": [
+    {
+      "sourceId": "nps-donner-pass",
+      "kind": "national-park-service",
+      "title": "Donner Pass — National Park Service",
+      "uri": "https://www.nps.gov/places/donner-pass.htm",
+      "retrievedOn": "2027-01-01",
+      "supports": [
+        "Donner Pass transportation corridor history",
+        "Central Pacific transcontinental railroad crossing the summit in 1867",
+        "China Wall dry-laid rock retaining wall built by Chinese railroad workers",
+        "Central Pacific Tunnel 6 and granite landscape",
+        "Donner Lake and surrounding Sierra peaks as a scenic viewpoint"
+      ],
+      "limitations": [
+        "Site summary is not a complete engineering survey or a precise route alignment dataset."
+      ]
+    },
+    {
+      "sourceId": "haer-central-pacific",
+      "kind": "historic-american-engineering-record",
+      "title": "Central Pacific Transcontinental Railroad, HAER No. CA-196 — Library of Congress",
+      "uri": "https://www.loc.gov/pictures/item/ca2394/",
+      "retrievedOn": "2027-01-01",
+      "supports": [
+        "Central Pacific route from Sacramento toward Nevada",
+        "Historic railroad infrastructure and tunnel documentation",
+        "Construction and later improvement periods, including 1863–1869 and 1906–1925"
+      ],
+      "limitations": [
+        "The HAER record documents selected historic elements; it is not a complete modern asset inventory or track geometry source."
+      ]
+    },
+    {
+      "sourceId": "usfs-tahoe-history",
+      "kind": "us-forest-service",
+      "title": "Tahoe National Forest — Discover History",
+      "uri": "https://nfs.fs2c.usda.gov/r05/tahoe/recreation/discover-history",
+      "retrievedOn": "2027-01-01",
+      "supports": [
+        "Central Pacific route across Donner Pass",
+        "Granite-wall roadbed, bridges across deep gorges, tunnels and snow sheds",
+        "Truckee and Colfax rail stops adjacent to the National Forest"
+      ],
+      "limitations": [
+        "Regional historical overview; individual feature locations and dimensions require dedicated survey or archival mapping."
+      ]
+    },
+    {
+      "sourceId": "nps-golden-spike-history",
+      "kind": "national-park-service",
+      "title": "Everlasting Steam: The Story of Jupiter and No. 119 — National Park Service",
+      "uri": "https://www.nps.gov/gosp/learn/historyculture/everlasting-steam-the-story-of-jupiter-and-no-119.htm",
+      "retrievedOn": "2027-01-01",
+      "supports": [
+        "Central Pacific construction and locomotive movements through Sacramento",
+        "The transcontinental connection at Promontory Summit on May 10, 1869",
+        "Historical locomotive context for the Golden Spike era"
+      ],
+      "limitations": [
+        "Locomotive history is not a scenery geometry source."
+      ]
+    },
+    {
+      "sourceId": "ndot-central-pacific-context",
+      "kind": "state-transportation-agency",
+      "title": "The Victory Highway in Nevada — Nevada Department of Transportation",
+      "uri": "https://www.dot.nv.gov/home/showpublisheddocument/19826/637648068576970000",
+      "retrievedOn": "2027-01-01",
+      "supports": [
+        "Central Pacific construction east from Sacramento",
+        "Railroad route across northern Nevada generally following the Humboldt River",
+        "Railway-associated development of towns along the route"
+      ],
+      "limitations": [
+        "Historic transportation context only; not a current railway operating map or surveyed river/track alignment."
+      ]
+    }
+  ],
+  "historicalLineage": [
+    {
+      "lineageId": "central-pacific-sacramento-donner",
+      "railway": "Central Pacific Railroad",
+      "period": "1863–1868",
+      "from": "Sacramento, California",
+      "to": "Donner Summit and Truckee, California",
+      "status": "historically-sourced",
+      "summary": "Western transcontinental construction advanced east from Sacramento and crossed the Sierra Nevada at Donner Pass.",
+      "sourceIds": [
+        "nps-donner-pass",
+        "haer-central-pacific",
+        "usfs-tahoe-history"
+      ],
+      "notes": [
+        "The route's human history must explicitly recognize Chinese railroad workers and the dangerous, year-round mountain construction effort.",
+        "Do not turn a broad historic alignment into exact model track geometry without the source route artifact and later engineering verification."
+      ]
+    },
+    {
+      "lineageId": "central-pacific-donner-reno",
+      "railway": "Central Pacific Railroad",
+      "period": "1868 onward",
+      "from": "Truckee and Donner Summit",
+      "to": "Reno, Nevada",
+      "status": "historically-sourced",
+      "summary": "The Central Pacific route continued east from the Sierra into Nevada; the Donner Summit crossing became a lasting railroad corridor.",
+      "sourceIds": [
+        "nps-donner-pass",
+        "haer-central-pacific",
+        "usfs-tahoe-history"
+      ],
+      "notes": [
+        "Use period-specific infrastructure: early timber and masonry works differ from later double-track and snow-protection improvements.",
+        "Do not imply all historic structures survive today."
+      ]
+    },
+    {
+      "lineageId": "central-pacific-humboldt-ogden",
+      "railway": "Central Pacific Railroad / transcontinental connection",
+      "period": "1868–1870",
+      "from": "Reno and northern Nevada",
+      "to": "Promontory Summit and Ogden, Utah",
+      "status": "historically-sourced",
+      "summary": "The Central Pacific continued east across Nevada toward the 1869 transcontinental junction; the official junction moved to Ogden in 1869–1870.",
+      "sourceIds": [
+        "haer-central-pacific",
+        "ndot-central-pacific-context",
+        "nps-golden-spike-history"
+      ],
+      "notes": [
+        "The modern Sacramento–Ogden UP-owned freight path in the companion corridor manifest is not identical to every historic railroad ownership, operating or alignment phase.",
+        "Model the 1869 Promontory junction and the later Ogden junction as distinct historical scenes."
+      ]
+    }
+  ],
+  "sceneryRegions": [
+    {
+      "regionId": "sacramento-valley",
+      "name": "Sacramento Valley and terminal approaches",
+      "routeMeasureHintKm": [
+        0,
+        35
+      ],
+      "motifs": [
+        {
+          "featureId": "valley-floor",
+          "display": "Open valley floor and broad agricultural horizon",
+          "evidenceStatus": "interpretive-scene-direction",
+          "sourceIds": [
+            "haer-central-pacific"
+          ],
+          "notes": "Atmospheric composition only; crop type, parcel boundaries and historic yard details need period-specific sources."
+        },
+        {
+          "featureId": "rail-yard",
+          "display": "Freight yard, servicing tracks and depot structures",
+          "evidenceStatus": "research-required",
+          "sourceIds": [
+            "haer-central-pacific"
+          ],
+          "notes": "Do not place a specific historic depot or yard building without an identified source and date."
+        }
+      ]
+    },
+    {
+      "regionId": "donner-sierra",
+      "name": "Donner Summit and Sierra Nevada",
+      "routeMeasureHintKm": [
+        140,
+        190
+      ],
+      "motifs": [
+        {
+          "featureId": "granite-cut",
+          "display": "Granite cuts, rock faces and retaining walls",
+          "evidenceStatus": "sourced",
+          "sourceIds": [
+            "nps-donner-pass",
+            "usfs-tahoe-history"
+          ],
+          "notes": "China Wall is a named historic masonry feature; use its documented location rather than a generic wall placement when building a site-specific scene."
+        },
+        {
+          "featureId": "summit-tunnels",
+          "display": "Granite tunnel portals and mountain bores",
+          "evidenceStatus": "sourced",
+          "sourceIds": [
+            "nps-donner-pass",
+            "haer-central-pacific"
+          ],
+          "notes": "Tunnel 6 is specifically documented. Other tunnel portals need individual identities and source references."
+        },
+        {
+          "featureId": "snow-sheds",
+          "display": "Timber snow sheds protecting mountain track",
+          "evidenceStatus": "sourced",
+          "sourceIds": [
+            "usfs-tahoe-history",
+            "haer-central-pacific"
+          ],
+          "notes": "Snow-shed form and extent changed over time; select a dated design rather than one generic timeless asset."
+        },
+        {
+          "featureId": "mountain-bridges",
+          "display": "Bridges across steep Sierra gorges",
+          "evidenceStatus": "sourced",
+          "sourceIds": [
+            "usfs-tahoe-history",
+            "haer-central-pacific"
+          ],
+          "notes": "Bridge type, span and location remain unresolved until a specific structure is selected."
+        },
+        {
+          "featureId": "conifer-forest",
+          "display": "Sierra conifer forest, granite slopes and winter snow",
+          "evidenceStatus": "regional-scene-direction",
+          "sourceIds": [
+            "nps-donner-pass",
+            "usfs-tahoe-history"
+          ],
+          "notes": "Seasonal vegetation and snow cover are environmental scene parameters, not historical claims about a particular date."
+        }
+      ]
+    },
+    {
+      "regionId": "truckee-reno",
+      "name": "Truckee River corridor and Reno approach",
+      "routeMeasureHintKm": [
+        186,
+        260
+      ],
+      "motifs": [
+        {
+          "featureId": "truckee-river",
+          "display": "Truckee River corridor, wooded banks and mountain transition",
+          "evidenceStatus": "regional-scene-direction",
+          "sourceIds": [
+            "usfs-tahoe-history"
+          ],
+          "notes": "Use DEM/hydrography sources for watercourse geometry and elevation; this source supports regional context only."
+        },
+        {
+          "featureId": "rail-town",
+          "display": "Railroad town, depot and industrial sidings",
+          "evidenceStatus": "research-required",
+          "sourceIds": [
+            "haer-central-pacific"
+          ],
+          "notes": "Townscape must be dated and individually sourced before representing a named depot or industry."
+        }
+      ]
+    },
+    {
+      "regionId": "nevada-humboldt",
+      "name": "Northern Nevada and Humboldt River country",
+      "routeMeasureHintKm": [
+        450,
+        850
+      ],
+      "motifs": [
+        {
+          "featureId": "high-desert-basin",
+          "display": "Open high-desert basin, distant ranges and broad sky",
+          "evidenceStatus": "regional-scene-direction",
+          "sourceIds": [
+            "ndot-central-pacific-context"
+          ],
+          "notes": "Art direction only; obtain DEM, landcover and hydrography before terrain mesh generation."
+        },
+        {
+          "featureId": "humboldt-river",
+          "display": "Humboldt River valley and rail-town corridor",
+          "evidenceStatus": "sourced",
+          "sourceIds": [
+            "ndot-central-pacific-context"
+          ],
+          "notes": "The historical route context follows the Humboldt River region; precise track-to-river offsets require route geometry."
+        },
+        {
+          "featureId": "sagebrush-steppe",
+          "display": "Dry basin vegetation and sparse sagebrush",
+          "evidenceStatus": "research-required",
+          "sourceIds": [
+            "ndot-central-pacific-context"
+          ],
+          "notes": "Regional vegetation is plausible but requires a land-cover or historical ecology source for dated accuracy."
+        }
+      ]
+    },
+    {
+      "regionId": "wells-ogden",
+      "name": "Wells to Ogden approach",
+      "routeMeasureHintKm": [
+        819,
+        1099
+      ],
+      "motifs": [
+        {
+          "featureId": "basin-range-transition",
+          "display": "Basin-and-range terrain transitioning toward the Wasatch and Great Salt Lake region",
+          "evidenceStatus": "interpretive-scene-direction",
+          "sourceIds": [
+            "ndot-central-pacific-context"
+          ],
+          "notes": "This broad composition must be refined against the corridor DEM and historic maps before placement."
+        },
+        {
+          "featureId": "terminal-approach",
+          "display": "Rail terminal approaches, yards and industrial rail scene",
+          "evidenceStatus": "research-required",
+          "sourceIds": [
+            "haer-central-pacific"
+          ],
+          "notes": "Use date-specific yard plans and asset inventories; no specific Ogden structure is asserted by this record."
+        }
+      ]
+    }
+  ],
+  "implementationRules": [
+    "Treat routeMeasureHintKm as a link to the current corridor's approximate route measure, not surveyed placement coordinates.",
+    "Use sourceIds on each feature to preserve provenance. Regional scene direction is not a sourced claim about a specific historic object.",
+    "Separate prototype infrastructure, present-day terrain, and model-scale scenery products into distinct records.",
+    "Use the existing Donner Summit DEM overlay only within its documented extent; its vertical datum and renderer surface binding remain unresolved.",
+    "Do not infer exact tunnel, bridge, snow-shed, depot or yard locations from a region label.",
+    "Historical ownership, railroad names, alignment and infrastructure changed over time. Bind every scene to an explicit historical date or period.",
+    "All scenery geometry must be generated through Workshop Renderer/Visualize; this file is research metadata, not a rendering implementation."
+  ]
+}
