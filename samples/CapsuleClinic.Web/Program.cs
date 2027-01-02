@@ -1,4 +1,5 @@
 using System.Numerics;
+using Microsoft.AspNetCore.StaticFiles;
 using TheSingularityWorkshop.Experiences.CapsuleClinic;
 using TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
 using TheSingularityWorkshop.Renderer;
@@ -17,7 +18,9 @@ using var session = new CapsuleClinicLocalSession(
 var sessionGate = new object();
 
 app.UseDefaultFiles();
-app.UseStaticFiles();
+var staticContentTypes = new FileExtensionContentTypeProvider();
+staticContentTypes.Mappings[".mjs"] = "text/javascript";
+app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = staticContentTypes });
 
 app.MapGet("/api/state", () =>
 {
