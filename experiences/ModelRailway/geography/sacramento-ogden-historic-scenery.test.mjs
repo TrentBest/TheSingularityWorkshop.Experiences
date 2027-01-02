@@ -74,7 +74,10 @@ test("manufacturer-backed HO shop stock carries product identity and compatibili
     ["bachmann.ho.gp40.western-pacific-3508.63541", "63541", "bachmanntrains.com"],
     ["atlas.ho.code83.track.straight-9in.0520", "0520", "atlasrr.com"],
     ["atlas.ho.code83.turnout.left-6.0505", "0505", "atlasrr.com"],
-    ["atlas.ho.roundhouse.0709", "0709", "atlasrr.com"]
+    ["atlas.ho.roundhouse.0709", "0709", "atlasrr.com"],
+    ["bachmann.ho.freight.40ft-boxcar.drgw-68968.16006", "16006", "bachmanntrains.com"],
+    ["bachmann.ho.caboose.wide-vision.union-pacific-25743.17701", "17701", "bachmanntrains.com"],
+    ["bachmann.ho.passenger.1900s-68ft.southern-pacific-1133.12806", "12806", "bachmanntrains.com"]
   ];
   for (const [itemId, partNumber, domain] of expected) {
     const item = catalogue.items.find(candidate => candidate.itemId === itemId);
@@ -94,4 +97,10 @@ test("manufacturer-backed HO shop stock carries product identity and compatibili
   assert.equal(track.claims.find(claim => claim.property === "piecesPerPackage").value, 6);
   const roundhouse = catalogue.items.find(item => item.itemId === "atlas.ho.roundhouse.0709");
   assert.equal(roundhouse.claims.find(claim => claim.property === "stallCount").value, 3);
+  const boxcar = catalogue.items.find(item => item.itemId === "bachmann.ho.freight.40ft-boxcar.drgw-68968.16006");
+  assert.equal(boxcar.claims.find(claim => claim.property === "prototypeCarType").value, "40-foot boxcar");
+  const caboose = catalogue.items.find(item => item.itemId === "bachmann.ho.caboose.wide-vision.union-pacific-25743.17701");
+  assert.equal(caboose.claims.find(claim => claim.property === "prototypeCarType").value, "36-foot wide-vision caboose");
+  const passenger = catalogue.items.find(item => item.itemId === "bachmann.ho.passenger.1900s-68ft.southern-pacific-1133.12806");
+  assert.equal(passenger.claims.find(claim => claim.property === "prototypeCarType").value, "68-foot passenger car");
 });
