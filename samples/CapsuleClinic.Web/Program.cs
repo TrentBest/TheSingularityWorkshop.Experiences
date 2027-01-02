@@ -1,5 +1,7 @@
+using System.Numerics;
 using TheSingularityWorkshop.Experiences.CapsuleClinic;
 using TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration;
+using TheSingularityWorkshop.Renderer;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -66,6 +68,24 @@ app.MapGet("/api/arena.svg", async (CancellationToken cancellationToken) =>
 
     var svg = await CapsuleClinicPipelineSvgRenderer.RenderHandoffAsync(handoff, cancellationToken);
     return Results.Text(svg, "image/svg+xml");
+});
+
+app.MapGet("/api/browser-submission", () =>
+{
+    CapsuleClinicPresentationSnapshot presentation;
+    lock (sessionGate)
+        presentation = session.CapturePresentationSnapshot();
+
+    // This fixed sample observer is deliberately versioned. A host that changes camera or
+    // viewport state must advance the observer revision and evaluate a fresh Renderer frame.
+    const long observerRevision = 1;
+    var view = new RenderView(Vector3.Zero, Matrix4x4.Identity, Matrix4x4.Identity);
+    var envelope = CapsuleClinicRenderSceneSnapshotFactory.Export(
+        presentation,
+        view,
+        "capsule-clinic/main",
+        observerRevision);
+    return Results.Text(envelope, "application/json");
 });
 
 app.MapPost("/api/key", (KeyRequest request) =>
