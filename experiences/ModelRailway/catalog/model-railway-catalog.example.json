@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogueKey": "model-railway",
-  "revision": 6,
+  "revision": 7,
   "items": [
     {
       "itemId": "starter.ho.track.straight-01",
@@ -1500,6 +1500,346 @@
             "atlas-0709-roundhouse-product-page"
           ],
           "notes": "Manufacturer-listed product specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.freight.40ft-boxcar.drgw-68968.16006",
+      "revision": 1,
+      "category": "freight-car",
+      "displayName": "Bachmann HO 40-foot boxcar — Denver & Rio Grande Western #68968",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "16006"
+        }
+      ],
+      "prototype": {
+        "name": "40-foot boxcar",
+        "classOrDesignation": "40-foot boxcar",
+        "builder": null,
+        "railwayOrOperator": "Denver & Rio Grande Western livery represented by model; specific prototype car identity not asserted",
+        "country": "United States",
+        "servicePeriod": "40-foot boxcars were standard freight equipment in the early-to-mid 20th century",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-16006-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann 40-foot Box Car — D&RGW #68968, model 16006",
+          "uri": "https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=7487",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Model 16006; UPC 022899160061",
+            "HO 1:87 scale",
+            "40-foot boxcar type; early-to-mid 20th century standard freight-car form",
+            "product dimensions 6.5 × 1.5 × 2 inches",
+            "sliding corrugated doors, detailed underframe, roofwalk and brake wheel",
+            "E-Z Mate Mark II couplers and RP25-contour wheels"
+          ],
+          "limitations": [
+            "Manufacturer listing describes the specific model variant, not a confirmed historical assignment to the Sacramento–Ogden corridor.",
+            "Product listing availability and displayed price can change.",
+            "No physical stock, seller offer, or Economy balance is implied for Singularity Hobby Shop."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-16006",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-16006-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "sku-16006",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "16006",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-16006-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "upc-16006",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899160061",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-16006-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "car-type-16006",
+          "subject": "scale-model",
+          "property": "prototypeCarType",
+          "value": "40-foot boxcar",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-16006-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "dimensions-16006",
+          "subject": "scale-model",
+          "property": "productDimensions",
+          "value": {
+            "length": 6.5,
+            "width": 1.5,
+            "height": 2
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-16006-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.caboose.wide-vision.union-pacific-25743.17701",
+      "revision": 1,
+      "category": "caboose",
+      "displayName": "Bachmann HO 36-foot wide-vision caboose — Union Pacific #25743",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "17701"
+        }
+      ],
+      "prototype": {
+        "name": "36-foot wide-vision caboose",
+        "classOrDesignation": "wide-vision caboose",
+        "builder": null,
+        "railwayOrOperator": "Union Pacific livery represented by model; specific prototype car identity not asserted",
+        "country": "United States",
+        "servicePeriod": "Wide-vision cabooses saw service on many US railroads; specific car dates not asserted",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-17701-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann 36-foot Wide-Vision Caboose — Union Pacific #25743, model 17701",
+          "uri": "https://shop.bachmanntrains.com/index.php?main_page=product_info&products_id=2329",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Model 17701; UPC 022899177014",
+            "HO 1:87 scale",
+            "36-foot wide-vision/extended-vision caboose form",
+            "product dimensions 5.5 × 1.5 × 2 inches",
+            "cupola provides crew sightline over taller freight cars",
+            "E-Z Mate Mark II couplers and RP25-contour wheels"
+          ],
+          "limitations": [
+            "Manufacturer listing describes the specific model variant, not a confirmed historical assignment to the Sacramento–Ogden corridor.",
+            "Product listing availability and displayed price can change.",
+            "No physical stock, seller offer, or Economy balance is implied for Singularity Hobby Shop."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-17701",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-17701-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "sku-17701",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "17701",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-17701-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "upc-17701",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899177014",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-17701-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "car-type-17701",
+          "subject": "scale-model",
+          "property": "prototypeCarType",
+          "value": "36-foot wide-vision caboose",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-17701-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "dimensions-17701",
+          "subject": "scale-model",
+          "property": "productDimensions",
+          "value": {
+            "length": 5.5,
+            "width": 1.5,
+            "height": 2
+          },
+          "unit": "inches",
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-17701-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "bachmann.ho.passenger.1900s-68ft.southern-pacific-1133.12806",
+      "revision": 1,
+      "category": "passenger-car",
+      "displayName": "Bachmann HO 1900s-era 68-foot passenger car — Southern Pacific #1133",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "HO"
+      ],
+      "manufacturerPartNumbers": [
+        {
+          "manufacturer": "Bachmann",
+          "partNumber": "12806"
+        }
+      ],
+      "prototype": {
+        "name": "68-foot passenger car",
+        "classOrDesignation": "1900s-era 68-foot passenger car",
+        "builder": null,
+        "railwayOrOperator": "Southern Pacific livery represented by model; specific prototype car identity not asserted",
+        "country": "United States",
+        "servicePeriod": "1900s-era passenger-car design family",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "bachmann-12806-product-page",
+          "kind": "manufacturer",
+          "title": "Bachmann 1900s Era 68-foot Passenger Car — Southern Pacific #1133, model 12806",
+          "uri": "https://shop.bachmanntrains.com/index.php?cPath=258_316_1294&main_page=product_info&products_id=9358",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Model 12806; UPC 022899128061",
+            "HO 1:87 scale",
+            "68-foot passenger car; 1900s-era design family",
+            "clear windows, detailed underframe, E-Z Mate Mark II couplers and RP25-contour wheels",
+            "Southern Pacific roadname represented by the model"
+          ],
+          "limitations": [
+            "Manufacturer listing describes the specific model variant, not a confirmed historical assignment to the Sacramento–Ogden corridor.",
+            "Product listing availability and displayed price can change.",
+            "No physical stock, seller offer, or Economy balance is implied for Singularity Hobby Shop."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "scale-12806",
+          "subject": "scale-model",
+          "property": "nominalScale",
+          "value": "HO 1:87",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-12806-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "sku-12806",
+          "subject": "scale-model",
+          "property": "manufacturerModelNumber",
+          "value": "12806",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-12806-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "upc-12806",
+          "subject": "scale-model",
+          "property": "upc",
+          "value": "022899128061",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-12806-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "car-type-12806",
+          "subject": "scale-model",
+          "property": "prototypeCarType",
+          "value": "68-foot passenger car",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-12806-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
+        },
+        {
+          "claimId": "era-12806",
+          "subject": "scale-model",
+          "property": "prototypeEra",
+          "value": "1900s-era design",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "bachmann-12806-product-page"
+          ],
+          "notes": "Manufacturer-listed specification."
         }
       ],
       "simulationProfile": null
