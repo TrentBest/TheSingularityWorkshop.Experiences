@@ -41,9 +41,21 @@ public sealed class CapsuleClinicRenderSceneMicroBundleTests
         var updated = updatedCapture.Snapshot;
         Assert.Equal(initial.SourceId, updated.SourceId);
         Assert.True(updated.SourceRevision > initial.SourceRevision);
-        Assert.Equal(
-            initial.Entities.Select(entity => entity.Entity).OrderBy(entity => entity.Value),
-            updated.Entities.Select(entity => entity.Entity).OrderBy(entity => entity.Value));
+        // Board-cell identity is stable across turns; active-piece entities are expected to
+        // enter and leave the scene as gameplay advances, so the complete entity set is not.
+        var initialCellIds = initial.Entities
+            .Where(entity => entity.SemanticRole == "board.cell")
+            .Select(entity => entity.Entity)
+            .OrderBy(entity => entity.Value)
+            .ToArray();
+        var updatedCellIds = updated.Entities
+            .Where(entity => entity.SemanticRole == "board.cell")
+            .Select(entity => entity.Entity)
+            .OrderBy(entity => entity.Value)
+            .ToArray();
+
+        Assert.NotEmpty(initialCellIds);
+        Assert.Equal(initialCellIds, updatedCellIds);
         AssertResourcesResolve(updatedCapture);
     }
 
