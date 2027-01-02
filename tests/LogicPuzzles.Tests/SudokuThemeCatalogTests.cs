@@ -12,7 +12,7 @@ public sealed class SudokuThemeCatalogTests
 
         Assert.Equal("logic-puzzle-theme-catalog/2", catalog.SchemaVersion);
         Assert.Equal("nearest-upcoming-holiday", catalog.DefaultSelection);
-        Assert.Equal(9, catalog.Categories.Count);
+        Assert.Equal(10, catalog.Categories.Count);
         Assert.True(catalog.Themes.Count >= 80);
         Assert.All(catalog.Themes.Values, theme =>
         {
@@ -21,6 +21,11 @@ public sealed class SudokuThemeCatalogTests
         });
         Assert.Contains(catalog.Categories, category => category.Id == "rail");
         Assert.Contains(catalog.Themes.Values, theme => theme.Id == "yule");
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9" },
+            catalog.Themes["numeric"].Symbols);
+        Assert.Equal(new[] { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" },
+            catalog.Themes["roman-numerals"].Symbols);
+        Assert.Contains(catalog.Categories, category => category.Id == "number-systems");
         Assert.All(catalog.Themes.Values.Where(theme => theme.Holiday is not null),
             theme => Assert.NotNull(theme.Date));
     }
