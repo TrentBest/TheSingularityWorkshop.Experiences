@@ -34,7 +34,14 @@
       "name": "Number systems",
       "ids": [
         "numeric",
-        "roman-numerals"
+        "roman-numerals",
+        "arabic-indic",
+        "devanagari",
+        "thai",
+        "chinese",
+        "japanese-formal",
+        "hebrew",
+        "greek"
       ]
     },
     {
@@ -257,6 +264,146 @@
       ],
       "accent": "#8de5bd",
       "date": null
+    },
+    {
+      "id": "greek",
+      "name": "Greek numerals",
+      "category": "number-systems",
+      "tradition": "Greek",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "α",
+        "β",
+        "γ",
+        "δ",
+        "ε",
+        "ϛ",
+        "ζ",
+        "η",
+        "θ"
+      ],
+      "accent": "#b79ad8"
+    },
+    {
+      "id": "hebrew",
+      "name": "Hebrew numeral letters",
+      "category": "number-systems",
+      "tradition": "Hebrew",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "א",
+        "ב",
+        "ג",
+        "ד",
+        "ה",
+        "ו",
+        "ז",
+        "ח",
+        "ט"
+      ],
+      "accent": "#91b8d8"
+    },
+    {
+      "id": "japanese-formal",
+      "name": "Japanese formal numerals",
+      "category": "number-systems",
+      "tradition": "Japanese daiji",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "壱",
+        "弐",
+        "参",
+        "肆",
+        "伍",
+        "陸",
+        "漆",
+        "捌",
+        "玖"
+      ],
+      "accent": "#d7b979"
+    },
+    {
+      "id": "chinese",
+      "name": "Chinese numerals",
+      "category": "number-systems",
+      "tradition": "Chinese",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "七",
+        "八",
+        "九"
+      ],
+      "accent": "#d97770"
+    },
+    {
+      "id": "thai",
+      "name": "Thai digits",
+      "category": "number-systems",
+      "tradition": "Thai",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "๑",
+        "๒",
+        "๓",
+        "๔",
+        "๕",
+        "๖",
+        "๗",
+        "๘",
+        "๙"
+      ],
+      "accent": "#9cc79c"
+    },
+    {
+      "id": "devanagari",
+      "name": "Devanagari digits",
+      "category": "number-systems",
+      "tradition": "Devanagari",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "१",
+        "२",
+        "३",
+        "४",
+        "५",
+        "६",
+        "७",
+        "८",
+        "९"
+      ],
+      "accent": "#e2ad72"
+    },
+    {
+      "id": "arabic-indic",
+      "name": "Arabic-Indic digits",
+      "category": "number-systems",
+      "tradition": "Arabic-Indic",
+      "date": null,
+      "status": "canonical",
+      "symbols": [
+        "١",
+        "٢",
+        "٣",
+        "٤",
+        "٥",
+        "٦",
+        "٧",
+        "٨",
+        "٩"
+      ],
+      "accent": "#8bc7df"
     },
     {
       "id": "numeric",
