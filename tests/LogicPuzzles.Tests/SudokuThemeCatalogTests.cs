@@ -26,6 +26,20 @@ public sealed class SudokuThemeCatalogTests
         Assert.Equal(new[] { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" },
             catalog.Themes["roman-numerals"].Symbols);
         Assert.Contains(catalog.Categories, category => category.Id == "number-systems");
+        Assert.Equal(new[] { "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩" },
+            catalog.Themes["arabic-indic"].Symbols);
+        Assert.Equal(new[] { "१", "२", "३", "४", "५", "६", "७", "८", "९" },
+            catalog.Themes["devanagari"].Symbols);
+        Assert.Equal(new[] { "๑", "๒", "๓", "๔", "๕", "๖", "๗", "๘", "๙" },
+            catalog.Themes["thai"].Symbols);
+        Assert.Equal(new[] { "一", "二", "三", "四", "五", "六", "七", "八", "九" },
+            catalog.Themes["chinese"].Symbols);
+        Assert.Equal(new[] { "壱", "弐", "参", "肆", "伍", "陸", "漆", "捌", "玖" },
+            catalog.Themes["japanese-formal"].Symbols);
+        Assert.Equal(new[] { "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט" },
+            catalog.Themes["hebrew"].Symbols);
+        Assert.Equal(new[] { "α", "β", "γ", "δ", "ε", "ϛ", "ζ", "η", "θ" },
+            catalog.Themes["greek"].Symbols);
         Assert.All(catalog.Themes.Values.Where(theme => theme.Holiday is not null),
             theme => Assert.NotNull(theme.Date));
     }
