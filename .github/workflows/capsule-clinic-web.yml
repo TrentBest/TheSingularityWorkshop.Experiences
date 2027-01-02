@@ -143,7 +143,7 @@ jobs:
 
           const runtime = runtimeModule.createVisualizerBrowserRuntime({
             canvas: { getContext() { return null; } },
-            gpu: {},
+            gpu: { requestAdapter() { throw new Error("GPU initialization is not part of this contract test."); }, getPreferredCanvasFormat() { return "bgra8unorm"; } },
             backendFactory() { throw new Error("Backend must not initialize in this contract test."); }
           });
           const sample = runtime.setObserverSample({
