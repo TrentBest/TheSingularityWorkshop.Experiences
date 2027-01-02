@@ -80,6 +80,20 @@
       "limitations": [
         "Historic transportation context only; not a current railway operating map or surveyed river/track alignment."
       ]
+    },
+    {
+      "sourceId": "nps-golden-spike-faq",
+      "kind": "national-park-service",
+      "title": "Frequently Asked Questions — Golden Spike National Historical Park",
+      "uri": "https://www.nps.gov/gosp/faqs.htm",
+      "retrievedOn": "2027-01-01",
+      "supports": [
+        "Promontory served as the transcontinental railroad terminus from May through December 1869",
+        "The junction moved to Ogden in 1870"
+      ],
+      "limitations": [
+        "Park overview; not a complete historic track or station plan."
+      ]
     }
   ],
   "historicalLineage": [
@@ -328,6 +342,74 @@
     "Use the existing Donner Summit DEM overlay only within its documented extent; its vertical datum and renderer surface binding remain unresolved.",
     "Do not infer exact tunnel, bridge, snow-shed, depot or yard locations from a region label.",
     "Historical ownership, railroad names, alignment and infrastructure changed over time. Bind every scene to an explicit historical date or period.",
-    "All scenery geometry must be generated through Workshop Renderer/Visualize; this file is research metadata, not a rendering implementation."
+    "All scenery geometry must be generated through Workshop Renderer/Visualize; this file is research metadata, not a rendering implementation.",
+    "HistoricalTimeline events carry date precision explicitly: year, exact date, or month range. Do not promote year-only evidence to a precise day."
+  ],
+  "historicalTimeline": [
+    {
+      "eventId": "central-pacific-construction-start",
+      "date": "1863",
+      "event": "Central Pacific construction begins eastward from Sacramento",
+      "sourceIds": [
+        "haer-central-pacific"
+      ],
+      "certainty": "sourced-year"
+    },
+    {
+      "eventId": "donner-summit-crossing",
+      "date": "1867",
+      "event": "The transcontinental railroad crosses Donner Summit",
+      "sourceIds": [
+        "nps-donner-pass"
+      ],
+      "certainty": "sourced-year"
+    },
+    {
+      "eventId": "truckee-reached",
+      "date": "1868-04-03",
+      "event": "Central Pacific reaches Truckee",
+      "sourceIds": [
+        "haer-central-pacific"
+      ],
+      "certainty": "sourced-date"
+    },
+    {
+      "eventId": "reno-reached",
+      "date": "1868-06-19",
+      "event": "Central Pacific reaches Reno",
+      "sourceIds": [
+        "haer-central-pacific"
+      ],
+      "certainty": "sourced-date"
+    },
+    {
+      "eventId": "promontory-connection",
+      "date": "1869-05-10",
+      "event": "Central Pacific and Union Pacific meet at Promontory Summit, completing the first transcontinental rail connection",
+      "sourceIds": [
+        "haer-central-pacific",
+        "nps-golden-spike-history"
+      ],
+      "certainty": "sourced-date"
+    },
+    {
+      "eventId": "promontory-terminal-period",
+      "dateStart": "1869-05",
+      "dateEnd": "1869-12",
+      "event": "Promontory serves as the junction and passenger/freight transfer terminus",
+      "sourceIds": [
+        "nps-golden-spike-faq"
+      ],
+      "certainty": "sourced-month-range"
+    },
+    {
+      "eventId": "ogden-junction",
+      "date": "1870",
+      "event": "The official junction moves from Promontory to Ogden",
+      "sourceIds": [
+        "nps-golden-spike-faq"
+      ],
+      "certainty": "sourced-year"
+    }
   ]
 }
