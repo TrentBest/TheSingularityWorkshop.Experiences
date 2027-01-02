@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogueKey": "model-railway",
-  "revision": 2,
+  "revision": 3,
   "items": [
     {
       "itemId": "starter.ho.track.straight-01",
@@ -355,6 +355,233 @@
             "bachmann-63538-product-page"
           ],
           "notes": "DCC-ready product variant."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "prototype.central-pacific.no-60.jupiter",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Central Pacific Railroad No. 60 “Jupiter” — 1869 Golden Spike locomotive",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "FULL_SIZE"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": {
+        "name": "Jupiter",
+        "classOrDesignation": "American type 4-4-0 steam locomotive",
+        "builder": "Schenectady Locomotive Works",
+        "railwayOrOperator": "Central Pacific Railroad",
+        "country": "United States",
+        "servicePeriod": "Built 1868; in service by March 1869; later rebuilt and renumbered",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "nps-jupiter-no60-history",
+          "kind": "museum",
+          "title": "Everlasting Steam: The Story of Jupiter and No. 119 — National Park Service",
+          "uri": "https://www.nps.gov/gosp/learn/historyculture/everlasting-steam-the-story-of-jupiter-and-no-119.htm",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Schenectady Locomotive Works built Jupiter in September 1868",
+            "Jupiter was reassembled and commissioned in Sacramento on March 20, 1869",
+            "Jupiter hauled Central Pacific president Leland Stanford's special train to Promontory Summit for the May 10, 1869 ceremony",
+            "Later identity changes included renumbering to 1195 and substantial rebuilding"
+          ],
+          "limitations": [
+            "This record describes the historical prototype, not the modern National Park Service replica or a purchasable scale model.",
+            "No original construction drawings are asserted by this source record.",
+            "Gauge, exact dimensions, weight, power and detailed mechanical parameters remain unpopulated."
+          ]
+        },
+        {
+          "sourceId": "nps-golden-spike-locomotive-faq",
+          "kind": "museum",
+          "title": "Frequently Asked Questions — Golden Spike National Historical Park",
+          "uri": "https://www.nps.gov/gosp/faqs.htm",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "The Jupiter and No. 119 replicas commemorate the two locomotives at Promontory Summit on May 10, 1869",
+            "The locomotives displayed at the park are replicas, not the original engines"
+          ],
+          "limitations": [
+            "The page summarizes the ceremony and replica status; it is not a full technical specification."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "jupiter-builder",
+          "subject": "prototype",
+          "property": "builder",
+          "value": "Schenectady Locomotive Works",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no60-history"
+          ],
+          "notes": "National Park Service historical account identifies the builder."
+        },
+        {
+          "claimId": "jupiter-built",
+          "subject": "prototype",
+          "property": "buildDate",
+          "value": "1868-09",
+          "unit": "month",
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no60-history"
+          ],
+          "notes": "NPS account gives September 1868."
+        },
+        {
+          "claimId": "jupiter-commissioned",
+          "subject": "prototype",
+          "property": "commissionedDate",
+          "value": "1869-03-20",
+          "unit": "date",
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no60-history"
+          ],
+          "notes": "Reassembled and commissioned at Central Pacific headquarters in Sacramento."
+        },
+        {
+          "claimId": "jupiter-ceremony",
+          "subject": "prototype",
+          "property": "historicEvent",
+          "value": "Central Pacific special train to Promontory Summit for the Golden Spike ceremony, 1869-05-10",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no60-history",
+            "nps-golden-spike-locomotive-faq"
+          ],
+          "notes": "Keep this event distinct from later service, renumbering and rebuilding."
+        },
+        {
+          "claimId": "jupiter-original-vs-replica",
+          "subject": "prototype",
+          "property": "preservationStatus",
+          "value": "Original locomotive scrapped; present Golden Spike park locomotive is a later replica",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-golden-spike-locomotive-faq"
+          ],
+          "notes": "Do not present replica geometry or operating condition as the surviving original."
+        }
+      ],
+      "simulationProfile": null
+    },
+    {
+      "itemId": "prototype.union-pacific.no-119",
+      "revision": 1,
+      "category": "locomotive",
+      "displayName": "Union Pacific Railroad No. 119 — 1869 Golden Spike locomotive",
+      "recordStatus": "sourced",
+      "scaleCompatibility": [
+        "FULL_SIZE"
+      ],
+      "manufacturerPartNumbers": [],
+      "prototype": {
+        "name": "No. 119",
+        "classOrDesignation": "American type 4-4-0 steam locomotive",
+        "builder": "Rogers Locomotive and Machine Works",
+        "railwayOrOperator": "Union Pacific Railroad",
+        "country": "United States",
+        "servicePeriod": "Built November 1868; selected for the May 10, 1869 ceremony; later renumbered and rebuilt",
+        "gauge": null
+      },
+      "sources": [
+        {
+          "sourceId": "nps-jupiter-no119-history",
+          "kind": "museum",
+          "title": "Everlasting Steam: The Story of Jupiter and No. 119 — National Park Service",
+          "uri": "https://www.nps.gov/gosp/learn/historyculture/everlasting-steam-the-story-of-jupiter-and-no-119.htm",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Rogers Locomotive and Machine Works built Union Pacific No. 119 in November 1868",
+            "No. 119 was selected to take Union Pacific vice-president Thomas Durant and his party to Promontory Summit",
+            "The Golden Spike ceremony occurred May 10, 1869",
+            "The original locomotive was later renumbered and rebuilt"
+          ],
+          "limitations": [
+            "This record describes the historical prototype, not the modern National Park Service replica or a purchasable scale model.",
+            "Gauge, exact dimensions, weight, power and detailed mechanical parameters remain unpopulated."
+          ]
+        },
+        {
+          "sourceId": "nps-golden-spike-no119-faq",
+          "kind": "museum",
+          "title": "Frequently Asked Questions — Golden Spike National Historical Park",
+          "uri": "https://www.nps.gov/gosp/faqs.htm",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "The Jupiter and No. 119 replicas commemorate the two locomotives at Promontory Summit on May 10, 1869",
+            "The locomotives displayed at the park are replicas, not the original engines"
+          ],
+          "limitations": [
+            "The page summarizes the ceremony and replica status; it is not a full technical specification."
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claimId": "up119-builder",
+          "subject": "prototype",
+          "property": "builder",
+          "value": "Rogers Locomotive and Machine Works",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no119-history"
+          ],
+          "notes": "National Park Service historical account identifies the builder."
+        },
+        {
+          "claimId": "up119-built",
+          "subject": "prototype",
+          "property": "buildDate",
+          "value": "1868-11",
+          "unit": "month",
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no119-history"
+          ],
+          "notes": "NPS account gives November 1868."
+        },
+        {
+          "claimId": "up119-ceremony",
+          "subject": "prototype",
+          "property": "historicEvent",
+          "value": "Union Pacific locomotive selected for the Promontory Summit Golden Spike ceremony, 1869-05-10",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-jupiter-no119-history",
+            "nps-golden-spike-no119-faq"
+          ],
+          "notes": "Keep the ceremony role distinct from later service and rebuild history."
+        },
+        {
+          "claimId": "up119-original-vs-replica",
+          "subject": "prototype",
+          "property": "preservationStatus",
+          "value": "Original locomotive scrapped; present Golden Spike park locomotive is a later replica",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-golden-spike-no119-faq"
+          ],
+          "notes": "Do not present replica geometry or operating condition as the surviving original."
         }
       ],
       "simulationProfile": null
