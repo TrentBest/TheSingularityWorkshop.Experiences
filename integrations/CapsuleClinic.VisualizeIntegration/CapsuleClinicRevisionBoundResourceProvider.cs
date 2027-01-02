@@ -77,7 +77,10 @@ public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerReso
             _inner.TryGetGeometry(id, out geometry) && geometry is not null;
     }
 
-    /// <inheritdoc />
+    /// <summary>Resolves a declared material resource from the backing provider.</summary>
+    /// <param name="id">The resource identity declared by this snapshot.</param>
+    /// <param name="material">Receives the material when the identity and resource kind are valid.</param>
+    /// <returns><see langword="true"/> when the declared material resolves; otherwise <see langword="false"/>.</returns>
     public bool TryGetMaterial(VisualizerResourceId id, out VisualizerMaterial? material)
     {
         material = null;
@@ -85,7 +88,10 @@ public sealed class CapsuleClinicRevisionBoundResourceProvider : IVisualizerReso
             _inner.TryGetMaterial(id, out material) && material is not null;
     }
 
-    /// <inheritdoc />
+    /// <summary>Resolves a declared instance-data resource from the backing provider.</summary>
+    /// <param name="id">The resource identity declared by this snapshot.</param>
+    /// <param name="instances">Receives the instance buffer when the identity and resource kind are valid.</param>
+    /// <returns><see langword="true"/> when the declared instance data resolves; otherwise <see langword="false"/>.</returns>
     public bool TryGetInstances(VisualizerResourceId id, out VisualizerInstanceBuffer? instances)
     {
         instances = null;
