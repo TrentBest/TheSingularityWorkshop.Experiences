@@ -36,7 +36,7 @@ Player pencil marks are integrated into the WebPage player through the host serv
 
 ## Sudoku: nine living symbols
 
-Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation. The `Number systems` category includes decimal (`1–9`), Roman (`I–IX`), Arabic-Indic, Devanagari, Thai, Chinese, Japanese formal (daiji), Hebrew numeral letters, and Greek numerals. These are display alphabets only: the numeric domain identities remain integers 1 through 9 regardless of the selected alphabet.
+Every row, column, and 3×3 region contains each symbol exactly once. A skin maps stable identities to artwork; it does not alter puzzle values, candidate legality, solving, or validation. The `Number systems` category includes decimal (`1–9`), Roman (`I–IX`), Arabic-Indic, Devanagari, Thai, Chinese, Japanese formal (daiji), Hebrew numeral letters, and Greek numerals. These are display alphabets only: the numeric domain identities remain integers 1 through 9 regardless of the selected alphabet. Interface language is a separate embedded `sudoku-locales.json` catalogue with English, Spanish, French, Japanese, and Simplified Chinese. Locale changes translate controls and accessibility labels without changing puzzle values or the selected numeral alphabet.
 
 | Identity | winter symbol |
 |---|---|
