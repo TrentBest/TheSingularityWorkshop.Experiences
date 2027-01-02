@@ -4,9 +4,20 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WorkshopVisualizeBrowserSource Condition="'$(WorkshopVisualizeBrowserSource)' == ''">$(MSBuildThisFileDirectory)../../VisualizeSource/samples/ArrayFirstWorkload/WebGpuRunner</WorkshopVisualizeBrowserSource>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/CapsuleClinic/TheSingularityWorkshop.Experiences.CapsuleClinic.csproj" />
     <ProjectReference Include="../../integrations/CapsuleClinic.VisualizeIntegration/TheSingularityWorkshop.Experiences.CapsuleClinic.VisualizeIntegration.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="$(WorkshopVisualizeBrowserSource)/browser-runtime.mjs" Link="wwwroot/visualize/browser-runtime.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(WorkshopVisualizeBrowserSource)/browser-observer.mjs" Link="wwwroot/visualize/browser-observer.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(WorkshopVisualizeBrowserSource)/browser-frame-host.mjs" Link="wwwroot/visualize/browser-frame-host.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(WorkshopVisualizeBrowserSource)/browser-submission.mjs" Link="wwwroot/visualize/browser-submission.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(WorkshopVisualizeBrowserSource)/browser-webgpu-backend.mjs" Link="wwwroot/visualize/browser-webgpu-backend.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="RequireVisualizeBrowserRuntimeSource" BeforeTargets="PrepareForBuild" Condition="!Exists('$(WorkshopVisualizeBrowserSource)/browser-runtime.mjs') or !Exists('$(WorkshopVisualizeBrowserSource)/browser-webgpu-backend.mjs')">
+    <Error Text="Capsule Clinic WebGPU host requires the Visualize-owned browser runtime. Check out Visualize at '$(WorkshopVisualizeBrowserSource)' or set WorkshopVisualizeBrowserSource to its WebGpuRunner source directory." />
+  </Target>
 </Project>
