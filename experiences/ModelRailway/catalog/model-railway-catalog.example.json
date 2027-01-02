@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogueKey": "model-railway",
-  "revision": 3,
+  "revision": 4,
   "items": [
     {
       "itemId": "starter.ho.track.straight-01",
@@ -412,6 +412,21 @@
           "limitations": [
             "The page summarizes the ceremony and replica status; it is not a full technical specification."
           ]
+        },
+        {
+          "sourceId": "nps-promontory-locomotive-configurations",
+          "kind": "archive",
+          "title": "National Register Eligibility Evaluation: Jupiter and No. 119 Locomotives — National Park Service historical research",
+          "uri": "https://npshistory.com/publications/gosp/nr-eligibility-locomotives.pdf",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Both Golden Spike locomotives were originally 4-4-0 American-type steam locomotives",
+            "The locomotives had distinct fuel and visual characteristics: Jupiter wood-fired with conical stack; No. 119 coal-fired with crowned straight stack"
+          ],
+          "limitations": [
+            "This historic research summarizes prototype configuration; replica details must not be mistaken for original preserved components."
+          ]
         }
       ],
       "claims": [
@@ -475,6 +490,18 @@
             "nps-golden-spike-locomotive-faq"
           ],
           "notes": "Do not present replica geometry or operating condition as the surviving original."
+        },
+        {
+          "claimId": "jupiter-wheel-arrangement",
+          "subject": "prototype",
+          "property": "wheelArrangement",
+          "value": "4-4-0",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-promontory-locomotive-configurations"
+          ],
+          "notes": "National Park Service historical locomotive evaluation identifies both original engines as 4-4-0 American-type locomotives."
         }
       ],
       "simulationProfile": null
@@ -531,6 +558,21 @@
           "limitations": [
             "The page summarizes the ceremony and replica status; it is not a full technical specification."
           ]
+        },
+        {
+          "sourceId": "nps-promontory-locomotive-configurations",
+          "kind": "archive",
+          "title": "National Register Eligibility Evaluation: Jupiter and No. 119 Locomotives — National Park Service historical research",
+          "uri": "https://npshistory.com/publications/gosp/nr-eligibility-locomotives.pdf",
+          "publishedOn": null,
+          "retrievedOn": "2027-01-01",
+          "supports": [
+            "Both Golden Spike locomotives were originally 4-4-0 American-type steam locomotives",
+            "The locomotives had distinct fuel and visual characteristics: Jupiter wood-fired with conical stack; No. 119 coal-fired with crowned straight stack"
+          ],
+          "limitations": [
+            "This historic research summarizes prototype configuration; replica details must not be mistaken for original preserved components."
+          ]
         }
       ],
       "claims": [
@@ -582,6 +624,18 @@
             "nps-golden-spike-no119-faq"
           ],
           "notes": "Do not present replica geometry or operating condition as the surviving original."
+        },
+        {
+          "claimId": "up119-wheel-arrangement",
+          "subject": "prototype",
+          "property": "wheelArrangement",
+          "value": "4-4-0",
+          "unit": null,
+          "status": "sourced",
+          "sourceIds": [
+            "nps-promontory-locomotive-configurations"
+          ],
+          "notes": "National Park Service historical locomotive evaluation identifies both original engines as 4-4-0 American-type locomotives."
         }
       ],
       "simulationProfile": null
